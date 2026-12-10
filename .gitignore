@@ -1,0 +1,73 @@
+# macOS
+.DS_Store
+
+# KiCad: backups, locks, local settings, caches
+*-backups/
+*.bak
+*.bck
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*-bak
+_autosave-*
+~*.lck
+*.lck
+*.kicad_prl
+fp-info-cache
+*-cache.lib
+*.dsn
+*.ses
+*.erc
+*.drc
+/kicad-reports/
+
+# Quartus build outputs
+db/
+incremental_db/
+output_files/
+simulation/
+greybox_tmp/
+hc_output/
+qdb/
+tmp-clearbox/
+.qsys_edit/
+*.qws
+*.rpt
+*.summary
+*.smsg
+*.done
+*.jdi
+*.pin
+*.pof
+*.sof
+*.sld
+*.qarlog
+c5_pin_model_dump.txt
+PLLJ_PLLSPE_INFO.txt
+
+# HDL simulators
+work/
+transcript
+*.wlf
+*.vcd
+*.fst
+*.ghw
+vsim.wlf
+modelsim.ini
+sim_build/
+results.xml
+obj_dir/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editors
+.vscode/
+.idea/
+*.swp

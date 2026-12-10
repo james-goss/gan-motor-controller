@@ -1,0 +1,17 @@
+# Hardware
+
+KiCad 10 project files for the controller board.
+
+## Layout
+
+- One KiCad project per board, in its own subfolder (for example `hardware/power-stage/`).
+- Keep project-specific symbols, footprints and 3D models inside that subfolder, so the project opens anywhere.
+
+## Checks
+
+GitHub runs ERC on every schematic and DRC on every PCB. A check fails on any error or warning, so fix or deliberately exclude each one in KiCad before pushing.
+
+## Notes
+
+- Commit `.kicad_pro`, `.kicad_sch` and `.kicad_pcb` files. `.kicad_prl` (local view settings) is ignored.
+- Gerbers and other fab outputs go in a `fab/` subfolder only when ordering a board.
