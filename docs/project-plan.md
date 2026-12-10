@@ -1,203 +1,208 @@
 # Project plan: GaN BLDC/PMSM controller with FPGA FOC
 
-Draft v0.3, 10 Dec 2026. Prices are DigiKey AU, ex GST, checked 10 Dec 2026 unless marked **(guess)**.
+Draft v0.4, 10 Dec 2026. Prices are DigiKey AU, ex GST, checked 10 Dec 2026 unless marked **(guess)**. Decisions behind this version: [architecture design note](design-notes/2026-12-10-architecture.md).
+
+**What changed from v0.3:** DE10-Lite → Spartan-7/Artix-7; 24 V → 48 V max; 20 kHz → 200 kHz; INA241 + onboard ADC → isolated sigma-delta modulators; single board → control board + modular power board, dual-axis target; ceramic-only bus with brake chopper; isolated CAN and USB-C added. Budget and milestones redone.
 
 ## 1. Goal
 
-Build a 3-phase GaN inverter board in KiCad, and run field-oriented control (FOC) on a DE10-Lite FPGA, ending with a motor spinning under closed-loop current control. Learn, document, and show it in a portfolio. Stay under AUD $1k.
+One standout resume project that feels like a polished product: a compact **dual-axis GaN motor drive** with FOC running in FPGA fabric, isolated USB-C and CAN, and a config GUI. The FOC core time-shares one pipeline across up to 4 axes; axes 3 and 4 are shown against the HIL motor model. Finished beats ambitious.
 
 ## 2. Targets
 
 | Item | Target | Why |
 |---|---|---|
-| Bus voltage | **24 V nominal**, design for 36 V max | Safe, cheap PSUs and motors, big headroom on 80 V parts |
-| Phase current | **10 A continuous, 20 A peak** | Enough to be a real drive; easy to cool without a heatsink |
-| PWM frequency | 20 kHz to start, try 50 to 100 kHz later | 20 kHz is silent and easy; higher shows off GaN |
-| Current loop rate | 20 kHz (one update per PWM cycle) | Standard for FOC |
-| Position sensor | Magnetic encoder first, sensorless later (stretch) | Encoder makes FOC much easier to debug |
+| Bus voltage | **48 V max** | 100 V GaN parts leave headroom for spikes and regen |
+| Phase current | **~20 A** per phase (confirm RMS vs peak) | A real drive |
+| PWM frequency | **200 kHz** | Shows off GaN; allows an all-ceramic bus |
+| Current loop rate | 20 to 50 kHz **(guess, decide in sim)** | Loop rate doesn't need to match PWM at 200 kHz |
+| Axes | 2 on hardware, 4 in the FOC core | Parallel FOC without the thermal cost of 4 stages |
+| Field weakening | Yes, after basic current control is solid | |
+| Position sensor | Magnetic encoder (AS5047P) first, sensorless later (stretch) | Easier to debug |
 
-**Why not 48 V?** 48 V works with the same parts but leaves less margin for voltage spikes and braking energy, and mistakes hurt more. Treat 48 V as a stretch goal for board rev B.
+**Honest note:** at 48 V and 200 kHz, GaN earns its place: small magnetics and ceramic-only bus. The cost is about 1 W extra per axis versus 100 kHz.
 
-**Honest note:** at 24 V and 20 kHz, GaN gives little real benefit over silicon MOSFETs. Its value here is learning fast-switching layout and being able to push PWM frequency up later. That's still a good portfolio story.
+## 3. System architecture
 
-## 3. Power stage: GaN parts
+```
+                 isolated                      digital-only connector
+ USB-C -- FT2232H ==|== JTAG/UART --+
+                                     |
+ CAN ---- ISO1042 ==|== CTU CAN FD --+-- Spartan-7 FPGA --- PWM ----------> Power board (per axis)
+                                     |   FOC x4 (time-shared)               3x LMG2100R044
+                          SPI flash -+   sinc filters  <--- clk + bitstreams-- AMC1306 sigma-delta
+                         (golden +   |   brake, protection                   shunts, TVS
+                          update)    +   UART regs / GUI                     
+```
 
-### Recommendation: TI LMG2100R044 (×3), with EPC23102 as fallback
+- **Control board:** FPGA, config flash, USB-C, CAN, power for logic.
+- **Power board:** half-bridges, shunts, sigma-delta modulators, gate supplies, bus caps. One per axis (or one dual board).
+- Only digital signals cross between boards, so 200 kHz switching noise stays on the power board.
 
-Both are integrated half-bridges: two 100 V GaN FETs plus driver and bootstrap in one chip, one chip per phase. Either is a good choice. The real difference is AU stock and how close the reference design is to this project.
+## 4. FPGA
 
-**Decision point:** you don't need these parts until board layout (M5), roughly 8 to 10 weeks away **(guess)**. Check DigiKey AU stock when M5 starts. If LMG2100R044 is in stock, use it. If not, switch to EPC23102. The footprints are different, so pick before layout, not after.
+### Recommendation: AMD Spartan-7 (Artix-7 as alternative)
 
-### TI LMG vs EPC, side by side
+- Recognisable on a resume; Vivado is industry standard; DSP slices fit Clarke/Park/PI.
+- One FOC axis is roughly 10 to 20 DSP slices **(guess)**. A mid Spartan-7 has ~120, so 4 axes fit easily, and a time-shared pipeline uses far less.
+- For the board: Spartan-7 in a 1 mm pitch BGA on a 4-layer board. Watch power-up sequencing and configuration circuitry.
+- Dev board for M1 to M4: **Digilent Arty S7** (or Arty A7).
+- Fallback if avoiding BGA or wanting native Mac tools: Lattice ECP5 (open toolchain), at some resume cost.
+
+### Modules (each its own HDL file + testbench)
+
+1. **PWM generator:** centre-aligned, 3 phases per axis, dead time, fault input that kills all gates instantly. At 200 kHz you need a fast clock for resolution: e.g. 200 MHz up/down gives 500 steps; consider fine-delay tricks later.
+2. **Sigma-delta sinc filters:** sinc3 decimation per channel, synchronised to PWM.
+3. **Encoder reader:** AS5047P over SPI.
+4. **Clarke and Park:** sine LUT in block RAM.
+5. **PI controllers** for Id and Iq with clamping and anti-windup; field weakening later.
+6. **SVPWM:** min/max injection.
+7. **Time-shared FOC pipeline:** one pipeline, per-axis state in BRAM, round-robin.
+8. **Protection:** overcurrent, over/under voltage, overtemperature, encoder timeout. Any fault latches PWM off.
+9. **Brake chopper:** hysteresis on bus voltage (e.g. on 54 V, off 52 V) **(guess, set in testing)** plus regen current limit.
+10. **CAN:** CTU CAN FD core. Simple protocol first (like ODrive CAN Simple), CANopen CiA 402 later.
+11. **UART register interface:** targets, gains, live data to the GUI, save-to-flash.
+12. **Firmware update:** GUI sends bitstream over UART → FPGA writes SPI flash; golden image via Xilinx MultiBoot.
+
+### Fixed point
+
+- Signed 16-bit Q1.15 for currents, voltages, sin/cos; 32-bit PI accumulators.
+- Build a fixed-point Python model first and compare HDL outputs bit for bit.
+
+### Tools
+
+- Vivado on a small x86 Linux box (used mini PC, 16 GB+ RAM, ~AUD $200 to $300 **(guess)**), used from the Apple Silicon Mac with VS Code Remote / SSH.
+- Simulate on the Mac with Icarus Verilog or Verilator + cocotb.
+- openFPGALoader runs natively on macOS for flashing.
+
+## 5. Power stage
+
+### TI LMG2100R044 (×3 per axis), EPC23102 fallback
+
+Integrated half-bridges: two 100 V GaN FETs + driver + bootstrap.
 
 | | **TI LMG2100R044** | **TI LMG2100R026** | **EPC EPC23102** |
 |---|---|---|---|
-| Type | Half-bridge + driver | Half-bridge + driver | Half-bridge + driver |
-| Max voltage | 100 V FETs | 100 V FETs | 100 V FETs, **80 V max supply** |
+| Max voltage | 100 V | 100 V | 100 V FETs, **80 V max supply** |
 | On-resistance | 4.4 mΩ | 2.6 mΩ | 6.6 mΩ |
 | Current | 35 A | 53 A | 35 A |
 | Price (qty 1) | AUD $13.84 | AUD $19.52 | AUD $13.37 |
 | **DigiKey AU stock** | **0**, 2,500 due 25 Jan 2027 | **0**, due 22 Mar 2027 | **~16,800 in stock** |
 | Package | 5.5 × 4.5 mm QFN | 7 × 4.5 mm QFN | 3.5 × 5 mm QFN |
-| Motor reference design | **BOOSTXL-LMG2100-MD**: 3-phase, 12 to 60 V, open design files | Same family | EPC9176 / EPC9194: 3-phase, open design files |
+| Reference design | BOOSTXL-LMG2100-MD | Same family | EPC9176 / EPC9194 |
 
-### What it means for you
+- At 48 V, the EPC23102's 80 V supply limit gets tighter; LMG2100R044 is preferred.
+- Check stock when board layout starts. Footprints differ, so pick before layout.
+- Not iron-solderable; use stencil + hot plate or PCBA.
+- LMG3100 (single FET) and LMG5200 (older, 80 V/10 A) not recommended; see v0.3 history for the comparison.
 
-- **Voltage and current:** all three are more than enough for 24 V and 20 A peak. The 80 V limit on EPC23102 only matters if you go to 48 V, and even then it's OK with good layout.
-- **Losses:** TI's lower on-resistance means less heat, but at 10 A the difference is under 0.3 W per phase **(guess, from I²R)**. Not a big deal at this size.
-- **Soldering:** both are fine-pitch, no-lead packages. Neither is iron-solderable. The TI parts are a bit bigger, so slightly more forgiving with a stencil and hot plate. Use PCBA if you can.
-- **Reference design:** this is TI's strongest point. BOOSTXL-LMG2100-MD is almost exactly this project (3-phase GaN motor inverter, 48 V, shunt current sensing), and you can copy its layout ideas for free. The board itself costs about £287 (~AUD $580, **guess** on exchange rate), so read the files, don't buy it.
-- **Stock risk:** TI's dates could slip (26-week factory lead time). EPC is in stock now.
+### Losses (48 V, 20 A RMS) **(guess, rough)**
 
-### Why not LMG3100 (R017 or R044)?
-
-LMG3100 is a **single** GaN FET with its driver, not a half-bridge. You'd need 6 chips instead of 3.
-
-| | LMG2100R044 (×3) | LMG3100R017 (×6) |
+| | 200 kHz | 100 kHz |
 |---|---|---|
-| On-resistance | 4.4 mΩ | 1.7 mΩ |
-| Current | 35 A | 126 A |
-| AU stock | 0, due 25 Jan 2027 | **Not stocked**, 39-week factory lead time |
-| Price | AUD $13.84 each, ~$42 total | No AU qty-1 price; ~€9.23 each at 2,500 **(guess: AUD $20+ each at qty 1)** |
-| Extra parts | Bootstrap built in | Each high side needs its own bootstrap and a level shift or isolator for the gate signal **(check datasheet)** |
-| Heat saved at 10 A | | ~0.3 W per phase **(guess, I²R)** |
-| Heat saved at 20 A | | ~1.1 W per phase **(guess, I²R)** |
+| Conduction per phase (~6.5 mΩ hot) | ~2.5 W | ~2.5 W |
+| Switching per phase | ~0.5 to 1 W | ~0.25 to 0.5 W |
+| **Per axis** | **~10 W** | **~9 W** |
+| **Dual-axis board** | **~20 W** | **~18 W** |
 
-**Verdict:** LMG3100R017 is built for 50 to 100 A drives. At 10 to 20 A its lower resistance saves about 1 W at most, and you pay for it with twice the chips, extra high-side circuitry, a harder layout and a part you can't buy in AU right now. Stick with LMG2100R044. The **LMG3100R044** (AUD $13.68, 1,541 in stock) has the same drawbacks.
+Halve if 20 A is peak. Plan thermal vias under the FETs and a small heatsink or baseplate. Four axes (~40 W) would need a shared aluminium baseplate and probably a fan.
 
-### Why not LMG5200?
+### DC bus: ceramic only **(guess, check in sim)**
 
-- Older 80 V, 10 A half-bridge. 0 in stock (UK DigiKey expects stock 16 Dec 2026). Lower current and higher resistance, so it's a weaker pick for a new design.
-
-### Discrete option (not recommended for rev A)
-
-EPC2218 FETs (AUD $12.32, in stock) + TI LMG1210 driver (AUD $11.08, **0 in stock** until Jan 2027). Teaches the most about gate drive, but the layout is unforgiving. Maybe for rev B.
+- Ripple ~10 A RMS; ~25 µF effective for ~1 V ripple → about 10 to 15 × 4.7 µF 100 V X7R 1210 after DC-bias derating.
+- Series input inductor ~1 to 3 µH, >30 A DC without saturating.
+- Damping: resistor in parallel with the inductor, near √(L/C) (~0.3 Ω for 2 µH / 25 µF). A constant-power load acts as negative resistance, so this is required.
+- **TVS** across the bus for fast spikes.
+- **Brake chopper:** spare GaN switch + external power resistor (tens of W during hard braking), FPGA controlled. Needed on bench PSUs; on batteries the firmware regen limit may be enough.
 
 ### Check in the datasheet before schematic
 
-Input logic level (3.3 V from the FPGA OK?), separate high/low inputs vs one PWM input, built-in dead time, and the 5 V driver supply.
+Input logic level (3.3 V OK?), separate HI/LI inputs, built-in dead time, 5 V driver supply, bootstrap at 200 kHz.
 
-## 4. Current sensing
+## 6. Current sensing
 
-### Recommendation: inline phase shunts + TI INA241
+### Shunts + isolated sigma-delta modulators (e.g. TI AMC1306)
 
-- Shunt resistor in series with 2 of the 3 motor phases (third is calculated, since Ia + Ib + Ic = 0). Add the third later if you have a spare channel.
-- INA241: bidirectional, survives the full PWM swing (−5 to 110 V), and is built to reject PWM edges. **AUD $6.22, 2,389 in stock.**
-- Example sizing **(guess, check with datasheet)**: 2 mΩ shunt, gain 50 (INA241A3) → ±20 A = ±2 V around a mid-supply reference. Shunt loses 0.2 W at 10 A.
-
-### Options compared
+- Inline shunts in 2 (or 3) phases per axis, plus bus voltage.
+- Modulators sit on the power board; only a clock and 1-bit streams cross to the FPGA.
+- Sinc3 filters in the FPGA; sample window aligned to PWM centre.
+- Shunt and modulator range sizing **(to do, check datasheet)**.
 
 | Option | Pros | Cons |
 |---|---|---|
-| **Inline phase shunts** (pick) | Measures current all the time; sampling timing is simple | Needs a high-voltage-tolerant amp like INA241 |
-| Low-side shunts | Cheap amps | Only valid while low FET is on; sampling has to line up with PWM |
-| Single DC-link shunt | One amp | Needs phase reconstruction tricks; hard to debug |
-| Hall sensor ICs | Isolated, easy | Noisier, larger, offset drift |
+| **Isolated sigma-delta** (pick) | Isolated, few wires, noise-immune, strong FPGA story | Needs sinc filters; latency to manage |
+| INA241 + parallel ADC (v0.3) | Simple | Many analog wires; noisy on a separate board |
+| Low-side shunts | Cheap | Sampling must line up with PWM |
+| Hall sensors | Isolated, easy | Noisy, drift |
 
-### Getting it into the FPGA
+## 7. Interfaces
 
-- DE10-Lite has 6 analog inputs on the Arduino header: 12-bit, 1 MSPS **total** shared across channels, 0 to 5 V input (onboard divider and buffer).
-- Plan: 2 phase currents + bus voltage + 1 spare. At 1 MSPS that's about 1 µs between channels, which is fine at 20 kHz.
-- Trigger the ADC at the centre of the PWM period, where switching noise is lowest.
-- **Upgrade path:** if noise or channel skew becomes a problem, add a simultaneous-sampling SPI ADC on the power board.
+- **USB-C:** FTDI FT2232H. Channel A JTAG, channel B UART to the GUI. Isolated with a digital isolator (e.g. ISO7741) + small isolated DC-DC on the USB side. ESD protection on USB lines. No MCU for v1.
+- **CAN:** isolated transceiver TI ISO1042.
+- **Config GUI:** ODrive-style, USB-C, live tuning, plots, save to device, firmware update.
 
-## 5. FOC on the DE10-Lite (MAX 10)
-
-### Block diagram
-
-```
-Encoder --> angle --> sin/cos LUT
-                          |
-ADC --> Clarke --> Park --> PI (Id, Iq) --> inverse Park --> SVPWM --> PWM + dead time --> GaN board
-                                ^
-                     Iq ref (torque) from UART / switches
-```
-
-### Modules (each is its own HDL file + testbench)
-
-1. **PWM generator:** centre-aligned, 3 phases, dead time, fault input that turns all FETs off instantly. At 50 MHz, a 20 kHz up/down counter gives 1250 steps (about 10-bit). Use a PLL to 100 MHz for more.
-2. **ADC sequencer:** Intel's Modular ADC IP, triggered by the PWM centre.
-3. **Encoder reader:** start with whatever comes on the test motor (AS5600, I2C or analog). Move to AS5047P (SPI, fast) for real FOC.
-4. **Clarke and Park transforms:** a few multiplies and adds. Use a sine lookup table in block RAM (simpler than CORDIC).
-5. **PI controllers** for Id and Iq, with clamping and anti-windup.
-6. **SVPWM:** min/max injection method (simple, no sector logic).
-7. **Protection:** overcurrent, over/under voltage, encoder timeout. Any fault latches PWM off.
-8. **UART register interface:** set targets and gains, stream data to Python for plotting. Skip Nios II at first; plain HDL is easier to reason about.
-
-### Fixed point
-
-- Use signed 16-bit Q1.15 for currents, voltages, sin/cos. Use 32-bit for PI accumulators.
-- MAX 10 has hard 18×18 multipliers, so 16-bit maths is fast and cheap.
-- Do the fixed-point version in Python first and compare HDL outputs to it bit for bit.
-
-### Tools
-
-- Write HDL on the Mac, simulate with **Icarus Verilog or Verilator + cocotb** (all run on Apple Silicon).
-- Use Quartus on the Windows/Linux PC only for synthesis and programming.
-
-## 6. Milestones
+## 8. Milestones
 
 | # | Milestone | Done when | Rough time **(guess)** |
 |---|---|---|---|
-| M0 | Repo and plan | This doc merged | 1 week |
-| M1 | Python motor + FOC sim | Float and fixed-point FOC both track an Iq step in sim | 2 to 3 weeks |
-| M2 | HDL blocks in sim | Each block's testbench matches Python output | 3 to 4 weeks |
-| M3 | FPGA hello world | Clean centre-aligned PWM with dead time seen on scope | 1 week |
-| M4 | Spin on a cheap driver | FPGA spins the test motor open loop through a ready-made low-power driver board | 1 to 2 weeks |
-| M5 | GaN board rev A design | Schematic + layout pass ERC/DRC, design reviewed, ordered | 3 to 5 weeks |
-| M6 | Board bring-up | One phase switching into a resistor/inductor load at 12 V, then all 3 at 24 V | 2 weeks |
-| M7 | **Closed-loop FOC on GaN board** | Motor holds commanded current and speed at 24 V | 2 to 3 weeks |
-| M8 | Push it | Higher current, higher PWM frequency, efficiency and heat measured, write-up done | Ongoing |
+| M0 | Repo, plan, design notes | v0.4 merged | 1 week |
+| M1 | Python motor + FOC sim | Float and fixed-point FOC track an Iq step; bus LC + brake simulated | 2 to 3 weeks |
+| M2 | HDL blocks in sim | Each testbench matches Python bit for bit | 3 to 4 weeks |
+| M3 | FPGA hello world on Arty S7 | Clean 200 kHz centre-aligned PWM with dead time on scope | 1 week |
+| M4 | FOC vs HIL model | Closed-loop FOC on Arty against the FPGA HIL motor model, then 4 time-shared axes | 2 to 3 weeks |
+| M5 | GaN power stage | Learn on an eval board or build one power board; one phase into R/L load at 12 V, then 48 V; waveforms and losses measured | 2 to 4 weeks |
+| M6 | Single axis spinning | Arty + one power board holds commanded current on a real motor | 2 weeks |
+| M7 | Control board design | FPGA, flash, isolated USB-C and CAN; ERC/DRC pass; ordered | 4 to 6 weeks |
+| M8 | **Dual-axis closed loop** | Two motors under FOC, CAN + GUI working | 2 to 3 weeks |
+| M9 | Polish | Field weakening, brake, firmware update with golden image, enclosure, demo video, write-up | Ongoing |
 
-**Why M4:** it proves the FPGA side works before your own board exists, so when M6 has problems you know they're on the board.
+**Why M4 before hardware:** proves the FPGA side first, so later problems are on the board.
 
-## 7. Budget (AUD)
+## 9. Budget (AUD) **(mostly guesses, refine)**
 
-| Item | Cost | Note |
-|---|---|---|
-| DE10-Lite | $0 | Already have |
-| Test motor: DFRobot 4015, 24 V, with AS5600 encoder | $52 | Core Electronics, inc GST. 11 pole pairs, 7.2 Ω, gentle on mistakes |
-| Bigger motor for M8 | $60 to $100 | **(guess)** |
-| Cheap ready-made driver board for M4 | $20 to $30 | **(guess)** |
-| AS5047P encoder board | $30 to $50 | **(guess)** |
-| GaN parts, 2 boards: 6× LMG2100R044 or EPC23102 | $65 to $85 | Qty 10 price is lower |
-| Current amps, 2 boards: 6× INA241 | $37 | |
-| Other board parts (shunts, caps, regulators, connectors) ×2 | $80 to $120 | **(guess)** |
-| PCB fab + assembly, 2 revisions | $150 to $250 | **(guess)**, depends on shipping and PCBA |
-| Bench PSU, 30 V 5 A, current limit | $0 to $200 | **(guess)**, use a uni lab supply if you can |
-| Safety + misc (fuses, XT60, e-stop, wire, clear shield) | $50 | **(guess)** |
-| **Total** | **about $550 to $950** | Leave ~10% spare |
+| Item | Cost |
+|---|---|
+| Digilent Arty S7 / A7 | $200 to $350 |
+| Linux build box (used mini PC) | $200 to $300 |
+| Motors ×2 with encoders | $100 to $200 |
+| AS5047P encoder boards ×2 | $60 to $100 |
+| GaN parts, 6 per board, 2 to 3 boards | $100 to $250 |
+| Sigma-delta modulators + isolators, CAN, FTDI | $100 to $200 |
+| Spartan-7 + flash for control board ×2 | $100 to $200 |
+| Other parts (caps, inductors, shunts, regulators, connectors) | $150 to $250 |
+| PCB fab + assembly, power + control, 2 revisions | $400 to $700 |
+| Brake resistor, heatsink, enclosure | $50 to $150 |
+| Bench PSU 60 V, current limit (if no uni access) | $0 to $300 |
+| Safety + misc | $50 to $100 |
+| **Total** | **about $1,500 to $3,100** |
 
-DigiKey AU ships free over $60, so batch your orders.
+This is well over the v0.3 $1k cap. Ways to cut: borrow uni PSU/scope, one power board first, skip the build box and use Parallels for a while.
 
-## 8. Safety
+## 10. Safety (48 V)
 
-- **Start with a current-limited bench supply,** not a battery. LiPo packs can push hundreds of amps into a short and start fires.
-- **Fuse the input** and add an **e-stop switch** you can hit without reaching over the board.
-- **Braking pushes energy back into the supply.** Most bench PSUs can't absorb it, so the bus voltage jumps. Add enough bulk capacitance and a TVS diode, and don't stop the motor hard at first.
-- **Clamp the motor down** and keep loose clothing and hair clear.
-- **Wear safety glasses.** Failed power parts can burst.
-- **Bring up slowly:** 5 V, then 12 V, then 24 V. Low current limit first. One phase before three.
-- **Don't plug or unplug the motor while powered.**
-- **Hot plate and hot air burn.** Use a stand and let parts cool down.
-- 24 V counts as extra-low voltage under Australian wiring rules, so shock risk is low. Fire and burns are the real dangers.
+- **Current-limited bench supply first,** not a battery. LiPo packs can push hundreds of amps into a short.
+- **Fuse the input** and add an **e-stop** within easy reach.
+- **Regen:** a ceramic-only bus has almost no energy storage, so braking spikes the voltage fast. Brake chopper + TVS before hard stops.
+- 48 V is still extra-low voltage under Australian rules, but arcs, sparks on plug-in and stored energy are worse than at 24 V. Pre-charge or a soft-start on the input inductor is worth considering.
+- **Clamp the motors,** wear safety glasses, keep hair and clothes clear.
+- **Bring up slowly:** 5 V, 12 V, 24 V, then 48 V. Low current limit first. One phase before three, one axis before two.
+- **Don't plug or unplug motors while powered.**
 
-## 9. Open questions
+## 11. Open questions
 
-1. Do you have access to a bench PSU and a scope at uni? (Changes budget by up to $200.)
-2. Do you want sensorless FOC as a stretch goal, or stick with an encoder?
+1. Is 20 A RMS or peak?
+2. Spartan-7 or Artix-7, and which package?
+3. Brake resistor: always fitted, or connector only?
+4. Uni access to a 60 V bench PSU and scope?
+5. Sensorless FOC as a stretch goal?
+6. Current loop rate at 200 kHz PWM.
 
 ## Sources
 
 - [EPC23102 – DigiKey AU](https://www.digikey.com.au/en/products/detail/epc/EPC23102/21529594)
 - [LMG2100R044 – DigiKey AU](https://www.digikey.com.au/en/products/detail/texas-instruments/LMG2100R044RARR/22531578)
-- [EPC2218 – DigiKey AU](https://www.digikey.com.au/en/products/detail/epc/EPC2218/12821511)
-- [LMG1210 – DigiKey AU](https://www.digikey.com.au/en/products/detail/texas-instruments/LMG1210RVRT/9953062)
-- [INA241A1 – DigiKey AU](https://www.digikey.com.au/en/products/detail/texas-instruments/INA241A1IDGKR/21441982)
-- [DFRobot 4015 motor – Core Electronics](https://core-electronics.com.au/dfrobot-4015-3-phase-bldc-motor-24v-1100rpm-3500gcm-as5600-encoder-foc-hollow-shaft-simplefoc.html)
-- [MAX 10 ADC on DE10-Lite – tutorial](https://iot-kmutnb.github.io/blogs/teaching/fpga_tutorials/intro_adc_max10)
 - [LMG2100R026 – DigiKey AU](https://www.digikey.com.au/en/products/detail/texas-instruments/LMG2100R026VBNR/25811484)
+- [BOOSTXL-LMG2100-MD user guide](https://www.ti.com/document-viewer/lit/html/SNOU216/GUID-8C3547F4-D4E0-4D66-B3CD-AF8B2D1863A6)
+- [EPC9194 GaN motor inverter reference](https://epc-co.com/epc/products/demo-boards/epc9194)
 - [LMG3100R017 – DigiKey](https://www.digikey.ie/en/products/detail/texas-instruments/LMG3100R017VBER/26251106)
 - [LMG3100R044 – DigiKey AU](https://www.digikey.com.au/en/products/detail/texas-instruments/LMG3100R044VBER/25796423)
-- [BOOSTXL-LMG2100-MD user guide](https://www.ti.com/document-viewer/lit/html/SNOU216/GUID-8C3547F4-D4E0-4D66-B3CD-AF8B2D1863A6)
-- [EPC9194 GaN motor inverter reference](https://epc-co.com/epc/products/demo-boards/epc9194) (useful layout reference; kit itself is far over budget)
