@@ -64,7 +64,7 @@ class Sheet:
         if refpos is None or valpos is None:
             if ls.power:
                 # value text beyond the symbol body, along the pin direction
-                d = {0: (0, -3.81), 180: (0, 3.81), 90: (3.81, 0), 270: (-3.81, 0)}[rot]
+                d = {0: (0, -3.81), 180: (0, 3.81), 90: (-3.81, 0), 270: (3.81, 0)}[rot]
                 if lib_id.endswith(('GND', 'GNDPWR')): d = (-d[0], -d[1])
                 rp, vp = (x, y), (x + d[0], y + d[1])
             elif vert:
@@ -73,6 +73,8 @@ class Sheet:
                 rp, vp = (x, y - 3.175), (x, y + 3.175)
             refpos = refpos or rp; valpos = valpos or vp
         just = justify or ('left' if (vert and not ls.power and refpos[0] > x) else None)
+        if rot in (90, 270) and just in ('left', 'right'):
+            just = {'left': 'right', 'right': 'left'}[just]   # KiCad mirrors justification on rotated symbols
         props = [('Reference', ref, refpos, hide_ref, just), ('Value', value, valpos, hide_val, just),
                  ('Footprint', fp, at, True, None), ('Datasheet', ls.props.get('Datasheet', ''), at, True, None),
                  ('Description', ls.props.get('Description', ''), at, True, None)]
@@ -89,15 +91,26 @@ class Sheet:
         n = getattr(self, '_pwr', 0) + 1; self._pwr = n
         return self.place('%s:%s' % (lib, name), '#PWR%03d' % n, name, at, rot)
 
-    def flag(self, at, rot=0):
+    def flag(self, at, rot=0, valpos=None, hide_val=False):
         n = getattr(self, '_flg', 0) + 1; self._flg = n
-        return self.place('power:PWR_FLAG', '#FLG%03d' % n, 'PWR_FLAG', at, rot, valpos=(at[0], at[1] + (3.81 if rot == 180 else -3.81)))
+        if valpos is None:
+            valpos = (at[0], at[1] + (3.81 if rot == 180 else -3.81))
+        return self.place('power:PWR_FLAG', '#FLG%03d' % n, 'PWR_FLAG', at, rot, valpos=valpos, hide_val=hide_val)
 
     # ---------- drawing ----------
     def wire(self, *pts):
         for a, b in zip(pts, pts[1:]):
             if a != b:
                 self.body.append('(wire (pts (xy %s %s) (xy %s %s)) (stroke (width 0) (type default)) (uuid %s))' % (a[0], a[1], b[0], b[1], q(U())))
+
+    def bus(self, *pts):
+        for a, b in zip(pts, pts[1:]):
+            if a != b:
+                self.body.append('(bus (pts (xy %s %s) (xy %s %s)) (stroke (width 0) (type default)) (uuid %s))' % (a[0], a[1], b[0], b[1], q(U())))
+
+    def bus_entry(self, at, size=(2.54, 2.54)):
+        """Entry from bus point 'at' to wire point at + size."""
+        self.body.append('(bus_entry (at %s %s) (size %s %s) (stroke (width 0) (type default)) (uuid %s))' % (at[0], at[1], size[0], size[1], q(U())))
 
     def junction(self, pt):
         self.body.append('(junction (at %s %s) (diameter 0) (color 0 0 0 0) (uuid %s))' % (pt[0], pt[1], q(U())))
