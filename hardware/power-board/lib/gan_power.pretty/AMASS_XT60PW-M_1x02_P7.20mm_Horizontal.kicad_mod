@@ -286,15 +286,15 @@
 		(uuid "386faf3f-2adf-472a-84bf-bd511edf2429")
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/lib/gan_power.3dshapes/AMASS_XT60PW-M_1x02_P7.20mm_Horizontal.wrl"
+	(model "${KIPRJMOD}/lib/gan_power.3dshapes/LCSC_C98732_XT60PW-M.step"
 		(offset
-			(xyz 0 0 0)
+			(xyz 3.6 7.1 0)
 		)
 		(scale
 			(xyz 1 1 1)
 		)
 		(rotate
-			(xyz 0 0 0)
+			(xyz 0 0 90)
 		)
 	)
 )

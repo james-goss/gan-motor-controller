@@ -22,7 +22,7 @@
 		(stroke (width 0.12) (type solid)) (layer "F.SilkS"))
 	(fp_rect (start -4 -3.65) (end 4 3.65)
 		(stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
-	(model "${KIPRJMOD}/lib/gan_power.3dshapes/L_Sunltech_SLO0630H.wrl"
+	(model "${KIPRJMOD}/lib/gan_power.3dshapes/LCSC_C207844_SLO0630H.step"
 		(offset (xyz 0 0 0))
 		(scale (xyz 1 1 1))
 		(rotate (xyz 0 0 0)))

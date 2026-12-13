@@ -23,12 +23,12 @@ Every part has a footprint, and every part that needs one has a 3D model. Most u
 
 | Part | Footprint | Source | 3D model |
 |---|---|---|---|
-| LMG2100R044 (U101/201/301) | `TI_VQFN-17_RAR0017B` | TI land pattern, drawing 4229681/B (datasheet p.27), with the optional 0.2 mm thermal vias | Simple box model (body, pads) |
-| SLO0630H inductor (L501) | `L_Sunltech_SLO0630H` | Sunltech datasheet land pattern (7.5 / 3.6 / 3.0 mm). Replaces the generic 7.3 mm footprint, which did not match | Simple box model |
-| XT60PW-M (J401) | `AMASS_XT60PW-M_1x02_P7.20mm_Horizontal` | KiCad stock copy | Simple box model (KiCad does not ship one) |
+| LMG2100R044 (U101/201/301) | `TI_VQFN-17_RAR0017B` | TI land pattern, drawing 4229681/B (datasheet p.27), with the optional 0.2 mm thermal vias | LCSC C22453052 STEP |
+| SLO0630H inductor (L501) | `L_Sunltech_SLO0630H` | Sunltech datasheet land pattern (7.5 / 3.6 / 3.0 mm). Replaces the generic 7.3 mm footprint, which did not match | LCSC C207844 STEP |
+| XT60PW-M (J401) | `AMASS_XT60PW-M_1x02_P7.20mm_Horizontal` | KiCad stock copy | LCSC C98732 STEP (KiCad does not ship one) |
 | LMR38010 (U501) | `TI_SO-PowerPAD-8_ThermalVias` | KiCad stock copy | Stock `TI_SO-PowerPAD-8.step` (the stock footprint points at a file that does not exist) |
 
-The box models have the right size and pin positions, which is enough for fit checks. They are not photo-real. EasyEDA/LCSC models could replace them later.
+The LCSC models were downloaded with [easyeda2kicad](https://github.com/uPesy/easyeda2kicad.py) and live in `lib/gan_power.3dshapes`. The script's header lists the commands to fetch them again. Each one was checked against its pads in a 3D render.
 
 No 3D model, on purpose: test pads (TPxxx), mounting holes (H801-H804) and net ties (NT101/201/301). They are bare copper or holes.
 
