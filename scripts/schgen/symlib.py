@@ -61,22 +61,28 @@ AND2 = box_symbol(
      'LCSC': 'C91875', 'MPN': 'SN74LVC2G08DCUR'},
     'Dual 2-input AND gate, 1.65 to 5.5 V, VSSOP-8 (one symbol, supply pins included)', 'AND gate')
 
-def _amc(name, lcsc, desc):
-    return box_symbol(
-        name, 'U', 20.32, 25.4,
-        [('power_in', 'L', 10.16, 'AVDD', '1', False),
-         ('passive', 'L', 2.54, 'AGND', '4', False),
-         ('input', 'L', -5.08, 'AINN', '3', False),
-         ('input', 'L', -10.16, 'AINP', '2', False),
-         ('power_in', 'R', 10.16, 'DVDD', '8', False),
-         ('power_in', 'R', 2.54, 'DGND', '5', False),
-         ('input', 'R', -5.08, 'CLKIN', '7', False),
-         ('output', 'R', -10.16, 'DOUT', '6', False)],
-        {'Footprint': 'Package_SO:SOIC-8_7.5x5.85mm_P1.27mm', 'Datasheet': 'https://www.ti.com/lit/ds/symlink/amc1306m05.pdf',
-         'LCSC': lcsc, 'MPN': name + 'DWVR'},
-        desc + ' Pins laid out as the package: isolated side left (1-4), digital side right (5-8).', 'isolated delta-sigma modulator')
-
-AMC05 = _amc('AMC1306M05', 'C701717', 'Reinforced isolated delta-sigma modulator, +/-50 mV input, SOIC-8 wide.')
+AMC3306 = box_symbol(
+    'AMC3306M05', 'U', 30.48, 40.64,
+    [('power_out', 'L', 17.78, 'DCDC_OUT', '1', False),
+     ('power_in', 'L', 15.24, 'HLDO_IN', '3', False),
+     ('power_out', 'L', 7.62, 'HLDO_OUT', '5', False),
+     ('passive', 'L', 0, 'DCDC_HGND', '2', False),
+     ('passive', 'L', -2.54, 'HGND', '8', False),
+     ('input', 'L', -7.62, 'INN', '7', False),
+     ('input', 'L', -15.24, 'INP', '6', False),
+     ('no_connect', 'L', -17.78, 'NC', '4', True),
+     ('power_in', 'R', 17.78, 'VDD', '12', False),
+     ('power_out', 'R', 10.16, 'LDO_OUT', '13', False),
+     ('power_in', 'R', 7.62, 'DCDC_IN', '16', False),
+     ('open_collector', 'R', 2.54, 'DIAG', '14', False),
+     ('power_in', 'R', -2.54, 'GND', '9', False),
+     ('passive', 'R', -5.08, 'DCDC_GND', '15', False),
+     ('input', 'R', -10.16, 'CLKIN', '11', False),
+     ('output', 'R', -15.24, 'DOUT', '10', False)],
+    {'Footprint': 'Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm', 'Datasheet': 'https://www.ti.com/lit/ds/symlink/amc3306m05.pdf',
+     'LCSC': 'C2878495', 'MPN': 'AMC3306M05DWER'},
+    'Reinforced isolated delta-sigma modulator with integrated isolated DC/DC, +/-50 mV input, SOIC-16 wide. '
+    'High side left (pins 1-8), low side right (9-16).', 'isolated delta-sigma modulator')
 
 INA241 = box_symbol(
     'INA241A3', 'U', 15.24, 20.32,
@@ -114,25 +120,6 @@ XC6206 = box_symbol(
     {'Footprint': 'Package_TO_SOT_SMD:SOT-23-3', 'Datasheet': 'https://www.torexsemi.com/file/xc6206/XC6206.pdf',
      'LCSC': 'C5446', 'MPN': 'XC6206P332MR-G'},
     '3.3 V 200 mA LDO, SOT-23', 'LDO regulator')
-
-B0505S = box_symbol(
-    'B0505S-1WR3', 'PS', 15.24, 12.7,
-    [('power_in', 'L', 3.81, 'Vin', '2', False),
-     ('power_in', 'L', -3.81, 'GND', '1', False),
-     ('power_out', 'R', 3.81, '+Vo', '4', False),
-     ('power_out', 'R', -3.81, '0V', '3', False)],
-    {'Footprint': 'Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical', 'Datasheet': 'https://www.mornsun-power.com/html/pdf/B0505S-1WR3.html',
-     'LCSC': 'C7465178', 'MPN': 'B0505S-1WR3'},
-    '1 W isolated DC-DC, 5 V in, 5 V out, 1.5 kV isolation, SIP-4 (footprint is a 2.54 mm placeholder)', 'isolated DC-DC')
-
-HT7533 = box_symbol(
-    'HT7533-1', 'U', 15.24, 7.62,
-    [('power_in', 'L', 1.27, 'VIN', '2', False),
-     ('power_out', 'R', 1.27, 'VOUT', '3', False),
-     ('power_in', 'B', 0, 'GND', '1', False, 2.54)],
-    {'Footprint': 'Package_TO_SOT_SMD:SOT-89-3', 'Datasheet': 'https://www.holtek.com/documents/10179/116711/HT75xx-1v250.pdf',
-     'LCSC': 'C14289', 'MPN': 'HT7533-1'},
-    '3.3 V 100 mA LDO, 30 V input, SOT-89', 'LDO regulator')
 
 LMV7235 = box_symbol(
     'LMV7235', 'U', 12.7, 15.24,
@@ -176,7 +163,7 @@ LMR38010 = box_symbol(
      'LCSC': 'C5219310', 'MPN': 'LMR38010SDDAR'},
     '80 V 1 A synchronous buck converter, internal compensation, SO PowerPAD-8', 'buck regulator')
 
-ALL = [HT7533, LMG2100, AND2, AMC05, INA241, LMV7235, ADS1115, LM75B, LMR38010, XC6206, B0505S]
+ALL = [LMG2100, AND2, AMC3306, INA241, LMV7235, ADS1115, LM75B, LMR38010, XC6206]
 
 def write(path):
     with open(path, 'w') as f:

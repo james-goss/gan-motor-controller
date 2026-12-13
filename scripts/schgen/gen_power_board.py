@@ -57,6 +57,8 @@ PART = {
     'R_3k9_0402':      dict(value='3.9k', fp=FP_0402R, lcsc='C51721', mpn='0402WGF3901TCE'),
     'R_1k_0402':       dict(value='1k', fp=FP_0402R, lcsc='C11702', mpn='0402WGF1001TCE'),
     'R_100R_0402':     dict(value='100R', fp=FP_0402R, lcsc='C25076', mpn='0402WGF1000TCE'),
+    'R_10R_0402':      dict(value='10R', fp=FP_0402R, lcsc='C25077', mpn='0402WGF100JTCE'),
+    'C_10n_50V_0402':  dict(value='10n 50V', fp=FP_0402C, lcsc='C15195', mpn='CL05B103KB5NNNC'),
     'R_33R_0402':      dict(value='33R', fp=FP_0402R, lcsc='C25105', mpn='0402WGF330JTCE'),
     'R_64k9_0402':     dict(value='64.9k', fp=FP_0402R, lcsc='C26984', mpn='0402WGF6492TCE'),
     'R_24k9_0402':     dict(value='24.9k', fp=FP_0402R, lcsc='C138027', mpn='RC0402FR-0724K9L'),
@@ -375,62 +377,65 @@ def aux():
 # ======================================================================================
 # Current sensing and motor output (A3, refs 6xx)
 # ======================================================================================
-def _amc_channel(s, oy, title, amc, b, inputs):
-    """One AMC1306 channel. Lines on the isolated side: AV (AVDD), AG (AGND), AN, AP."""
-    Ux, Uy = 147.32, oy + 27.94
-    LX, RX = Ux - 15.24, Ux + 15.24
-    AV, AG, AN, AP = Uy - 10.16, Uy - 2.54, Uy + 5.08, Uy + 10.16
-    u = ic(s, amc, 'U%d' % (b + 1), (Ux, Uy), refpos=(Ux - 10.16, Uy - 16.51), valpos=(Ux - 10.16, Uy - 13.97))
-    # AVDD decoupling right at the pins
-    ca = V(s, 'C_100n_16V_0402', 'C%d' % (b + 4), LX - 2.54, AV, refpos=(LX - 5.08, AV + 2.54),
-           valpos=(LX - 5.08, AV + 5.08), justify='right')
-    s.junction(ca.pin(1)); s.junction(ca.pin(2))
-    inputs(u, LX, AV, AG, AN, AP)
-    # digital side
-    s.wire(u.pin('DVDD'), (RX + 27.94, AV)); s.power('+3V3', (RX + 27.94, AV))
-    c5 = V(s, 'C_100n_16V_0402', 'C%d' % (b + 5), RX + 5.08, AV)
-    c6 = V(s, 'C_1u_25V_0402', 'C%d' % (b + 6), RX + 20.32, AV)
-    s.junction(c5.pin(1)); s.junction(c6.pin(1))
-    s.wire(u.pin('DGND'), c6.pin(2)); s.junction(c5.pin(2)); s.power('GND', c6.pin(2))
-    s.wire(u.pin('CLKIN'), (RX + 38.1, AN)); s.hlabel('SD_CLK', (RX + 38.1, AN), 'input', rot=0)
-    rd = H(s, 'R_33R_0402', 'R%d' % (b + 2), RX + 8.89, AP, refpos=(RX + 12.7, AP + 2.54), valpos=(RX + 12.7, AP + 5.08))
-    s.wire(u.pin('DOUT'), rd.pin(1)); s.wire(rd.pin(2), (RX + 38.1, AP))
-    return u, LX, RX, AV, AG, AN, AP
-
 def current_sense():
     s = Sheet('Current sensing and motor output',
-              comments=('Phase U/V shunts with isolated AMC1306M05, motor terminal',))
+              comments=('Phase U/V shunts with isolated AMC3306M05 (built-in isolated supply), motor terminal',))
 
     def phase(oy, ph, b, sd):
         s.box(12.7, oy, 213.36, oy + 60.96, 'Phase %s current (2 mOhm shunt, isolated modulator)' % ph)
-        def inputs(u, LX, AV, AG, AN, AP):
-            RY = AP + 12.7
-            A, B = LX - 7.62, LX - 22.86
-            sh = part(s, 'R_2m_2512', 'R%d' % (b + 1), (LX - 15.24, RY), rot=90)
-            s.wire((B - 12.7, RY), sh.pin(1)); s.label('MOTOR_%s' % ph, (B - 12.7, RY), rot=180)
-            s.wire(sh.pin(2), (LX + 2.54, RY)); s.hlabel('PHASE_%s' % ph, (LX + 2.54, RY), 'passive', rot=0)
-            s.junction((A, RY)); s.junction((B, RY))
-            s.wire((A, RY), (A, AP), u.pin('AINP'))
-            s.wire((B, RY), (B, AG)); s.junction((B, AN)); s.wire((B, AN), u.pin('AINN'))
-            # isolated supply: +5V -> B0505S -> HT7533 -> AVDD, all returned to the motor side (AG line)
-            Hx = LX - 45.72
-            ht = ic(s, 'HT7533-1', 'U%d' % (b + 2), (Hx, AV + 1.27), refpos=(Hx - 7.62, AV - 6.35), valpos=(Hx - 7.62, AV - 3.81))
-            Bx = LX - 83.82
-            ps = ic(s, 'B0505S-1WR3', 'PS%d' % (b + 1), (Bx, AV + 3.81), refpos=(Bx - 7.62, AV - 6.35), valpos=(Bx - 7.62, AV - 3.81))
-            cin = V(s, 'C_4u7_10V_0402', 'C%d' % (b + 1), LX - 101.6, AV, refpos=(LX - 104.14, AV + 2.54),
-                    valpos=(LX - 104.14, AV + 5.08), justify='right')
-            s.power('+5V', (LX - 106.68, AV)); s.wire((LX - 106.68, AV), ps.pin('Vin')); s.junction(cin.pin(1))
-            s.wire(ps.pin('GND'), cin.pin(2)); s.power('GND', cin.pin(2))
-            cb = V(s, 'C_4u7_10V_0402', 'C%d' % (b + 2), LX - 66.04, AV)
-            ch = V(s, 'C_10u_10V_0603', 'C%d' % (b + 3), LX - 27.94, AV)
-            s.wire(ps.pin('+Vo'), ht.pin('VIN')); s.junction(cb.pin(1))
-            s.wire(ht.pin('VOUT'), u.pin('AVDD')); s.junction(ch.pin(1))
-            s.wire(ps.pin('0V'), u.pin('AGND'))
-            for p in (cb.pin(2), ht.pin('GND'), ch.pin(2), (B, AG)):
-                s.junction(p)
-        _amc_channel(s, oy, '', 'AMC1306M05', b, inputs)
-        # output label
-        s.hlabel(sd, (147.32 + 15.24 + 38.1, oy + 27.94 + 10.16), 'output', rot=0)
+        Ux, Uy = 116.84, oy + 27.94
+        LX, RX = Ux - 20.32, Ux + 20.32
+        u = ic(s, 'AMC3306M05', 'U%d' % (b + 1), (Ux, Uy), refpos=(Ux - 15.24, Uy - 24.13), valpos=(Ux - 15.24, Uy - 21.59))
+        pin = u.pin
+        yDO, yHI, yHO = pin('DCDC_OUT')[1], pin('HLDO_IN')[1], pin('HLDO_OUT')[1]
+        yHG, yINN, yINP = pin('HGND')[1], pin('INN')[1], pin('INP')[1]
+        RY = Uy + 25.4
+        B, A = 40.64, 53.34           # shunt nodes: B = motor side (INN, HGND), A = phase side (INP)
+        # ---- high side: shunt, RC filter, HGND return ----
+        sh = H(s, 'R_2m_2512', 'R%d' % (b + 1), 43.18, RY)
+        s.wire((27.94, RY), sh.pin(1)); s.label('MOTOR_%s' % ph, (27.94, RY), rot=180)
+        s.wire(sh.pin(2), (60.96, RY)); s.hlabel('PHASE_%s' % ph, (60.96, RY), 'passive', rot=0)
+        s.junction((B, RY)); s.junction((A, RY))
+        rn = H(s, 'R_10R_0402', 'R%d' % (b + 3), 66.04, yINN, refpos=(69.85, yINN - 2.54), valpos=(69.85, yINN + 2.54))
+        rp = H(s, 'R_10R_0402', 'R%d' % (b + 4), 66.04, yINP, refpos=(69.85, yINP - 2.54), valpos=(69.85, yINP + 2.54))
+        s.wire((B, RY), (B, yHG), (LX, yHG))                      # HGND straight to the shunt terminal
+        s.junction((B, yINN)); s.wire((B, yINN), rn.pin(1)); s.wire(rn.pin(2), pin('INN'))
+        s.wire((A, RY), (A, yINP), rp.pin(1)); s.wire(rp.pin(2), pin('INP'))
+        cf = V(s, 'C_10n_50V_0402', 'C%d' % (b + 5), 86.36, yINN, refpos=(88.9, yINN + 2.54), valpos=(88.9, yINN + 5.08))
+        s.junction(cf.pin(1)); s.junction(cf.pin(2))
+        s.wire(pin('DCDC_HGND'), pin('HGND')); s.junction((LX, yHG))
+        # DC/DC output -> high-side LDO, 1 nF close + 1 uF
+        s.wire(pin('DCDC_OUT'), pin('HLDO_IN'))
+        s.wire(pin('DCDC_OUT'), (50.8, yDO))
+        c1 = V(s, 'C_1u_25V_0402', 'C%d' % (b + 1), 50.8, yDO, refpos=(48.26, yDO + 2.54), valpos=(48.26, yDO + 5.08), justify='right')
+        c2 = V(s, 'C_1n_50V_0402', 'C%d' % (b + 2), 58.42, yDO)
+        s.junction(c2.pin(1))
+        # HLDO output: 1 nF close + 100 nF
+        s.wire(pin('HLDO_OUT'), (73.66, yHO))
+        c3 = V(s, 'C_100n_16V_0402', 'C%d' % (b + 3), 73.66, yHO, refpos=(71.12, yHO + 2.54), valpos=(71.12, yHO + 5.08), justify='right')
+        c4 = V(s, 'C_1n_50V_0402', 'C%d' % (b + 4), 81.28, yHO)
+        s.junction(c4.pin(1))
+        for c in (c1, c2, c3, c4):
+            x, y = c.pin(2); s.wire((x, y), (x, yHG)); s.junction((x, yHG))
+        s.junction((B, yHG))
+        # ---- low side ----
+        yVDD, yLO, yDI = pin('VDD')[1], pin('LDO_OUT')[1], pin('DCDC_IN')[1]
+        yDCG, yCK, yDOUT = pin('DCDC_GND')[1], pin('CLKIN')[1], pin('DOUT')[1]
+        s.wire(pin('LDO_OUT'), pin('DCDC_IN'))
+        s.wire(pin('DCDC_IN'), (RX + 5.08, yDI))
+        c6 = V(s, 'C_100n_16V_0402', 'C%d' % (b + 6), RX + 5.08, yDI)
+        s.wire(pin('GND'), pin('DCDC_GND'))
+        s.wire(c6.pin(2), (RX + 5.08, yDCG), pin('DCDC_GND')); s.power('GND', (RX + 5.08, yDCG))
+        s.noconn(pin('DIAG'))
+        s.wire(pin('VDD'), (RX + 45.72, yVDD)); s.power('+3V3', (RX + 45.72, yVDD))
+        c7 = V(s, 'C_1n_50V_0402', 'C%d' % (b + 7), RX + 22.86, yVDD)
+        c8 = V(s, 'C_1u_25V_0402', 'C%d' % (b + 8), RX + 35.56, yVDD)
+        for c in (c7, c8):
+            s.junction(c.pin(1)); s.power('GND', c.pin(2))
+        s.wire(pin('CLKIN'), (RX + 38.1, yCK)); s.hlabel('SD_CLK', (RX + 38.1, yCK), 'input', rot=0)
+        rd = H(s, 'R_33R_0402', 'R%d' % (b + 2), RX + 8.89, yDOUT, refpos=(RX + 12.7, yDOUT + 2.54), valpos=(RX + 12.7, yDOUT + 5.08))
+        s.wire(pin('DOUT'), rd.pin(1)); s.wire(rd.pin(2), (RX + 38.1, yDOUT))
+        s.hlabel(sd, (RX + 38.1, yDOUT), 'output', rot=0)
 
     phase(25.4, 'U', 0, 'SD_IU')
     phase(91.44, 'V', 10, 'SD_IV')
@@ -446,24 +451,22 @@ def current_sense():
     s.text('Phase W has no shunt: iW = -(iU + iV)', (223.52, 76.2))
 
     notes(s, 12.7, 162.56, [
-        'Phases U and V use 2 mOhm shunts (R601, R611) and AMC1306M05',
+        'Phases U and V use 2 mOhm shunts (R601, R611) and AMC3306M05',
         '   (+/-50 mV, so +/-25 A full scale). Phase W is -(iU + iV).',
-        'Each AMC1306 high side floats on its motor terminal, fed by a',
-        '   B0505S and an HT7533. AGND, AINN and the converter 0V join the',
-        '   motor side of the shunt, so MOTOR_U / MOTOR_V is that ground.',
-        'Keep the isolation gap under U601, U611, PS601, PS611 clear.',
-        'The B0505S wants about 20 mA load to regulate. Check its',
-        '   pinout and footprint before layout.',
+        'The AMC3306 makes its own isolated high-side supply. HGND runs',
+        '   on its own trace to the motor side of the shunt (datasheet 9).',
+        '10 R + 10 R + 10 nF input filter, about 800 kHz.',
+        'Keep the isolation gap under U601 and U611 clear.',
+        'SD_CLK (5 to 21 MHz) comes from the FPGA. DOUT returns via 33 R.',
     ], step=3.3)
     for k, line in enumerate([
-        '5. SD_CLK (5 to 21 MHz) comes from the FPGA.',
-        '   DOUT returns through 33 R.',
-        '6. Passives are 0402 except R601/R611 (2512)',
-        '   and C603/C613 (10 uF 0603).',
-        '7. Bus voltage is read on the protections',
-        '   sheet (ADS1115 on I2C).',
-        '8. AMC1306M05 had no LCSC stock on 13 Dec 2026.',
-        '9. Refs on this sheet are 6xx.']):
+        '8. Passives are 0402 except R601/R611 (2512).',
+        '9. VDD is +3V3 (40 mA max each). DIAG unused.',
+        '10. AMC3306M05: LCSC had about 4 on 13 Dec',
+        '    2026. Source from DigiKey and consign',
+        '    to JLC, or wait for LCSC restock.',
+        '11. Bus voltage is on the protections sheet.',
+        '12. Refs on this sheet are 6xx.']):
         s.text(line, (111.76, 167.64 + k * 3.3))
     return s
 
