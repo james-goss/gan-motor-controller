@@ -306,7 +306,7 @@ def dc_bus():
 # Aux supplies (refs 5xx)
 # ======================================================================================
 def aux():
-    s = Sheet('Aux supplies', comments=('VBUS to +5V buck (LMR38010), +5V to +3V3 LDO, power LED',))
+    s = Sheet('Aux supplies', comments=('VBUS to +5V buck (LMR38010), +5V to +3V3 LDO, power LEDs',))
 
     # ---------------- 5 V buck ----------------
     s.box(12.7, 33.02, 218.44, 116.84, '5 V buck converter (LMR38010, up to 1 A)')
@@ -340,11 +340,7 @@ def aux():
     for i, x in enumerate((160.02, 175.26, 190.5)):
         c = V(s, 'C_22u_25V_0805', 'C%d' % (4 + i), x, SW[1]); s.junction(c.pin(1)); s.power('GND', c.pin(2))
     s.junction((203.2, SW[1])); s.flag((203.2, SW[1]), hide_val=True); s.power('+5V', (VO, SW[1]))
-    # power good to a test point
-    PY = 101.6
-    s.wire(PG, (PG[0], PY), (127.0, PY))
-    tp(s, 'TP1', 'PG', (116.84, PY))
-    rpg = V(s, 'R_100k_0402', 'R4', 127.0, PY - 7.62); s.power('+3V3', rpg.pin(1))
+    s.noconn(PG)   # power good not used
 
     # ---------------- 3.3 V LDO ----------------
     s.box(12.7, 121.92, 101.6, 165.1, '3.3 V LDO (logic supply)')
@@ -357,12 +353,17 @@ def aux():
     s.power('GND', u2.pin('GND'))
 
     # ---------------- power LED ----------------
-    s.box(104.14, 121.92, 152.4, 165.1, 'Power LED')
+    s.box(104.14, 121.92, 152.4, 165.1, 'Power LEDs')
     s.power('+5V', (116.84, 132.08))
     r8 = V(s, 'R_1k_0402', 'R5', 116.84, 132.08)
     d1 = s.place('Device:LED', 'D1', 'green', (116.84, 143.51), rot=90, fp='LED_SMD:LED_0402_1005Metric',
                  lcsc='C965793', mpn='XL-1005UGC', refpos=(119.38, 142.24), valpos=(119.38, 144.78), justify='left')
     s.wire(r8.pin(2), d1.pin('A')); s.power('GND', d1.pin('K'))
+    s.power('+3V3', (137.16, 132.08))
+    r9 = V(s, 'R_1k_0402', 'R6', 137.16, 132.08)
+    d2 = s.place('Device:LED', 'D2', 'green', (137.16, 143.51), rot=90, fp='LED_SMD:LED_0402_1005Metric',
+                 lcsc='C965793', mpn='XL-1005UGC', refpos=(139.7, 142.24), valpos=(139.7, 144.78), justify='left')
+    s.wire(r9.pin(2), d2.pin('A')); s.power('GND', d2.pin('K'))
 
     notes(s, 157.48, 127.0, [
         'Values follow the 5 V, 400 kHz design example in the LMR38010 datasheet (TI WEBENCH',
@@ -370,10 +371,10 @@ def aux():
         'R502/R503 (100k/24.9k, 1 V reference) set +5V to 5.02 V. LMG2100 VCC needs 4.75-5.25 V.',
         'Internal compensation, so no ripple-injection or on-time parts. EN is tied to VIN.',
         'U501 is rated 80 V (85 V absolute). D401 clamps surges at about 77 V.',
-        '+5V feeds the gate drivers, the AMC1306 supplies and the control board (ribbon pins 33-39).',
+        '+5V feeds the gate drivers, the AMC3306 sensors and the control board (ribbon pins 33-39).',
         'Not 0402 here: C501 1210 and C502 0603 (100 V), C504-C506 22 uF 0805.',
         '   L501 footprint is the 7.3 mm generic: check it fits SLO0630H.',
-        'Refs on this sheet are 5xx.',
+        'D501 lights on +5V, D502 on +3V3. U501 PG is not used. Refs here are 5xx.',
     ])
     return s
 
