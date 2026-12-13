@@ -116,7 +116,7 @@
 (symbol "ADS1115" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
 (property "Reference" "U" (at -12.7 13.969999999999999 0) (effects (font (size 1.27 1.27)) (justify left)))
 (property "Value" "ADS1115" (at -12.7 -13.969999999999999 0) (effects (font (size 1.27 1.27)) (justify left)))
-(property "Footprint" "Package_SO:TSSOP-10_3x3mm_P0.5mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Footprint" "Package_SO:MSOP-10_3x3mm_P0.5mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "https://www.ti.com/lit/ds/symlink/ads1115.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "LCSC" "C37593" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "ADS1115IDGSR" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))

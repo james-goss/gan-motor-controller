@@ -59,6 +59,7 @@ PART = {
     'R_100R_0402':     dict(value='100R', fp=FP_0402R, lcsc='C25076', mpn='0402WGF1000TCE'),
     'R_10R_0402':      dict(value='10R', fp=FP_0402R, lcsc='C25077', mpn='0402WGF100JTCE'),
     'C_10n_50V_0402':  dict(value='10n 50V', fp=FP_0402C, lcsc='C15195', mpn='CL05B103KB5NNNC'),
+    'R_1M_0402':       dict(value='1M', fp=FP_0402R, lcsc='C26083', mpn='0402WGF1004TCE'),
     'R_33R_0402':      dict(value='33R', fp=FP_0402R, lcsc='C25105', mpn='0402WGF330JTCE'),
     'R_64k9_0402':     dict(value='64.9k', fp=FP_0402R, lcsc='C26984', mpn='0402WGF6492TCE'),
     'R_24k9_0402':     dict(value='24.9k', fp=FP_0402R, lcsc='C138027', mpn='RC0402FR-0724K9L'),
@@ -168,12 +169,12 @@ def half_bridge():
     c3 = part(s, 'C_100n_16V_0402', 'C3', (HB[0] + 7.62, (HB[1] + HS[1]) / 2))
     s.wire(HB, c3.pin(1)); s.wire(HS, c3.pin(2))
     # local bus decoupling at VIN/PGND (hot loop: top layer, next to U1)
-    xs = [VIN[0] + 25.4 + 17.78 * i for i in range(3)]
-    kinds = ['C_100n_100V_0603', 'C_100n_100V_0603', 'C_1u_100V_0805']
-    vbus_x = xs[-1] + 10.16
+    xs = [VIN[0] + 25.4 + 10.16 * i for i in range(5)]
+    kinds = ['C_100n_100V_0603', 'C_100n_100V_0603', 'C_1u_100V_0805', 'C_4u7_100V_1210', 'C_4u7_100V_1210']
+    vbus_x = xs[-1] + 7.62
     s.wire(VIN, (vbus_x, VIN[1])); s.power('VBUS', (vbus_x, VIN[1]))
     for i, (x, k) in enumerate(zip(xs, kinds)):
-        c = part(s, k, 'C%d' % (4 + i), (x, VIN[1] + 3.81))
+        c = part(s, k, 'C%d' % ((4, 5, 6, 9, 10)[i]), (x, VIN[1] + 3.81), value=('100n', '100n', '1u', '4.7u', '4.7u')[i])
         s.junction(c.pin(1)); s.power('GND', c.pin(2))
     s.power('GND', PGND)
     s.wire(SW, (SW[0] + 17.78, SW[1])); s.label('PHASE', (SW[0] + 17.78, SW[1]))
@@ -196,14 +197,15 @@ def half_bridge():
     notes = [
         'Both FETs are off whenever GATE_EN is low. The LMG2100 has no shoot-through interlock,',
         '   so dead time comes from the FPGA. GATE_EN is pulled down on the protection sheet.',
-        'U2 is a dual AND gate: HI = PWM_H AND GATE_EN, LI = PWM_L AND GATE_EN.',
-        'C4 to C6 close the hot loop: top layer, right at U1 VIN/PGND (BOOSTXL-LMG2100-MD layout).',
-        'C1, C2 and C3 sit right at their pins. C1/C2 return to AGND, which meets GND only at NT1.',
-        'R1/R2 keep the PWM inputs low when the ribbon is unplugged.',
-        'Passives are 0402 unless they see the 48 V bus: C4/C5/C7 are 0603 100 V, C6 is 0805 (no 1 uF 100 V 0603),',
-        '   R3 is 0603 for power (about 50 mW at 48 V, 200 kHz).',
-        'R3/C7 snubber is DNP: fit only if switch-node ringing needs it (tune on the bench).',
-        'Refs: phase U = 1xx, V = 2xx, W = 3xx.',
+        'Refs below are phase U (1xx). Phase V is 2xx and phase W is 3xx.',
+        'U102 is a dual AND gate: HI = PWM_H AND GATE_EN, LI = PWM_L AND GATE_EN.',
+        'C104 to C106 close the hot loop: top layer, right at U101 VIN/PGND (BOOSTXL-LMG2100-MD).',
+        '   C109/C110 (2 x 4.7 uF) are this phase\'s share of the DC link, after the bus shunt.',
+        'C101, C102, C103 sit right at their pins. C101/C102 return to AGND, which meets GND only at NT101.',
+        'R101/R102 keep the PWM inputs low when the ribbon is unplugged.',
+        'Not 0402, for voltage: C104/C105/C107 0603 100 V, C106 0805 100 V, C109/C110 1210 100 V.',
+        '   R103 is 0603 for power (about 50 mW at 48 V, 200 kHz).',
+        'R103/C107 snubber is DNP: fit only if switch-node ringing needs it (tune on the bench).',
     ]
     n = 0
     for i, line in enumerate(notes):
@@ -217,7 +219,7 @@ def half_bridge():
 # Power input and DC bus (refs 4xx)
 # ======================================================================================
 def dc_bus():
-    s = Sheet('Power input and DC bus', comments=('XT60 input, TVS, bulk capacitor, ceramic DC link and DC-link current sense',))
+    s = Sheet('Power input and DC bus', comments=('XT60 input, TVS, bulk and input capacitors, DC-link current sense',))
     Y = 60.96
 
     # ---------------- power input ----------------
@@ -239,13 +241,12 @@ def dc_bus():
     s.junction(cb.pin(1)); s.power('GND', cb.pin(2))
 
     # ---------------- DC link ----------------
-    s.box(101.6, 33.02, 195.58, 96.52, 'DC-link capacitors (12 x 4.7 uF 100 V)')
+    s.box(101.6, 33.02, 195.58, 96.52, 'Input capacitors (6 x 4.7 uF 100 V)')
     s.label('VBUS_IN', (104.14, Y))
     xs = [119.38 + 12.7 * i for i in range(6)]
-    Y2 = 81.28
-    s.wire((104.14, Y), (xs[-1], Y)); s.junction((114.3, Y)); s.wire((114.3, Y), (114.3, Y2), (xs[-1], Y2))
+    s.wire((104.14, Y), (xs[-1], Y))
     n = 1
-    for yy in (Y, Y2):
+    for yy in (Y,):
         for x in xs:
             c = V(s, 'C_4u7_100V_1210', 'C%d' % n, x, yy, value='4.7u'); n += 1
             if x != xs[-1]: s.junction(c.pin(1))
@@ -269,7 +270,7 @@ def dc_bus():
     s.wire((vs[0], 129.54), c13.pin(1)); s.power('GND', c13.pin(2))
     g, r2p, r1p = u.pin('GND'), u.pin('REF2'), u.pin('REF1')
     s.wire(g, r1p); s.junction(r2p); s.power('GND', r2p)
-    s.power('GND', u.pin('RSVD'))   # pin 4 reserved: datasheet says tie to GND
+    s.junction(u.pin('RSVD'))   # pin 4 reserved: tied to GND by the REF/GND line, per datasheet
     o = u.pin('OUT')
     s.wire(o, (106.68, o[1])); s.hlabel('I_BUS', (106.68, o[1]), 'output', rot=0)
     tp(s, 'TP1', 'I_BUS', (100.33, o[1]))
@@ -285,15 +286,17 @@ def dc_bus():
         '   the ceramic DC link. Its ESR is the',
         '   damping, so use a standard (not',
         '   low-ESR polymer) part.',
-        'C401-C412 sit next to the bridges. About',
-        '   half their capacitance is left at 48 V.',
+        'C401-C406 sit before the shunt. Each',
+        '   half-bridge has 2 x 4.7 uF more (C109/',
+        '   C110 etc.) after it, so bridge ripple',
+        '   does not flow through R402.',
         'R402 (1 mOhm, high side) and U401',
         '   (gain 50) give 50 mV/A on I_BUS. The',
         '   protection sheet trips at about 26 A.',
         'Route IN+ and IN- as a Kelvin pair',
         '   from the R402 pads.',
         'Not 0402 here, for voltage or power:',
-        '   C401-C412 1210 100 V, R402 2512,',
+        '   C401-C406 1210 100 V, R402 2512,',
         '   C413 radial 10 mm (through hole).',
         'Refs on this sheet are 4xx.',
     ])
@@ -488,13 +491,17 @@ def protections():
     r2 = H(s, 'R_15k_0402', 'R2', 64.77, inp[1])
     s.wire((60.96, inp[1]), r2.pin(1)); s.wire(r2.pin(2), inp)
     r3 = V(s, 'R_10k_0402', 'R3', 76.2, inp[1]); s.junction(r3.pin(1)); s.power('GND', r3.pin(2))
-    c2 = V(s, 'C_100n_16V_0402', 'C2', 86.36, inp[1]); s.junction(c2.pin(1)); s.power('GND', c2.pin(2))
+    c2 = V(s, 'C_100n_16V_0402', 'C2', 86.36, inp[1], refpos=(83.82, inp[1] - 5.08), valpos=(83.82, inp[1] - 2.54)); s.junction(c2.pin(1)); s.power('GND', c2.pin(2))
     vp = u1.pin('V+')
     s.wire(vp, (vp[0], 45.72)); s.power('+3V3', (vp[0], 45.72))
     s.junction((vp[0], 48.26)); c3 = V(s, 'C_100n_16V_0402', 'C3', 119.38, 48.26)
     s.wire((vp[0], 48.26), c3.pin(1)); s.power('GND', c3.pin(2))
     s.power('GND', u1.pin('V-'))
     s.wire(out, (127.0, out[1])); s.label('GATE_EN', (127.0, out[1]))
+    # hysteresis: about 20 mV (0.4 A) so U701 does not chatter at the trip point
+    s.junction((91.44, inp[1])); s.wire((91.44, inp[1]), (91.44, 91.44))
+    r13 = H(s, 'R_1M_0402', 'R13', 91.44, 91.44, refpos=(95.25, 87.63), valpos=(95.25, 95.25))
+    s.wire(r13.pin(2), (111.76, 91.44)); s.label('GATE_EN', (111.76, 91.44))
 
     # ---------------- gate enable ----------------
     s.box(139.7, 33.02, 218.44, 101.6, 'Gate enable')
@@ -549,10 +556,10 @@ def protections():
     # AIN0: DC-link current (same I_BUS as the comparator)
     a0 = u3.pin('AIN0'); s.wire(a0, (218.44, a0[1])); s.hlabel('I_BUS', (218.44, a0[1]), 'input', rot=0)
     s.noconn(u3.pin('AIN1')); s.noconn(u3.pin('AIN2'))
-    # AIN3: VBUS divider, 3 x 330k over 51k (60 V -> 2.94 V)
+    # AIN3: VBUS divider, 3 x 330k over 43k (48 V -> 2.0 V, 77 V clamp -> 3.2 V)
     a3 = u3.pin('AIN3'); AY = a3[1]
     s.wire(a3, (241.3, AY))
-    rb = V(s, 'R_51k_0402', 'R12', 233.68, AY); s.junction(rb.pin(1)); s.power('GND', rb.pin(2))
+    rb = V(s, 'R_43k_0402', 'R12', 233.68, AY); s.junction(rb.pin(1)); s.power('GND', rb.pin(2))
     cf = V(s, 'C_100n_16V_0402', 'C6', 218.44, AY); s.junction(cf.pin(1)); s.power('GND', cf.pin(2))
     xs = (241.3, 254.0, 266.7)
     for k, x in enumerate(xs):
@@ -565,6 +572,8 @@ def protections():
         '   passes 1.32 V (R702/R703), about',
         '   26 A. Its open-drain output pulls',
         '   GATE_EN low within about 100 ns.',
+        'R713 gives about 0.4 A hysteresis so',
+        '   the trip does not chatter at 26 A.',
         'The FPGA latches the fault: it sees',
         '   FAULT_n low while it drives',
         '   GATE_EN_IN high, and must drop',
@@ -575,7 +584,7 @@ def protections():
         '   (ADDR to SCL). R707/R708 are the',
         '   I2C pull-ups for the ribbon.',
         'U703 reads I_BUS (AIN0) and VBUS',
-        '   (AIN3, 1/20.4) at up to 860 Hz.',
+        '   (AIN3, 1/24) at up to 860 Hz.',
         'Not 0402: R709-R711 0603 for voltage.',
     ], step=3.3)
     return s
@@ -627,6 +636,15 @@ def board_to_board():
         s.place('Mechanical:MountingHole', 'H%d' % (i + 1), 'M3', (x, 152.4), fp='MountingHole:MountingHole_3.2mm_M3',
                 in_bom=False, refpos=(x - 2.54, 147.32), valpos=(x - 2.54, 157.48), justify='left')
 
+    s.box(193.04, 119.38, 281.94, 162.56, 'Test points')
+    tps = [('VBUS', 'pwr', 208.28, 137.16), ('+5V', 'pwr', 226.06, 137.16), ('+3V3', 'pwr', 243.84, 137.16),
+           ('GND', 'pwr', 261.62, 137.16), ('SD_CLK', 'sig', 208.28, 154.94), ('SD_IU', 'sig', 231.14, 154.94),
+           ('SD_IV', 'sig', 254.0, 154.94)]
+    for k, (net, kind, x, y) in enumerate(tps):
+        tp(s, 'TP%d' % (k + 1), net, (x, y), left=True)
+        s.wire((x, y), (x + 5.08, y))
+        if kind == 'pwr': s.power(net, (x + 5.08, y))
+        else: s.label(net, (x + 5.08, y))
     notes(s, 195.58, 45.72, [
         'Odd pins: 1-11 PWM UH, UL, VH, VL,',
         '   WH, WL; 13 GATE_EN_IN; 15 FAULT_n;',
@@ -642,6 +660,8 @@ def board_to_board():
         'J801 had low LCSC stock (120) on',
         '   13 Dec 2026. Any shrouded 2x20',
         '   2.54 mm header fits.',
+        'TP801 to TP807 are the spec\'s scope',
+        '   points. TP804 takes a scope spring.',
         'Refs on this sheet are 8xx.',
     ])
     return s

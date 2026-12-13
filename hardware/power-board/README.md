@@ -20,9 +20,10 @@ KiCad 10 schematic for the rev A GaN power board. Spec: the requirements spec do
 ## Still to do before layout
 
 - Draw the LMG2100 footprint (`gan_power:TI_VQFN-17_RAR0017A`).
-- Check the B0505S-1WR3 pinout against the Mornsun datasheet. Its footprint is a 1x4 2.54 mm header placeholder.
 - Check that the buck inductor (SLO0630H, 7.1 x 6.6 mm) fits the generic 7.3 mm footprint.
 - The overcurrent cut-off does not latch by itself: the FPGA must drop GATE_EN_IN when it sees FAULT_n low.
-- AMC1306M05 showed no LCSC stock on 13 Dec 2026.
+- AMC3306M05 (U601, U611): LCSC had about 4 on 13 Dec 2026 and DigiKey about 3,500. Buy elsewhere and consign to JLC, or wait for an LCSC restock.
+- Bus overvoltage is only read by the ADS1115 (about 1 to 3 ms per reading). A fast hardware trip is still an open decision.
+- Layout: keep D401 close to U501 and the bridges, and put NT101/201/301 away from the hot-loop PGND copper.
 
 `scripts/schgen/` drafted the layout. Once you edit in KiCad, the KiCad files are the source of truth.

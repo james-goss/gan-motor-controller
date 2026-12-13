@@ -144,7 +144,7 @@ ADS1115 = box_symbol(
      ('input', 'R', -10.16, 'AIN3', '7', False),
      ('power_in', 'T', 0, 'VDD', '8', False),
      ('power_in', 'B', 2.54, 'GND', '3', False)],
-    {'Footprint': 'Package_SO:TSSOP-10_3x3mm_P0.5mm', 'Datasheet': 'https://www.ti.com/lit/ds/symlink/ads1115.pdf',
+    {'Footprint': 'Package_SO:MSOP-10_3x3mm_P0.5mm', 'Datasheet': 'https://www.ti.com/lit/ds/symlink/ads1115.pdf',
      'LCSC': 'C37593', 'MPN': 'ADS1115IDGSR'},
     '16-bit 4-channel I2C ADC with PGA, VSSOP-10', 'ADC')
 
