@@ -77,7 +77,6 @@ def _amc(name, lcsc, desc):
         desc + ' Pins laid out as the package: isolated side left (1-4), digital side right (5-8).', 'isolated delta-sigma modulator')
 
 AMC05 = _amc('AMC1306M05', 'C701717', 'Reinforced isolated delta-sigma modulator, +/-50 mV input, SOIC-8 wide.')
-AMC25 = _amc('AMC1306M25', 'C471874', 'Reinforced isolated delta-sigma modulator, +/-250 mV input, SOIC-8 wide.')
 
 INA241 = box_symbol(
     'INA241A3', 'U', 15.24, 20.32,
@@ -93,42 +92,6 @@ INA241 = box_symbol(
      'LCSC': 'C6051860', 'MPN': 'INA241A3IDDFR'},
     'Current sense amplifier, -5 to 110 V common mode, gain 50 V/V, SOT-23-8', 'current sense amplifier')
 
-TLV3201 = box_symbol(
-    'TLV3201', 'U', 12.7, 15.24,
-    [('input', 'L', 5.08, 'IN-', '4', False),
-     ('input', 'L', -5.08, 'IN+', '3', False),
-     ('output', 'R', 0, 'OUT', '1', False),
-     ('power_in', 'T', 0, 'V+', '5', False),
-     ('power_in', 'B', 0, 'V-', '2', False)],
-    {'Footprint': 'Package_TO_SOT_SMD:SOT-23-5', 'Datasheet': 'https://www.ti.com/lit/ds/symlink/tlv3201.pdf',
-     'LCSC': 'C105188', 'MPN': 'TLV3201AIDBVR'},
-    '40 ns push-pull comparator, 2.7 to 5.5 V, SOT-23-5', 'comparator')
-
-FF74 = box_symbol(
-    'SN74LVC1G74', 'U', 20.32, 20.32,
-    [('input', 'L', 5.08, 'D', '2', False),
-     ('input', 'L', 0, '~{CLR}', '6', False),
-     ('input', 'L', -5.08, 'CLK', '1', False),
-     ('output', 'R', 5.08, 'Q', '5', False),
-     ('output', 'R', -5.08, '~{Q}', '3', False),
-     ('power_in', 'T', -5.08, 'VCC', '8', False),
-     ('input', 'T', 2.54, '~{PRE}', '7', False),
-     ('power_in', 'B', 0, 'GND', '4', False)],
-    {'Footprint': 'Package_SO:VSSOP-8_2.3x2mm_P0.5mm', 'Datasheet': 'https://www.ti.com/lit/ds/symlink/sn74lvc1g74.pdf',
-     'LCSC': 'C70285', 'MPN': 'SN74LVC1G74DCUR'},
-    'D flip-flop with clear and preset, VSSOP-8 (one symbol, supply pins included)', 'flip-flop')
-
-AND1 = box_symbol(
-    'SN74LVC1G08', 'U', 10.16, 15.24,
-    [('input', 'L', 2.54, 'A', '1', False),
-     ('input', 'L', -2.54, 'B', '2', False),
-     ('output', 'R', 0, 'Y', '4', False),
-     ('power_in', 'T', 0, 'VCC', '5', False),
-     ('power_in', 'B', 0, 'GND', '3', False)],
-    {'Footprint': 'Package_TO_SOT_SMD:SOT-23-5', 'Datasheet': 'https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf',
-     'LCSC': 'C7666', 'MPN': 'SN74LVC1G08DBVR'},
-    'Single 2-input AND gate, SOT-23-5 (one symbol, supply pins included)', 'AND gate')
-
 LM75B = box_symbol(
     'LM75B', 'U', 15.24, 20.32,
     [('bidirectional', 'L', 7.62, 'SDA', '1', False),
@@ -142,21 +105,6 @@ LM75B = box_symbol(
     {'Footprint': 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm', 'Datasheet': 'https://www.nxp.com/docs/en/data-sheet/LM75B.pdf',
      'LCSC': 'C34565', 'MPN': 'LM75BD,118'},
     'I2C digital temperature sensor, SOIC-8', 'temperature sensor')
-
-LM5164 = box_symbol(
-    'LM5164', 'U', 15.24, 30.48,
-    [('power_in', 'L', 5.08, 'VIN', '2', False),
-     ('input', 'L', -2.54, 'EN/UVLO', '3', False),
-     ('passive', 'L', -7.62, 'RON', '4', False),
-     ('passive', 'R', 5.08, 'BST', '7', False),
-     ('output', 'R', -2.54, 'SW', '8', False),
-     ('input', 'R', -7.62, 'FB', '5', False),
-     ('power_in', 'B', 0, 'GND', '1', False),
-     ('passive', 'B', 0, 'EP', '9', True),
-     ('open_collector', 'B', -5.08, 'PGOOD', '6', False)],
-    {'Footprint': 'Package_SO:TI_SO-PowerPAD-8_ThermalVias', 'Datasheet': 'https://www.ti.com/lit/ds/symlink/lm5164.pdf',
-     'LCSC': 'C477928', 'MPN': 'LM5164DDAR'},
-    '100 V 1 A synchronous buck converter (COT), SO PowerPAD-8', 'buck regulator')
 
 XC6206 = box_symbol(
     'XC6206P332MR', 'U', 15.24, 10.16,
@@ -186,7 +134,49 @@ HT7533 = box_symbol(
      'LCSC': 'C14289', 'MPN': 'HT7533-1'},
     '3.3 V 100 mA LDO, 30 V input, SOT-89', 'LDO regulator')
 
-ALL = [HT7533, LMG2100, AND2, AMC05, AMC25, INA241, TLV3201, FF74, AND1, LM75B, LM5164, XC6206, B0505S]
+LMV7235 = box_symbol(
+    'LMV7235', 'U', 12.7, 15.24,
+    [('input', 'L', 5.08, 'IN-', '4', False),
+     ('input', 'L', -5.08, 'IN+', '3', False),
+     ('open_collector', 'R', 0, 'OUT', '1', False),
+     ('power_in', 'T', 0, 'V+', '5', False),
+     ('power_in', 'B', 0, 'V-', '2', False)],
+    {'Footprint': 'Package_TO_SOT_SMD:SOT-23-5', 'Datasheet': 'https://www.ti.com/lit/ds/symlink/lmv7235.pdf',
+     'LCSC': 'C2684612', 'MPN': 'LMV7235M5X/NOPB'},
+    '75 ns comparator with open-drain output, 2.7 to 5.5 V, SOT-23-5', 'comparator')
+
+ADS1115 = box_symbol(
+    'ADS1115', 'U', 25.4, 25.4,
+    [('bidirectional', 'L', 5.08, 'SDA', '9', False),
+     ('input', 'L', 0, 'SCL', '10', False),
+     ('input', 'L', -5.08, 'ADDR', '1', False),
+     ('open_collector', 'L', -10.16, 'ALERT/RDY', '2', False),
+     ('input', 'R', 5.08, 'AIN0', '4', False),
+     ('input', 'R', 0, 'AIN1', '5', False),
+     ('input', 'R', -5.08, 'AIN2', '6', False),
+     ('input', 'R', -10.16, 'AIN3', '7', False),
+     ('power_in', 'T', 0, 'VDD', '8', False),
+     ('power_in', 'B', 2.54, 'GND', '3', False)],
+    {'Footprint': 'Package_SO:TSSOP-10_3x3mm_P0.5mm', 'Datasheet': 'https://www.ti.com/lit/ds/symlink/ads1115.pdf',
+     'LCSC': 'C37593', 'MPN': 'ADS1115IDGSR'},
+    '16-bit 4-channel I2C ADC with PGA, VSSOP-10', 'ADC')
+
+LMR38010 = box_symbol(
+    'LMR38010', 'U', 15.24, 30.48,
+    [('power_in', 'L', 5.08, 'VIN', '3', False),
+     ('input', 'L', 0, 'EN', '2', False),
+     ('passive', 'L', -5.08, 'RT/SYNC', '4', False),
+     ('passive', 'R', 5.08, 'BOOT', '7', False),
+     ('output', 'R', -2.54, 'SW', '8', False),
+     ('input', 'R', -7.62, 'FB', '5', False),
+     ('power_in', 'B', 0, 'GND', '1', False),
+     ('passive', 'B', 0, 'EP', '9', True),
+     ('open_collector', 'B', 5.08, 'PG', '6', False)],
+    {'Footprint': 'Package_SO:TI_SO-PowerPAD-8_ThermalVias', 'Datasheet': 'https://www.ti.com/lit/ds/symlink/lmr38010.pdf',
+     'LCSC': 'C5219310', 'MPN': 'LMR38010SDDAR'},
+    '80 V 1 A synchronous buck converter, internal compensation, SO PowerPAD-8', 'buck regulator')
+
+ALL = [HT7533, LMG2100, AND2, AMC05, INA241, LMV7235, ADS1115, LM75B, LMR38010, XC6206, B0505S]
 
 def write(path):
     with open(path, 'w') as f:

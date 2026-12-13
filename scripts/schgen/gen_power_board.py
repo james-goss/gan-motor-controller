@@ -58,6 +58,8 @@ PART = {
     'R_1k_0402':       dict(value='1k', fp=FP_0402R, lcsc='C11702', mpn='0402WGF1001TCE'),
     'R_100R_0402':     dict(value='100R', fp=FP_0402R, lcsc='C25076', mpn='0402WGF1000TCE'),
     'R_33R_0402':      dict(value='33R', fp=FP_0402R, lcsc='C25105', mpn='0402WGF330JTCE'),
+    'R_64k9_0402':     dict(value='64.9k', fp=FP_0402R, lcsc='C26984', mpn='0402WGF6492TCE'),
+    'R_24k9_0402':     dict(value='24.9k', fp=FP_0402R, lcsc='C138027', mpn='RC0402FR-0724K9L'),
 }
 
 def V(s, kind, ref, x, ytop, **kw):
@@ -213,39 +215,33 @@ def half_bridge():
 # Power input and DC bus (refs 4xx)
 # ======================================================================================
 def dc_bus():
-    s = Sheet('Power input and DC bus', comments=('XT60 input, TVS, input filter, ceramic DC link and DC-link current sense',))
+    s = Sheet('Power input and DC bus', comments=('XT60 input, TVS, bulk capacitor, ceramic DC link and DC-link current sense',))
     Y = 60.96
 
     # ---------------- power input ----------------
-    s.box(12.7, 33.02, 66.04, 96.52, 'Power input')
+    s.box(12.7, 33.02, 96.52, 96.52, 'Power input')
     j1 = s.place('Connector:Conn_01x02_Pin', 'J1', 'XT60PW-M', (22.86, Y),
                  fp='Connector_AMASS:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal', lcsc='C98732', mpn='XT60PW-M',
                  refpos=(22.86, Y - 3.81), valpos=(22.86, Y + 6.35))
     p1, p2 = j1.pin(1), j1.pin(2)
-    s.wire(p1, (60.96, Y)); s.label('VIN', (60.96, Y))
+    s.wire(p1, (86.36, Y)); s.label('VBUS_IN', (86.36, Y))
     gx = 33.02
     s.wire(p2, (gx, p2[1]), (gx, 73.66)); s.power('GND', (gx, 73.66))
     s.junction((gx, 68.58)); s.wire((gx, 68.58), (38.1, 68.58)); s.flag((38.1, 68.58), rot=270, hide_val=True)
-    d1 = s.place('Device:D_Zener', 'D1', 'SMCJ54A', (48.26, 67.31), rot=270, fp='Diode_SMD:D_SMC',
-                 lcsc='C720068', mpn='SMCJ54A', refpos=(50.8, 66.04), valpos=(50.8, 68.58), justify='left')
-    s.wire(d1.pin('K'), (48.26, Y)); s.junction((48.26, Y)); s.power('GND', d1.pin('A'))
-
-    # ---------------- input filter ----------------
-    s.box(68.58, 33.02, 119.38, 96.52, 'Input filter')
-    s.label('VIN', (73.66, Y))
-    l1 = s.place('Device:L', 'L1', '2.2u 30A', (93.98, Y), rot=90, fp='gan_power:L_TDK_B82559A',
-                 lcsc='C2045602', mpn='B82559A4222A016')
-    r1 = part(s, 'R_0R3_2512', 'R1', (93.98, 50.8), rot=90)
-    s.wire((73.66, Y), l1.pin(1)); s.junction((83.82, Y)); s.wire((83.82, Y), (83.82, 50.8), r1.pin(1))
-    s.wire(l1.pin(2), (109.22, Y)); s.label('VBUS_IN', (109.22, Y))
-    s.junction((104.14, Y)); s.wire(r1.pin(2), (104.14, 50.8), (104.14, Y))
+    d1 = s.place('Device:D_Zener', 'D1', 'SMCJ48A', (55.88, 67.31), rot=270, fp='Diode_SMD:D_SMC',
+                 lcsc='C2990100', mpn='SMCJ48A', refpos=(58.42, 66.04), valpos=(58.42, 68.58), justify='left')
+    s.wire(d1.pin('K'), (55.88, Y)); s.junction((55.88, Y)); s.power('GND', d1.pin('A'))
+    cb = s.place('Device:C_Polarized', 'C13', '100u 100V', (71.12, Y + 3.81),
+                 fp='Capacitor_THT:CP_Radial_D10.0mm_P5.00mm', lcsc='C106679', mpn='ERS1KM101G16OT',
+                 refpos=(73.66, Y + 2.54), valpos=(73.66, Y + 5.08), justify='left')
+    s.junction(cb.pin(1)); s.power('GND', cb.pin(2))
 
     # ---------------- DC link ----------------
-    s.box(121.92, 33.02, 215.9, 96.52, 'DC-link capacitors (12 x 4.7 uF 100 V)')
-    s.label('VBUS_IN', (124.46, Y))
-    xs = [139.7 + 12.7 * i for i in range(6)]
+    s.box(101.6, 33.02, 195.58, 96.52, 'DC-link capacitors (12 x 4.7 uF 100 V)')
+    s.label('VBUS_IN', (104.14, Y))
+    xs = [119.38 + 12.7 * i for i in range(6)]
     Y2 = 81.28
-    s.wire((124.46, Y), (xs[-1], Y)); s.junction((134.62, Y)); s.wire((134.62, Y), (134.62, Y2), (xs[-1], Y2))
+    s.wire((104.14, Y), (xs[-1], Y)); s.junction((114.3, Y)); s.wire((114.3, Y), (114.3, Y2), (xs[-1], Y2))
     n = 1
     for yy in (Y, Y2):
         for x in xs:
@@ -254,34 +250,38 @@ def dc_bus():
             s.power('GND', c.pin(2))
 
     # ---------------- DC-link current sense ----------------
-    s.box(68.58, 101.6, 175.26, 167.64, 'DC-link current sense (high side)')
+    s.box(12.7, 101.6, 119.38, 167.64, 'DC-link current sense (high side)')
     RY = 116.84
-    s.label('VBUS_IN', (76.2, RY))
-    r2 = part(s, 'R_1m_2512', 'R2', (106.68, RY), rot=90)
-    s.wire((76.2, RY), r2.pin(1)); s.wire(r2.pin(2), (170.18, RY))
-    A, B = 96.52, 116.84
+    s.label('VBUS_IN', (20.32, RY))
+    r2 = part(s, 'R_1m_2512', 'R2', (50.8, RY), rot=90)
+    s.wire((20.32, RY), r2.pin(1)); s.wire(r2.pin(2), (114.3, RY))
+    A, B = 40.64, 60.96
     s.junction((A, RY)); s.junction((B, RY))
-    s.power('VBUS', (160.02, RY)); s.junction((160.02, RY)); s.flag((170.18, RY))
-    u = ic(s, 'INA241A3', 'U1', (139.7, 147.32), refpos=(149.86, 157.48), valpos=(149.86, 160.02))
+    s.power('VBUS', (104.14, RY)); s.junction((104.14, RY)); s.flag((114.3, RY), hide_val=True)
+    u = ic(s, 'INA241A3', 'U1', (83.82, 147.32), refpos=(93.98, 157.48), valpos=(93.98, 160.02))
     s.wire((A, RY), (A, u.pin('IN+')[1]), u.pin('IN+'))
     s.wire((B, RY), (B, u.pin('IN-')[1]), u.pin('IN-'))
     vs = u.pin('VS')
     s.wire(vs, (vs[0], 127.0)); s.power('+3V3', (vs[0], 127.0))
-    s.junction((vs[0], 129.54)); c13 = V(s, 'C_100n_16V_0402', 'C13', 152.4, 129.54)
+    s.junction((vs[0], 129.54)); c13 = V(s, 'C_100n_16V_0402', 'C14', 96.52, 129.54)
     s.wire((vs[0], 129.54), c13.pin(1)); s.power('GND', c13.pin(2))
     g, r2p, r1p = u.pin('GND'), u.pin('REF2'), u.pin('REF1')
     s.wire(g, r1p); s.junction(r2p); s.power('GND', r2p)
     o = u.pin('OUT')
-    s.wire(o, (162.56, o[1])); s.hlabel('I_BUS', (162.56, o[1]), 'output', rot=0)
-    tp(s, 'TP1', 'I_BUS', (156.21, o[1]))
+    s.wire(o, (106.68, o[1])); s.hlabel('I_BUS', (106.68, o[1]), 'output', rot=0)
+    tp(s, 'TP1', 'I_BUS', (100.33, o[1]))
 
     notes(s, 220.98, 38.1, [
         'Fuse and e-stop sit on the supply lead,',
         '   not on this board.',
-        'D401 clamps surges at 87 V, below the',
-        '   100 V rating of the GaN stages.',
-        'R401 across L401 damps the input LC',
-        '   resonance with the ceramic DC link.',
+        'D401 (SMCJ48A) clamps surges at about',
+        '   77 V, below the 85 V rating of the',
+        '   buck and 100 V of the GaN stages.',
+        'C413 (100 uF electrolytic) damps the',
+        '   ringing between the supply leads and',
+        '   the ceramic DC link. Its ESR is the',
+        '   damping, so use a standard (not',
+        '   low-ESR polymer) part.',
         'C401-C412 sit next to the bridges. About',
         '   half their capacitance is left at 48 V.',
         'R402 (1 mOhm, high side) and U401',
@@ -290,7 +290,8 @@ def dc_bus():
         'Route IN+ and IN- as a Kelvin pair',
         '   from the R402 pads.',
         'Not 0402 here, for voltage or power:',
-        '   C401-C412 1210 100 V, R401/R402 2512.',
+        '   C401-C412 1210 100 V, R402 2512,',
+        '   C413 radial 10 mm (through hole).',
         'Refs on this sheet are 4xx.',
     ])
     return s
@@ -299,82 +300,73 @@ def dc_bus():
 # Aux supplies (refs 5xx)
 # ======================================================================================
 def aux():
-    s = Sheet('Aux supplies', comments=('VBUS to +5V buck (LM5164), +5V to +3V3 LDO, power LED',))
+    s = Sheet('Aux supplies', comments=('VBUS to +5V buck (LMR38010), +5V to +3V3 LDO, power LED',))
 
     # ---------------- 5 V buck ----------------
-    s.box(12.7, 33.02, 205.74, 116.84, '5 V buck converter (LM5164, up to 1 A)')
-    u = ic(s, 'LM5164', 'U1', (101.6, 71.12), refpos=(93.98, 51.44), valpos=(93.98, 53.98))
-    VIN, EN, RON = u.pin('VIN'), u.pin('EN/UVLO'), u.pin('RON')
-    BST, SW, FB, GND, PG = u.pin('BST'), u.pin('SW'), u.pin('FB'), u.pin('GND'), u.pin('PGOOD')
-    # input
+    s.box(12.7, 33.02, 218.44, 116.84, '5 V buck converter (LMR38010, up to 1 A)')
+    u = ic(s, 'LMR38010', 'U1', (101.6, 71.12), refpos=(93.98, 50.8), valpos=(93.98, 53.34))
+    VIN, EN, RT = u.pin('VIN'), u.pin('EN'), u.pin('RT/SYNC')
+    BOOT, SW, FB, GND, PG = u.pin('BOOT'), u.pin('SW'), u.pin('FB'), u.pin('GND'), u.pin('PG')
+    # input: ceramic caps right at VIN, EN tied to VIN (no external UVLO)
     s.power('VBUS', (17.78, VIN[1])); s.wire((17.78, VIN[1]), VIN)
-    for i, (x, k) in enumerate(zip((22.86, 38.1, 53.34), ('C_2u2_100V_0805', 'C_1u_100V_0805', 'C_100n_100V_0603'))):
+    for i, (x, k) in enumerate(zip((27.94, 45.72), ('C_4u7_100V_1210', 'C_100n_100V_0603'))):
         c = V(s, k, 'C%d' % (i + 1), x, VIN[1]); s.junction(c.pin(1)); s.power('GND', c.pin(2))
-    # UVLO divider and on-time resistor
-    ru1 = V(s, 'R_1M_0805', 'R1', 68.58, VIN[1]); s.junction(ru1.pin(1))
-    ru2 = V(s, 'R_180k_0402', 'R2', 68.58, EN[1]); s.junction(ru2.pin(1))
-    s.wire(ru1.pin(2), EN); s.power('GND', ru2.pin(2))
-    s.wire(RON, (81.28, RON[1])); ron = V(s, 'R_43k_0402', 'R3', 81.28, RON[1]); s.power('GND', ron.pin(2))
+    s.junction((76.2, VIN[1])); s.wire((76.2, VIN[1]), (76.2, EN[1]), EN)
+    # switching frequency: 64.9k gives 400 kHz
+    s.wire(RT, (66.04, RT[1])); rt = V(s, 'R_64k9_0402', 'R1', 66.04, RT[1],
+                                       refpos=(63.5, RT[1] + 2.54), valpos=(63.5, RT[1] + 5.08), justify='right')
+    s.power('GND', rt.pin(2))
     s.power('GND', GND)
-    # bootstrap and switch node
-    cb = V(s, 'C_2n2_50V_0402', 'C4', 119.38, BST[1])
-    s.wire(BST, cb.pin(1)); s.junction(cb.pin(2))
-    l1 = s.place('Device:L', 'L1', '33u 2A', (137.16, SW[1]), rot=90, fp='Inductor_SMD:L_7.3x7.3_H3.5',
+    # bootstrap and inductor
+    cb = V(s, 'C_100n_16V_0402', 'C3', 119.38, BOOT[1])
+    s.wire(BOOT, cb.pin(1)); s.junction(cb.pin(2))
+    l1 = s.place('Device:L', 'L1', '33u', (137.16, SW[1]), rot=90, fp='Inductor_SMD:L_7.3x7.3_H3.5',
                  lcsc='C207844', mpn='SLO0630H330MTT')
-    s.wire(SW, l1.pin(1)); s.junction((127.0, SW[1]))
-    VO = 198.12
+    s.wire(SW, l1.pin(1))
+    VO = 210.82
     s.wire(l1.pin(2), (VO, SW[1]))
-    s.junction((147.32, SW[1])); s.junction((152.4, SW[1]))
-    # type-3 ripple injection across L1
-    RR = 86.36
-    above = lambda x: dict(refpos=(x, RR - 6.35), valpos=(x, RR - 3.81))
-    ra = H(s, 'R_100k_0805', 'R4', 127.0, RR, **above(130.81))
-    ca = H(s, 'C_3n3_50V_0402', 'C5', 137.16, RR, **above(140.97))
-    s.wire((127.0, SW[1]), ra.pin(1)); s.wire(ra.pin(2), ca.pin(1)); s.junction((135.89, RR))
-    s.wire(ca.pin(2), (147.32, RR), (147.32, SW[1]))
-    cbb = V(s, 'C_1n_50V_0402', 'C6', 135.89, RR, refpos=(133.35, 88.9), valpos=(133.35, 91.44), justify='right')
-    # feedback divider
-    FBY = 93.98
-    s.wire(FB, (116.84, FB[1]), (116.84, FBY), (152.4, FBY)); s.junction((135.89, FBY))
-    s.wire((152.4, SW[1]), (152.4, RR))
-    rf1 = V(s, 'R_51k_0402', 'R5', 152.4, RR); rf2 = V(s, 'R_16k_0402', 'R6', 152.4, FBY)
-    s.junction((152.4, FBY)); s.power('GND', rf2.pin(2))
-    # output
-    for i, x in enumerate((165.1, 180.34)):
-        c = V(s, 'C_22u_25V_0805', 'C%d' % (7 + i), x, SW[1]); s.junction(c.pin(1)); s.power('GND', c.pin(2))
-    s.junction((190.5, SW[1])); s.flag((190.5, SW[1])); s.power('+5V', (VO, SW[1]))
-    # power good
-    PY = 109.22
+    # feedback divider (100k / 24.9k with the 1 V reference gives 5.02 V)
+    FX = 147.32
+    rf1 = V(s, 'R_100k_0402', 'R2', FX, SW[1]); s.junction(rf1.pin(1))
+    rf2 = V(s, 'R_24k9_0402', 'R3', FX, rf1.pin(2)[1]); s.junction(rf2.pin(1))
+    s.wire(FB, (116.84, FB[1]), (116.84, rf1.pin(2)[1]), rf1.pin(2)); s.power('GND', rf2.pin(2))
+    # output caps
+    for i, x in enumerate((160.02, 175.26, 190.5)):
+        c = V(s, 'C_22u_25V_0805', 'C%d' % (4 + i), x, SW[1]); s.junction(c.pin(1)); s.power('GND', c.pin(2))
+    s.junction((203.2, SW[1])); s.flag((203.2, SW[1]), hide_val=True); s.power('+5V', (VO, SW[1]))
+    # power good to a test point
+    PY = 101.6
     s.wire(PG, (PG[0], PY), (127.0, PY))
-    tp(s, 'TP1', 'PGOOD', (114.3, PY))
-    rpg = V(s, 'R_100k_0402', 'R7', 127.0, PY - 7.62); s.power('+3V3', rpg.pin(1))
+    tp(s, 'TP1', 'PG', (116.84, PY))
+    rpg = V(s, 'R_100k_0402', 'R4', 127.0, PY - 7.62); s.power('+3V3', rpg.pin(1))
 
     # ---------------- 3.3 V LDO ----------------
     s.box(12.7, 121.92, 101.6, 165.1, '3.3 V LDO (logic supply)')
     LY = 139.7
     u2 = ic(s, 'XC6206P332MR', 'U2', (55.88, LY), refpos=(50.8, 129.54), valpos=(50.8, 132.08))
     s.power('+5V', (25.4, LY)); s.wire((25.4, LY), u2.pin('VIN'))
-    c9 = V(s, 'C_1u_25V_0402', 'C9', 35.56, LY); s.junction(c9.pin(1)); s.power('GND', c9.pin(2))
+    c9 = V(s, 'C_1u_25V_0402', 'C7', 35.56, LY); s.junction(c9.pin(1)); s.power('GND', c9.pin(2))
     s.wire(u2.pin('VOUT'), (88.9, LY)); s.power('+3V3', (88.9, LY))
-    c10 = V(s, 'C_1u_25V_0402', 'C10', 76.2, LY); s.junction(c10.pin(1)); s.power('GND', c10.pin(2))
+    c10 = V(s, 'C_1u_25V_0402', 'C8', 76.2, LY); s.junction(c10.pin(1)); s.power('GND', c10.pin(2))
     s.power('GND', u2.pin('GND'))
 
     # ---------------- power LED ----------------
     s.box(104.14, 121.92, 152.4, 165.1, 'Power LED')
     s.power('+5V', (116.84, 132.08))
-    r8 = V(s, 'R_1k_0402', 'R8', 116.84, 132.08)
+    r8 = V(s, 'R_1k_0402', 'R5', 116.84, 132.08)
     d1 = s.place('Device:LED', 'D1', 'green', (116.84, 143.51), rot=90, fp='LED_SMD:LED_0402_1005Metric',
                  lcsc='C965793', mpn='XL-1005UGC', refpos=(119.38, 142.24), valpos=(119.38, 144.78), justify='left')
     s.wire(r8.pin(2), d1.pin('A')); s.power('GND', d1.pin('K'))
 
     notes(s, 157.48, 127.0, [
-        'U501 switches at about 290 kHz (R503 43k) and starts above about 9.8 V (R501/R502).',
-        'R505/R506 (51k/16k) set +5V to 5.03 V. The LMG2100 VCC needs 4.75 to 5.25 V.',
-        'R504/C505/C506 inject ripple for the ceramic output caps (type 3). These values are',
-        '   first guesses: check them against the LM5164 datasheet and tune on the bench.',
+        'Values follow the 5 V, 400 kHz design example in the LMR38010 datasheet (TI WEBENCH',
+        '   uses the same equations): R501 64.9k sets 400 kHz, L501 33 uH, C504-C506 3 x 22 uF.',
+        'R502/R503 (100k/24.9k, 1 V reference) set +5V to 5.02 V. LMG2100 VCC needs 4.75-5.25 V.',
+        'Internal compensation, so no ripple-injection or on-time parts. EN is tied to VIN.',
+        'U501 is rated 80 V (85 V absolute). D401 clamps surges at about 77 V.',
         '+5V feeds the gate drivers, the AMC1306 supplies and the control board (ribbon pins 33-39).',
-        'Not 0402 here: C501-C503 100 V (0805/0603), R501 and R504 0805 for 48 V,',
-        '   C507/C508 22 uF 0805. L501 footprint is the 7.3 mm generic: check it fits SLO0630H.',
+        'Not 0402 here: C501 1210 and C502 0603 (100 V), C504-C506 22 uF 0805.',
+        '   L501 footprint is the 7.3 mm generic: check it fits SLO0630H.',
         'Refs on this sheet are 5xx.',
     ])
     return s
@@ -405,8 +397,8 @@ def _amc_channel(s, oy, title, amc, b, inputs):
     return u, LX, RX, AV, AG, AN, AP
 
 def current_sense():
-    s = Sheet('Current sensing and motor output', paper='A3',
-              comments=('Phase U/V shunts with isolated AMC1306M05, bus voltage with AMC1306M25, motor terminal',))
+    s = Sheet('Current sensing and motor output',
+              comments=('Phase U/V shunts with isolated AMC1306M05, motor terminal',))
 
     def phase(oy, ph, b, sd):
         s.box(12.7, oy, 213.36, oy + 60.96, 'Phase %s current (2 mOhm shunt, isolated modulator)' % ph)
@@ -442,28 +434,8 @@ def current_sense():
     phase(25.4, 'U', 0, 'SD_IU')
     phase(91.44, 'V', 10, 'SD_IV')
 
-    # ---------------- bus voltage ----------------
-    oy = 157.48
-    s.box(12.7, oy, 213.36, oy + 58.42, 'Bus voltage (divider into AMC1306M25)')
-    def vin(u, LX, AV, AG, AN, AP):
-        s.power('+5V', (LX - 12.7, AV)); s.wire((LX - 12.7, AV), u.pin('AVDD'))
-        s.power('GND', (LX - 12.7, AG)); s.wire((LX - 12.7, AG), u.pin('AGND'))
-        s.wire(u.pin('AINN'), (LX - 2.54, AN), (LX - 2.54, AG))
-        Dx = LX - 30.48
-        top = AP - 27.94
-        s.power('VBUS', (Dx, top))
-        ra = V(s, 'R_330k_0603', 'R23', Dx, top)
-        rb = V(s, 'R_330k_0603', 'R24', Dx, top + 10.16)
-        rc = V(s, 'R_330k_0603', 'R25', Dx, top + 20.32)
-        s.wire(ra.pin(2), rb.pin(1)); s.wire(rb.pin(2), rc.pin(1))
-        s.wire(rc.pin(2), u.pin('AINP')); s.junction((Dx, AP))
-        rd = V(s, 'R_3k9_0402', 'R26', Dx, AP); s.power('GND', rd.pin(2))
-        cf = V(s, 'C_1n_50V_0402', 'C21', Dx + 10.16, AP); s.junction(cf.pin(1)); s.power('GND', cf.pin(2))
-    _amc_channel(s, oy + 5.08, '', 'AMC1306M25', 20, vin)
-    s.hlabel('SD_VBUS', (147.32 + 15.24 + 38.1, oy + 5.08 + 27.94 + 10.16), 'output', rot=0)
-
     # ---------------- motor output ----------------
-    s.box(218.44, 25.4, 289.56, 86.36, 'Motor output')
+    s.box(218.44, 25.4, 284.48, 86.36, 'Motor output')
     j = s.place('Connector_Generic:Conn_01x03', 'J1', 'KF128-5.08-3P', (269.24, 55.88),
                 fp='TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal',
                 lcsc='C474953', mpn='KF128-5.08-3P-AA', refpos=(266.7, 49.53), valpos=(266.7, 63.5), justify='left')
@@ -472,35 +444,37 @@ def current_sense():
     p = j.pin(3); s.wire((236.22, p[1]), p); s.hlabel('PHASE_W', (236.22, p[1]), 'passive')
     s.text('Phase W has no shunt: iW = -(iU + iV)', (223.52, 76.2))
 
-    notes(s, 218.44, 99.06, [
-        'Phases U and V are measured with 2 mOhm shunts (R601, R611) and AMC1306M05',
-        '   (+/-50 mV, so +/-25 A full scale). Phase W is worked out as -(iU + iV).',
-        'Each AMC1306 high side floats on its motor terminal. It is supplied by a B0505S',
-        '   isolated converter and an HT7533 LDO. AGND, AINN and the converter 0V all join',
-        '   the motor side of the shunt, so MOTOR_U / MOTOR_V is also that channel ground.',
-        'Keep the isolation gap under U601, U611, U621, PS601 and PS611 free of copper.',
-        'The B0505S wants about 10 % load (20 mA) to regulate; the HT7533 holds AVDD at',
-        '   3.3 V either way. Check the B0505S pinout and footprint before layout.',
-        'Bus voltage: R623-R625 (3 x 330k, 0603 for voltage) and R626 3.9k scale 48 V to',
-        '   about 160 mV, inside the +/-250 mV range of the AMC1306M25. Its 22k input',
-        '   resistance sits across R626, so calibrate the gain in the FPGA.',
-        'SD_CLK (5 to 21 MHz) comes from the FPGA. DOUT goes back through 33 R.',
-        'Passives are 0402 except R601/R611 (2512 shunts), C603/C613 (10 uF 0603) and',
-        '   R623-R625 (0603 for voltage).',
-        'AMC1306M05 showed no LCSC stock on 13 Dec 2026: order it early.',
-        'Refs on this sheet are 6xx.',
-    ])
+    notes(s, 12.7, 162.56, [
+        'Phases U and V use 2 mOhm shunts (R601, R611) and AMC1306M05',
+        '   (+/-50 mV, so +/-25 A full scale). Phase W is -(iU + iV).',
+        'Each AMC1306 high side floats on its motor terminal, fed by a',
+        '   B0505S and an HT7533. AGND, AINN and the converter 0V join the',
+        '   motor side of the shunt, so MOTOR_U / MOTOR_V is that ground.',
+        'Keep the isolation gap under U601, U611, PS601, PS611 clear.',
+        'The B0505S wants about 20 mA load to regulate. Check its',
+        '   pinout and footprint before layout.',
+    ], step=3.3)
+    for k, line in enumerate([
+        '5. SD_CLK (5 to 21 MHz) comes from the FPGA.',
+        '   DOUT returns through 33 R.',
+        '6. Passives are 0402 except R601/R611 (2512)',
+        '   and C603/C613 (10 uF 0603).',
+        '7. Bus voltage is read on the protections',
+        '   sheet (ADS1115 on I2C).',
+        '8. AMC1306M05 had no LCSC stock on 13 Dec 2026.',
+        '9. Refs on this sheet are 6xx.']):
+        s.text(line, (111.76, 167.64 + k * 3.3))
     return s
 
 # ======================================================================================
 # Protections (refs 7xx)
 # ======================================================================================
 def protections():
-    s = Sheet('Protections', comments=('DC-link overcurrent trip and latch, gate enable, board temperature',))
+    s = Sheet('Protections and monitoring', comments=('DC-link overcurrent cut-off, gate enable, board temperature, bus voltage and current ADC',))
 
     # ---------------- overcurrent comparator ----------------
-    s.box(12.7, 33.02, 137.16, 101.6, 'Bus overcurrent trip')
-    u1 = ic(s, 'TLV3201', 'U1', (109.22, 66.04), refpos=(116.84, 72.39), valpos=(116.84, 74.93))
+    s.box(12.7, 33.02, 137.16, 101.6, 'Bus overcurrent cut-off')
+    u1 = ic(s, 'LMV7235', 'U1', (109.22, 66.04), refpos=(116.84, 72.39), valpos=(116.84, 74.93))
     inn, inp, out = u1.pin('IN-'), u1.pin('IN+'), u1.pin('OUT')
     s.hlabel('I_BUS', (25.4, inn[1]), 'input')
     r1 = H(s, 'R_100R_0402', 'R1', 34.29, inn[1])
@@ -516,53 +490,32 @@ def protections():
     s.junction((vp[0], 48.26)); c3 = V(s, 'C_100n_16V_0402', 'C3', 119.38, 48.26)
     s.wire((vp[0], 48.26), c3.pin(1)); s.power('GND', c3.pin(2))
     s.power('GND', u1.pin('V-'))
-    s.wire(out, (129.54, out[1])); s.label('OC_n', (129.54, out[1]))
-    tp(s, 'TP1', 'OC_n', (124.46, out[1]), left=True)
+    s.wire(out, (127.0, out[1])); s.label('GATE_EN', (127.0, out[1]))
 
-    # ---------------- latch and gate enable ----------------
-    s.box(139.7, 33.02, 284.48, 101.6, 'Fault latch and gate enable')
-    u2 = ic(s, 'SN74LVC1G74', 'U2', (193.04, 66.04), refpos=(198.12, 80.01), valpos=(198.12, 82.55))
-    D, CLR, CLK, Q, QN = u2.pin('D'), u2.pin('~{CLR}'), u2.pin('CLK'), u2.pin('Q'), u2.pin('~{Q}')
-    VCC, PRE, G2 = u2.pin('VCC'), u2.pin('~{PRE}'), u2.pin('GND')
-    s.label('OC_n', (147.32, CLR[1])); s.wire((147.32, CLR[1]), CLR)
-    s.wire(D, (172.72, D[1])); s.power('+3V3', (172.72, D[1]))
-    s.power('+3V3', PRE)
-    s.wire(VCC, (VCC[0], 43.18)); s.power('+3V3', (VCC[0], 43.18))
-    s.junction((VCC[0], 45.72)); c4 = V(s, 'C_100n_16V_0402', 'C4', 180.34, 45.72,
-                                         refpos=(177.8, 46.99), valpos=(177.8, 49.53), justify='right')
-    s.wire((VCC[0], 45.72), c4.pin(1)); s.power('GND', c4.pin(2))
-    s.power('GND', G2)
-    s.noconn(QN)
-    GY = 88.9
-    s.hlabel('GATE_EN_IN', (152.4, GY), 'input'); s.wire((152.4, GY), (215.9, GY))
-    s.wire(CLK, (172.72, CLK[1]), (172.72, GY)); s.junction((172.72, GY))
-    r4 = V(s, 'R_10k_0402', 'R4', 157.48, GY); s.junction(r4.pin(1)); s.power('GND', r4.pin(2))
-    u3 = ic(s, 'SN74LVC1G08', 'U3', (228.6, 63.5), refpos=(236.22, 68.58), valpos=(236.22, 71.12))
-    s.wire(Q, u3.pin('A')); s.wire((215.9, GY), (215.9, u3.pin('B')[1]), u3.pin('B'))
-    v3 = u3.pin('VCC')
-    s.wire(v3, (v3[0], 45.72)); s.power('+3V3', (v3[0], 45.72))
-    s.junction((v3[0], 48.26)); c5 = V(s, 'C_100n_16V_0402', 'C5', 238.76, 48.26)
-    s.wire((v3[0], 48.26), c5.pin(1)); s.power('GND', c5.pin(2))
-    s.power('GND', u3.pin('GND'))
-    y = u3.pin('Y')
-    s.wire(y, (264.16, y[1])); s.hlabel('GATE_EN', (264.16, y[1]), 'output', rot=0)
-    tp(s, 'TP2', 'GATE_EN', (254.0, y[1]))
-    # fault output taken from Q
-    JX = 212.09
-    s.junction((JX, Q[1]))
-    r5 = H(s, 'R_33R_0402', 'R5', 243.84, 38.1)
-    s.wire((JX, Q[1]), (JX, 38.1), r5.pin(1)); s.wire(r5.pin(2), (264.16, 38.1))
-    s.hlabel('FAULT_n', (264.16, 38.1), 'output', rot=0)
+    # ---------------- gate enable ----------------
+    s.box(139.7, 33.02, 218.44, 101.6, 'Gate enable')
+    GY = 66.04
+    s.hlabel('GATE_EN_IN', (154.94, GY), 'input')
+    r4 = H(s, 'R_1k_0402', 'R4', 157.48, GY)
+    s.wire((154.94, GY), r4.pin(1)); s.wire(r4.pin(2), (203.2, GY))
+    s.hlabel('GATE_EN', (203.2, GY), 'output', rot=0)
+    s.label('GATE_EN', (162.56, 50.8)); s.wire((162.56, 50.8), (170.18, 50.8), (170.18, GY)); s.junction((170.18, GY))
+    r5 = V(s, 'R_10k_0402', 'R5', 177.8, GY); s.junction(r5.pin(1)); s.power('GND', r5.pin(2))
+    FY = 86.36
+    s.junction((185.42, GY)); r6 = H(s, 'R_33R_0402', 'R6', 187.96, FY)
+    s.wire((185.42, GY), (185.42, FY), r6.pin(1)); s.wire(r6.pin(2), (203.2, FY))
+    s.hlabel('FAULT_n', (203.2, FY), 'output', rot=0)
+    tp(s, 'TP1', 'GATE_EN', (195.58, GY))
 
     # ---------------- temperature ----------------
-    s.box(12.7, 106.68, 137.16, 165.1, 'Board temperature')
-    u4 = ic(s, 'LM75B', 'U4', (88.9, 134.62), refpos=(99.06, 139.7), valpos=(99.06, 142.24), value='LM75BD')
+    s.box(12.7, 106.68, 137.16, 160.02, 'Board temperature')
+    u4 = ic(s, 'LM75B', 'U2', (88.9, 134.62), refpos=(99.06, 139.7), valpos=(99.06, 142.24), value='LM75BD')
     sda, scl = u4.pin('SDA'), u4.pin('SCL')
     s.hlabel('SDA', (45.72, sda[1]), 'bidirectional'); s.wire((45.72, sda[1]), sda)
-    r7 = V(s, 'R_4k7_0402', 'R7', 63.5, sda[1] - 7.62); s.power('+3V3', r7.pin(1)); s.junction(r7.pin(2))
+    r7 = V(s, 'R_4k7_0402', 'R8', 63.5, sda[1] - 7.62); s.power('+3V3', r7.pin(1)); s.junction(r7.pin(2))
     s.hlabel('SCL', (25.4, scl[1]), 'bidirectional'); s.wire((25.4, scl[1]), scl)
-    r6 = V(s, 'R_4k7_0402', 'R6', 33.02, scl[1] - 7.62, refpos=(30.48, scl[1] - 5.08), valpos=(30.48, scl[1] - 2.54), justify='right')
-    s.power('+3V3', r6.pin(1)); s.junction(r6.pin(2))
+    r6b = V(s, 'R_4k7_0402', 'R7', 33.02, scl[1] - 7.62, refpos=(30.48, scl[1] - 5.08), valpos=(30.48, scl[1] - 2.54), justify='right')
+    s.power('+3V3', r6b.pin(1)); s.junction(r6b.pin(2))
     a0, a1, a2 = u4.pin('A0'), u4.pin('A1'), u4.pin('A2')
     for p in (a0, a1, a2):
         s.wire(p, (71.12, p[1]))
@@ -570,24 +523,57 @@ def protections():
     s.power('GND', (71.12, a2[1] + 5.08))
     v4 = u4.pin('VCC')
     s.wire(v4, (v4[0], 114.3)); s.power('+3V3', (v4[0], 114.3))
-    s.junction((v4[0], 116.84)); c6 = V(s, 'C_100n_16V_0402', 'C6', 106.68, 116.84)
-    s.wire((v4[0], 116.84), c6.pin(1)); s.power('GND', c6.pin(2))
+    s.junction((v4[0], 116.84)); c4 = V(s, 'C_100n_16V_0402', 'C4', 106.68, 116.84)
+    s.wire((v4[0], 116.84), c4.pin(1)); s.power('GND', c4.pin(2))
     s.power('GND', u4.pin('GND'))
     s.noconn(u4.pin('OS'))
 
-    notes(s, 142.24, 111.76, [
-        'U701 trips when I_BUS (50 mV/A) passes 1.32 V (R702/R703): about 26 A on the DC link.',
-        '   R701/C701 filter out switching spikes (100 ns).',
-        'U702 latches the trip: OC_n low clears Q, which takes GATE_EN and FAULT_n low.',
-        '   Every FET turns off within about 100 ns, with no help from the FPGA.',
-        'To re-arm, the FPGA takes GATE_EN_IN low and then high. The rising edge clocks Q',
-        '   back to 1 (D is tied high). A trip that is still present holds CLR low.',
-        'R704 keeps GATE_EN_IN low when the ribbon is unplugged, so the gates stay off.',
-        'U701 has no hysteresis because the latch makes it unnecessary.',
-        'U704 (I2C address 0x48) sits next to the GaN stages. OS is unused: the FPGA polls it.',
-        '   R706/R707 are the I2C pull-ups for the ribbon.',
-        'All passives on this sheet are 0402. Refs on this sheet are 7xx.',
-    ])
+    # ---------------- bus voltage and current ADC ----------------
+    s.box(139.7, 106.68, 284.48, 160.02, 'Bus voltage and current (I2C ADC)')
+    u3 = ic(s, 'ADS1115', 'U3', (195.58, 137.16), refpos=(203.2, 153.67), valpos=(203.2, 156.21))
+    for n in ('SDA', 'SCL'):
+        pp = u3.pin(n); s.wire((160.02, pp[1]), pp); s.hlabel(n, (160.02, pp[1]), 'bidirectional')
+    ad, sc = u3.pin('ADDR'), u3.pin('SCL')
+    s.wire(ad, (172.72, ad[1]), (172.72, sc[1])); s.junction((172.72, sc[1]))
+    s.noconn(u3.pin('ALERT/RDY'))
+    vd = u3.pin('VDD')
+    s.wire(vd, (vd[0], 114.3)); s.power('+3V3', (vd[0], 114.3))
+    s.junction((vd[0], 116.84))
+    c5 = H(s, 'C_100n_16V_0402', 'C5', 200.66, 116.84, refpos=(204.47, 110.49), valpos=(204.47, 113.03))
+    s.wire((vd[0], 116.84), c5.pin(1)); s.power('GND', c5.pin(2))
+    s.power('GND', u3.pin('GND'))
+    # AIN0: DC-link current (same I_BUS as the comparator)
+    a0 = u3.pin('AIN0'); s.wire(a0, (218.44, a0[1])); s.hlabel('I_BUS', (218.44, a0[1]), 'input', rot=0)
+    s.noconn(u3.pin('AIN1')); s.noconn(u3.pin('AIN2'))
+    # AIN3: VBUS divider, 3 x 330k over 51k (60 V -> 2.94 V)
+    a3 = u3.pin('AIN3'); AY = a3[1]
+    s.wire(a3, (241.3, AY))
+    rb = V(s, 'R_51k_0402', 'R12', 233.68, AY); s.junction(rb.pin(1)); s.power('GND', rb.pin(2))
+    cf = V(s, 'C_100n_16V_0402', 'C6', 218.44, AY); s.junction(cf.pin(1)); s.power('GND', cf.pin(2))
+    xs = (241.3, 254.0, 266.7)
+    for k, x in enumerate(xs):
+        r = H(s, 'R_330k_0603', 'R%d' % (9 + k), x, AY, refpos=(x + 3.81, AY - 5.08), valpos=(x + 3.81, AY - 2.54))
+        if k < 2: s.wire(r.pin(2), (xs[k + 1], AY))
+        else: s.wire(r.pin(2), (279.4, AY)); s.power('VBUS', (279.4, AY))
+
+    notes(s, 223.52, 38.1, [
+        'U701 trips when I_BUS (50 mV/A)',
+        '   passes 1.32 V (R702/R703), about',
+        '   26 A. Its open-drain output pulls',
+        '   GATE_EN low within about 100 ns.',
+        'The FPGA latches the fault: it sees',
+        '   FAULT_n low while it drives',
+        '   GATE_EN_IN high, and must drop',
+        '   GATE_EN_IN within 1 us.',
+        'R705 keeps the gates off when the',
+        '   ribbon is unplugged.',
+        'U702 at I2C 0x48, U703 at 0x4B',
+        '   (ADDR to SCL). R707/R708 are the',
+        '   I2C pull-ups for the ribbon.',
+        'U703 reads I_BUS (AIN0) and VBUS',
+        '   (AIN3, 1/20.4) at up to 860 Hz.',
+        'Not 0402: R709-R711 0603 for voltage.',
+    ], step=3.3)
     return s
 
 # ======================================================================================
@@ -614,9 +600,10 @@ def board_to_board():
     s.hlabel(PWM_BUS, (99.06, 55.88), 'output')
     # other signals, pins 13-27
     sigs = [('GATE_EN_IN', 'output'), ('FAULT_n', 'input'), ('SD_CLK', 'output'), ('SD_IU', 'input'),
-            ('SD_IV', 'input'), ('SD_VBUS', 'input'), ('SCL', 'bidirectional'), ('SDA', 'bidirectional')]
+            ('SD_IV', 'input'), (None, None), ('SCL', 'bidirectional'), ('SDA', 'bidirectional')]
     for i, (n, shape) in enumerate(sigs):
         p = odd(6 + i)
+        if n is None: s.noconn(p); continue
         s.wire((101.6, p[1]), p); s.hlabel(n, (101.6, p[1]), shape)
     s.noconn(odd(14)); s.noconn(odd(15))
     # +5V, pins 33-39
@@ -630,9 +617,9 @@ def board_to_board():
         if k > 0: s.junction((165.1, p[1]))
     s.wire((165.1, even(0)[1]), (165.1, 119.38)); s.power('GND', (165.1, 119.38))
 
-    s.box(12.7, 137.16, 101.6, 165.1, 'Mounting holes (M3)')
+    s.box(63.5, 137.16, 152.4, 165.1, 'Mounting holes (M3)')
     for i in range(4):
-        x = 25.4 + 20.32 * i
+        x = 76.2 + 20.32 * i
         s.place('Mechanical:MountingHole', 'H%d' % (i + 1), 'M3', (x, 152.4), fp='MountingHole:MountingHole_3.2mm_M3',
                 in_bom=False, refpos=(x - 2.54, 147.32), valpos=(x - 2.54, 157.48), justify='left')
 
@@ -640,8 +627,8 @@ def board_to_board():
         'Odd pins: 1-11 PWM UH, UL, VH, VL,',
         '   WH, WL; 13 GATE_EN_IN; 15 FAULT_n;',
         '   17 SD_CLK; 19 SD_IU; 21 SD_IV;',
-        '   23 SD_VBUS; 25 SCL; 27 SDA;',
-        '   29/31 spare; 33-39 +5V.',
+        '   25 SCL; 27 SDA; 23, 29 and 31',
+        '   spare; 33-39 +5V.',
         'Every even pin is GND, so each signal',
         '   has its own return wire.',
         '+5V flows from this board (U501) to',
@@ -668,8 +655,7 @@ def renum(k):
 
 def root():
     r = Sheet('GaN power board (single axis)', comments=(
-        'Rev A power board: 3 x LMG2100R044, AMC1306 current sensing, 48 V rated, 24 V / 10 A tests.',
-        'Sheets: board-to-board, half-bridge x3, current sensing, protections, DC bus, aux supplies.'))
+        'Rev A: 3 x LMG2100R044, AMC1306 phase current, 48 V rated, 24 V / 10 A tests.',))
     subs = {}   # file -> list of (path, ref fn)
     def add(file, name, at, size, pins, page, k):
         su, locs = r.sheet(file, name, at, size, pins, str(page))
@@ -680,7 +666,7 @@ def root():
     b2b = add('board-to-board.kicad_sch', 'Board-to-board connector', (20.32, 30.48), (38.1, 132.08),
               [(PWM_BUS, 'output', 'right', 2.54),
                ('SD_CLK', 'output', 'right', 60.96), ('SD_IU', 'input', 'right', 66.04),
-               ('SD_IV', 'input', 'right', 71.12), ('SD_VBUS', 'input', 'right', 76.2),
+               ('SD_IV', 'input', 'right', 71.12),
                ('GATE_EN_IN', 'output', 'right', 111.76), ('FAULT_n', 'input', 'right', 116.84),
                ('SCL', 'bidirectional', 'right', 121.92), ('SDA', 'bidirectional', 'right', 127.0)], 2, 8)
     # PWM bus down to the three half-bridges
@@ -706,14 +692,13 @@ def root():
     cs = add('current-sense.kicad_sch', 'Current sensing and motor output', (180.34, 30.48), (45.72, 101.6),
              [('PHASE_U', 'passive', 'left', 10.16), ('PHASE_V', 'passive', 'left', 43.18),
               ('PHASE_W', 'passive', 'left', 76.2), ('SD_CLK', 'input', 'right', 20.32),
-              ('SD_IU', 'output', 'right', 30.48), ('SD_IV', 'output', 'right', 40.64),
-              ('SD_VBUS', 'output', 'right', 50.8)], 6, 6)
-    for n in ('SD_CLK', 'SD_IU', 'SD_IV', 'SD_VBUS'):
+              ('SD_IU', 'output', 'right', 30.48), ('SD_IV', 'output', 'right', 40.64)], 6, 6)
+    for n in ('SD_CLK', 'SD_IU', 'SD_IV'):
         x, y = cs[n]; r.wire((x, y), (x + 12.7, y)); r.label(n, (x + 12.7, y))
         x, y = b2b[n]; r.wire((x, y), (x + 12.7, y)); r.label(n, (x + 12.7, y))
 
     # protections, below the half-bridges, wired straight to the connector sheet
-    pr = add('protections.kicad_sch', 'Protections', (109.22, 137.16), (40.64, 27.94),
+    pr = add('protections.kicad_sch', 'Protections and monitoring', (109.22, 137.16), (40.64, 27.94),
              [('GATE_EN_IN', 'input', 'left', 5.08), ('FAULT_n', 'output', 'left', 10.16),
               ('SCL', 'bidirectional', 'left', 15.24), ('SDA', 'bidirectional', 'left', 20.32),
               ('GATE_EN', 'output', 'right', 5.08), ('I_BUS', 'input', 'right', 15.24)], 7, 7)
