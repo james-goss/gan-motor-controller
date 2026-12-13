@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "filename": "power-board.kicad_pro",
+    "version": 3
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "d8c90487-33ff-4f16-b99d-145d07663ae9",
+      "Root"
+    ]
+  ],
+  "text_variables": {}
+}
