@@ -661,58 +661,67 @@ def root():
         su, locs = r.sheet(file, name, at, size, pins, str(page))
         subs.setdefault(file, []).append(('/%s/%s' % (r.uuid, su), renum(k)))
         return locs
+    # Signals flow left to right: each block has its inputs on the left and outputs on the right.
+    # Left column: the two board inputs (XT60 power, ribbon from the control board).
+    dc = add('dc-bus.kicad_sch', 'Power input (XT60) and DC bus', (27.94, 152.4), (38.1, 15.24),
+             [('I_BUS', 'output', 'right', 5.08), ('VBUS', 'output', 'right', 10.16)], 2, 4)
+    ax = add('aux-supplies.kicad_sch', 'Aux supplies (+5V, +3V3)', (109.22, 157.48), (40.64, 12.7),
+             [('VBUS', 'input', 'left', 5.08)], 3, 5)
+    r.wire(dc['VBUS'], ax['VBUS'])
+    b2b = add('board-to-board.kicad_sch', 'Board-to-board connector (ribbon)', (27.94, 30.48), (38.1, 109.22),
+              [('SD_IU', 'input', 'left', 10.16), ('SD_IV', 'input', 'left', 15.24),
+               ('FAULT_n', 'input', 'left', 25.4),
+               (PWM_BUS, 'output', 'right', 2.54), ('SD_CLK', 'output', 'right', 83.82),
+               ('GATE_EN_IN', 'output', 'right', 96.52),
+               ('SCL', 'bidirectional', 'right', 101.6), ('SDA', 'bidirectional', 'right', 106.68)], 4, 8)
 
-    # board-to-board, left column
-    b2b = add('board-to-board.kicad_sch', 'Board-to-board connector', (20.32, 30.48), (38.1, 132.08),
-              [(PWM_BUS, 'output', 'right', 2.54),
-               ('SD_CLK', 'output', 'right', 91.44), ('SD_IU', 'input', 'right', 96.52),
-               ('SD_IV', 'input', 'right', 101.6),
-               ('GATE_EN_IN', 'output', 'right', 111.76), ('FAULT_n', 'input', 'right', 116.84),
-               ('SCL', 'bidirectional', 'right', 121.92), ('SDA', 'bidirectional', 'right', 127.0)], 2, 8)
-    # PWM bus down to the three half-bridges
+    # Middle column: three half-bridges fed by the PWM bus
     BX = 88.9
     px, py = b2b[PWM_BUS]
     hb_pins = [('PWM_H', 'input', 'left', 5.08), ('PWM_L', 'input', 'left', 10.16),
                ('GATE_EN', 'input', 'left', 15.24), ('PHASE', 'passive', 'right', 10.16)]
-    last = None
+    last = None; phase = {}
     for i, ph in enumerate('UVW'):
-        x, y = 109.22, 30.48 + i * 33.02
-        locs = add('half-bridge.kicad_sch', 'Phase %s half-bridge' % ph, (x, y), (40.64, 20.32), hb_pins, 3 + i, i + 1)
+        x, y = 109.22, 30.48 + i * 27.94
+        locs = add('half-bridge.kicad_sch', 'Phase %s half-bridge' % ph, (x, y), (40.64, 20.32), hb_pins, 5 + i, i + 1)
         for pin, m in (('PWM_H', ph + 'H'), ('PWM_L', ph + 'L')):
             lx, ly = locs[pin]
             r.bus_entry((BX, ly - 2.54)); r.wire((BX + 2.54, ly), (lx, ly)); r.label('PWM.%s' % m, (93.98, ly))
             last = ly
         lx, ly = locs['GATE_EN']
         r.wire((96.52, ly), (lx, ly)); r.label('GATE_EN', (96.52, ly))
-        lx, ly = locs['PHASE']
-        r.wire((lx, ly), (180.34, ly)); r.label('PHASE_%s' % ph, (157.48, ly))
+        phase[ph] = locs['PHASE']
     r.bus((px, py), (BX, py), (BX, last - 2.54))
 
-    # current sensing, right of the half-bridges
-    cs = add('current-sense.kicad_sch', 'Current sensing and motor output', (180.34, 30.48), (45.72, 106.68),
-             [('PHASE_U', 'passive', 'left', 10.16), ('PHASE_V', 'passive', 'left', 43.18),
-              ('PHASE_W', 'passive', 'left', 76.2), ('SD_CLK', 'input', 'left', 91.44),
-              ('SD_IU', 'output', 'left', 96.52), ('SD_IV', 'output', 'left', 101.6)], 6, 6)
-    for n in ('SD_CLK', 'SD_IU', 'SD_IV'):
-        r.wire(b2b[n], cs[n])
-
-    # protections, below the half-bridges, wired straight to the connector sheet
-    pr = add('protections.kicad_sch', 'Protections and monitoring', (109.22, 137.16), (40.64, 27.94),
-             [('GATE_EN_IN', 'input', 'left', 5.08), ('FAULT_n', 'output', 'left', 10.16),
-              ('SCL', 'bidirectional', 'left', 15.24), ('SDA', 'bidirectional', 'left', 20.32),
-              ('GATE_EN', 'output', 'right', 5.08), ('I_BUS', 'input', 'right', 15.24)], 7, 7)
-    for n in ('GATE_EN_IN', 'FAULT_n', 'SCL', 'SDA'):
+    # Protections: control inputs from the ribbon and I_BUS from the DC bus; GATE_EN and FAULT_n out
+    pr = add('protections.kicad_sch', 'Protections and monitoring', (109.22, 121.92), (40.64, 27.94),
+             [('GATE_EN_IN', 'input', 'left', 5.08), ('SCL', 'bidirectional', 'left', 10.16),
+              ('SDA', 'bidirectional', 'left', 15.24), ('I_BUS', 'input', 'left', 22.86),
+              ('GATE_EN', 'output', 'right', 5.08), ('FAULT_n', 'output', 'right', 15.24)], 8, 7)
+    for n in ('GATE_EN_IN', 'SCL', 'SDA'):
         r.wire(b2b[n], pr[n])
-    x, y = pr['GATE_EN']; r.wire((x, y), (162.56, y)); r.label('GATE_EN', (162.56, y))
+    (ix, iy), (jx, jy) = dc['I_BUS'], pr['I_BUS']
+    r.wire((ix, iy), (99.06, iy), (99.06, jy), (jx, jy))
+    x, y = pr['GATE_EN']; r.wire((x, y), (157.48, y)); r.label('GATE_EN', (157.48, y))
 
-    dc = add('dc-bus.kicad_sch', 'Power input and DC bus', (180.34, 147.32), (40.64, 12.7),
-             [('I_BUS', 'output', 'left', 5.08), ('VBUS', 'output', 'right', 7.62)], 8, 4)
-    r.wire(pr['I_BUS'], dc['I_BUS'])
-    ax = add('aux-supplies.kicad_sch', 'Aux supplies', (231.14, 147.32), (40.64, 12.7),
-             [('VBUS', 'input', 'left', 7.62)], 9, 5)
-    r.wire(dc['VBUS'], ax['VBUS'])
-    r.text('Aux supplies turn VBUS into +5V and +3V3. Power rails (VBUS, +5V, +3V3, GND) reach every sheet as', (20.32, 172.72))
-    r.text('power symbols. GATE_EN uses a label because it fans out to all three half-bridges.', (20.32, 176.53))
+    # Right column: current sensing and the motor terminal
+    cs = add('current-sense.kicad_sch', 'Current sensing and motor output', (180.34, 30.48), (45.72, 88.9),
+             [('PHASE_U', 'passive', 'left', 10.16), ('PHASE_V', 'passive', 'left', 38.1),
+              ('PHASE_W', 'passive', 'left', 66.04), ('SD_CLK', 'input', 'left', 83.82),
+              ('SD_IU', 'output', 'right', 10.16), ('SD_IV', 'output', 'right', 15.24)], 9, 6)
+    for ph in 'UVW':
+        r.wire(phase[ph], cs['PHASE_' + ph])
+    r.wire(b2b['SD_CLK'], cs['SD_CLK'])
+
+    # Feedback to the control board, routed round the outside so nothing crosses
+    (ux, uy), (vx, vy) = cs['SD_IU'], cs['SD_IV']
+    r.wire((ux, uy), (231.14, uy), (231.14, 22.86), (17.78, 22.86), (17.78, b2b['SD_IU'][1]), b2b['SD_IU'])
+    r.wire((vx, vy), (236.22, vy), (236.22, 20.32), (12.7, 20.32), (12.7, b2b['SD_IV'][1]), b2b['SD_IV'])
+    fx, fy = pr['FAULT_n']
+    r.wire((fx, fy), (160.02, fy), (160.02, 175.26), (22.86, 175.26), (22.86, b2b['FAULT_n'][1]), b2b['FAULT_n'])
+
+    r.text('Each block has its inputs on the left and outputs on the right. SD_IU, SD_IV and FAULT_n', (27.94, 182.88))
+    r.text('return to the ribbon round the outside. Power rails reach every sheet as power symbols.', (27.94, 186.69))
     return r, subs
 
 def main():
