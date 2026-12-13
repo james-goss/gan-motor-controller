@@ -477,7 +477,7 @@ def current_sense():
 # Protections (refs 7xx)
 # ======================================================================================
 def protections():
-    s = Sheet('Protections and monitoring', comments=('DC-link overcurrent cut-off, gate enable, board temperature, bus voltage and current ADC',))
+    s = Sheet('Protections and monitoring', paper='A3', comments=('Bus overcurrent and overvoltage cut-offs, gate enable, temperature, bus V/I ADC',))
 
     # ---------------- overcurrent comparator ----------------
     s.box(12.7, 33.02, 137.16, 101.6, 'Bus overcurrent cut-off')
@@ -502,6 +502,33 @@ def protections():
     s.junction((91.44, inp[1])); s.wire((91.44, inp[1]), (91.44, 91.44))
     r13 = H(s, 'R_1M_0402', 'R13', 91.44, 91.44, refpos=(95.25, 87.63), valpos=(95.25, 95.25))
     s.wire(r13.pin(2), (111.76, 91.44)); s.label('GATE_EN', (111.76, 91.44))
+
+    # ---------------- overvoltage comparator ----------------
+    s.box(12.7, 167.64, 147.32, 236.22, 'Bus overvoltage cut-off (about 56 V)')
+    OY = 133.35
+    u4 = ic(s, 'LMV7235', 'U4', (119.38, 66.04 + OY), refpos=(127.0, 72.39 + OY), valpos=(127.0, 74.93 + OY))
+    inn, inp, out = u4.pin('IN-'), u4.pin('IN+'), u4.pin('OUT')
+    # IN-: VBUS / 42.3 through its own divider (the ADS1115 divider stays separate)
+    s.power('VBUS', (20.32, inn[1]))
+    ra = H(s, 'R_330k_0603', 'R14', 22.86, inn[1]); rb = H(s, 'R_330k_0603', 'R15', 35.56, inn[1])
+    s.wire((20.32, inn[1]), ra.pin(1)); s.wire(ra.pin(2), rb.pin(1)); s.wire(rb.pin(2), inn)
+    rc = V(s, 'R_16k_0402', 'R16', 50.8, inn[1], refpos=(48.26, inn[1] + 2.54), valpos=(48.26, inn[1] + 5.08), justify='right'); s.junction(rc.pin(1)); s.power('GND', rc.pin(2))
+    c7 = V(s, 'C_1n_50V_0402', 'C7', 58.42, inn[1]); s.junction(c7.pin(1)); s.power('GND', c7.pin(2))
+    # IN+: same 1.32 V reference as the overcurrent trip, with its own hysteresis
+    s.power('+3V3', (76.2, inp[1]))
+    r17 = H(s, 'R_15k_0402', 'R17', 78.74, inp[1])
+    s.wire((76.2, inp[1]), r17.pin(1)); s.wire(r17.pin(2), inp)
+    r18 = V(s, 'R_10k_0402', 'R18', 88.9, inp[1]); s.junction(r18.pin(1)); s.power('GND', r18.pin(2))
+    c8 = V(s, 'C_100n_16V_0402', 'C8', 99.06, inp[1], refpos=(96.52, inp[1] - 5.08), valpos=(96.52, inp[1] - 2.54)); s.junction(c8.pin(1)); s.power('GND', c8.pin(2))
+    s.junction((104.14, inp[1])); s.wire((104.14, inp[1]), (104.14, inp[1] + 20.32))
+    r19 = H(s, 'R_1M_0402', 'R19', 104.14, inp[1] + 20.32, refpos=(107.95, inp[1] + 16.51), valpos=(107.95, inp[1] + 24.13))
+    s.wire(r19.pin(2), (124.46, inp[1] + 20.32)); s.label('GATE_EN', (124.46, inp[1] + 20.32))
+    vp = u4.pin('V+')
+    s.wire(vp, (vp[0], 45.72 + OY)); s.power('+3V3', (vp[0], 45.72 + OY))
+    s.junction((vp[0], 48.26 + OY)); c9 = V(s, 'C_100n_16V_0402', 'C9', 129.54, 48.26 + OY)
+    s.wire((vp[0], 48.26 + OY), c9.pin(1)); s.power('GND', c9.pin(2))
+    s.power('GND', u4.pin('V-'))
+    s.wire(out, (137.16, out[1])); s.label('GATE_EN', (137.16, out[1]))
 
     # ---------------- gate enable ----------------
     s.box(139.7, 33.02, 218.44, 101.6, 'Gate enable')
@@ -567,13 +594,19 @@ def protections():
         if k < 2: s.wire(r.pin(2), (xs[k + 1], AY))
         else: s.wire(r.pin(2), (279.4, AY)); s.power('VBUS', (279.4, AY))
 
-    notes(s, 223.52, 38.1, [
+    notes(s, 287.02, 38.1, [
         'U701 trips when I_BUS (50 mV/A)',
         '   passes 1.32 V (R702/R703), about',
         '   26 A. Its open-drain output pulls',
         '   GATE_EN low within about 100 ns.',
         'R713 gives about 0.4 A hysteresis so',
         '   the trip does not chatter at 26 A.',
+        'U704 pulls GATE_EN low when VBUS',
+        '   passes about 56 V (R714-R716 vs the',
+        '   1.32 V reference). R719 gives about',
+        '   0.8 V hysteresis. 56 V sits above a',
+        '   full 13S pack (54.6 V) and well under',
+        '   the 85 V buck and 93 V GaN ratings.',
         'The FPGA latches the fault: it sees',
         '   FAULT_n low while it drives',
         '   GATE_EN_IN high, and must drop',
@@ -585,7 +618,8 @@ def protections():
         '   I2C pull-ups for the ribbon.',
         'U703 reads I_BUS (AIN0) and VBUS',
         '   (AIN3, 1/24) at up to 860 Hz.',
-        'Not 0402: R709-R711 0603 for voltage.',
+        'Not 0402: R709-R711 and R714/R715',
+        '   0603 for voltage.',
     ], step=3.3)
     return s
 
