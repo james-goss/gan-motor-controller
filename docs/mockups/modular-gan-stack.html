@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modular GaN stack</title>
+<meta name="claude:search" content="An interactive 3D concept mockup of a compact hardware-in-the-loop box: a large FPGA board on top with up to four GaN power-stage modules slotting into its corners underneath. Drag to turn it, switch between assembled and exploded views, and add or remove stages to see the modular design. Clean product-render style with labelled parts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--ink:light-dark(#0b0d0f,#eef1f3);--steel:light-dark(#d5dbe0,#1f2529);--mut:light-dark(#4a535b,#9ba5ae);--line:light-dark(#b8c1c8,#323a40);--chip:light-dark(#ffffff,#2a3136);--red:#e8251a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(24px,3.2vw,32px);margin-bottom:20px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:20px}
+header p{color:var(--mut);max-width:60ch;margin-top:12px;font-size:17px}
+.stage{background:var(--steel)}
+.stage .in{display:grid;gap:16px}
+#view{position:relative;height:clamp(380px,62vh,680px);border-radius:14px;overflow:hidden;touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}
+#c{display:block;width:100%;height:100%}
+#labels{position:absolute;inset:0;pointer-events:none}
+.lb{position:absolute;left:0;top:0;transition:opacity .25s}
+.lb i{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--ink);border:2px solid var(--bg);transform:translate(-50%,-50%)}
+.lb b{position:absolute;left:0;bottom:12px;transform:translateX(-50%);white-space:nowrap;background:var(--bg);color:var(--ink);font:500 13px/1 Inter,sans-serif;padding:7px 10px;border-radius:99px;box-shadow:0 1px 0 var(--line),0 4px 14px rgb(0 0 0/.12)}
+.lb b::after{content:"";position:absolute;left:var(--k,50%);top:100%;width:1.5px;height:8px;background:var(--ink);transform:translateX(-50%)}
+.lb.hot b{background:var(--red);color:#fff}.lb.hot b::after{background:var(--red)}
+.lb.hot i{background:var(--red)}
+#hint{position:absolute;left:14px;bottom:12px;font-size:13px;color:var(--mut);pointer-events:none}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.grp{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.grp span{font-size:14px;color:var(--mut)}
+.seg{display:flex;background:var(--chip);border-radius:12px;padding:4px;gap:2px;box-shadow:inset 0 0 0 1px var(--line)}
+.seg button{font:500 15px Inter,sans-serif;color:var(--ink);background:none;border:0;border-radius:9px;min-height:40px;min-width:44px;padding:0 14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px 32px}
+.facts div{border-top:2px solid var(--ink);padding-top:12px}
+.facts div:first-child{border-color:var(--red)}
+.facts strong{display:block;font:600 clamp(30px,4vw,44px)/1.05 "Inter Tight",sans-serif}
+.facts p{color:var(--mut);margin-top:6px}
+.note{font-size:13px;color:var(--mut);margin-top:20px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 48px}
+.steps{display:grid;gap:18px}
+.steps>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
+.steps>div::before{content:"";width:14px;height:14px;margin-top:4px;border-radius:4px;background:var(--ink)}
+.steps>div:nth-child(2)::before{background:var(--red)}
+.steps p,.todo p{color:var(--mut)}
+.todo{display:grid;gap:14px}
+.todo div{border-left:2px solid var(--line);padding-left:14px}
+footer{border-top:1px solid var(--line)}
+footer p{font-size:13px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){.lb{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>Modular GaN stack</h1>
+<p>One FPGA board on top. Up to four GaN power stages slot into its corners underneath, so the whole thing stays one small, square package.</p>
+</div></header>
+
+<section class="stage band" aria-label="3D mockup"><div class="in">
+<div id="view"><canvas id="c" aria-label="3D model of the FPGA board with GaN power stages underneath"></canvas><div id="labels"></div><p id="hint">Loading the 3D model…</p></div>
+<div class="ctl">
+<div class="grp"><span>View</span><div class="seg" id="g-mode"><button id="b-asm" data-v="0">Assembled</button><button id="b-exp" data-v="1">Exploded</button></div></div>
+<div class="grp"><span>Power stages</span><div class="seg" id="g-n"><button id="b-n1" data-v="1">1</button><button id="b-n2" data-v="2">2</button><button id="b-n3" data-v="3">3</button><button id="b-n4" data-v="4">4</button></div></div>
+<div class="grp"><span>Angle</span><div class="seg" id="g-cam"><button id="b-top" data-v="top">Above</button><button id="b-side" data-v="side">Side</button><button id="b-low" data-v="low">Below</button></div></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<div class="facts">
+<div><strong>4 slots</strong><p>Add a power stage per corner, one at a time</p></div>
+<div><strong>100 × 100 mm</strong><p>Footprint of the FPGA board, and of the whole box</p></div>
+<div><strong>47 × 47 mm</strong><p>Each GaN power stage, about a quarter of the top board</p></div>
+<div><strong>About 30 mm</strong><p>Total height with stages and heatsinks fitted</p></div>
+</div>
+<p class="note">Concept sizes for the mockup, not a final design.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in cols">
+<div>
+<h2>How it goes together</h2>
+<div class="steps">
+<div><div><h3>FPGA board on top</h3><p>Runs the motor and inverter model. USB to the PC and the controller connector sit on its edges.</p></div></div>
+<div><div><h3>Stages plug in from below</h3><p>Each GaN stage has a board-to-board connector in its middle and four brass standoffs at its corners. Push it up into a corner and screw it down.</p></div></div>
+<div><div><h3>Heat goes down, power goes out</h3><p>Each stage carries its own heatsink underneath, and its U, V, W phase outputs come out on the outer edge.</p></div></div>
+</div>
+</div>
+<div>
+<h2>Things to work out next</h2>
+<div class="todo">
+<div><h3>Connector</h3><p>Pick a board-to-board connector rated for the gate signals and sensing, with power on separate pins or a separate path.</p></div>
+<div><h3>DC power to each stage</h3><p>Decide if the DC bus runs through the top board or straight into each stage.</p></div>
+<div><h3>Which slot is which</h3><p>Give each stage a small ID so the FPGA knows what is fitted and where.</p></div>
+<div><h3>Cooling</h3><p>Four heatsinks side by side may need a small fan blowing across them.</p></div>
+</div>
+</div>
+</div></section>
+
+<footer class="band"><div class="in"><p>Concept mockup for the HIL emulator. Shapes and sizes are illustrative only, not CAD.</p></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const T = window.THREE, view = document.getElementById('view'), cv = document.getElementById('c'), hint = document.getElementById('hint'), LB = document.getElementById('labels');
+if (!T) { hint.textContent = 'The 3D model could not load.'; } else {
+
+const st = { exp: 1, n: 3, cam: 'top' };
+let ex = 1, az = 0.72, el = 0.42, zoom = 1, tAz = az, tEl = el, idle = true;
+const pres = [1, 1, 1, 0];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true });
+R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+R.outputEncoding = T.sRGBEncoding;
+const S = new T.Scene(), C = new T.PerspectiveCamera(28, 1, 1, 2000), tgt = new T.Vector3(0, -12, 0);
+
+S.add(new T.HemisphereLight(0xffffff, 0x6d757c, 0.6));
+const sun = new T.DirectionalLight(0xffffff, 0.85);
+sun.position.set(-60, 160, 90); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -110, right: 110, top: 110, bottom: -110, near: 10, far: 400 });
+sun.shadow.bias = -0.0005; sun.shadow.radius = 4;
+S.add(sun);
+const fill = new T.DirectionalLight(0xdfe8ff, 0.35); fill.position.set(120, -40, -60); S.add(fill);
+
+const ground = new T.Mesh(new T.PlaneGeometry(600, 600), new T.ShadowMaterial({ opacity: 0.16 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; S.add(ground);
+
+const mat = (c, o = {}) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.6, metalness: 0 }, o));
+const M = {
+  pcbTop: mat(0x080a0c, { roughness: 0.5 }), pcbMod: mat(0xf3f3ef, { roughness: 0.5 }),
+  chip: mat(0x15181b, { roughness: 0.35 }), plastic: mat(0x26292d, { roughness: 0.7 }),
+  gold: mat(0xd6a94a, { metalness: 0.85, roughness: 0.3 }), brass: mat(0xc9a45c, { metalness: 0.8, roughness: 0.35 }),
+  alu: mat(0xb9c1c8, { metalness: 0.75, roughness: 0.38 }), steel: mat(0xd9dde0, { metalness: 0.9, roughness: 0.25 }),
+  red: mat(0xe8251a, { roughness: 0.5 }), cap: mat(0x2e3a45, { roughness: 0.4 }),
+  ledR: mat(0xff3b2e, { emissive: 0xff2a1a, emissiveIntensity: 0.9 }), ledW: mat(0xffffff, { emissive: 0xffffff, emissiveIntensity: 0.7 })
+};
+
+function rr(w, d, r) {
+  const s = new T.Shape(), x = -w / 2, y = -d / 2;
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+  s.lineTo(x + w, y + d - r); s.quadraticCurveTo(x + w, y + d, x + w - r, y + d);
+  s.lineTo(x + r, y + d); s.quadraticCurveTo(x, y + d, x, y + d - r);
+  s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s;
+}
+function shade(m) { m.castShadow = m.receiveShadow = true; return m; }
+function slab(w, d, h, r, m, holes = []) {
+  const s = rr(w, d, r);
+  holes.forEach(([hx, hz, hr]) => { const p = new T.Path(); p.absarc(hx, -hz, hr, 0, Math.PI * 2, true); s.holes.push(p); });
+  const g = new T.ExtrudeGeometry(s, { depth: h, bevelEnabled: false, curveSegments: 10 });
+  g.rotateX(-Math.PI / 2); return shade(new T.Mesh(g, m));
+}
+function box(w, h, d, m, x, y, z, p) { const b = shade(new T.Mesh(new T.BoxGeometry(w, h, d), m)); b.position.set(x, y + h / 2, z); (p || S).add(b); return b; }
+function cyl(r, h, m, x, y, z, p, seg = 24) { const c = shade(new T.Mesh(new T.CylinderGeometry(r, r, h, seg), m)); c.position.set(x, y + h / 2, z); (p || S).add(c); return c; }
+
+function tex(w, h, draw) {
+  const k = 8, c = document.createElement('canvas'); c.width = w * k; c.height = h * k;
+  const g = c.getContext('2d'); g.scale(k, k); draw(g);
+  const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 8; return t;
+}
+function decal(w, d, t, y, p) {
+  const m = new T.Mesh(new T.PlaneGeometry(w, d), new T.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+  m.rotation.x = -Math.PI / 2; m.position.y = y; m.receiveShadow = true; p.add(m); return m;
+}
+const F = '"Inter Tight", Inter, sans-serif';
+
+function build() {
+  /* FPGA board */
+  const top = new T.Group(); S.add(top);
+  const hp = []; for (const a of [-45, -5, 5, 45]) for (const b of [-45, -5, 5, 45]) hp.push([a, b, 1.5]);
+  top.add(slab(100, 100, 1.6, 3, M.pcbTop, hp));
+  decal(100, 100, tex(100, 100, g => {
+    g.strokeStyle = 'rgba(255,255,255,.75)'; g.fillStyle = 'rgba(255,255,255,.85)'; g.lineWidth = .35;
+    g.font = `600 4px ${F}`; g.fillText('HIL emulator', 6, 92); g.font = `500 2.6px ${F}`; g.fillText('FPGA core  ·  rev 0', 6, 96);
+    g.strokeRect(34.5, 34.5, 31, 31);
+    for (const [x, y] of hp.map(h => [h[0] + 50, h[1] + 50])) { g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.stroke(); }
+    g.fillStyle = '#e8251a'; g.fillRect(6, 86, 10, 1.4);
+  }), 1.61, top);
+  const fp = box(27, 2.2, 27, [M.chip, M.chip, null, M.chip, M.chip, M.chip], 0, 1.6, 0, top);
+  fp.material[2] = new T.MeshStandardMaterial({ roughness: .35, map: tex(27, 27, g => {
+    g.fillStyle = '#16191c'; g.fillRect(0, 0, 27, 27); g.fillStyle = '#c9cfd4';
+    g.font = `600 4.2px ${F}`; g.fillText('FPGA', 3, 9); g.font = `500 2px ${F}`; g.fillText('motor + inverter model', 3, 13);
+    g.beginPath(); g.arc(3.5, 23.5, 1, 0, 7); g.fill();
+  }) });
+  [[-30, -12], [-30, 12]].forEach(([x, z]) => box(9, 1.2, 13, M.chip, x, 1.6, z, top));
+  box(6, 1, 6, M.chip, 26, 1.6, -20, top); box(3.2, 1, 2.5, M.steel, 22, 1.6, -11, top);
+  box(9, 3.2, 7.5, M.steel, 22, 1.6, -47.2, top);
+  box(9, 11, 14, M.plastic, -26, 1.6, -44, top);
+  box(9, 9, 27, M.plastic, 44.5, 1.6, 12, top);
+  box(5, 6.5, 23, mat(0x0d0f11), 46.6, 3.2, 12, top);
+  for (let i = 0; i < 4; i++) box(1.8, .8, 1.1, i ? M.ledW : M.ledR, -12 + i * 4, 1.6, 44, top);
+  for (let i = 0; i < 10; i++) box(1.6, .6, .9, M.chip, 18 + (i % 5) * 3, 1.6, 26 + Math.floor(i / 5) * 3, top);
+
+  /* sockets and silk under the top board */
+  const SL = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
+  SL.forEach(([sx, sz]) => {
+    const x = sx * 25, z = sz * 25;
+    box(22, 3, 7, M.plastic, x, -3, z, top);
+    box(19, .3, 2.2, M.gold, x, -3.15, z, top);
+    const pts = [[-23.5, -23.5], [23.5, -23.5], [23.5, 23.5], [-23.5, 23.5], [-23.5, -23.5]].map(([a, b]) => new T.Vector3(x + a, -.05, z + b));
+    const ln = new T.Line(new T.BufferGeometry().setFromPoints(pts), new T.LineDashedMaterial({ color: 0xffffff, dashSize: 2, gapSize: 1.4, transparent: true, opacity: .7 }));
+    ln.computeLineDistances(); top.add(ln);
+  });
+
+  /* GaN modules: built with the outer corner at +x,+z */
+  const rot = { '1,1': 0, '1,-1': Math.PI / 2, '-1,-1': Math.PI, '-1,1': -Math.PI / 2 };
+  const mods = SL.map(([sx, sz], i) => {
+    const g = new T.Group(), b = new T.Group(); g.add(b); b.rotation.y = rot[sx + ',' + sz];
+    const pcb = slab(47, 47, 1.6, 2.5, M.pcbMod, [[-20, -20, 1.4], [20, -20, 1.4], [-20, 20, 1.4], [20, 20, 1.4]]); pcb.position.y = -1.6; b.add(pcb);
+    decal(47, 47, tex(47, 47, gx => {
+      gx.fillStyle = '#e8251a'; gx.fillRect(0, 0, 47, 3.2);
+      gx.fillStyle = '#20262b'; gx.font = `600 3.2px ${F}`; gx.fillText('GaN power stage', 4, 9.5);
+      gx.font = `500 2.2px ${F}`; gx.fillText('slot ' + (i + 1) + '  ·  3-phase', 4, 13);
+      gx.font = `600 2.6px ${F}`; ['U', 'V', 'W'].forEach((c, k) => gx.fillText(c, 22.6 + (k - 1) * 11 + 0, 38.5));
+      gx.strokeStyle = '#9aa3aa'; gx.lineWidth = .3; [[3, 3], [43, 3], [3, 43], [43, 43]].forEach(([x, y]) => { gx.beginPath(); gx.arc(x + .5, y + .5, 2.6, 0, 7); gx.stroke(); });
+    }), 0.012, b);
+    box(20, 5, 6, M.plastic, 0, 0, 0, b); box(18, .3, 2, M.gold, 0, 4.9, 0, b);
+    [[-20, -20], [20, -20], [-20, 20], [20, 20]].forEach(([x, z]) => { cyl(2.6, 8, M.brass, x, 0, z, b, 6); cyl(1.5, 1.4, M.steel, x, -3, z, b); });
+    [-12, 0, 12].forEach(x => { box(4, 1, 4, M.chip, x, 0, 7.5, b); box(4, .8, 5.5, M.chip, x - 2.6, 0, 13, b); box(4, .8, 5.5, M.chip, x + 2.6, 0, 13, b); });
+    [-14, -4, 6].forEach(x => cyl(3, 6.4, M.cap, x, 0, -13, b));
+    box(5.5, 1, 5.5, M.chip, 15, 0, -13, b);
+    [-11, 0, 11].forEach(x => { box(10, 6.4, 7, M.red, x, 0, 20.5, b); cyl(1.6, .4, M.steel, x, 6.4, 19.5, b); });
+    [-14, -4].forEach(z => box(7, 6.4, 9, M.plastic, 20.5, 0, z, b));
+    box(44, 2.4, 44, M.alu, 0, -4, 0, b);
+    for (let k = 0; k < 9; k++) box(1.3, 10, 44, M.alu, -20 + k * 5, -14, 0, b);
+    g.userData = { sx, sz, b }; g.position.set(sx * 25, -8, sz * 25); S.add(g); return g;
+  });
+  return { top, mods };
+}
+
+/* labels */
+const L = [
+  { t: 'FPGA board', hot: 0, p: () => new T.Vector3(-22, 0.8, 50), on: () => 1 },
+  { t: 'To motor controller', hot: 0, small: 1, p: () => new T.Vector3(45, 11, 18), on: () => 1 },
+  { t: 'GaN power stage', hot: 1, p: () => wp(2, 12, 1, 23), on: () => pres[2] > .5 },
+  { t: 'Empty slot', hot: 0, p: () => new T.Vector3(32, -4, 25), on: () => st.n < 4 },
+  { t: 'Connector', hot: 0, small: 1, p: () => wp(1, 0, 5, 0), on: () => ex > .6 && pres[1] > .5 },
+  { t: 'Heatsink', hot: 0, small: 1, p: () => wp(2, -20, -14, -10), on: () => ex > .6 && pres[2] > .5 },
+  { t: 'Phase outputs U V W', hot: 0, small: 1, p: () => wp(1, 11, 6.4, 20.5), on: () => ex > .6 && pres[2] > .5 }
+];
+L.forEach(l => { l.el = document.createElement('div'); l.el.className = 'lb' + (l.hot ? ' hot' : ''); l.el.innerHTML = '<i></i><b></b>'; l.el.querySelector('b').textContent = l.t; LB.appendChild(l.el); });
+
+let P, W = 1, H = 1;
+const v3 = new T.Vector3();
+function wp(i, x, y, z) { const b = P.mods[i].userData.b; v3.set(x, y, z); return b.localToWorld(v3.clone()); }
+
+function size() {
+  W = view.clientWidth; H = view.clientHeight;
+  R.setSize(W, H, false); C.aspect = W / H; C.updateProjectionMatrix();
+}
+new ResizeObserver(size).observe(view);
+
+const CAMS = { top: [0.72, 0.42], side: [0.62, 0.1], low: [0.78, -0.42] };
+function sync() {
+  for (const [id, v] of [['g-mode', String(st.exp)], ['g-n', String(st.n)], ['g-cam', st.cam]])
+    document.querySelectorAll('#' + id + ' button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+}
+function set(k, v, user) {
+  st[k] = v;
+  if (k === 'cam') { [tAz, tEl] = CAMS[v]; }
+  if (user) idle = false;
+  sync();
+}
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  const g = b.parentNode.id;
+  set(g === 'g-mode' ? 'exp' : g === 'g-n' ? 'n' : 'cam', g === 'g-cam' ? b.dataset.v : +b.dataset.v, true);
+}));
+
+/* drag to orbit, wheel or pinch to zoom */
+const ptr = new Map(); let pd = 0;
+view.addEventListener('pointerdown', e => { view.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); idle = false; });
+view.addEventListener('pointermove', e => {
+  if (!ptr.has(e.pointerId)) return;
+  const [px, py] = ptr.get(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptr.size === 1) { tAz -= (e.clientX - px) * 0.008; tEl = Math.max(-1.2, Math.min(1.35, tEl + (e.clientY - py) * 0.006)); }
+  else if (ptr.size === 2) {
+    const [a, b] = [...ptr.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    if (pd) zoom = Math.max(.55, Math.min(1.8, zoom * pd / d)); pd = d;
+  }
+});
+const up = e => { ptr.delete(e.pointerId); pd = 0; };
+view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
+view.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.max(.55, Math.min(1.8, zoom * (1 + e.deltaY * 0.001))); }, { passive: false });
+
+function frame(dt) {
+  const k = still ? 1 : 1 - Math.exp(-dt * 6);
+  ex += (st.exp - ex) * k;
+  if (idle && !still) tAz += dt * 0.12;
+  az += (tAz - az) * k; el += (tEl - el) * k;
+  P.mods.forEach((m, i) => {
+    pres[i] += ((i < st.n ? 1 : 0) - pres[i]) * k;
+    const { sx, sz } = m.userData, out = ex * 7;
+    m.visible = pres[i] > 0.02;
+    m.position.set(sx * (25 + out), -8 - ex * 28 - (1 - pres[i]) * 70, sz * (25 + out));
+  });
+  P.top.position.y = ex * 6;
+  ground.position.y = -26 - ex * 34;
+  tgt.y = -10 - ex * 14;
+  const asp = Math.min(1, W / H), r = (205 + ex * 45) * zoom / Math.pow(asp, 0.9);
+  C.position.set(tgt.x + r * Math.cos(el) * Math.sin(az), tgt.y + r * Math.sin(el), tgt.z + r * Math.cos(el) * Math.cos(az));
+  C.lookAt(tgt);
+  R.render(S, C);
+  const narrow = W < 560;
+  L.forEach(l => {
+    const show = l.on() && !(narrow && l.small);
+    l.el.style.opacity = show ? 1 : 0;
+    if (!show) return;
+    const p = l.p().project(C);
+    const x = (p.x + 1) / 2 * W, b = l.el.querySelector('b'), hw = b.offsetWidth / 2 + 8;
+    l.el.style.transform = `translate(${x}px,${(1 - p.y) / 2 * H}px)`;
+    const m = Math.max(hw, Math.min(W - hw, x)) - x;
+    b.style.marginLeft = m + 'px'; b.style.setProperty('--k', `calc(50% - ${m}px)`);
+  });
+}
+
+let last = performance.now();
+function loop(t) { frame(Math.min(.05, (t - last) / 1000)); last = t; requestAnimationFrame(loop); }
+
+window.mock = (o) => { Object.assign(st, o); if (o.cam) [tAz, tEl] = CAMS[o.cam]; if (o.az != null) tAz = o.az; if (o.el != null) tEl = o.el; if (o.zoom) zoom = o.zoom; idle = false; sync();
+  ex = st.exp; az = tAz; el = tEl; for (let i = 0; i < 4; i++) pres[i] = i < st.n ? 1 : 0; frame(0); };
+
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+  P = build(); size(); sync();
+  hint.textContent = 'Drag to turn · pinch or scroll to zoom';
+  requestAnimationFrame(loop);
+});
+}
+}
+</script>
+</body>
+</html>
