@@ -250,14 +250,14 @@ def dc_bus():
             s.power('GND', c.pin(2))
 
     # ---------------- DC-link current sense ----------------
-    s.box(12.7, 101.6, 119.38, 167.64, 'DC-link current sense (high side)')
+    s.box(12.7, 101.6, 132.08, 167.64, 'DC-link current sense (high side)')
     RY = 116.84
     s.label('VBUS_IN', (20.32, RY))
     r2 = part(s, 'R_1m_2512', 'R2', (50.8, RY), rot=90)
     s.wire((20.32, RY), r2.pin(1)); s.wire(r2.pin(2), (114.3, RY))
     A, B = 40.64, 60.96
     s.junction((A, RY)); s.junction((B, RY))
-    s.power('VBUS', (104.14, RY)); s.junction((104.14, RY)); s.flag((114.3, RY), hide_val=True)
+    s.power('VBUS', (104.14, RY)); s.junction((104.14, RY)); s.junction((114.3, RY)); s.wire((114.3, RY), (116.84, RY)); s.hlabel('VBUS', (116.84, RY), 'output', rot=0); s.flag((114.3, RY), hide_val=True)
     u = ic(s, 'INA241A3', 'U1', (83.82, 147.32), refpos=(93.98, 157.48), valpos=(93.98, 160.02))
     s.wire((A, RY), (A, u.pin('IN+')[1]), u.pin('IN+'))
     s.wire((B, RY), (B, u.pin('IN-')[1]), u.pin('IN-'))
@@ -308,7 +308,7 @@ def aux():
     VIN, EN, RT = u.pin('VIN'), u.pin('EN'), u.pin('RT/SYNC')
     BOOT, SW, FB, GND, PG = u.pin('BOOT'), u.pin('SW'), u.pin('FB'), u.pin('GND'), u.pin('PG')
     # input: ceramic caps right at VIN, EN tied to VIN (no external UVLO)
-    s.power('VBUS', (17.78, VIN[1])); s.wire((17.78, VIN[1]), VIN)
+    s.hlabel('VBUS', (22.86, VIN[1]), 'input'); s.wire((22.86, VIN[1]), VIN)
     for i, (x, k) in enumerate(zip((27.94, 45.72), ('C_4u7_100V_1210', 'C_100n_100V_0603'))):
         c = V(s, k, 'C%d' % (i + 1), x, VIN[1]); s.junction(c.pin(1)); s.power('GND', c.pin(2))
     s.junction((76.2, VIN[1])); s.wire((76.2, VIN[1]), (76.2, EN[1]), EN)
@@ -665,8 +665,8 @@ def root():
     # board-to-board, left column
     b2b = add('board-to-board.kicad_sch', 'Board-to-board connector', (20.32, 30.48), (38.1, 132.08),
               [(PWM_BUS, 'output', 'right', 2.54),
-               ('SD_CLK', 'output', 'right', 60.96), ('SD_IU', 'input', 'right', 66.04),
-               ('SD_IV', 'input', 'right', 71.12),
+               ('SD_CLK', 'output', 'right', 91.44), ('SD_IU', 'input', 'right', 96.52),
+               ('SD_IV', 'input', 'right', 101.6),
                ('GATE_EN_IN', 'output', 'right', 111.76), ('FAULT_n', 'input', 'right', 116.84),
                ('SCL', 'bidirectional', 'right', 121.92), ('SDA', 'bidirectional', 'right', 127.0)], 2, 8)
     # PWM bus down to the three half-bridges
@@ -689,13 +689,12 @@ def root():
     r.bus((px, py), (BX, py), (BX, last - 2.54))
 
     # current sensing, right of the half-bridges
-    cs = add('current-sense.kicad_sch', 'Current sensing and motor output', (180.34, 30.48), (45.72, 101.6),
+    cs = add('current-sense.kicad_sch', 'Current sensing and motor output', (180.34, 30.48), (45.72, 106.68),
              [('PHASE_U', 'passive', 'left', 10.16), ('PHASE_V', 'passive', 'left', 43.18),
-              ('PHASE_W', 'passive', 'left', 76.2), ('SD_CLK', 'input', 'right', 20.32),
-              ('SD_IU', 'output', 'right', 30.48), ('SD_IV', 'output', 'right', 40.64)], 6, 6)
+              ('PHASE_W', 'passive', 'left', 76.2), ('SD_CLK', 'input', 'left', 91.44),
+              ('SD_IU', 'output', 'left', 96.52), ('SD_IV', 'output', 'left', 101.6)], 6, 6)
     for n in ('SD_CLK', 'SD_IU', 'SD_IV'):
-        x, y = cs[n]; r.wire((x, y), (x + 12.7, y)); r.label(n, (x + 12.7, y))
-        x, y = b2b[n]; r.wire((x, y), (x + 12.7, y)); r.label(n, (x + 12.7, y))
+        r.wire(b2b[n], cs[n])
 
     # protections, below the half-bridges, wired straight to the connector sheet
     pr = add('protections.kicad_sch', 'Protections and monitoring', (109.22, 137.16), (40.64, 27.94),
@@ -707,9 +706,13 @@ def root():
     x, y = pr['GATE_EN']; r.wire((x, y), (162.56, y)); r.label('GATE_EN', (162.56, y))
 
     dc = add('dc-bus.kicad_sch', 'Power input and DC bus', (180.34, 147.32), (40.64, 12.7),
-             [('I_BUS', 'output', 'left', 5.08)], 8, 4)
+             [('I_BUS', 'output', 'left', 5.08), ('VBUS', 'output', 'right', 7.62)], 8, 4)
     r.wire(pr['I_BUS'], dc['I_BUS'])
-    add('aux-supplies.kicad_sch', 'Aux supplies', (231.14, 147.32), (40.64, 12.7), [], 9, 5)
+    ax = add('aux-supplies.kicad_sch', 'Aux supplies', (231.14, 147.32), (40.64, 12.7),
+             [('VBUS', 'input', 'left', 7.62)], 9, 5)
+    r.wire(dc['VBUS'], ax['VBUS'])
+    r.text('Aux supplies turn VBUS into +5V and +3V3. Power rails (VBUS, +5V, +3V3, GND) reach every sheet as', (20.32, 172.72))
+    r.text('power symbols. GATE_EN uses a label because it fans out to all three half-bridges.', (20.32, 176.53))
     return r, subs
 
 def main():
