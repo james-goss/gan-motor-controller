@@ -46,34 +46,31 @@ def half_bridge():
     s = Sheet('GaN half-bridge (one phase)', comments=('One LMG2100R044 half-bridge, used for phases U, V and W',))
 
     # ---------------- PWM gating box ----------------
-    s.box(12.7, 20.32, 96.52, 111.76, 'PWM gating')
-    GX = 60.96
-    kw = dict(fp='Package_SO:VSSOP-8_2.3x2mm_P0.5mm', lcsc='C91875', mpn='SN74LVC2G08DCUR')
-    ua = s.place('74xGxx:74LVC2G08', 'U2', '74LVC2G08', (GX, 66.04), unit=1,
-                 refpos=(GX, 59.69), valpos=(GX, 72.39), **kw)
-    ub = s.place('74xGxx:74LVC2G08', 'U2', '74LVC2G08', (GX, 93.98), unit=2,
-                 refpos=(GX, 87.63), valpos=(GX, 100.33), **kw)
-    uc = s.place('74xGxx:74LVC2G08', 'U2', '74LVC2G08', (GX, 40.64), unit=3,
-                 refpos=(GX - 6.35, 38.1), valpos=(GX - 6.35, 43.18), justify='right', **kw)
-    # gate supply, with its decoupling cap beside the VCC pin
-    vcc2, gnd2 = uc.pin('VCC'), uc.pin('GND')
-    s.wire(vcc2, (GX, vcc2[1] - 5.08)); s.power('+3V3', (GX, vcc2[1] - 5.08))
-    c8 = part(s, 'C_100n_16V_0402', 'C8', (GX + 15.24, vcc2[1] - 2.54 + 3.81))
-    s.wire((GX, vcc2[1] - 2.54), c8.pin(1)); s.junction((GX, vcc2[1] - 2.54))
+    s.box(12.7, 33.02, 96.52, 101.6, 'PWM gating')
+    GX, GY = 60.96, 73.66
+    u2 = s.place('gan_power:SN74LVC2G08DCUR', 'U2', 'SN74LVC2G08', (GX, GY),
+                 fp='Package_SO:VSSOP-8_2.3x2mm_P0.5mm', lcsc='C91875', mpn='SN74LVC2G08DCUR',
+                 refpos=(GX - 7.62, GY - 13.97), valpos=(GX + 2.54, GY + 15.24), justify='left')
+    # supply, with its decoupling cap beside the VCC pin
+    vcc2, gnd2 = u2.pin('VCC'), u2.pin('GND')
+    s.wire(vcc2, (GX, vcc2[1] - 12.7)); s.power('+3V3', (GX, vcc2[1] - 12.7))
+    jy = vcc2[1] - 10.16
+    c8 = part(s, 'C_100n_16V_0402', 'C8', (GX + 10.16, jy + 3.81))
+    s.wire((GX, jy), c8.pin(1)); s.junction((GX, jy))
     s.power('GND', c8.pin(2)); s.power('GND', gnd2)
     # inputs from the board-to-board connector
-    LX, RX, EX = 27.94, 33.02, 43.18
-    a1, a2, b1, b2 = ua.pin('1'), ua.pin('2'), ub.pin('5'), ub.pin('6')
-    s.hlabel('PWM_H', (LX, a1[1]), 'input'); s.wire((LX, a1[1]), a1)
+    LX, RX, EX, HX = 27.94, 33.02, 43.18, 40.64
+    a1, a2, b1, b2 = u2.pin('1A'), u2.pin('1B'), u2.pin('2A'), u2.pin('2B')
+    hy = a1[1] - 7.62
+    s.hlabel('PWM_H', (LX, hy), 'input'); s.wire((LX, hy), (HX, hy), (HX, a1[1]), a1)
     s.hlabel('PWM_L', (LX, b2[1]), 'input'); s.wire((LX, b2[1]), b2)
-    r1 = part(s, 'R_10k_0402', 'R1', (RX, a1[1] + 3.81)); s.junction(r1.pin(1)); s.power('GND', r1.pin(2))
+    r1 = part(s, 'R_10k_0402', 'R1', (RX, hy + 3.81)); s.junction(r1.pin(1)); s.power('GND', r1.pin(2))
     r2 = part(s, 'R_10k_0402', 'R2', (RX, b2[1] + 3.81)); s.junction(r2.pin(1)); s.power('GND', r2.pin(2))
     s.wire(a2, (EX, a2[1]), (EX, b1[1]), b1)
-    ey = 80.01
-    s.hlabel('GATE_EN', (LX, ey), 'input'); s.wire((LX, ey), (EX, ey)); s.junction((EX, ey))
+    s.hlabel('GATE_EN', (LX, GY), 'input'); s.wire((LX, GY), (EX, GY)); s.junction((EX, GY))
     # outputs leave the box as net labels, with test points
-    for u, pin, name, tp in ((ua, '7', 'HI', 'TP1'), (ub, '3', 'LI', 'TP2')):
-        o = u.pin(pin)
+    for pin, name, tp in (('1Y', 'HI', 'TP1'), ('2Y', 'LI', 'TP2')):
+        o = u2.pin(pin)
         s.wire(o, (88.9, o[1])); s.label(name, (88.9, o[1]))
         t_ = s.place('Connector:TestPoint', tp, name, (81.28, o[1]), fp=FP_TP, in_bom=False,
                      refpos=(82.55, o[1] - 5.08), valpos=(82.55, o[1] - 2.54))
@@ -134,7 +131,7 @@ def half_bridge():
     notes = [
         'Both FETs are off whenever GATE_EN is low. The LMG2100 has no shoot-through interlock,',
         '   so dead time comes from the FPGA. GATE_EN is pulled down on the protection sheet.',
-        'U2C is the supply pins (VCC, GND) of U2, the same 74LVC2G08 as U2A and U2B.',
+        'U2 is a dual AND gate: HI = PWM_H AND GATE_EN, LI = PWM_L AND GATE_EN.',
         'C4 to C6 close the hot loop: top layer, right at U1 VIN/PGND (BOOSTXL-LMG2100-MD layout).',
         'C1, C2 and C3 sit right at their pins. C1/C2 return to AGND, which meets GND only at NT1.',
         'R1/R2 keep the PWM inputs low when the ribbon is unplugged.',

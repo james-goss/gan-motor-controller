@@ -45,8 +45,23 @@ LMG2100 = box_symbol(
      'LCSC': 'C22453052', 'MPN': 'LMG2100R044RARR'},
     '100 V 35 A GaN half-bridge with integrated driver, 4.4 mOhm, VQFN-17 5.5x4.5 mm', 'GaN half-bridge power stage')
 
+AND2 = box_symbol(
+    'SN74LVC2G08DCUR', 'U', 15.24, 25.4,
+    [('input', 'L', 10.16, '1A', '1', False),
+     ('input', 'L', 5.08, '1B', '2', False),
+     ('input', 'L', -5.08, '2A', '5', False),
+     ('input', 'L', -10.16, '2B', '6', False),
+     ('output', 'R', 7.62, '1Y', '7', False),
+     ('output', 'R', -7.62, '2Y', '3', False),
+     ('power_in', 'T', 0, 'VCC', '8', False),
+     ('power_in', 'B', 0, 'GND', '4', False)],
+    {'Footprint': 'Package_SO:VSSOP-8_2.3x2mm_P0.5mm', 'Datasheet': 'https://www.ti.com/lit/ds/symlink/sn74lvc2g08.pdf',
+     'LCSC': 'C91875', 'MPN': 'SN74LVC2G08DCUR'},
+    'Dual 2-input AND gate, 1.65 to 5.5 V, VSSOP-8 (one symbol, supply pins included)', 'AND gate')
+
 def write(path):
     with open(path, 'w') as f:
         f.write('(kicad_symbol_lib (version 20241209) (generator "schgen") (generator_version "9.0")\n')
         f.write(LMG2100 + '\n')
+        f.write(AND2 + '\n')
         f.write(')\n')
