@@ -556,16 +556,13 @@ def protections():
     # AIN0: DC-link current (same I_BUS as the comparator)
     a0 = u3.pin('AIN0'); s.wire(a0, (218.44, a0[1])); s.hlabel('I_BUS', (218.44, a0[1]), 'input', rot=0)
     s.noconn(u3.pin('AIN1')); s.noconn(u3.pin('AIN2'))
-    # AIN3: VBUS divider, 3 x 330k over 43k (48 V -> 2.0 V, 77 V clamp -> 3.2 V)
+    # AIN3: VBUS divider, 100k over 3.9k (48 V -> 1.8 V, 77 V clamp -> 2.9 V)
     a3 = u3.pin('AIN3'); AY = a3[1]
     s.wire(a3, (241.3, AY))
-    rb = V(s, 'R_43k_0402', 'R12', 233.68, AY); s.junction(rb.pin(1)); s.power('GND', rb.pin(2))
+    rb = V(s, 'R_3k9_0402', 'R10', 233.68, AY); s.junction(rb.pin(1)); s.power('GND', rb.pin(2))
     cf = V(s, 'C_100n_16V_0402', 'C6', 218.44, AY); s.junction(cf.pin(1)); s.power('GND', cf.pin(2))
-    xs = (241.3, 254.0, 266.7)
-    for k, x in enumerate(xs):
-        r = H(s, 'R_330k_0603', 'R%d' % (9 + k), x, AY, refpos=(x + 3.81, AY - 5.08), valpos=(x + 3.81, AY - 2.54))
-        if k < 2: s.wire(r.pin(2), (xs[k + 1], AY))
-        else: s.wire(r.pin(2), (279.4, AY)); s.power('VBUS', (279.4, AY))
+    r = H(s, 'R_100k_0805', 'R9', 241.3, AY, refpos=(245.11, AY - 5.08), valpos=(245.11, AY - 2.54))
+    s.wire(r.pin(2), (259.08, AY)); s.power('VBUS', (259.08, AY))
 
     notes(s, 223.52, 38.1, [
         'U701 trips when I_BUS (50 mV/A)',
@@ -584,8 +581,10 @@ def protections():
         '   (ADDR to SCL). R707/R708 are the',
         '   I2C pull-ups for the ribbon.',
         'U703 reads I_BUS (AIN0) and VBUS',
-        '   (AIN3, 1/24) at up to 860 Hz.',
-        'Not 0402: R709-R711 0603 for voltage.',
+        '   (AIN3, 1/26.6) at up to 860 Hz.',
+        'R709/R710: 0.46 mA at 48 V, 3.8 k',
+        '   source, ADC error under 0.5 %.',
+        'Not 0402: R709 0805 (150 V rating).',
     ], step=3.3)
     return s
 
