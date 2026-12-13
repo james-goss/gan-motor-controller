@@ -267,6 +267,7 @@ def dc_bus():
     s.wire((vs[0], 129.54), c13.pin(1)); s.power('GND', c13.pin(2))
     g, r2p, r1p = u.pin('GND'), u.pin('REF2'), u.pin('REF1')
     s.wire(g, r1p); s.junction(r2p); s.power('GND', r2p)
+    s.power('GND', u.pin('RSVD'))   # pin 4 reserved: datasheet says tie to GND
     o = u.pin('OUT')
     s.wire(o, (106.68, o[1])); s.hlabel('I_BUS', (106.68, o[1]), 'output', rot=0)
     tp(s, 'TP1', 'I_BUS', (100.33, o[1]))

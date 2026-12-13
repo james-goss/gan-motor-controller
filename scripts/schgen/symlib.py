@@ -84,7 +84,7 @@ INA241 = box_symbol(
      ('input', 'L', -2.54, 'IN+', '8', False),
      ('output', 'R', 0, 'OUT', '5', False),
      ('power_in', 'T', 0, 'VS', '6', False),
-     ('no_connect', 'T', 5.08, 'NC', '4', True),
+     ('passive', 'B', 2.54, 'RSVD', '4', False),
      ('power_in', 'B', -5.08, 'GND', '2', False),
      ('input', 'B', 0, 'REF2', '3', False),
      ('input', 'B', 5.08, 'REF1', '7', False)],
