@@ -1,0 +1,798 @@
+(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0")
+(uuid "62ef024f-d9b6-4ef0-ab45-ec2274521b12")
+(paper "A4")
+(title_block (title "GaN power board (single axis)") (date "2026-12-13") (rev "A") (company "gan-motor-controller")
+(comment 1 "Rev A power board: 3 x LMG2100R044, AMC1306 current sensing, 48 V rated, 24 V / 10 A tests.")
+(comment 2 "Draft: only the half-bridge sheets exist so far.")
+)
+(lib_symbols
+	(symbol "power:VBUS"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VBUS"
+			(at 0 3.556 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VBUS\""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "VBUS_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "VBUS_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "power:PWR_FLAG"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "power:+5V"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 0 3.556 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "+5V_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "+5V_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "power:+3V3"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 0 3.556 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "+3V3_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "+3V3_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "power:GND"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "GND_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "GND_1_1"
+			(pin power_in line
+				(at 0 0 270)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
+(sheet (at 101.6 45.72) (size 40.64 20.32) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
+(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid "ab38d419-0e58-49de-9ec9-8d60cb669dfc")
+(property "Sheetname" "Phase U half-bridge" (at 101.6 45.0084 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+(property "Sheetfile" "half-bridge.kicad_sch" (at 101.6 66.62459999999999 0) (effects (font (size 1.27 1.27)) (justify left top) (hide yes)))
+(pin "PWM_H" input (at 101.6 50.8 180) (uuid "a30e1284-8d66-4c84-86e5-9d560e225a4f") (effects (font (size 1.27 1.27)) (justify left)))
+(pin "PWM_L" input (at 101.6 55.879999999999995 180) (uuid "30d31ce4-08de-4e27-bdae-174decb844ba") (effects (font (size 1.27 1.27)) (justify left)))
+(pin "GATE_EN" input (at 101.6 60.96 180) (uuid "2fe48192-65bb-4fc1-a484-660f1b2af471") (effects (font (size 1.27 1.27)) (justify left)))
+(pin "PHASE" passive (at 142.24 55.879999999999995 0) (uuid "645e65ec-e74f-48ec-8148-d295a870b3a2") (effects (font (size 1.27 1.27)) (justify right)))
+(instances (project "power-board" (path "/62ef024f-d9b6-4ef0-ab45-ec2274521b12" (page "2"))))
+)
+(wire (pts (xy 88.89999999999999 50.8) (xy 101.6 50.8)) (stroke (width 0) (type default)) (uuid "7b38d4f3-2cdb-40cf-95d4-4b689c6a3c26"))
+(label "PWM_UH" (at 88.89999999999999 50.8 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2bcfd7ee-2222-4a00-876e-e8df192f7386"))
+(wire (pts (xy 88.89999999999999 55.879999999999995) (xy 101.6 55.879999999999995)) (stroke (width 0) (type default)) (uuid "655eff7d-e3b9-4a28-84d6-972e8b099d2c"))
+(label "PWM_UL" (at 88.89999999999999 55.879999999999995 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4b4048ec-db20-48ec-a84e-89336de5c506"))
+(wire (pts (xy 88.89999999999999 60.96) (xy 101.6 60.96)) (stroke (width 0) (type default)) (uuid "ff0d8b29-ce15-401b-99cf-fa8e4b5799a1"))
+(label "GATE_EN" (at 88.89999999999999 60.96 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "cb9886db-85b0-4cc7-ad6f-acb638a75a67"))
+(wire (pts (xy 142.24 55.879999999999995) (xy 154.94 55.879999999999995)) (stroke (width 0) (type default)) (uuid "c2ce3b6f-fda1-4d84-b577-bc3dd4abc693"))
+(label "PHASE_U" (at 154.94 55.879999999999995 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "746f8e85-b142-4ef7-8378-be42d326f334"))
+(sheet (at 101.6 81.28) (size 40.64 20.32) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
+(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid "23960fe4-3d44-47da-920d-06e7d354a386")
+(property "Sheetname" "Phase V half-bridge" (at 101.6 80.5684 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+(property "Sheetfile" "half-bridge.kicad_sch" (at 101.6 102.18459999999999 0) (effects (font (size 1.27 1.27)) (justify left top) (hide yes)))
+(pin "PWM_H" input (at 101.6 86.36 180) (uuid "9395b1b6-83c3-494f-bc4b-b947c501873a") (effects (font (size 1.27 1.27)) (justify left)))
+(pin "PWM_L" input (at 101.6 91.44 180) (uuid "3bc2f7b5-e46f-4dab-8fb1-51d93eb74741") (effects (font (size 1.27 1.27)) (justify left)))
+(pin "GATE_EN" input (at 101.6 96.52 180) (uuid "49bb3973-d191-43a8-b967-7be8deb591da") (effects (font (size 1.27 1.27)) (justify left)))
+(pin "PHASE" passive (at 142.24 91.44 0) (uuid "87b43ef6-6ac2-45a4-bad6-71fd220712f8") (effects (font (size 1.27 1.27)) (justify right)))
+(instances (project "power-board" (path "/62ef024f-d9b6-4ef0-ab45-ec2274521b12" (page "3"))))
+)
+(wire (pts (xy 88.89999999999999 86.36) (xy 101.6 86.36)) (stroke (width 0) (type default)) (uuid "052f608a-bd72-45aa-8ab5-566a2b7964c4"))
+(label "PWM_VH" (at 88.89999999999999 86.36 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4a9e833c-db17-4443-a834-85586654bfef"))
+(wire (pts (xy 88.89999999999999 91.44) (xy 101.6 91.44)) (stroke (width 0) (type default)) (uuid "e47e4ff2-c92f-4dd1-a6d6-587c00e372ba"))
+(label "PWM_VL" (at 88.89999999999999 91.44 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4ac1386c-0deb-4972-a950-294849ab6d8a"))
+(wire (pts (xy 88.89999999999999 96.52) (xy 101.6 96.52)) (stroke (width 0) (type default)) (uuid "5bc508bf-9c44-4ac7-81c4-f9613f35adea"))
+(label "GATE_EN" (at 88.89999999999999 96.52 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ea68da2d-611f-4d25-8f28-9a811b4663b9"))
+(wire (pts (xy 142.24 91.44) (xy 154.94 91.44)) (stroke (width 0) (type default)) (uuid "f343375c-828b-4d5b-abea-9ad7b012eef6"))
+(label "PHASE_V" (at 154.94 91.44 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6cd4cb8d-a40c-439b-a1a9-6eb875b5b63d"))
+(sheet (at 101.6 116.84) (size 40.64 20.32) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
+(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid "1585fa51-f038-4e57-a3c0-f3a01e6ac480")
+(property "Sheetname" "Phase W half-bridge" (at 101.6 116.1284 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+(property "Sheetfile" "half-bridge.kicad_sch" (at 101.6 137.7446 0) (effects (font (size 1.27 1.27)) (justify left top) (hide yes)))
+(pin "PWM_H" input (at 101.6 121.92 180) (uuid "aa11ebee-db7e-46ed-855b-064480fe49e2") (effects (font (size 1.27 1.27)) (justify left)))
+(pin "PWM_L" input (at 101.6 127.0 180) (uuid "59945782-587f-4f0e-9972-4653c8889e45") (effects (font (size 1.27 1.27)) (justify left)))
+(pin "GATE_EN" input (at 101.6 132.08 180) (uuid "d3af09d4-a0ff-445f-9c20-4225df23dcbf") (effects (font (size 1.27 1.27)) (justify left)))
+(pin "PHASE" passive (at 142.24 127.0 0) (uuid "c77780f7-4328-4a80-8a0d-9afd2b2baf66") (effects (font (size 1.27 1.27)) (justify right)))
+(instances (project "power-board" (path "/62ef024f-d9b6-4ef0-ab45-ec2274521b12" (page "4"))))
+)
+(wire (pts (xy 88.89999999999999 121.92) (xy 101.6 121.92)) (stroke (width 0) (type default)) (uuid "67aa5bae-2981-488b-aca2-e492726dc83d"))
+(label "PWM_WH" (at 88.89999999999999 121.92 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0b73b1be-78d0-40cb-882f-75b7e24c9f74"))
+(wire (pts (xy 88.89999999999999 127.0) (xy 101.6 127.0)) (stroke (width 0) (type default)) (uuid "4d205e2c-4c0f-4b1a-a25e-29eabb5e7a3c"))
+(label "PWM_WL" (at 88.89999999999999 127.0 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "db3fc1d9-533d-430a-903b-5b6a460714a4"))
+(wire (pts (xy 88.89999999999999 132.08) (xy 101.6 132.08)) (stroke (width 0) (type default)) (uuid "dc5569db-868a-4e33-9da8-9d08755ee102"))
+(label "GATE_EN" (at 88.89999999999999 132.08 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1ab5619b-3c36-4a45-97f2-e027e527e13d"))
+(wire (pts (xy 142.24 127.0) (xy 154.94 127.0)) (stroke (width 0) (type default)) (uuid "fa7d03fa-74f6-4e50-956c-207d39737ad4"))
+(label "PHASE_W" (at 154.94 127.0 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "76ab90d5-2519-4e1d-80c3-caba7fadd4af"))
+(wire (pts (xy 177.8 38.1) (xy 177.8 40.64)) (stroke (width 0) (type default)) (uuid "a3dee115-1359-45f4-9e2d-e8a8b12fa68c"))
+(wire (pts (xy 193.04000000000002 38.1) (xy 193.04000000000002 40.64)) (stroke (width 0) (type default)) (uuid "4a3f548c-4d6f-4cac-9db4-598b0182e5d7"))
+(wire (pts (xy 208.28 38.1) (xy 208.28 40.64)) (stroke (width 0) (type default)) (uuid "a608a772-50f4-4222-92c8-658556b8275c"))
+(wire (pts (xy 223.52 38.1) (xy 223.52 33.02)) (stroke (width 0) (type default)) (uuid "54b28623-e490-4769-ba27-5cb291da47ab"))
+(text "Temporary PWR_FLAGs until the supply sheets exist" (exclude_from_sim no) (at 177.8 25.4 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c28e6133-0a27-4636-9996-7e6c3f3a4ee3"))
+(text "Still to draw: power input and DC bus, current sensing, protections, aux supplies, board-to-board connector." (exclude_from_sim no) (at 101.6 160.02 0) (effects (font (size 1.524 1.524)) (justify left bottom)) (uuid "062a9860-e59a-42f3-8467-6036915a28bd"))
+(symbol (lib_id "power:VBUS") (at 177.8 38.1 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9b243191-11d8-414e-8b4f-e797253bd62e")
+(property "Reference" "#PWR001" (at 177.8 38.1 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "VBUS" (at 177.8 34.29 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 177.8 38.1 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 177.8 38.1 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power symbol creates a global label with name \"VBUS\"" (at 177.8 38.1 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "f1600b1f-2bc5-448c-ac04-73898ab717fb"))
+(instances (project "power-board"
+(path "/62ef024f-d9b6-4ef0-ab45-ec2274521b12" (reference "#PWR001") (unit 1))
+)))
+(symbol (lib_id "power:PWR_FLAG") (at 177.8 40.64 180) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2f01d90e-c6e1-4c0e-8039-3adb02af710a")
+(property "Reference" "#FLG001" (at 177.8 40.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "PWR_FLAG" (at 177.8 44.45 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 177.8 40.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 177.8 40.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Special symbol for telling ERC where power comes from" (at 177.8 40.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "d9e6db42-e56d-43c9-be4f-8aa9bd0d351c"))
+(instances (project "power-board"
+(path "/62ef024f-d9b6-4ef0-ab45-ec2274521b12" (reference "#FLG001") (unit 1))
+)))
+(symbol (lib_id "power:+5V") (at 193.04000000000002 38.1 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "281cd55b-2345-4b9c-8694-7ce7f76d9c37")
+(property "Reference" "#PWR002" (at 193.04000000000002 38.1 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "+5V" (at 193.04000000000002 34.29 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 193.04000000000002 38.1 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 193.04000000000002 38.1 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power symbol creates a global label with name \"+5V\"" (at 193.04000000000002 38.1 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "2609452f-2110-46d4-ba0e-3f22a042bfb3"))
+(instances (project "power-board"
+(path "/62ef024f-d9b6-4ef0-ab45-ec2274521b12" (reference "#PWR002") (unit 1))
+)))
+(symbol (lib_id "power:PWR_FLAG") (at 193.04000000000002 40.64 180) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ac7a3619-9839-4c69-8c6d-1fa1904c3d5c")
+(property "Reference" "#FLG002" (at 193.04000000000002 40.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "PWR_FLAG" (at 193.04000000000002 44.45 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 193.04000000000002 40.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 193.04000000000002 40.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Special symbol for telling ERC where power comes from" (at 193.04000000000002 40.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "34c90247-2a0d-403f-ac9f-776c462cc8a6"))
+(instances (project "power-board"
+(path "/62ef024f-d9b6-4ef0-ab45-ec2274521b12" (reference "#FLG002") (unit 1))
+)))
+(symbol (lib_id "power:+3V3") (at 208.28 38.1 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4dad5334-cf15-4562-8b6f-27ca434f9501")
+(property "Reference" "#PWR003" (at 208.28 38.1 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "+3V3" (at 208.28 34.29 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 208.28 38.1 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 208.28 38.1 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power symbol creates a global label with name \"+3V3\"" (at 208.28 38.1 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "099bd427-cd22-434f-bed8-78c75fa25890"))
+(instances (project "power-board"
+(path "/62ef024f-d9b6-4ef0-ab45-ec2274521b12" (reference "#PWR003") (unit 1))
+)))
+(symbol (lib_id "power:PWR_FLAG") (at 208.28 40.64 180) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3621f97f-db1c-49cb-89df-ff701e603bb4")
+(property "Reference" "#FLG003" (at 208.28 40.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "PWR_FLAG" (at 208.28 44.45 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 208.28 40.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 208.28 40.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Special symbol for telling ERC where power comes from" (at 208.28 40.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "e12da46c-b6c9-4f2b-b4f4-9f048d2f0351"))
+(instances (project "power-board"
+(path "/62ef024f-d9b6-4ef0-ab45-ec2274521b12" (reference "#FLG003") (unit 1))
+)))
+(symbol (lib_id "power:GND") (at 223.52 38.1 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c2168d3d-7170-4467-944f-2bdb9c6109ba")
+(property "Reference" "#PWR004" (at 223.52 38.1 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GND" (at 223.52 41.910000000000004 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 223.52 38.1 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 223.52 38.1 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 223.52 38.1 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "97ba7c8a-1f28-45fe-8457-9c6d57acf80f"))
+(instances (project "power-board"
+(path "/62ef024f-d9b6-4ef0-ab45-ec2274521b12" (reference "#PWR004") (unit 1))
+)))
+(symbol (lib_id "power:PWR_FLAG") (at 223.52 33.02 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b5146b6c-5b22-4f6a-8500-161ec8da79d0")
+(property "Reference" "#FLG004" (at 223.52 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "PWR_FLAG" (at 223.52 29.210000000000004 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 223.52 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 223.52 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Special symbol for telling ERC where power comes from" (at 223.52 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "a97a2ec8-98e8-4097-8fb6-35f6f51c1940"))
+(instances (project "power-board"
+(path "/62ef024f-d9b6-4ef0-ab45-ec2274521b12" (reference "#FLG004") (unit 1))
+)))
+(sheet_instances (path "/" (page "1")))
+(embedded_fonts no))
