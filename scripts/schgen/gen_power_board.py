@@ -146,7 +146,7 @@ def half_bridge():
     s.box(99.06, 33.02, 256.54, 96.52, 'GaN half-bridge')
     X, Y = 162.56, 66.04
     u1 = s.place('gan_power:LMG2100R044', 'U1', 'LMG2100R044', (X, Y),
-                 fp='gan_power:TI_VQFN-17_RAR0017A', lcsc='C22453052', mpn='LMG2100R044RARR',
+                 fp='gan_power:TI_VQFN-17_RAR0017B', lcsc='C22453052', mpn='LMG2100R044RARR',
                  refpos=(X - 10.16, Y - 16.51), valpos=(X - 10.16, Y - 13.97))
     HI, LI, VCC, AGND = u1.pin('HI'), u1.pin('LI'), u1.pin('VCC'), u1.pin('AGND')
     VIN, HB, HS, SW, PGND = u1.pin('VIN'), u1.pin('HB'), u1.pin('HS'), u1.pin('SW'), u1.pin('6')
@@ -225,7 +225,7 @@ def dc_bus():
     # ---------------- power input ----------------
     s.box(12.7, 33.02, 96.52, 96.52, 'Power input')
     j1 = s.place('Connector:Conn_01x02_Pin', 'J1', 'XT60PW-M', (22.86, Y),
-                 fp='Connector_AMASS:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal', lcsc='C98732', mpn='XT60PW-M',
+                 fp='gan_power:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal', lcsc='C98732', mpn='XT60PW-M',
                  refpos=(22.86, Y - 3.81), valpos=(22.86, Y + 6.35))
     p1, p2 = j1.pin(1), j1.pin(2)
     s.wire(p1, (86.36, Y)); s.label('VBUS_IN', (86.36, Y))
@@ -326,7 +326,7 @@ def aux():
     # bootstrap and inductor
     cb = V(s, 'C_100n_16V_0402', 'C3', 119.38, BOOT[1])
     s.wire(BOOT, cb.pin(1)); s.junction(cb.pin(2))
-    l1 = s.place('Device:L', 'L1', '33u', (137.16, SW[1]), rot=90, fp='Inductor_SMD:L_7.3x7.3_H3.5',
+    l1 = s.place('Device:L', 'L1', '33u', (137.16, SW[1]), rot=90, fp='gan_power:L_Sunltech_SLO0630H',
                  lcsc='C207844', mpn='SLO0630H330MTT')
     s.wire(SW, l1.pin(1))
     VO = 210.82

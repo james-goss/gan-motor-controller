@@ -43,7 +43,7 @@ LMG2100 = box_symbol(
      ('passive', 'B', 0, 'PGND', '6', False),
      ('passive', 'B', 0, 'PGND', '17', True)] +
     [('no_connect', 'T', 0, 'NC', n, True) for n in ('1', '2', '3', '4', '8', '9', '16')],
-    {'Footprint': 'gan_power:TI_VQFN-17_RAR0017A', 'Datasheet': 'https://www.ti.com/lit/ds/symlink/lmg2100r044.pdf',
+    {'Footprint': 'gan_power:TI_VQFN-17_RAR0017B', 'Datasheet': 'https://www.ti.com/lit/ds/symlink/lmg2100r044.pdf',
      'LCSC': 'C22453052', 'MPN': 'LMG2100R044RARR'},
     '100 V 35 A GaN half-bridge with integrated driver, 4.4 mOhm, VQFN-17 5.5x4.5 mm', 'GaN half-bridge power stage')
 
@@ -159,7 +159,7 @@ LMR38010 = box_symbol(
      ('power_in', 'B', 0, 'GND', '1', False),
      ('passive', 'B', 0, 'EP', '9', True),
      ('open_collector', 'B', 5.08, 'PG', '6', False)],
-    {'Footprint': 'Package_SO:TI_SO-PowerPAD-8_ThermalVias', 'Datasheet': 'https://www.ti.com/lit/ds/symlink/lmr38010.pdf',
+    {'Footprint': 'gan_power:TI_SO-PowerPAD-8_ThermalVias', 'Datasheet': 'https://www.ti.com/lit/ds/symlink/lmr38010.pdf',
      'LCSC': 'C5219310', 'MPN': 'LMR38010SDDAR'},
     '80 V 1 A synchronous buck converter, internal compensation, SO PowerPAD-8', 'buck regulator')
 

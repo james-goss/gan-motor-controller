@@ -15,12 +15,29 @@ KiCad 10 schematic for the rev A GaN power board. Spec: the requirements spec do
 - Every BOM part carries `LCSC` and `MPN` fields (JLC assembly).
 - Passives are 0402 unless voltage, value or power needs more. Each sheet's notes list its exceptions.
 - ERC is clean apart from library-table warnings that come from running `kicad-cli` without global libraries.
-- Project symbols live in `lib/gan_power.kicad_sym`.
+- Project symbols live in `lib/gan_power.kicad_sym`, project footprints in `lib/gan_power.pretty`, their 3D models in `lib/gan_power.3dshapes`.
+
+## Footprints and 3D models
+
+Every part has a footprint, and every part that needs one has a 3D model. Most use KiCad stock footprints and models. These four are project footprints, made by `scripts/fpgen/gen_footprints.py`:
+
+| Part | Footprint | Source | 3D model |
+|---|---|---|---|
+| LMG2100R044 (U101/201/301) | `TI_VQFN-17_RAR0017B` | TI land pattern, drawing 4229681/B (datasheet p.27), with the optional 0.2 mm thermal vias | Simple box model (body, pads) |
+| SLO0630H inductor (L501) | `L_Sunltech_SLO0630H` | Sunltech datasheet land pattern (7.5 / 3.6 / 3.0 mm). Replaces the generic 7.3 mm footprint, which did not match | Simple box model |
+| XT60PW-M (J401) | `AMASS_XT60PW-M_1x02_P7.20mm_Horizontal` | KiCad stock copy | Simple box model (KiCad does not ship one) |
+| LMR38010 (U501) | `TI_SO-PowerPAD-8_ThermalVias` | KiCad stock copy | Stock `TI_SO-PowerPAD-8.step` (the stock footprint points at a file that does not exist) |
+
+The box models have the right size and pin positions, which is enough for fit checks. They are not photo-real. EasyEDA/LCSC models could replace them later.
+
+No 3D model, on purpose: test pads (TPxxx), mounting holes (H801-H804) and net ties (NT101/201/301). They are bare copper or holes.
+
+Notes:
+- J601 (KF128-5.08-3P) uses the Phoenix MKDS 1,5 5.08 mm footprint and model. Pitch and holes match. The body shape differs a little.
+- LMG2100 thermal vias are 0.2 mm drill, as TI draws them. On a 2-layer JLC board that may cost extra (their standard minimum is 0.3 mm). Tent or plug them.
 
 ## Still to do before layout
 
-- Draw the LMG2100 footprint (`gan_power:TI_VQFN-17_RAR0017A`).
-- Check that the buck inductor (SLO0630H, 7.1 x 6.6 mm) fits the generic 7.3 mm footprint.
 - The overcurrent cut-off does not latch by itself: the FPGA must drop GATE_EN_IN when it sees FAULT_n low.
 - AMC3306M05 (U601, U611): LCSC had about 4 on 13 Dec 2026 and DigiKey about 3,500. Buy elsewhere and consign to JLC, or wait for an LCSC restock.
 - Bus overvoltage is only read by the ADS1115 (about 1 to 3 ms per reading). A fast hardware trip is still an open decision.
