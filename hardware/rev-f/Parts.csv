@@ -1,0 +1,395 @@
+Variant,Reference,Circuit,Value,Footprint,Assembly
+026,C1,DC input and bias,10u 50V,Capacitor_SMD:C_1210_3225Metric,Proposed
+026,C1001,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C1002,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C1003,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C1004,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C1005,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C1006,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C1007,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C1008,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C1009,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C101,Phase U,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C1010,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C1011,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C1012,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C1013,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C1014,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C1015,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C1016,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C1017,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C1018,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C1019,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C102,Phase U,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C1020,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C1021,Boot and decoupling,4u7,Capacitor_SMD:C_0603_1608Metric,Proposed
+026,C1022,Boot and decoupling,4u7,Capacitor_SMD:C_0603_1608Metric,Proposed
+026,C103,Phase U,100n boot,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C104,Phase U,100n 100V,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C105,Phase U,100n 100V,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C106,Phase U,1u 50V,Capacitor_SMD:C_0603_1608Metric,Proposed
+026,C108,Phase U,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C109,Phase U,10u 50V,Capacitor_SMD:C_1210_3225Metric,Proposed
+026,C110,Phase U,10u 50V,Capacitor_SMD:C_1210_3225Metric,Proposed
+026,C111,Phase U,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C112,Phase U,1n C0G,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C2,DC input and bias,10u 50V,Capacitor_SMD:C_1210_3225Metric,Proposed
+026,C20,Current and position,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C201,Phase V,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C202,Phase V,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C203,Phase V,100n boot,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C204,Phase V,100n 100V,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C205,Phase V,100n 100V,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C206,Phase V,1u 50V,Capacitor_SMD:C_0603_1608Metric,Proposed
+026,C208,Phase V,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C209,Phase V,10u 50V,Capacitor_SMD:C_1210_3225Metric,Proposed
+026,C21,Current and position,10u,Capacitor_SMD:C_0603_1608Metric,Proposed
+026,C210,Phase V,10u 50V,Capacitor_SMD:C_1210_3225Metric,Proposed
+026,C211,Phase V,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C212,Phase V,1n C0G,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C3,DC input and bias,10u 50V option,Capacitor_SMD:C_1210_3225Metric,DNP
+026,C30,Current and position,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C301,Phase W,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C302,Phase W,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C303,Phase W,100n boot,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C304,Phase W,100n 100V,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C305,Phase W,100n 100V,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C306,Phase W,1u 50V,Capacitor_SMD:C_0603_1608Metric,Proposed
+026,C308,Phase W,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C309,Phase W,10u 50V,Capacitor_SMD:C_1210_3225Metric,Proposed
+026,C31,Current and position,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C310,Phase W,10u 50V,Capacitor_SMD:C_1210_3225Metric,Proposed
+026,C4,DC input and bias,10u 50V option,Capacitor_SMD:C_1210_3225Metric,DNP
+026,C40,DC input and bias,1u 50V,Capacitor_SMD:C_0805_2012Metric,Proposed
+026,C41,DC input and bias,22u,Capacitor_SMD:C_0805_2012Metric,Proposed
+026,C50,DC input and bias,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C51,DC input and bias,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C52,DC input and bias,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C53,DC input and bias,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C62,Logic rails,10u,Capacitor_SMD:C_0805_2012Metric,Proposed
+026,C63,Logic rails,10u,Capacitor_SMD:C_0805_2012Metric,Proposed
+026,C64,Logic rails,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C65,Logic rails,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C66,Logic rails,22u,Capacitor_SMD:C_0805_2012Metric,Proposed
+026,C67,Logic rails,22u,Capacitor_SMD:C_0805_2012Metric,Proposed
+026,C68,Logic rails,22u,Capacitor_SMD:C_0805_2012Metric,Proposed
+026,C69,Logic rails,22u,Capacitor_SMD:C_0805_2012Metric,Proposed
+026,C70,Logic rails,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C71,Logic rails,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C72,Current and position,10u,Capacitor_SMD:C_0805_2012Metric,Proposed
+026,C73,Current and position,10u,Capacitor_SMD:C_0805_2012Metric,Proposed
+026,C74,Current and position,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C75,Current and position,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C76,Current and position,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C77,Trip and telemetry,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C78,Trip and telemetry,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C79,Trip and telemetry,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C80,Trip and telemetry,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C81,Trip and telemetry,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C82,Trip and telemetry,10n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C83,Trip and telemetry,10n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C84,CAN and indicators,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C85,CAN and indicators,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C86,USB and service,22p,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C87,USB and service,22p,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C88,USB and service,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C89,USB and service,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C90,USB and service,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C91,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C92,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,D1,DC input and bias,SMBJ30A,Diode_SMD:D_SMB,Proposed
+026,D10,CAN and indicators,LED 24V amber,LED_SMD:LED_0402_1005Metric,Proposed
+026,D11,CAN and indicators,LED 5V green,LED_SMD:LED_0402_1005Metric,Proposed
+026,D12,CAN and indicators,LED 3V3 green,LED_SMD:LED_0402_1005Metric,Proposed
+026,D13,CAN and indicators,LED heartbeat blue,LED_SMD:LED_0402_1005Metric,Proposed
+026,D14,CAN and indicators,LED fault red,LED_SMD:LED_0402_1005Metric,Proposed
+026,D5,DC input and bias,60V Schottky 1A,Diode_SMD:D_SOD-123F,Proposed
+026,H1,DC input and bias,M2,MountingHole:MountingHole_2.2mm_M2_Pad,Board feature
+026,H2,DC input and bias,M2,MountingHole:MountingHole_2.2mm_M2_Pad,Board feature
+026,H3,DC input and bias,M2,MountingHole:MountingHole_2.2mm_M2_Pad,Board feature
+026,J1,DC input and bias,AMASS XT30PW-M,gan_power:XT30PW_M_inset,Proposed
+026,J101,Phase U,PHASE_U,TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm,Board feature
+026,J201,Phase V,PHASE_V,TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm,Board feature
+026,J3,USB and service,USB-C,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,Proposed
+026,J301,Phase W,PHASE_W,TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm,Board feature
+026,J4,CAN and indicators,S3B-PH-K,Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal,Proposed
+026,J7,USB and service,JTAG pogo (TC2030),Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical,Board feature
+026,JP1,CAN and indicators,120R DNP,Resistor_SMD:R_0402_1005Metric,DNP
+026,L40,DC input and bias,22uH,Inductor_SMD:L_Bourns-SRN4018,Proposed
+026,L42,Logic rails,2u2,Inductor_SMD:L_Taiyo-Yuden_MD-2020,Proposed
+026,L43,Logic rails,1u,Inductor_SMD:L_Taiyo-Yuden_MD-2020,Proposed
+026,R1,DC input and bias,1m 2512 DC link,Resistor_SMD:R_2512_6332Metric,Proposed
+026,R10,CAN and indicators,47k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R101,Phase U,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R102,Phase U,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R11,CAN and indicators,5k6,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R110,Phase U,1m 2512,Resistor_SMD:R_2512_6332Metric,Proposed
+026,R111,Phase U,22R,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R12,CAN and indicators,2k2,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R13,CAN and indicators,1k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R14,CAN and indicators,2k2,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R201,Phase V,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R202,Phase V,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R210,Phase V,1m 2512,Resistor_SMD:R_2512_6332Metric,Proposed
+026,R211,Phase V,22R,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R301,Phase W,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R302,Phase W,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R50,DC input and bias,55k6,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R51,DC input and bias,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R60,Current and position,0R,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R61,Current and position,0R,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R62,Current and position,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R63,Current and position,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R64,Trip and telemetry,23k2,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R65,Trip and telemetry,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R66,Trip and telemetry,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R67,Trip and telemetry,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R68,Trip and telemetry,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R69,Trip and telemetry,150k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R70,Trip and telemetry,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R71,Trip and telemetry,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R72,Trip and telemetry,4k7,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R73,Trip and telemetry,4k7,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R74,CAN and indicators,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R75,USB and service,33R,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R76,USB and service,33R,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R77,USB and service,33R,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R78,USB and service,5k1,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R79,USB and service,5k1,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R80,USB and service,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R84,Logic rails,31k2,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R85,Logic rails,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R86,Logic rails,2k49,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R87,Logic rails,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R90,Boot and decoupling,4k7,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R91,Boot and decoupling,4k7,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R92,Boot and decoupling,330R,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R93,Boot and decoupling,4k7,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R94,Boot and decoupling,4k7,Resistor_SMD:R_0402_1005Metric,Proposed
+026,RT1,Trip and telemetry,10k NTC,Resistor_SMD:R_0402_1005Metric,Proposed
+026,U10,Spartan 7 pin assignment,XC7S25-1CSGA225I,Package_BGA:Xilinx_CSGA225,Proposed
+026,U101,Phase U,LMG2100R026,gan_power:TI_VBN0018A_study,Proposed
+026,U102,Phase U,SN74LVC2G08,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Proposed
+026,U103,Phase U,INA241A3,Package_SO:VSSOP-8_3x3mm_P0.65mm,Proposed
+026,U20,Current and position,ADS7853,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,Proposed
+026,U201,Phase V,LMG2100R026,gan_power:TI_VBN0018A_study,Proposed
+026,U202,Phase V,SN74LVC2G08,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Proposed
+026,U203,Phase V,INA241A3,Package_SO:VSSOP-8_3x3mm_P0.65mm,Proposed
+026,U21,Current and position,REF3030,Package_TO_SOT_SMD:SOT-23,Proposed
+026,U30,Current and position,AS5047P,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,Proposed
+026,U301,Phase W,LMG2100R026,gan_power:TI_VBN0018A_study,Proposed
+026,U302,Phase W,SN74LVC2G08,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Proposed
+026,U4,Trip and telemetry,TLV3201,Package_TO_SOT_SMD:SOT-23-5,Proposed
+026,U40,DC input and bias,LMR16006Y,Package_TO_SOT_SMD:SOT-23-6,Proposed
+026,U41,DC input and bias,MAX40200,Package_TO_SOT_SMD:SOT-23-5,Proposed
+026,U42,Logic rails,TPS562242,Package_TO_SOT_SMD:SOT-563,Proposed
+026,U43,Logic rails,TPS562242,Package_TO_SOT_SMD:SOT-563,Proposed
+026,U44,Logic rails,TPS7A2018,Package_TO_SOT_SMD:SOT-23-5,Proposed
+026,U45,Boot and decoupling,W25Q64JV,Package_SON:Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm,Proposed
+026,U46,USB and service,CH347F,Package_DFN_QFN:QFN-28-1EP_4x4mm_P0.4mm_EP2.4x2.4mm,Proposed
+026,U47,USB and service,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,Proposed
+026,U48,CAN and indicators,TCAN1044AVDRBRQ1,Package_SON:VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm,Proposed
+026,U49,Trip and telemetry,ADS1115,Package_SO:MSOP-10_3x3mm_P0.5mm,Proposed
+026,U5,Trip and telemetry,INA293A2,Package_TO_SOT_SMD:SOT-23-5,Proposed
+026,U50,DC input and bias,MAX40200,Package_TO_SOT_SMD:SOT-23-5,Proposed
+026,U6,Trip and telemetry,SN74LVC1G74,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Proposed
+026,U7,Trip and telemetry,SN74LVC1G08,Package_TO_SOT_SMD:SOT-23-5,Proposed
+026,Y1,Boot and decoupling,100 MHz osc,Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm,Proposed
+026,Y2,USB and service,8 MHz,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,Proposed
+044,C1,DC input and bias,10u 50V,Capacitor_SMD:C_1210_3225Metric,Proposed
+044,C1001,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C1002,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C1003,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C1004,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C1005,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C1006,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C1007,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C1008,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C1009,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C101,Phase U,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C1010,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C1011,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C1012,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C1013,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C1014,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C1015,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C1016,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C1017,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C1018,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C1019,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C102,Phase U,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C1020,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C1021,Boot and decoupling,4u7,Capacitor_SMD:C_0603_1608Metric,Proposed
+044,C1022,Boot and decoupling,4u7,Capacitor_SMD:C_0603_1608Metric,Proposed
+044,C103,Phase U,100n boot,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C104,Phase U,100n 100V,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C105,Phase U,100n 100V,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C106,Phase U,1u 50V,Capacitor_SMD:C_0603_1608Metric,Proposed
+044,C108,Phase U,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C109,Phase U,10u 50V,Capacitor_SMD:C_1210_3225Metric,Proposed
+044,C110,Phase U,10u 50V,Capacitor_SMD:C_1210_3225Metric,Proposed
+044,C111,Phase U,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C112,Phase U,1n C0G,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C2,DC input and bias,10u 50V,Capacitor_SMD:C_1210_3225Metric,Proposed
+044,C20,Current and position,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C201,Phase V,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C202,Phase V,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C203,Phase V,100n boot,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C204,Phase V,100n 100V,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C205,Phase V,100n 100V,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C206,Phase V,1u 50V,Capacitor_SMD:C_0603_1608Metric,Proposed
+044,C208,Phase V,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C209,Phase V,10u 50V,Capacitor_SMD:C_1210_3225Metric,Proposed
+044,C21,Current and position,10u,Capacitor_SMD:C_0603_1608Metric,Proposed
+044,C210,Phase V,10u 50V,Capacitor_SMD:C_1210_3225Metric,Proposed
+044,C211,Phase V,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C212,Phase V,1n C0G,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C3,DC input and bias,10u 50V option,Capacitor_SMD:C_1210_3225Metric,DNP
+044,C30,Current and position,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C301,Phase W,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C302,Phase W,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C303,Phase W,100n boot,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C304,Phase W,100n 100V,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C305,Phase W,100n 100V,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C306,Phase W,1u 50V,Capacitor_SMD:C_0603_1608Metric,Proposed
+044,C308,Phase W,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C309,Phase W,10u 50V,Capacitor_SMD:C_1210_3225Metric,Proposed
+044,C31,Current and position,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C310,Phase W,10u 50V,Capacitor_SMD:C_1210_3225Metric,Proposed
+044,C4,DC input and bias,10u 50V option,Capacitor_SMD:C_1210_3225Metric,DNP
+044,C40,DC input and bias,1u 50V,Capacitor_SMD:C_0805_2012Metric,Proposed
+044,C41,DC input and bias,22u,Capacitor_SMD:C_0805_2012Metric,Proposed
+044,C50,DC input and bias,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C51,DC input and bias,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C52,DC input and bias,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C53,DC input and bias,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C62,Logic rails,10u,Capacitor_SMD:C_0805_2012Metric,Proposed
+044,C63,Logic rails,10u,Capacitor_SMD:C_0805_2012Metric,Proposed
+044,C64,Logic rails,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C65,Logic rails,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C66,Logic rails,22u,Capacitor_SMD:C_0805_2012Metric,Proposed
+044,C67,Logic rails,22u,Capacitor_SMD:C_0805_2012Metric,Proposed
+044,C68,Logic rails,22u,Capacitor_SMD:C_0805_2012Metric,Proposed
+044,C69,Logic rails,22u,Capacitor_SMD:C_0805_2012Metric,Proposed
+044,C70,Logic rails,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C71,Logic rails,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C72,Current and position,10u,Capacitor_SMD:C_0805_2012Metric,Proposed
+044,C73,Current and position,10u,Capacitor_SMD:C_0805_2012Metric,Proposed
+044,C74,Current and position,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C75,Current and position,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C76,Current and position,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C77,Trip and telemetry,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C78,Trip and telemetry,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C79,Trip and telemetry,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C80,Trip and telemetry,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C81,Trip and telemetry,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C82,Trip and telemetry,10n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C83,Trip and telemetry,10n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C84,CAN and indicators,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C85,CAN and indicators,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C86,USB and service,22p,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C87,USB and service,22p,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C88,USB and service,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C89,USB and service,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C90,USB and service,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C91,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C92,Boot and decoupling,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,D1,DC input and bias,SMBJ30A,Diode_SMD:D_SMB,Proposed
+044,D10,CAN and indicators,LED 24V amber,LED_SMD:LED_0402_1005Metric,Proposed
+044,D11,CAN and indicators,LED 5V green,LED_SMD:LED_0402_1005Metric,Proposed
+044,D12,CAN and indicators,LED 3V3 green,LED_SMD:LED_0402_1005Metric,Proposed
+044,D13,CAN and indicators,LED heartbeat blue,LED_SMD:LED_0402_1005Metric,Proposed
+044,D14,CAN and indicators,LED fault red,LED_SMD:LED_0402_1005Metric,Proposed
+044,D5,DC input and bias,60V Schottky 1A,Diode_SMD:D_SOD-123F,Proposed
+044,H1,DC input and bias,M2,MountingHole:MountingHole_2.2mm_M2_Pad,Board feature
+044,H2,DC input and bias,M2,MountingHole:MountingHole_2.2mm_M2_Pad,Board feature
+044,H3,DC input and bias,M2,MountingHole:MountingHole_2.2mm_M2_Pad,Board feature
+044,J1,DC input and bias,AMASS XT30PW-M,gan_power:XT30PW_M_inset,Proposed
+044,J101,Phase U,PHASE_U,TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm,Board feature
+044,J201,Phase V,PHASE_V,TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm,Board feature
+044,J3,USB and service,USB-C,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,Proposed
+044,J301,Phase W,PHASE_W,TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm,Board feature
+044,J4,CAN and indicators,S3B-PH-K,Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal,Proposed
+044,J7,USB and service,JTAG pogo (TC2030),Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical,Board feature
+044,JP1,CAN and indicators,120R DNP,Resistor_SMD:R_0402_1005Metric,DNP
+044,L40,DC input and bias,22uH,Inductor_SMD:L_Bourns-SRN4018,Proposed
+044,L42,Logic rails,2u2,Inductor_SMD:L_Taiyo-Yuden_MD-2020,Proposed
+044,L43,Logic rails,1u,Inductor_SMD:L_Taiyo-Yuden_MD-2020,Proposed
+044,R1,DC input and bias,1m 2512 DC link,Resistor_SMD:R_2512_6332Metric,Proposed
+044,R10,CAN and indicators,47k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R101,Phase U,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R102,Phase U,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R11,CAN and indicators,5k6,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R110,Phase U,1m 2512,Resistor_SMD:R_2512_6332Metric,Proposed
+044,R111,Phase U,22R,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R12,CAN and indicators,2k2,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R13,CAN and indicators,1k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R14,CAN and indicators,2k2,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R201,Phase V,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R202,Phase V,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R210,Phase V,1m 2512,Resistor_SMD:R_2512_6332Metric,Proposed
+044,R211,Phase V,22R,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R301,Phase W,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R302,Phase W,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R50,DC input and bias,55k6,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R51,DC input and bias,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R60,Current and position,0R,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R61,Current and position,0R,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R62,Current and position,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R63,Current and position,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R64,Trip and telemetry,23k2,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R65,Trip and telemetry,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R66,Trip and telemetry,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R67,Trip and telemetry,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R68,Trip and telemetry,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R69,Trip and telemetry,150k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R70,Trip and telemetry,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R71,Trip and telemetry,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R72,Trip and telemetry,4k7,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R73,Trip and telemetry,4k7,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R74,CAN and indicators,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R75,USB and service,33R,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R76,USB and service,33R,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R77,USB and service,33R,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R78,USB and service,5k1,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R79,USB and service,5k1,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R80,USB and service,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R84,Logic rails,31k2,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R85,Logic rails,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R86,Logic rails,2k49,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R87,Logic rails,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R90,Boot and decoupling,4k7,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R91,Boot and decoupling,4k7,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R92,Boot and decoupling,330R,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R93,Boot and decoupling,4k7,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R94,Boot and decoupling,4k7,Resistor_SMD:R_0402_1005Metric,Proposed
+044,RT1,Trip and telemetry,10k NTC,Resistor_SMD:R_0402_1005Metric,Proposed
+044,U10,Spartan 7 pin assignment,XC7S25-1CSGA225I,Package_BGA:Xilinx_CSGA225,Proposed
+044,U101,Phase U,LMG2100R044,gan_power:TI_VQFN-17_RAR0017B,Proposed
+044,U102,Phase U,SN74LVC2G08,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Proposed
+044,U103,Phase U,INA241A3,Package_SO:VSSOP-8_3x3mm_P0.65mm,Proposed
+044,U20,Current and position,ADS7853,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,Proposed
+044,U201,Phase V,LMG2100R044,gan_power:TI_VQFN-17_RAR0017B,Proposed
+044,U202,Phase V,SN74LVC2G08,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Proposed
+044,U203,Phase V,INA241A3,Package_SO:VSSOP-8_3x3mm_P0.65mm,Proposed
+044,U21,Current and position,REF3030,Package_TO_SOT_SMD:SOT-23,Proposed
+044,U30,Current and position,AS5047P,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,Proposed
+044,U301,Phase W,LMG2100R044,gan_power:TI_VQFN-17_RAR0017B,Proposed
+044,U302,Phase W,SN74LVC2G08,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Proposed
+044,U4,Trip and telemetry,TLV3201,Package_TO_SOT_SMD:SOT-23-5,Proposed
+044,U40,DC input and bias,LMR16006Y,Package_TO_SOT_SMD:SOT-23-6,Proposed
+044,U41,DC input and bias,MAX40200,Package_TO_SOT_SMD:SOT-23-5,Proposed
+044,U42,Logic rails,TPS562242,Package_TO_SOT_SMD:SOT-563,Proposed
+044,U43,Logic rails,TPS562242,Package_TO_SOT_SMD:SOT-563,Proposed
+044,U44,Logic rails,TPS7A2018,Package_TO_SOT_SMD:SOT-23-5,Proposed
+044,U45,Boot and decoupling,W25Q64JV,Package_SON:Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm,Proposed
+044,U46,USB and service,CH347F,Package_DFN_QFN:QFN-28-1EP_4x4mm_P0.4mm_EP2.4x2.4mm,Proposed
+044,U47,USB and service,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,Proposed
+044,U48,CAN and indicators,TCAN1044AVDRBRQ1,Package_SON:VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm,Proposed
+044,U49,Trip and telemetry,ADS1115,Package_SO:MSOP-10_3x3mm_P0.5mm,Proposed
+044,U5,Trip and telemetry,INA293A2,Package_TO_SOT_SMD:SOT-23-5,Proposed
+044,U50,DC input and bias,MAX40200,Package_TO_SOT_SMD:SOT-23-5,Proposed
+044,U6,Trip and telemetry,SN74LVC1G74,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Proposed
+044,U7,Trip and telemetry,SN74LVC1G08,Package_TO_SOT_SMD:SOT-23-5,Proposed
+044,Y1,Boot and decoupling,100 MHz osc,Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm,Proposed
+044,Y2,USB and service,8 MHz,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,Proposed

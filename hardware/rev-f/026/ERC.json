@@ -1,0 +1,91 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-14T23:15:07",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/2a45baed-31c8-538d-bc6f-1ce5c781e1fe",
+            "violations": []
+        },
+        {
+            "path": "/01    DC input and bias/",
+            "uuid_path": "/2a45baed-31c8-538d-bc6f-1ce5c781e1fe/e80063a4-7aa1-5461-a339-37b1d4c73ea1",
+            "violations": []
+        },
+        {
+            "path": "/02    Logic rails/",
+            "uuid_path": "/2a45baed-31c8-538d-bc6f-1ce5c781e1fe/b4e40279-3185-5460-801c-e3d46b738c09",
+            "violations": []
+        },
+        {
+            "path": "/03    Phase U/",
+            "uuid_path": "/2a45baed-31c8-538d-bc6f-1ce5c781e1fe/502e8be2-c10e-55ae-9105-2e2d7ed095ec",
+            "violations": []
+        },
+        {
+            "path": "/04    Phase V/",
+            "uuid_path": "/2a45baed-31c8-538d-bc6f-1ce5c781e1fe/dc1e9ac0-be8c-5302-b89e-683169e08774",
+            "violations": []
+        },
+        {
+            "path": "/05    Phase W/",
+            "uuid_path": "/2a45baed-31c8-538d-bc6f-1ce5c781e1fe/b508016f-3b75-5e90-a77d-ab966c746aff",
+            "violations": []
+        },
+        {
+            "path": "/06    Current and position/",
+            "uuid_path": "/2a45baed-31c8-538d-bc6f-1ce5c781e1fe/90b95365-794c-5cbe-a64c-0a345a2a8b9c",
+            "violations": []
+        },
+        {
+            "path": "/07    Trip and telemetry/",
+            "uuid_path": "/2a45baed-31c8-538d-bc6f-1ce5c781e1fe/83d53a47-a9e7-5545-b828-7cfba23d7b8c",
+            "violations": []
+        },
+        {
+            "path": "/08    CAN and indicators/",
+            "uuid_path": "/2a45baed-31c8-538d-bc6f-1ce5c781e1fe/cbccc09a-76a1-5e65-887b-bcf829ab145c",
+            "violations": []
+        },
+        {
+            "path": "/09    USB and service/",
+            "uuid_path": "/2a45baed-31c8-538d-bc6f-1ce5c781e1fe/ae941a15-7426-5f19-8b80-532e03116e00",
+            "violations": []
+        },
+        {
+            "path": "/10    Boot and decoupling/",
+            "uuid_path": "/2a45baed-31c8-538d-bc6f-1ce5c781e1fe/b0da6321-65bd-5908-b536-d60aef7252be",
+            "violations": []
+        },
+        {
+            "path": "/11    Spartan 7 pin assignment/",
+            "uuid_path": "/2a45baed-31c8-538d-bc6f-1ce5c781e1fe/823ec7dd-fa17-50c4-8d4e-dbc5f72e1bf1",
+            "violations": []
+        }
+    ],
+    "source": "Rev-F-026.kicad_sch"
+}

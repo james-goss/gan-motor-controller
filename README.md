@@ -6,13 +6,13 @@ Rev A is one round 6-layer board, 50 mm across, that sits on the back of the mot
 
 Personal learning and portfolio project. Not a commercial product.
 
-## Rev E mechanical proposal
+## Rev F integrated design
 
-[Explore the two GaN layouts and rear motor housing](hardware/rev-e/) · [Power and PWM study](hardware/rev-e/Power.md) · [Feature gaps](hardware/rev-e/Features.md)
+[KiCad projects, schematic PDFs and interactive viewer](hardware/rev-f/) · [Connector views and enclosure](hardware/rev-f/Mechanics.md) · [Electrical review](hardware/rev-f/Features.md) · [Loss study](hardware/rev-f/Power.md)
 
-![Rev E exploded rear module](hardware/rev-e/renders/split.png)
+![Rev F rear module](hardware/rev-f/renders/split.png)
 
-The latest study keeps the recessed XT30 inside a 50 mm envelope. The two bridge footprints are separate, unrouted experiments. The schematic in hardware/power-board belongs to the earlier split design.
+Rev F links 197 schematic references to a 50 mm placement for each bridge option. Both boards remain unrouted with 499 open connections apiece. Use these for design review only. [Rev E](hardware/rev-e/) preserves the earlier placement study.
 
 ## What's here
 

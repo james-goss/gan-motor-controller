@@ -1,0 +1,8 @@
+(version 1)
+(rule "Fine pitch pads within one package only"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Reference == B.Reference && A.Reference != ''")
+ (constraint clearance (min 0.15mm)))
+(rule "Encoder magnetic axis and local decoupling only"
+ (condition "A.intersectsArea('ENCODER_KEEPOUT') && A.Reference != 'U30' && A.Reference != 'C30' && A.Reference != 'C31'")
+ (layer B.Cu)
+ (constraint disallow footprint))

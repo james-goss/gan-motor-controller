@@ -1,0 +1,44 @@
+# Rev F · Rear-mounted GaN drive
+
+**Design review only.** Both KiCad projects have connected schematics and a first placement on a 50 mm, six-layer PCB. Neither has routed copper. Do not fabricate, order a production BOM or energise these files.
+
+[Download the offline viewer](Viewer.html) and open locally. Switch between the two power stages, open the cover or explode the stack. Select JST PH, USB-C or XT30 for a close-up. The LED controls simulate states.
+
+![Exploded module](renders/split.png)
+
+| KiCad 10 project | Schematic | Board | Checks |
+|---|---|---|---|
+| [R026 · 2.6 mΩ](026/Rev-F-026.kicad_pro) | [Root](026/Rev-F-026.kicad_sch) · [12-page PDF](026/Schematic.pdf) | [Placement](026/Rev-F-026.kicad_pcb) · [CSV](026/Placement.csv) | [ERC](026/ERC.json) · [DRC](026/DRC.json) |
+| [R044 · 4.4 mΩ](044/Rev-F-044.kicad_pro) | [Root](044/Rev-F-044.kicad_sch) · [12-page PDF](044/Schematic.pdf) | [Placement](044/Rev-F-044.kicad_pcb) · [CSV](044/Placement.csv) | [ERC](044/ERC.json) · [DRC](044/DRC.json) |
+
+Open the project from its complete folder. The root sheet links to 11 circuits. Global labels carry connections between sheets. Both versions contain 197 references, 102 named nets and the same signal assignments. They require separate PCBs. The [pin list](Pins.csv) records the KiCad netlist for each including unused balls. [Parts](Parts.csv) records values, population and footprint choices. These are design values with provisional packages.
+
+[Electrical review](Features.md) · [Enclosure dimensions and cooling](Mechanics.md) · [PWM and bus study](Power.md) · [Calculator](Study.html) · [STEP assembly](enclosure/Rear-module.step)
+
+## What changed from Rev E
+
+- Added the integrated FPGA, driver, sensing, protection, configuration, power and service circuits. Placed 72 additional parts and linked the footprints to schematic symbols. Phase leads still exit internally at 30° intervals.
+- Reduced the main shell from 64 to 56 mm and retained a 64 mm example mounting flange. Moved the cover back to the connector faces. CAN now uses a through-hole, side-entry PH header. The XT30 stays inside the nominal board circle.
+- Preserved both GaN options, five indicators, the central magnetic encoder, and separate insulated interfaces on both sides of the power stages.
+
+## Checks and assumptions
+
+KiCad 10.0.8 reported zero ERC violations, zero schematic parity issues and zero other DRC violations on each project, **with 499 unconnected items per board**. Those are the actual routing backlog. No PCB traces or assigned power planes are implemented. The three unfilled, unassigned B.Cu polygons mark thermal reserves. Decide the permissible electrical potential and return paths before connecting or pouring copper.
+
+The 0.20 mm default clearance has a 0.15 mm exception for pads on the same component. R044 needs 45 nominal 0.20 mm through holes in the switch packages, so that project uses a 0.20 mm minimum finished drill. Fabricator approval, via filling/capping, mask, paste and annular ring review are outstanding. A back-side component rule reserves the encoder area for U30, C30 and C31. [Geometric checks](geometry.txt) independently include the through-hole reserves. The smallest checked gap is about 0.083 mm at Y2 and a USB anchor reserve. Revisit that area first for assembly margin.
+
+The ERC result checks the symbols as drawn. Source terminals are designated on the input connectors and outgoing sides of the shunt and converter inductors. U41 represents the common SYS5 source for ERC. U50 feeds the same rail through a second ideal diode. Generic passive pins, custom symbols and global labels cannot establish the accuracy of pin functions, start-up, I/O voltages or fail-safe operation.
+
+Run from this folder with KiCad 10 installed. Refresh the geometry with KiCad's Python environment and run the second script with Shapely installed.
+
+```sh
+for v in 026 044; do
+  kicad-cli sch erc --format json -o "$v/ERC.json" "$v/Rev-F-$v.kicad_sch"
+  kicad-cli pcb drc --schematic-parity --format json -o "$v/DRC.json" "$v/Rev-F-$v.kicad_pcb"
+  kicad-cli sch export pdf -o "$v/Schematic.pdf" "$v/Rev-F-$v.kicad_sch"
+done
+python3 export_courtyards.py
+python3 verify.py
+```
+
+The project-local libraries include [KiCad library assets](https://www.kicad.org/libraries/license/) and adapted footprints. The [XT30 model](https://jlcpcb.com/partdetail/AMASS-XT30PWM/C431092) and R044 package model follow Rev E. The larger bridge and LED bodies are approximations. See [model source](enclosure/component_models.py). KiCad's standard 3D libraries are needed for all stock models. The offline viewer embeds rendered geometry and the Three.js licence.
