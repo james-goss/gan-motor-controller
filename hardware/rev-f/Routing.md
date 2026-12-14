@@ -17,7 +17,7 @@ Compared netlists by reference and pin membership on each variant against fea081
 
 The extra 412.3 mm² per face (+21%) is a ring at the perimeter. Board flats, mounting holes, connector access, bearing geometry and thermal contacts reduce usable space. The current tightest checked courtyard to hole reserve gap is only 0.066 mm at U40/J1. It is a placement margin, not electrical clearance. The nominal connector gaps are in [geometry.txt](geometry.txt).
 
-Under U10 the 0.8 mm pitch gives 14 × 14 interstitial positions. A 0.45 mm via land clears the nearest 0.4 mm ball pad by about 0.141 mm. Testing each centre against rotated rear pad rectangles with a 0.425 mm exclusion radius leaves 49 candidates on either board. This is a conservative placement screen, before considering routes, existing vias and net assignment. Moving R90, R91, R92 and R94 alone would raise that to 61. Another 112 sites are blocked solely by bypass pads. Keep those capacitors, stagger them around a planned via pattern and recheck each supply loop.
+Under U10 the 0.8 mm pitch gives 14 × 14 interstitial positions. A 0.45 mm via land clears the nearest 0.4 mm ball pad by about 0.141 mm. Testing each centre against rotated rear pad rectangles with a 0.425 mm exclusion radius now leaves 115 candidates on either board, up from 49 before the second routing pass. Within this grid 26 positions carry supply vias and 31 carry ground vias. The 58 remaining sites are geometric candidates only. Check the signal fanout against existing routes, vias, reference planes and clearances. See page 5 of the [updated layer plots](Routing.pdf).
 
 Before committing the bus geometry, get the motor drawing and confirm the bolt circle, rotor clearance and encoder gap. On the larger board move the service and regulator groups toward the perimeter, reposition the flash and straps, then spread the three bridge cells with their local bypass networks intact. Reposition the cooling contacts and ports with them. Preserve the centre encoder and clustered phase exits. Verify temperature rise with measured losses and the motor hot. Added area alone gives no reliable increase in continuous current.
 
@@ -26,16 +26,25 @@ Before committing the bus geometry, get the motor drawing and confirm the bolt c
 | KiCad 10.0.8 check | R026 | R044 |
 |---|---:|---:|
 | Initial open items | 499 | 499 |
-| Open items now | 372 | 362 |
+| Before FPGA power routing | 372 | 362 |
+| Open items now | 227 | 218 |
 | Other DRC / schematic parity / ERC violations | 0 / 0 / 0 | 0 / 0 / 0 |
-| Track segments / new through vias | 264 / 122 | 266 / 125 |
+| Track segments / new through vias | 475 / 207 | 474 / 211 |
 
 Open counts are KiCad ratsnest items. They do not measure percentage completion. See the individual JSON reports linked in the [project index](README.md).
 
-- L1 and L6 carry local routes. L2 and L5 are filled GND planes. L3 and L4 remain available for distribution and escape. Review ground overlap under switch nodes and return continuity before final pours.
+- L1 and L6 carry local routes. L2 and L5 are filled GND planes. L3 distributes CORE. L4 has separate V33 and AUX18 pours. Review ground overlap under switch nodes and return continuity before final pours.
 - Shifted C101/C201/C301 by 0.245 mm and reoriented local passives. Each of the six AND-output to bridge-input links uses one via. Surface lengths excluding the barrel are 2.77–3.11 mm on R026 and 3.33–3.48 mm on R044.
 - Connected local bootstrap loops and supply bypasses, some ADC filter, regulator, LED and CAN termination links, and ground returns. Thermal outlines on Dwgs.User reserve space only.
-- Next resolve FPGA escape and return vias, then co-design the bus, phase and Kelvin paths with the cooling stack. Finish regulator and FPGA power, gate commands, trip, configuration, SPI, CAN and USB. Check impedance, timing, fault behaviour, ripple, temperature rise and full DRC before release.
+- Next resolve FPGA signal escape and regulator input, bootstrap and feedback loops, then co-design the bus, phase and Kelvin paths with the cooling stack. Finish remaining supply branches, gate commands, trip, configuration, SPI, CAN and USB. Check impedance, timing, fault behaviour, ripple, temperature rise and full DRC before release.
+
+## FPGA power routing
+
+The 50 mm outline, motor interface and probe coordinates are unchanged. C1001–C1020 and R90, R91, R92 and R94 moved on the rear to open short through-via paths. C1009 is now outside the ball field toward the mounting hole. Verify bypass loop inductance and mounting access there. Some ground balls share local traces. The two inductor outputs have widened copper and paired through vias. No new via-in-pad or blind vias were used.
+
+[check_fpga_power.py](check_fpga_power.py) uses the KiCad connectivity database on the filled PCB. It checks 10 CORE balls to L43.2, 13 V33 balls to L42.2, three AUX18 balls to U44.5 and 39 GND balls to TP11. It also checks both pads on C1001–C1022 against those same nodes. Run it with KiCad 10 Python alongside [check_probes.py](check_probes.py) after refilling or changing the layout.
+
+These checks establish copper continuity. Recheck the narrow AUX18 path and the copper left between via clearances after signal routing. Regulator operation, current capacity, voltage drop, sequencing and transient response remain unverified. The shared V33 net still has open connections away from the FPGA. The boards must remain unpowered.
 
 ## JLCPCB cost and fabrication
 
