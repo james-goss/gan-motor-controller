@@ -22,6 +22,14 @@ KICAD = '/Applications/KiCad/KiCad.app/Contents'
 STOCK_FP = KICAD + '/SharedSupport/footprints'
 LIBS = {'gan_power': os.path.join(REPO, 'hardware', 'power-board', 'lib', 'gan_power.pretty')}
 
+# Stock footprints that ship without a 3D model: borrow one of the same body size for the renders.
+MODEL_STANDIN = {
+    'Package_BGA:Xilinx_CSGA225':
+        '${KICAD10_3DMODEL_DIR}/Package_BGA.3dshapes/TFBGA-216_13x13mm_Layout15x15_P0.8mm.step',
+    'Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12':      # same 16P mid-mount body, pads within 0.04 mm
+        '${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.step',
+}
+
 CX, CY, R = 100.0, 100.0, 22.5      # board centre on the KiCad sheet, radius (mm)
 
 
@@ -35,9 +43,15 @@ def load_fp(libid):
     lib, name = libid.split(':')
     path = LIBS.get(lib) or os.path.join(STOCK_FP, lib + '.pretty')
     try:
-        return pcbnew.FootprintLoad(path, name)
+        fp = pcbnew.FootprintLoad(path, name)
     except Exception:
         return None
+    if fp is not None and libid in MODEL_STANDIN:
+        fp.Models().clear()
+        m = pcbnew.FP_3DMODEL()
+        m.m_Filename = MODEL_STANDIN[libid]
+        fp.Add3DModel(m)
+    return fp
 
 
 def box_fp(board, p):
@@ -96,7 +110,7 @@ def zones(board, zs):
             zone.SetZoneName(z['name'])
             zone.SetDoNotAllowFootprints(True)
             zone.SetDoNotAllowTracks(False); zone.SetDoNotAllowVias(False)
-            zone.SetDoNotAllowPads(False); zone.SetDoNotAllowCopperPour(False)
+            zone.SetDoNotAllowPads(False); (zone.SetDoNotAllowZoneFills if hasattr(zone, "SetDoNotAllowZoneFills") else zone.SetDoNotAllowCopperPour)(False)
             board.Add(zone)
 
 
@@ -143,6 +157,9 @@ def build():
     zones(board, zs)
     out = os.path.join(OUT_DIR, 'fit-study.kicad_pcb')
     board.Save(out)
+    # project-lib models use ${KIPRJMOD}/lib/...; this board lives in hardware/fit-study
+    txt = open(out).read().replace('${KIPRJMOD}/lib/', '${KIPRJMOD}/../power-board/lib/')
+    open(out, 'w').write(txt)
     json.dump(dict(boxed=boxed, parts=report), open(os.path.join(OUT_DIR, 'build-report.json'), 'w'), indent=1)
     print('saved', out)
     print('parts', len(report), '| box stand-ins:', len(boxed))
