@@ -17,7 +17,7 @@ Why one round board: GaN switches fast, so the bus caps and magnetics stay small
 | Board | Round, **45 mm diameter or smaller**, 6 layers, parts on both sides |
 | Bus voltage | **24 V** (parts rated for 48 V or more) |
 | Phase current | **20 A peak, 10 A RMS continuous** (higher if the thermal path allows) |
-| Height | **Tallest part about a 1206 ceramic (about 1.6 to 1.8 mm)**, apart from USB-C and the soldered leads **(open)** |
+| Height | **No part taller than about 3.2 mm** (double a 1.6 mm-tall 1206 ceramic), apart from the soldered leads |
 | Motor | Frameless brushless, QDD actuator; exact motor not chosen |
 | PWM frequency | 200 kHz, 50 to 200 kHz settable |
 | Current loop rate | 20 to 50 kHz **(guess, decide in sim)** |
@@ -124,17 +124,28 @@ The 23 mm XC7A35T-FGG484 does not fit a 45 mm board. Small parts on LCSC:
   - **Note:** FPGAs use **JTAG**, not SWD (SWD is the ARM microcontroller debug port). The 6 pads carry JTAG: VREF, TMS, TCK, TDO, TDI, GND. A small Xilinx-compatible JTAG adapter with a pogo cable plugs in here.
 - **No USB isolation in rev A** (agreed 14 Dec; isolation is a stretch goal). The CH347 is a high-speed USB part, and isolators that fast are big and costly. The PC ground joins the motor ground while USB is plugged in, so use a current-limited supply and keep the scope ground on board ground.
 - **CAN:** in rev A. Isolated is preferred:
-  - Isolated: TI ISO1044 (SOIC-8, about USD 1.18 at LCSC, 4,740 in stock) plus an isolated 5 V supply for the bus side. The SOIC is about 1.75 mm tall **(guess, JEDEC max)**, and small isolated 5 V supplies are usually taller than a 1206 **(guess)**. Finding a low-profile isolated supply is the hard part.
-  - Non-isolated fallback: a TCAN1044-class transceiver in a 3 x 3 mm leadless package **(guess on part)**, under 1 mm tall.
-  - Plan: try for isolated in the schematic; fall back to non-isolated if no supply fits the height. CAN-H, CAN-L and GND go to rim pads, with a solder-jumper 120 Ω terminator.
+  - **Isolated (plan):** TI ISO1044 (SOIC-8, about 1.75 mm tall, about USD 1.18 at LCSC, 4,740 in stock) plus a TI **UCC12040** isolated 5 V module (SOIC-16 wide, **2.65 mm tall**, 500 mW, about USD 5.82 at LCSC, 845 in stock). Both fit under the 3.2 mm limit.
+  - **Catch: area.** The UCC12040 is about 10 x 10 mm, so isolated CAN takes about 130 mm² with the ISO1044 and its caps, around a tenth of one side of the board **(guess)**. The fit study decides.
+  - TI ISOW1044 (transceiver and supply in one 20-pin package) would be smaller still, but LCSC shows it out of stock or at odd prices.
+  - Non-isolated fallback: a TCAN1044-class transceiver in a 3 x 3 mm leadless package **(guess on part)**.
+  - CAN-H, CAN-L and GND go to rim pads, with a solder-jumper 120 Ω terminator.
 - Test points for phases, PWM, ADC lines, rails and ground; LEDs for power, configured and fault.
 
 ## 7. Power stage
 
 - **3 x TI LMG2100R044** (100 V, 4.4 mΩ, 5.5 x 4.5 mm QFN). In stock at LCSC (7,246 on 13 Dec, USD 5.71). EPC23102 is the fallback.
 - **Losses at 24 V:** about 3 W at 10 A RMS and 200 kHz **(guess)**; bursts at 20 A peak are about 4 times that for the conduction part. On a 45 mm board the heat has nowhere to spread, so the cooling path matters (see open questions).
-- **Bus caps:** ceramic, X7R **1206** (the 1210s were too tall), spread across the three bridges. 100 V 1206 tops out around 2.2 µF, so about 15 to 20 of them reach the old 25 µF effective; 50 V 4.7 µF 1206 halves the count but drops the 48 V headroom **(guess, recheck ripple with calcs/dc_bus_ripple.py)**.
-- **Thin magnetics:** the gate-driver buck and the 1.0 V core buck need inductors under about 1.6 mm tall (1 mm chip inductors exist) **(guess, pick in the schematic)**.
+- **Bus caps:** ceramic, 100 V X7R **1210, 4.7 µF**, about 12 of them spread across the three bridges (about 2.5 mm tall, under the 3.2 mm limit). This is the sizing already checked with `calcs/dc_bus_ripple.py` (about 0.5 V ripple at 24 V and 200 kHz).
+  - Bigger cases were considered (14 Dec). 2512 is a resistor size and rare for ceramic caps; the nearest are 1812 and 2220 **(guess on what was meant)**:
+
+    | Case | Typical 100 V value | Size | Parts for about 25 µF effective | Area **(guess)** |
+    |---|---|---|---|---|
+    | **1210 (pick)** | 4.7 µF | 3.2 x 2.5 mm | about 12 | about 100 mm² |
+    | 1812 | up to about 10 µF | 4.5 x 3.2 mm | about 6 to 8 | about 90 to 115 mm² |
+    | 2220 | up to about 10 µF | 5.7 x 5.0 mm | about 6 | about 170 mm² |
+
+  - Fewer, bigger caps don't save area on a 45 mm board, and each bridge wants its own small caps right at its pins to keep the switching loop tight. Large ceramic cases also crack more easily when the board flexes **(guess, common rule)**. So 1210 stays; 1812 is a fine swap if 1210 stock is short.
+- **Low-profile magnetics:** the gate-driver buck and the 1.0 V core buck need inductors under 3.2 mm tall; common 3 x 3 mm and 4 x 4 mm molded inductors fit **(guess, pick in the schematic)**.
 - **Regen:** no brake chopper. One bus TVS, an FPGA braking limit and an FPGA overvoltage cut-off.
 - **Overcurrent:** comparator on a DC-link shunt pulls gate enable low in hardware; the FPGA latches it.
 - **Slow monitoring:** bus voltage, bus current and an NTC on a small I2C ADC (ADS1115), as on the 47 mm board.
@@ -168,7 +179,7 @@ Recommendation: stay with the AS5047P for rev A. Revisit only if the centre of t
 ## 10. Board
 
 - **6 layers.** JLC 6-layer: 0.8 to 2.0 mm thick, 1 or 2 oz outer, 0.5 to 2 oz inner ([JLCPCB](https://jlcpcb.com/6-layer-pcb)). Stackup not chosen yet. A thin board (0.8 to 1.0 mm) suits "flat" but carries less heat; 2 oz outer helps the current.
-- **Height rule:** no part taller than a 1206 ceramic where possible. Known exceptions to settle: USB-C (a standard top-mount receptacle is about 3.2 mm; a mid-mount one sits in a board cutout and stands lower **(guess)**), the soldered leads, and the isolated CAN supply.
+- **Height rule:** no part taller than about 3.2 mm (agreed 14 Dec: up to double a 1206). The 1210 bus caps (about 2.5 mm), the UCC12040 (2.65 mm) and low-profile inductors fit. **USB-C:** a standard top-mount receptacle is about 3.2 to 3.3 mm, right on the limit, so plan on a **mid-mount** receptacle that sits in a board cutout and stands lower **(guess, check the part drawing)**. Only the soldered leads stand taller.
 - **Space check (guess).** A 45 mm circle is about 1,590 mm² per side. The top side needs roughly 1,100 mm² (FPGA with fanout 260, bridges with caps 330, sensing 130, gate buck 60, USB-C 65, wire pads 125, holes 80, misc 50). The bottom carries the encoder, FPGA decoupling, regulators, flash, oscillator, CH347F and pogo pads. Tight but plausible; the fit study decides.
 - Previous two-board work (47 x 47 mm power board on branch `hw/power-board-47mm`, 3D stack mock-up on PR #2) is kept for reference. The half-bridge, current-sense and protection sheets can be reused.
 
@@ -196,7 +207,7 @@ Recommendation: stay with the AS5047P for rev A. Revisit only if the centre of t
 | Current sense and monitoring (INA241A3 x2, ADS7853, REF3030, ADS1115) | $25 to $45 |
 | AS5047P + magnet | $10 to $20 |
 | CH347F, USB-C, ESD | $5 to $10 |
-| CAN (ISO1044 + isolated supply, or non-isolated) | $2 to $15 |
+| CAN (ISO1044 + UCC12040, or non-isolated) | $2 to $15 |
 | Passives, shunts, TVS, leads + connector | $50 to $100 |
 | **Total** | **about $510 to $900** |
 
@@ -212,21 +223,20 @@ Recommendation: stay with the AS5047P for rev A. Revisit only if the centre of t
 
 ## 14. Open questions
 
-Answered 14 Dec: 10 A continuous, 20 A peak; non-isolated USB is fine (isolated is a stretch goal); CAN is in, isolated if it fits; INA241A3 with 1 mΩ shunts.
+Answered 14 Dec: 10 A continuous, 20 A peak; height up to about 3.2 mm; non-isolated USB is fine (isolated is a stretch goal); CAN is in, isolated if it fits; INA241A3 with 1 mΩ shunts.
 
 1. **Motor:** which frameless motor? Its inner bore and the actuator layout set the board size, mounting and encoder position.
 2. **Encoder position:** is the rotor shaft end free for an on-axis magnet under the board centre, or is it blocked by a gearbox or hollow shaft?
 3. **Thermal path:** about 3 W at 10 A **(guess)**. Thermal pad onto the actuator housing, an aluminium backplate, or air?
-4. **Thickness:** board thickness (0.8, 1.0 or 1.6 mm), and whether USB-C may stand taller than the 1206 rule.
+4. **Board thickness:** 0.8, 1.0 or 1.6 mm? (A mid-mount USB-C needs to match the board thickness.)
 5. **Power leads:** leads to an XT30, leads into the harness, or pads for a carrier (see section 4)?
-6. **CAN isolation:** if no isolated 5 V supply fits under the height rule, is non-isolated CAN OK for rev A?
-7. **Bus caps:** 100 V 1206 (more parts, keeps 48 V headroom) or 50 V 1206 (fewer parts, 24 V only)?
+6. **CAN isolation:** if the 10 x 10 mm UCC12040 doesn't fit the area, is non-isolated CAN OK for rev A?
 
 ## Sources
 
 - [XC7S25-1CSGA225I at LCSC](https://www.lcsc.com/product-detail/programmable-logic-device-cplds-fpgas_amd-xilinx-xc7s25-1csga225i_C1521710.html), [XC7S15-1CSGA225I](https://www.lcsc.com/product-detail/C1551112.html), [XC7A35T-2CSG324I](https://www.lcsc.com/product-detail/C2976031.html), [XC7A35T-1CSG324C](https://www.lcsc.com/product-detail/programmable-logic-device-cplds-fpgas_amd-xilinx-xc7a35t-1csg324c_C1521717.html) (cached LCSC pages, Oct to Dec 2026)
 - [AS5047P-ATSM at LCSC](https://www.lcsc.com/product-detail/C962063.html), [MT6835 at LCSC](https://www.lcsc.com/product-detail/C2932578.html)
-- [CH347F at LCSC](https://www.lcsc.com/product-detail/C18221627.html), [ISO1044BDR at LCSC](https://www.lcsc.com/product-detail/C2878225.html), [openFPGALoader cable list](https://trabucayre.github.io/openFPGALoader/compatibility/cable.html)
+- [CH347F at LCSC](https://www.lcsc.com/product-detail/C18221627.html), [ISO1044BDR at LCSC](https://www.lcsc.com/product-detail/C2878225.html), [UCC12040DVER at LCSC](https://www.lcsc.com/product-image/C5216535.html), [UCC12040 at TI](https://ti.com/product/UCC12040/part-details/UCC12040DVE), [openFPGALoader cable list](https://trabucayre.github.io/openFPGALoader/compatibility/cable.html)
 - [JLCPCB 6-layer PCB](https://jlcpcb.com/6-layer-pcb), checked 14 Dec 2026
 - LMG2100R044, INA241A3, ADS7853 prices: LCSC, checked 13 and 14 Dec 2026, see the [requirements spec](https://claude.ai/artifact/YKuTEWrg2ph4wfKLqMe1Xd) (private doc)
 - [BOOSTXL-LMG2100-MD user guide](https://www.ti.com/document-viewer/lit/html/SNOU216/GUID-8C3547F4-D4E0-4D66-B3CD-AF8B2D1863A6) (half-bridge layout reference)
