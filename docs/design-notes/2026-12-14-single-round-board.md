@@ -2,7 +2,7 @@
 
 ## Decision
 
-Rev A becomes **one thin, round 6-layer board, 45 mm across or smaller,** carrying the FPGA, three GaN half-bridges and an AS5047P encoder at the bottom centre. Parts go on both sides. 24 V, 10 A continuous, 20 A peak. Target use: a quasi-direct-drive actuator around a frameless motor. No part taller than about 3.2 mm (double a 1206 ceramic). This replaces the v0.4 split of one FPGA control board plus up to four 47 x 47 mm power boards.
+Rev A becomes **one thin, round 6-layer board, 45 mm across or smaller,** carrying the FPGA, three GaN half-bridges and an AS5047P encoder at the bottom centre. Parts go on both sides. 24 V, 10 A continuous, 20 A peak. Target use: a quasi-direct-drive actuator around a frameless motor. No part taller than a right-angle through-hole USB-C. This replaces the v0.4 split of one FPGA control board plus up to four 47 x 47 mm power boards.
 
 ## Why
 
@@ -43,11 +43,11 @@ The point of GaN is a flat, small drive: fast switching means small caps and mag
 
 - **Noise:** the FPGA now sits next to the switching nodes. The board split used to keep the 200 kHz edges away from the logic. Now the stackup, ground planes and placement have to do it. A 6-layer board with solid inner grounds helps **(guess, standard practice)**.
 - **Respins:** a GaN layout mistake now means respinning the FPGA too. Each revision costs more (6 layers, two-sided BGA assembly).
-- **Heat:** about 3 W at 10 A **(guess)** in a small area, close to the FPGA.
+- **Heat:** about 3 W at 10 A **(guess)** in a small area, close to the FPGA. Agreed: a thermal pad from the board bottom onto the actuator's aluminium end cap.
 - **FPGA size:** the 23 mm FGG484 does not fit, so the FPGA moves to a 13 mm, 0.8 mm-pitch BGA. Harder to fan out, which 6 layers make up for.
 - **Encoder:** 20 A traces make stray magnetic fields, so the power parts sit on the rim and the centre stays quiet.
 - **USB and CAN not isolated:** saves room; the PC and CAN grounds join the motor ground. USB isolation is a stretch goal.
-- **Height:** a 3.2 mm limit keeps the 1210 bus caps, but puts a standard USB-C receptacle right on the limit, so a mid-mount one is planned.
+- **Height:** the right-angle through-hole USB-C sets the limit; the 1210 bus caps and molded inductors fit under it.
 - **QDD encoder:** the magnet goes on the rotor shaft end under the board centre. Frameless rotors are often hollow, so the actuator needs a small magnet cap. Any standard frameless motor works.
 - **Thickness:** the XT60, the screw terminal and the 100 µF electrolytic from v0.4 are all too tall, so power goes through soldered leads.
 

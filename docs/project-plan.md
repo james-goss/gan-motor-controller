@@ -17,7 +17,7 @@ Why one round board: GaN switches fast, so the bus caps and magnetics stay small
 | Board | Round, **45 mm diameter or smaller**, 6 layers, parts on both sides |
 | Bus voltage | **24 V nominal, 28 V max** (6S LiPo, 25.2 V full; bench supply for bring-up) |
 | Phase current | **20 A peak, 10 A RMS continuous** (higher if the thermal path allows) |
-| Height | **No part taller than about 3.2 mm** (double a 1.6 mm-tall 1206 ceramic), apart from the soldered leads |
+| Height | **No part taller than a right-angle through-hole USB-C** (about 3.5 mm **(guess, check the chosen part)**); power leads not much taller |
 | Motor | Any standard frameless brushless set in a custom QDD actuator; magnet on the rotor shaft end |
 | PWM frequency | 200 kHz, 50 to 200 kHz settable |
 | Current loop rate | 20 to 50 kHz **(guess, decide in sim)** |
@@ -130,10 +130,11 @@ The 23 mm XC7A35T-FGG484 does not fit a 45 mm board. Small parts on LCSC:
 ## 7. Power stage
 
 - **3 x TI LMG2100R044** (100 V, 4.4 mΩ, 5.5 x 4.5 mm QFN). In stock at LCSC (7,246 on 13 Dec, USD 5.71). EPC23102 is the fallback.
-- **Losses at 24 V:** about 3 W at 10 A RMS and 200 kHz **(guess)**; bursts at 20 A peak are about 4 times that for the conduction part. On a 45 mm board the heat has nowhere to spread, so the cooling path matters (see open questions).
+- **Losses at 24 V:** about 3 W at 10 A RMS and 200 kHz **(guess)**; bursts at 20 A peak are about 4 times that for the conduction part.
+- **Cooling (agreed 14 Dec):** the board's bottom presses onto the actuator's aluminium end cap (the part that holds the stator) through a thermal pad. Heat goes from each GaN part through thermal vias to bare bottom copper under the bridges, so that patch of the bottom side stays free of parts. Pad thickness has to cover the tallest bottom-side part elsewhere, or the end cap gets a pocket for them **(guess, settle with the mock-ups)**.
 - **Bus caps:** ceramic, **50 V X7R 1210, 10 µF**, 2 to 3 per bridge, about 8 in all (about 2.5 mm tall). 50 V is enough for a 28 V max supply (agreed 14 Dec). At 28 V a 50 V X7R keeps only about 35 to 50% of its value **(guess, check the maker's DC-bias curve)**, so about 8 x 10 µF gives roughly the 25 µF effective the ripple calc wanted. Rerun `calcs/dc_bus_ripple.py` with the real curve.
   - Bigger cases were considered (14 Dec). 2512 is a resistor size and rare for ceramic caps; the nearest are 1812 and 2220. Fewer, bigger caps don't save area on a 45 mm board, and each bridge wants its own small caps right at its pins to keep the switching loop tight. Large ceramic cases also crack more easily when the board flexes **(guess, common rule)**. So 1210 stays; 1812 is a fine swap if stock is short.
-- **Low-profile magnetics:** the gate-driver buck and the 1.0 V core buck need inductors under 3.2 mm tall; common 3 x 3 mm and 4 x 4 mm molded inductors fit **(guess, pick in the schematic)**.
+- **Low-profile magnetics:** the gate-driver buck and the 1.0 V core buck need inductors under the USB-C height; common 3 x 3 mm and 4 x 4 mm molded inductors fit **(guess, pick in the schematic)**.
 - **Regen:** no brake chopper. On a LiPo the battery soaks up most regen; on a bench supply it can't, so the FPGA braking limit matters there. One bus TVS and an FPGA overvoltage cut-off back it up.
 - **Voltage ratings for 28 V max:**
 
@@ -178,12 +179,13 @@ Recommendation: stay with the AS5047P for rev A. Revisit only if the centre of t
 
 - The magnet sits on the end of the rotor shaft, on axis, under the board centre. Use a diametrically magnetised disc, typically 6 mm across **(check the AS5047P datasheet for size, air gap and centring tolerance)**.
 - Many frameless rotors have a hollow bore, so the actuator needs a small cap or stub on the rotor to hold the magnet.
-- Bottom-side parts stand up to 3.2 mm, so the rotor and its cap must clear them everywhere except the magnet at the centre. Keep a small keep-out ring around the AS5047P free of tall parts **(guess at size, settle in the fit study)**.
+- Bottom-side parts stand up to about 3.5 mm, so the rotor and its cap must clear them everywhere except the magnet at the centre. Keep a small keep-out ring around the AS5047P free of tall parts **(guess at size, settle in the fit study)**.
 
 ## 10. Board
 
-- **6 layers.** JLC 6-layer: 0.8 to 2.0 mm thick, 1 or 2 oz outer, 0.5 to 2 oz inner ([JLCPCB](https://jlcpcb.com/6-layer-pcb)). Stackup not chosen yet. A thin board (0.8 to 1.0 mm) suits "flat" but carries less heat; 2 oz outer helps the current.
-- **Height rule:** no part taller than about 3.2 mm (agreed 14 Dec: up to double a 1206). The 1210 bus caps (about 2.5 mm) and low-profile inductors fit. **USB-C:** a standard top-mount receptacle is about 3.2 to 3.3 mm, right on the limit, so plan on a **mid-mount** receptacle that sits in a board cutout and stands lower **(guess, check the part drawing)**. Only the soldered leads stand taller.
+- **6 layers, 1.6 mm.** JLC 6-layer: 0.8 to 2.0 mm thick, 1 or 2 oz outer, 0.5 to 2 oz inner ([JLCPCB](https://jlcpcb.com/6-layer-pcb)). Stackup not chosen yet; 2 oz outer helps the current.
+- **Height rule (agreed 14 Dec):** nothing taller than a **right-angle through-hole USB-C** receptacle on the rim (about 3.5 mm **(guess)**). The 1210 bus caps (about 2.5 mm) and molded inductors fit under it. Power leads may be a little taller.
+- **Thickness:** not critical (14 Dec). Plan on **1.6 mm**, JLC's standard, stiffest option, which also suits a through-hole USB-C **(guess on stackup, pick at layout)**.
 - **Space check (guess).** A 45 mm circle is about 1,590 mm² per side. The top side needs roughly 1,100 mm² (FPGA with fanout 260, bridges with caps 330, sensing 130, gate buck 60, USB-C 65, wire pads 125, holes 80, misc 50). The bottom carries the encoder, FPGA decoupling, regulators, flash, oscillator, CH347F and pogo pads. Tight but plausible; the fit study decides.
 - Previous two-board work (47 x 47 mm power board on branch `hw/power-board-47mm`, 3D stack mock-up on PR #2) is kept for reference. The half-bridge, current-sense and protection sheets can be reused.
 
@@ -191,7 +193,7 @@ Recommendation: stay with the AS5047P for rev A. Revisit only if the centre of t
 
 | # | Milestone | Done when | Rough time **(guess)** |
 |---|---|---|---|
-| M0 | Plan v0.5 and open questions settled | Thermal path, stackup and power leads chosen | 1 week |
+| M0 | Plan v0.5 merged | PR reviewed and merged | Days |
 | M1 | Python motor + FOC sim | Float and fixed-point FOC track an Iq step | 2 to 3 weeks |
 | M2 | HDL blocks in sim | Each testbench matches Python bit for bit | 3 to 4 weeks |
 | M3 | Fit study | 45 mm outline with FPGA, bridges, encoder, pads and USB-C placed on both sides | 1 week |
@@ -228,11 +230,9 @@ Recommendation: stay with the AS5047P for rev A. Revisit only if the centre of t
 
 ## 14. Open questions
 
-Answered 14 Dec: any standard frameless motor, magnet on the shaft end; 6S LiPo, 28 V max, 50 V bus caps OK; 10 A continuous, 20 A peak; height up to about 3.2 mm; non-isolated USB is fine (isolated is a stretch goal); CAN is in, non-isolated; INA241A3 with 1 mΩ shunts.
+Answered 14 Dec: any standard frameless motor, magnet on the shaft end; 6S LiPo, 28 V max, 50 V bus caps OK; 10 A continuous, 20 A peak; height limit = a right-angle THT USB-C; thermal pad onto the actuator; board thickness not critical (1.6 mm planned); non-isolated USB is fine (isolated is a stretch goal); CAN is in, non-isolated; INA241A3 with 1 mΩ shunts.
 
-1. **Thermal path:** about 3 W at 10 A **(guess)**. A thermal pad onto the actuator's aluminium end cap (the same part that holds the stator) is the natural fit, or air only?
-2. **Board thickness:** 0.8, 1.0 or 1.6 mm? (A mid-mount USB-C needs to match the board thickness.)
-3. **Power leads:** leads to an XT30, leads into the harness, or pads for a carrier (see section 4)?
+1. **Power leads:** decide after the actuator mock-ups. Keep them no taller than about the USB-C. Options in section 4.
 
 ## Sources
 
