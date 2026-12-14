@@ -1,0 +1,12 @@
+026 minimum edge gap between checked outlines including hole reserves (0.08254200000000189, 'J3.4', 'Y2')
+U101 back reserve 50.89 mm2, boss border 0.236 mm
+U201 back reserve 50.89 mm2, boss border 0.236 mm
+U301 back reserve 50.89 mm2, boss border 0.236 mm
+adjacent package centre spacing 10.575 mm
+Roof gap 0.705 mm. Face to PCB flat 0.35 mm. Nominal outer corner radius 24.897
+044 minimum edge gap between checked outlines including hole reserves (0.08254200000000189, 'J3.4', 'Y2')
+U101 back reserve 50.89 mm2, boss border 0.236 mm
+U201 back reserve 50.89 mm2, boss border 0.236 mm
+U301 back reserve 50.89 mm2, boss border 0.236 mm
+adjacent package centre spacing 10.738 mm
+Roof gap 0.705 mm. Face to PCB flat 0.35 mm. Nominal outer corner radius 24.897

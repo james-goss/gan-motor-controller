@@ -1,0 +1,2596 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-14T22:49:40",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "Rev-E-044.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Items not allowed (keepout area 'ENCODER_KEEPOUT')",
+            "items": [
+                {
+                    "description": "Footprint C30",
+                    "pos": {
+                        "x": 98.8,
+                        "y": 103.5
+                    },
+                    "uuid": "167170be-a0d9-479d-a6ce-65f5b97c7fce"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area 'ENCODER_KEEPOUT')",
+            "items": [
+                {
+                    "description": "Footprint C31",
+                    "pos": {
+                        "x": 101.2,
+                        "y": 103.5
+                    },
+                    "uuid": "6cfb2e03-d776-423d-9614-d668688b5330"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area 'ENCODER_KEEPOUT')",
+            "items": [
+                {
+                    "description": "Footprint U30",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "795f56ee-00da-40a6-9a88-687f06f41e73"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Pad A4 [<no net>] of J3 on F.Cu",
+                    "pos": {
+                        "x": 114.052184,
+                        "y": 89.122276
+                    },
+                    "uuid": "e6640e92-d542-466d-bbb2-6671b95bfe05"
+                },
+                {
+                    "description": "Pad B9 [<no net>] of J3 on F.Cu",
+                    "pos": {
+                        "x": 114.052184,
+                        "y": 89.122276
+                    },
+                    "uuid": "f29979f2-5237-4c47-8994-1e8c276149a8"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [<no net>] of U102 on B.Cu",
+                    "pos": {
+                        "x": 92.114857,
+                        "y": 105.215947
+                    },
+                    "uuid": "122935e3-0c95-4734-8cf0-2b50e18a20dd"
+                },
+                {
+                    "description": "Pad 2 [<no net>] of U102 on B.Cu",
+                    "pos": {
+                        "x": 92.486431,
+                        "y": 104.88138
+                    },
+                    "uuid": "98f66868-70ca-4a14-9363-6d77de040a7f"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 3 [<no net>] of U102 on B.Cu",
+                    "pos": {
+                        "x": 92.858003,
+                        "y": 104.546814
+                    },
+                    "uuid": "7d0e8a67-bdfd-4508-9925-76d103a03bf8"
+                },
+                {
+                    "description": "Pad 2 [<no net>] of U102 on B.Cu",
+                    "pos": {
+                        "x": 92.486431,
+                        "y": 104.88138
+                    },
+                    "uuid": "98f66868-70ca-4a14-9363-6d77de040a7f"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 3 [<no net>] of U102 on B.Cu",
+                    "pos": {
+                        "x": 92.858003,
+                        "y": 104.546814
+                    },
+                    "uuid": "7d0e8a67-bdfd-4508-9925-76d103a03bf8"
+                },
+                {
+                    "description": "Pad 4 [<no net>] of U102 on B.Cu",
+                    "pos": {
+                        "x": 93.229576,
+                        "y": 104.21225
+                    },
+                    "uuid": "a145e659-0c22-4b14-9cbf-00d0ac15aa80"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [<no net>] of U43 on B.Cu",
+                    "pos": {
+                        "x": 91.1875,
+                        "y": 83.8
+                    },
+                    "uuid": "2558323f-1eb6-41c0-8fb5-c42b0c955bf1"
+                },
+                {
+                    "description": "Pad 1 [<no net>] of U43 on B.Cu",
+                    "pos": {
+                        "x": 91.1875,
+                        "y": 84.3
+                    },
+                    "uuid": "2c4358d3-ef29-462c-a630-5e197831e398"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 5 [<no net>] of U102 on B.Cu",
+                    "pos": {
+                        "x": 95.103143,
+                        "y": 106.293053
+                    },
+                    "uuid": "1777e138-30e3-493b-98ff-043ae3282e93"
+                },
+                {
+                    "description": "Pad 6 [<no net>] of U102 on B.Cu",
+                    "pos": {
+                        "x": 94.731569,
+                        "y": 106.62762
+                    },
+                    "uuid": "377f1cf5-f94b-441c-bf37-81680315078c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [<no net>] of U43 on B.Cu",
+                    "pos": {
+                        "x": 91.1875,
+                        "y": 83.8
+                    },
+                    "uuid": "2558323f-1eb6-41c0-8fb5-c42b0c955bf1"
+                },
+                {
+                    "description": "Pad 3 [<no net>] of U43 on B.Cu",
+                    "pos": {
+                        "x": 91.1875,
+                        "y": 83.3
+                    },
+                    "uuid": "cfd7d87a-3c34-489a-ad6b-ad09075e5980"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 7 [<no net>] of U102 on B.Cu",
+                    "pos": {
+                        "x": 94.359997,
+                        "y": 106.962186
+                    },
+                    "uuid": "12589b2b-1519-47e8-aa06-0e86cf878e20"
+                },
+                {
+                    "description": "Pad 8 [<no net>] of U102 on B.Cu",
+                    "pos": {
+                        "x": 93.988424,
+                        "y": 107.29675
+                    },
+                    "uuid": "70cedb2a-3105-4f5b-b4cb-71104f67871a"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 4 [<no net>] of U43 on B.Cu",
+                    "pos": {
+                        "x": 92.6125,
+                        "y": 83.3
+                    },
+                    "uuid": "b7701947-cebd-4f45-bfe3-342f17709d8e"
+                },
+                {
+                    "description": "Pad 5 [<no net>] of U43 on B.Cu",
+                    "pos": {
+                        "x": 92.6125,
+                        "y": 83.8
+                    },
+                    "uuid": "c316e6ae-257e-43a0-afc5-9bad52a97284"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 7 [<no net>] of U102 on B.Cu",
+                    "pos": {
+                        "x": 94.359997,
+                        "y": 106.962186
+                    },
+                    "uuid": "12589b2b-1519-47e8-aa06-0e86cf878e20"
+                },
+                {
+                    "description": "Pad 6 [<no net>] of U102 on B.Cu",
+                    "pos": {
+                        "x": 94.731569,
+                        "y": 106.62762
+                    },
+                    "uuid": "377f1cf5-f94b-441c-bf37-81680315078c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 6 [<no net>] of U43 on B.Cu",
+                    "pos": {
+                        "x": 92.6125,
+                        "y": 84.3
+                    },
+                    "uuid": "0eeb0a06-de2c-4e97-8c84-cee41a7bddc0"
+                },
+                {
+                    "description": "Pad 5 [<no net>] of U43 on B.Cu",
+                    "pos": {
+                        "x": 92.6125,
+                        "y": 83.8
+                    },
+                    "uuid": "c316e6ae-257e-43a0-afc5-9bad52a97284"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [<no net>] of U202 on B.Cu",
+                    "pos": {
+                        "x": 98.6,
+                        "y": 109.35
+                    },
+                    "uuid": "8ea131ec-cc04-4bc5-9d52-851d48c0e29c"
+                },
+                {
+                    "description": "Pad 2 [<no net>] of U202 on B.Cu",
+                    "pos": {
+                        "x": 98.6,
+                        "y": 108.85
+                    },
+                    "uuid": "f84dce17-54d3-4b8a-b410-10eb7ec2b158"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 3 [<no net>] of U202 on B.Cu",
+                    "pos": {
+                        "x": 98.6,
+                        "y": 108.35
+                    },
+                    "uuid": "27359579-91e5-4d59-8513-8a7dfc18a004"
+                },
+                {
+                    "description": "Pad 2 [<no net>] of U202 on B.Cu",
+                    "pos": {
+                        "x": 98.6,
+                        "y": 108.85
+                    },
+                    "uuid": "f84dce17-54d3-4b8a-b410-10eb7ec2b158"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 3 [<no net>] of U202 on B.Cu",
+                    "pos": {
+                        "x": 98.6,
+                        "y": 108.35
+                    },
+                    "uuid": "27359579-91e5-4d59-8513-8a7dfc18a004"
+                },
+                {
+                    "description": "Pad 4 [<no net>] of U202 on B.Cu",
+                    "pos": {
+                        "x": 98.6,
+                        "y": 107.85
+                    },
+                    "uuid": "bba30386-64d3-4f16-899b-598c60910b84"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 6 [<no net>] of U202 on B.Cu",
+                    "pos": {
+                        "x": 101.4,
+                        "y": 108.35
+                    },
+                    "uuid": "4a3863b5-48ce-41ce-82af-83a145ec9af4"
+                },
+                {
+                    "description": "Pad 5 [<no net>] of U202 on B.Cu",
+                    "pos": {
+                        "x": 101.4,
+                        "y": 107.85
+                    },
+                    "uuid": "ed536aff-7c1b-4bd8-bc9c-d13b46bf59da"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 6 [<no net>] of U202 on B.Cu",
+                    "pos": {
+                        "x": 101.4,
+                        "y": 108.35
+                    },
+                    "uuid": "4a3863b5-48ce-41ce-82af-83a145ec9af4"
+                },
+                {
+                    "description": "Pad 7 [<no net>] of U202 on B.Cu",
+                    "pos": {
+                        "x": 101.4,
+                        "y": 108.85
+                    },
+                    "uuid": "9426bbe4-0dc9-45a2-bae2-496a45bc31aa"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [<no net>] of U203 on B.Cu",
+                    "pos": {
+                        "x": 107.616802,
+                        "y": 120.264119
+                    },
+                    "uuid": "31e19de2-bac2-4880-a101-9af405adee2b"
+                },
+                {
+                    "description": "Pad 1 [<no net>] of U203 on B.Cu",
+                    "pos": {
+                        "x": 107.44857,
+                        "y": 119.636267
+                    },
+                    "uuid": "f4fbbed3-1c77-42f7-9ee7-da20f9d9ed32"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [<no net>] of U203 on B.Cu",
+                    "pos": {
+                        "x": 107.616802,
+                        "y": 120.264119
+                    },
+                    "uuid": "31e19de2-bac2-4880-a101-9af405adee2b"
+                },
+                {
+                    "description": "Pad 3 [<no net>] of U203 on B.Cu",
+                    "pos": {
+                        "x": 107.785034,
+                        "y": 120.891971
+                    },
+                    "uuid": "80678639-eae1-4dd6-aa0b-ce79f9b7d186"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 7 [<no net>] of U202 on B.Cu",
+                    "pos": {
+                        "x": 101.4,
+                        "y": 108.85
+                    },
+                    "uuid": "9426bbe4-0dc9-45a2-bae2-496a45bc31aa"
+                },
+                {
+                    "description": "Pad 8 [<no net>] of U202 on B.Cu",
+                    "pos": {
+                        "x": 101.4,
+                        "y": 109.35
+                    },
+                    "uuid": "d9fb2b6a-4f5b-4cba-bc04-7ec3b8a3743d"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [<no net>] of U103 on B.Cu",
+                    "pos": {
+                        "x": 96.632467,
+                        "y": 120.729778
+                    },
+                    "uuid": "98f863de-f1d9-4643-8938-01a708634566"
+                },
+                {
+                    "description": "Pad 2 [<no net>] of U103 on B.Cu",
+                    "pos": {
+                        "x": 96.464234,
+                        "y": 121.357629
+                    },
+                    "uuid": "f5fbe7ea-5a9f-4e28-8c24-1579e4c1f7c5"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 3 [<no net>] of U103 on B.Cu",
+                    "pos": {
+                        "x": 96.296002,
+                        "y": 121.985481
+                    },
+                    "uuid": "5ddb19a6-d9f0-41e3-8f83-711c2b4c1f43"
+                },
+                {
+                    "description": "Pad 2 [<no net>] of U103 on B.Cu",
+                    "pos": {
+                        "x": 96.464234,
+                        "y": 121.357629
+                    },
+                    "uuid": "f5fbe7ea-5a9f-4e28-8c24-1579e4c1f7c5"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 3 [<no net>] of U103 on B.Cu",
+                    "pos": {
+                        "x": 96.296002,
+                        "y": 121.985481
+                    },
+                    "uuid": "5ddb19a6-d9f0-41e3-8f83-711c2b4c1f43"
+                },
+                {
+                    "description": "Pad 4 [<no net>] of U103 on B.Cu",
+                    "pos": {
+                        "x": 96.12777,
+                        "y": 122.613333
+                    },
+                    "uuid": "f1b54d33-65b9-4c89-bdae-8f7ce040d08f"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [<no net>] of U302 on B.Cu",
+                    "pos": {
+                        "x": 106.011576,
+                        "y": 107.29675
+                    },
+                    "uuid": "8b9a95a7-9d87-4840-a53a-a008b85e3ea9"
+                },
+                {
+                    "description": "Pad 2 [<no net>] of U302 on B.Cu",
+                    "pos": {
+                        "x": 105.640003,
+                        "y": 106.962186
+                    },
+                    "uuid": "c44c7fa7-f98d-4f4d-89f1-e4266f596329"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Pad A12 [<no net>] of J3 on F.Cu",
+                    "pos": {
+                        "x": 110.092631,
+                        "y": 85.022039
+                    },
+                    "uuid": "1a1168f1-4107-4847-8ed8-b4d2d60f3f33"
+                },
+                {
+                    "description": "Pad B1 [<no net>] of J3 on F.Cu",
+                    "pos": {
+                        "x": 110.092631,
+                        "y": 85.022039
+                    },
+                    "uuid": "fb0d7b2e-b7a3-4f09-adc0-87d0cfb1da41"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 6 [<no net>] of U103 on B.Cu",
+                    "pos": {
+                        "x": 92.214966,
+                        "y": 120.891971
+                    },
+                    "uuid": "dc6d11da-3a11-4fc0-838a-ecc53a84bab2"
+                },
+                {
+                    "description": "Pad 5 [<no net>] of U103 on B.Cu",
+                    "pos": {
+                        "x": 92.046733,
+                        "y": 121.519822
+                    },
+                    "uuid": "e6cd92a2-0f41-4fe8-8cd3-323c2e47728b"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [<no net>] of U42 on B.Cu",
+                    "pos": {
+                        "x": 91.1875,
+                        "y": 88.05
+                    },
+                    "uuid": "65031969-88c8-4bf3-9f91-3848bc9abb7b"
+                },
+                {
+                    "description": "Pad 2 [<no net>] of U42 on B.Cu",
+                    "pos": {
+                        "x": 91.1875,
+                        "y": 87.55
+                    },
+                    "uuid": "b32b5aa9-9256-46fa-a8e2-620937e13a3d"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 4 [<no net>] of U203 on B.Cu",
+                    "pos": {
+                        "x": 107.953267,
+                        "y": 121.519822
+                    },
+                    "uuid": "10f90f5f-ef06-47a6-928a-7c3752b5d58c"
+                },
+                {
+                    "description": "Pad 3 [<no net>] of U203 on B.Cu",
+                    "pos": {
+                        "x": 107.785034,
+                        "y": 120.891971
+                    },
+                    "uuid": "80678639-eae1-4dd6-aa0b-ce79f9b7d186"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Pad B4 [<no net>] of J3 on F.Cu",
+                    "pos": {
+                        "x": 110.648358,
+                        "y": 85.597511
+                    },
+                    "uuid": "4bc52d58-d9e5-441d-aa42-13a0f0f8f1b1"
+                },
+                {
+                    "description": "Pad A9 [<no net>] of J3 on F.Cu",
+                    "pos": {
+                        "x": 110.648358,
+                        "y": 85.597511
+                    },
+                    "uuid": "e0b151ac-c901-462a-8bba-67fcb6d1c0c2"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 5 [<no net>] of U203 on B.Cu",
+                    "pos": {
+                        "x": 103.87223,
+                        "y": 122.613333
+                    },
+                    "uuid": "4d6b7b6f-3f6f-4d1e-8a26-94d4d1ad64bd"
+                },
+                {
+                    "description": "Pad 6 [<no net>] of U203 on B.Cu",
+                    "pos": {
+                        "x": 103.703998,
+                        "y": 121.985481
+                    },
+                    "uuid": "96b9ea78-344c-452a-aa99-4796ce1e72c3"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 3 [<no net>] of U42 on B.Cu",
+                    "pos": {
+                        "x": 91.1875,
+                        "y": 87.05
+                    },
+                    "uuid": "77cd933f-2098-445a-a59a-a946c58223f8"
+                },
+                {
+                    "description": "Pad 2 [<no net>] of U42 on B.Cu",
+                    "pos": {
+                        "x": 91.1875,
+                        "y": 87.55
+                    },
+                    "uuid": "b32b5aa9-9256-46fa-a8e2-620937e13a3d"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 7 [<no net>] of U203 on B.Cu",
+                    "pos": {
+                        "x": 103.535766,
+                        "y": 121.357629
+                    },
+                    "uuid": "488a9f88-ebf6-4a67-b5ff-8cb73efc5ddb"
+                },
+                {
+                    "description": "Pad 6 [<no net>] of U203 on B.Cu",
+                    "pos": {
+                        "x": 103.703998,
+                        "y": 121.985481
+                    },
+                    "uuid": "96b9ea78-344c-452a-aa99-4796ce1e72c3"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 4 [<no net>] of U42 on B.Cu",
+                    "pos": {
+                        "x": 92.6125,
+                        "y": 87.05
+                    },
+                    "uuid": "3af4a591-6b4f-4aaa-9d4c-9f96b0591d50"
+                },
+                {
+                    "description": "Pad 5 [<no net>] of U42 on B.Cu",
+                    "pos": {
+                        "x": 92.6125,
+                        "y": 87.55
+                    },
+                    "uuid": "b15973de-48a2-48c2-87c2-a0b20fa35bd5"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 7 [<no net>] of U203 on B.Cu",
+                    "pos": {
+                        "x": 103.535766,
+                        "y": 121.357629
+                    },
+                    "uuid": "488a9f88-ebf6-4a67-b5ff-8cb73efc5ddb"
+                },
+                {
+                    "description": "Pad 8 [<no net>] of U203 on B.Cu",
+                    "pos": {
+                        "x": 103.367533,
+                        "y": 120.729778
+                    },
+                    "uuid": "77a13270-8b48-4b7b-9093-f2e3b7973add"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 107.0625,
+                        "y": 89.65
+                    },
+                    "uuid": "2e23ca34-0114-4c5f-aa50-ed56665e4ac9"
+                },
+                {
+                    "description": "Pad 2 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 107.0625,
+                        "y": 89.25
+                    },
+                    "uuid": "c93a0a7f-44f8-4a7c-a3e7-608082667ff2"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 7 [<no net>] of U103 on B.Cu",
+                    "pos": {
+                        "x": 92.383198,
+                        "y": 120.264119
+                    },
+                    "uuid": "17aa73a5-8a2b-444d-9f70-703bcf1e2981"
+                },
+                {
+                    "description": "Pad 6 [<no net>] of U103 on B.Cu",
+                    "pos": {
+                        "x": 92.214966,
+                        "y": 120.891971
+                    },
+                    "uuid": "dc6d11da-3a11-4fc0-838a-ecc53a84bab2"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 7 [<no net>] of U103 on B.Cu",
+                    "pos": {
+                        "x": 92.383198,
+                        "y": 120.264119
+                    },
+                    "uuid": "17aa73a5-8a2b-444d-9f70-703bcf1e2981"
+                },
+                {
+                    "description": "Pad 8 [<no net>] of U103 on B.Cu",
+                    "pos": {
+                        "x": 92.55143,
+                        "y": 119.636267
+                    },
+                    "uuid": "9faea2f7-6124-478a-9af3-c568ac2ba5cc"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 6 [<no net>] of U42 on B.Cu",
+                    "pos": {
+                        "x": 92.6125,
+                        "y": 88.05
+                    },
+                    "uuid": "28ee59f5-c168-4746-bd74-bb8ccd6afbe3"
+                },
+                {
+                    "description": "Pad 5 [<no net>] of U42 on B.Cu",
+                    "pos": {
+                        "x": 92.6125,
+                        "y": 87.55
+                    },
+                    "uuid": "b15973de-48a2-48c2-87c2-a0b20fa35bd5"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 107.0625,
+                        "y": 89.25
+                    },
+                    "uuid": "c93a0a7f-44f8-4a7c-a3e7-608082667ff2"
+                },
+                {
+                    "description": "Pad 3 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 107.0625,
+                        "y": 88.85
+                    },
+                    "uuid": "e1bb2a5a-7c59-468c-b437-79f268dc8b35"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 4 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 107.0625,
+                        "y": 88.45
+                    },
+                    "uuid": "c59ae866-e1ec-4eb6-8fe5-e1add1898fcf"
+                },
+                {
+                    "description": "Pad 3 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 107.0625,
+                        "y": 88.85
+                    },
+                    "uuid": "e1bb2a5a-7c59-468c-b437-79f268dc8b35"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 5 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 107.0625,
+                        "y": 88.05
+                    },
+                    "uuid": "78cf0279-8403-492f-9db5-4fefbce51548"
+                },
+                {
+                    "description": "Pad 4 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 107.0625,
+                        "y": 88.45
+                    },
+                    "uuid": "c59ae866-e1ec-4eb6-8fe5-e1add1898fcf"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Pad B12 [<no net>] of J3 on F.Cu",
+                    "pos": {
+                        "x": 114.60791,
+                        "y": 89.697747
+                    },
+                    "uuid": "8c94c2a7-1bfe-45f5-964d-d14529efd4c1"
+                },
+                {
+                    "description": "Pad A1 [<no net>] of J3 on F.Cu",
+                    "pos": {
+                        "x": 114.60791,
+                        "y": 89.697747
+                    },
+                    "uuid": "b4e12161-2ddc-4edf-b16d-f75e72d196c1"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 6 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 107.0625,
+                        "y": 87.65
+                    },
+                    "uuid": "679a2b51-9f15-4a61-a258-6c573f92a92b"
+                },
+                {
+                    "description": "Pad 5 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 107.0625,
+                        "y": 88.05
+                    },
+                    "uuid": "78cf0279-8403-492f-9db5-4fefbce51548"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [<no net>] of U49 on F.Cu",
+                    "pos": {
+                        "x": 82.8,
+                        "y": 101.0
+                    },
+                    "uuid": "749bfa8d-ca1a-4a48-b632-ed04c51190b5"
+                },
+                {
+                    "description": "Pad 2 [<no net>] of U49 on F.Cu",
+                    "pos": {
+                        "x": 82.8,
+                        "y": 101.5
+                    },
+                    "uuid": "a02497d1-e3db-419b-beb1-52568e3adfa4"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 7 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 107.0625,
+                        "y": 87.25
+                    },
+                    "uuid": "2d059712-cdff-4f6b-a708-77021b303eb2"
+                },
+                {
+                    "description": "Pad 6 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 107.0625,
+                        "y": 87.65
+                    },
+                    "uuid": "679a2b51-9f15-4a61-a258-6c573f92a92b"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 3 [<no net>] of U49 on F.Cu",
+                    "pos": {
+                        "x": 82.8,
+                        "y": 102.0
+                    },
+                    "uuid": "4016f12b-7137-45db-ad3a-c23ea312761d"
+                },
+                {
+                    "description": "Pad 2 [<no net>] of U49 on F.Cu",
+                    "pos": {
+                        "x": 82.8,
+                        "y": 101.5
+                    },
+                    "uuid": "a02497d1-e3db-419b-beb1-52568e3adfa4"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 3 [<no net>] of U49 on F.Cu",
+                    "pos": {
+                        "x": 82.8,
+                        "y": 102.0
+                    },
+                    "uuid": "4016f12b-7137-45db-ad3a-c23ea312761d"
+                },
+                {
+                    "description": "Pad 4 [<no net>] of U49 on F.Cu",
+                    "pos": {
+                        "x": 82.8,
+                        "y": 102.5
+                    },
+                    "uuid": "c9fd67d0-fbd7-4919-8c82-a5a0e75291a7"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 8 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 107.8,
+                        "y": 86.5125
+                    },
+                    "uuid": "11ac2a55-d11a-42c0-ae6c-ee26d7d4fa82"
+                },
+                {
+                    "description": "Pad 9 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 108.2,
+                        "y": 86.5125
+                    },
+                    "uuid": "ce52f13b-7153-409a-b526-20de49375ac7"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 5 [<no net>] of U49 on F.Cu",
+                    "pos": {
+                        "x": 82.8,
+                        "y": 103.0
+                    },
+                    "uuid": "581bf298-9cfa-466e-a3af-e49139ef996c"
+                },
+                {
+                    "description": "Pad 4 [<no net>] of U49 on F.Cu",
+                    "pos": {
+                        "x": 82.8,
+                        "y": 102.5
+                    },
+                    "uuid": "c9fd67d0-fbd7-4919-8c82-a5a0e75291a7"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 6 [<no net>] of U49 on F.Cu",
+                    "pos": {
+                        "x": 87.0,
+                        "y": 103.0
+                    },
+                    "uuid": "51e09ac6-7d28-4230-a388-4a57db5dfb43"
+                },
+                {
+                    "description": "Pad 7 [<no net>] of U49 on F.Cu",
+                    "pos": {
+                        "x": 87.0,
+                        "y": 102.5
+                    },
+                    "uuid": "bd41b44e-9e8f-4ad9-bfb2-5c1da251291e"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 9 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 108.2,
+                        "y": 86.5125
+                    },
+                    "uuid": "ce52f13b-7153-409a-b526-20de49375ac7"
+                },
+                {
+                    "description": "Pad 10 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 108.6,
+                        "y": 86.5125
+                    },
+                    "uuid": "fcc0b9d5-3e0a-4bbc-936b-847f2f68398a"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 3 [<no net>] of U302 on B.Cu",
+                    "pos": {
+                        "x": 105.268431,
+                        "y": 106.62762
+                    },
+                    "uuid": "0ff9a556-1a5b-45cd-bd98-86bec841cae8"
+                },
+                {
+                    "description": "Pad 2 [<no net>] of U302 on B.Cu",
+                    "pos": {
+                        "x": 105.640003,
+                        "y": 106.962186
+                    },
+                    "uuid": "c44c7fa7-f98d-4f4d-89f1-e4266f596329"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 3 [<no net>] of U302 on B.Cu",
+                    "pos": {
+                        "x": 105.268431,
+                        "y": 106.62762
+                    },
+                    "uuid": "0ff9a556-1a5b-45cd-bd98-86bec841cae8"
+                },
+                {
+                    "description": "Pad 4 [<no net>] of U302 on B.Cu",
+                    "pos": {
+                        "x": 104.896857,
+                        "y": 106.293053
+                    },
+                    "uuid": "4a749723-a390-4a46-a8b2-ccdc81f9416d"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 11 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 109.0,
+                        "y": 86.5125
+                    },
+                    "uuid": "66b21332-4b01-4c88-80c2-d20f769256a1"
+                },
+                {
+                    "description": "Pad 10 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 108.6,
+                        "y": 86.5125
+                    },
+                    "uuid": "fcc0b9d5-3e0a-4bbc-936b-847f2f68398a"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 5 [<no net>] of U302 on B.Cu",
+                    "pos": {
+                        "x": 106.770424,
+                        "y": 104.21225
+                    },
+                    "uuid": "9326e4b4-58cb-4e16-a3a2-1a807f51d100"
+                },
+                {
+                    "description": "Pad 6 [<no net>] of U302 on B.Cu",
+                    "pos": {
+                        "x": 107.141997,
+                        "y": 104.546814
+                    },
+                    "uuid": "fd1675e8-3a70-48bf-b23b-5d30768bb4fe"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 7 [<no net>] of U302 on B.Cu",
+                    "pos": {
+                        "x": 107.513569,
+                        "y": 104.88138
+                    },
+                    "uuid": "9e9e2192-8fe2-4346-859b-6d3fb91d1499"
+                },
+                {
+                    "description": "Pad 6 [<no net>] of U302 on B.Cu",
+                    "pos": {
+                        "x": 107.141997,
+                        "y": 104.546814
+                    },
+                    "uuid": "fd1675e8-3a70-48bf-b23b-5d30768bb4fe"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 12 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 109.4,
+                        "y": 86.5125
+                    },
+                    "uuid": "4b0ea273-258d-4d60-a67d-dbbdeb080399"
+                },
+                {
+                    "description": "Pad 11 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 109.0,
+                        "y": 86.5125
+                    },
+                    "uuid": "66b21332-4b01-4c88-80c2-d20f769256a1"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 8 [<no net>] of U302 on B.Cu",
+                    "pos": {
+                        "x": 107.885143,
+                        "y": 105.215947
+                    },
+                    "uuid": "1bcfa394-76ec-4719-89dc-99e32455260b"
+                },
+                {
+                    "description": "Pad 7 [<no net>] of U302 on B.Cu",
+                    "pos": {
+                        "x": 107.513569,
+                        "y": 104.88138
+                    },
+                    "uuid": "9e9e2192-8fe2-4346-859b-6d3fb91d1499"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 12 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 109.4,
+                        "y": 86.5125
+                    },
+                    "uuid": "4b0ea273-258d-4d60-a67d-dbbdeb080399"
+                },
+                {
+                    "description": "Pad 13 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 109.8,
+                        "y": 86.5125
+                    },
+                    "uuid": "a295b8e3-bc61-4123-8331-e3a9105c89bf"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 14 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 110.2,
+                        "y": 86.5125
+                    },
+                    "uuid": "08594c8d-8812-4728-a82c-e0aab0eb699e"
+                },
+                {
+                    "description": "Pad 13 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 109.8,
+                        "y": 86.5125
+                    },
+                    "uuid": "a295b8e3-bc61-4123-8331-e3a9105c89bf"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 16 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 110.9375,
+                        "y": 87.65
+                    },
+                    "uuid": "7a22f192-426d-433d-af29-d15224e3809c"
+                },
+                {
+                    "description": "Pad 15 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 110.9375,
+                        "y": 87.25
+                    },
+                    "uuid": "e9ce2fa9-7e44-4bfc-b892-27a2e52bccfe"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 8 [<no net>] of U49 on F.Cu",
+                    "pos": {
+                        "x": 87.0,
+                        "y": 102.0
+                    },
+                    "uuid": "41ebc063-c246-4667-a56c-5372dafbeb1c"
+                },
+                {
+                    "description": "Pad 7 [<no net>] of U49 on F.Cu",
+                    "pos": {
+                        "x": 87.0,
+                        "y": 102.5
+                    },
+                    "uuid": "bd41b44e-9e8f-4ad9-bfb2-5c1da251291e"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 8 [<no net>] of U49 on F.Cu",
+                    "pos": {
+                        "x": 87.0,
+                        "y": 102.0
+                    },
+                    "uuid": "41ebc063-c246-4667-a56c-5372dafbeb1c"
+                },
+                {
+                    "description": "Pad 9 [<no net>] of U49 on F.Cu",
+                    "pos": {
+                        "x": 87.0,
+                        "y": 101.5
+                    },
+                    "uuid": "4aa28b9d-e1f8-4653-bc54-839f38a43857"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 17 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 110.9375,
+                        "y": 88.05
+                    },
+                    "uuid": "50306f90-3f15-4fb9-9dd3-828e272c9976"
+                },
+                {
+                    "description": "Pad 16 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 110.9375,
+                        "y": 87.65
+                    },
+                    "uuid": "7a22f192-426d-433d-af29-d15224e3809c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 10 [<no net>] of U49 on F.Cu",
+                    "pos": {
+                        "x": 87.0,
+                        "y": 101.0
+                    },
+                    "uuid": "415e2ab9-9963-478a-b970-62c816c9db91"
+                },
+                {
+                    "description": "Pad 9 [<no net>] of U49 on F.Cu",
+                    "pos": {
+                        "x": 87.0,
+                        "y": 101.5
+                    },
+                    "uuid": "4aa28b9d-e1f8-4653-bc54-839f38a43857"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 17 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 110.9375,
+                        "y": 88.05
+                    },
+                    "uuid": "50306f90-3f15-4fb9-9dd3-828e272c9976"
+                },
+                {
+                    "description": "Pad 18 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 110.9375,
+                        "y": 88.45
+                    },
+                    "uuid": "cfe12eb5-f914-4e8d-b283-f7b87b42371b"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 19 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 110.9375,
+                        "y": 88.85
+                    },
+                    "uuid": "3e374a5a-0565-42fc-b461-d38561ccee33"
+                },
+                {
+                    "description": "Pad 18 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 110.9375,
+                        "y": 88.45
+                    },
+                    "uuid": "cfe12eb5-f914-4e8d-b283-f7b87b42371b"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 19 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 110.9375,
+                        "y": 88.85
+                    },
+                    "uuid": "3e374a5a-0565-42fc-b461-d38561ccee33"
+                },
+                {
+                    "description": "Pad 20 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 110.9375,
+                        "y": 89.25
+                    },
+                    "uuid": "6e97d8f2-b038-4f97-8e01-e152a9f082f6"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 20 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 110.9375,
+                        "y": 89.25
+                    },
+                    "uuid": "6e97d8f2-b038-4f97-8e01-e152a9f082f6"
+                },
+                {
+                    "description": "Pad 21 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 110.9375,
+                        "y": 89.65
+                    },
+                    "uuid": "f65e0869-c58a-4d3b-96b1-db9a60e7ff19"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 22 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 110.2,
+                        "y": 90.3875
+                    },
+                    "uuid": "23216476-47c9-4019-9641-31f2dada1651"
+                },
+                {
+                    "description": "Pad 23 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 109.8,
+                        "y": 90.3875
+                    },
+                    "uuid": "a542e82e-1692-4b24-927d-532d4227ac50"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 24 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 109.4,
+                        "y": 90.3875
+                    },
+                    "uuid": "34bb0949-a1f6-45ab-8ebc-a17cadbb5562"
+                },
+                {
+                    "description": "Pad 23 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 109.8,
+                        "y": 90.3875
+                    },
+                    "uuid": "a542e82e-1692-4b24-927d-532d4227ac50"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 25 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 109.0,
+                        "y": 90.3875
+                    },
+                    "uuid": "341d1086-9df5-430f-9d57-1e48727ebc96"
+                },
+                {
+                    "description": "Pad 24 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 109.4,
+                        "y": 90.3875
+                    },
+                    "uuid": "34bb0949-a1f6-45ab-8ebc-a17cadbb5562"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 25 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 109.0,
+                        "y": 90.3875
+                    },
+                    "uuid": "341d1086-9df5-430f-9d57-1e48727ebc96"
+                },
+                {
+                    "description": "Pad 26 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 108.6,
+                        "y": 90.3875
+                    },
+                    "uuid": "c2c171ac-6671-4724-9d42-1ac572cfa146"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 26 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 108.6,
+                        "y": 90.3875
+                    },
+                    "uuid": "c2c171ac-6671-4724-9d42-1ac572cfa146"
+                },
+                {
+                    "description": "Pad 27 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 108.2,
+                        "y": 90.3875
+                    },
+                    "uuid": "f5e6d264-96bc-4cf9-ad49-ae1a92a49983"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 28 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 107.8,
+                        "y": 90.3875
+                    },
+                    "uuid": "f44cda46-3a3d-4bf7-b37d-2db3002c97ed"
+                },
+                {
+                    "description": "Pad 27 [<no net>] of U46 on B.Cu",
+                    "pos": {
+                        "x": 108.2,
+                        "y": 90.3875
+                    },
+                    "uuid": "f5e6d264-96bc-4cf9-ad49-ae1a92a49983"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U101",
+                    "pos": {
+                        "x": 88.813971,
+                        "y": 109.062708
+                    },
+                    "uuid": "e52cd044-6982-4d1f-92d1-a3d53a21f519"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U101",
+                    "pos": {
+                        "x": 88.070825,
+                        "y": 109.731839
+                    },
+                    "uuid": "fbce6d0b-117b-4f93-8537-2a39c83d24a8"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U101",
+                    "pos": {
+                        "x": 89.557116,
+                        "y": 108.39358
+                    },
+                    "uuid": "bdd4f1d3-f821-4267-aa28-61ee14732573"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U101",
+                    "pos": {
+                        "x": 90.058964,
+                        "y": 108.950935
+                    },
+                    "uuid": "21c1c06f-a7df-411f-aaff-fb909de23dce"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U101",
+                    "pos": {
+                        "x": 89.315818,
+                        "y": 109.620067
+                    },
+                    "uuid": "4df441d1-5acb-4f2a-9fad-931f00036964"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U101",
+                    "pos": {
+                        "x": 88.572674,
+                        "y": 110.289198
+                    },
+                    "uuid": "a21724a3-2c9c-4318-bc00-d9e064c12305"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U101",
+                    "pos": {
+                        "x": 89.817666,
+                        "y": 110.177425
+                    },
+                    "uuid": "04062299-f70f-4da4-9d9b-626b6cca6104"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U101",
+                    "pos": {
+                        "x": 89.074521,
+                        "y": 110.846557
+                    },
+                    "uuid": "d9b6ee6c-e8e6-446f-ac2f-061312a6977a"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U101",
+                    "pos": {
+                        "x": 90.560812,
+                        "y": 109.508295
+                    },
+                    "uuid": "7bfae9e9-8f9e-42ea-a5ba-2857eeea151c"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 17 [<no net>] of U101",
+                    "pos": {
+                        "x": 90.951998,
+                        "y": 107.137619
+                    },
+                    "uuid": "8a62dbe6-77a0-4c0b-94af-d9fe09a5dd4b"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 17 [<no net>] of U101",
+                    "pos": {
+                        "x": 90.261617,
+                        "y": 107.759241
+                    },
+                    "uuid": "df285a04-5131-4033-8fc8-b251ad237109"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 17 [<no net>] of U101",
+                    "pos": {
+                        "x": 91.453846,
+                        "y": 107.694977
+                    },
+                    "uuid": "e96f4c9a-02b6-405a-8cf0-d2c900575f23"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 17 [<no net>] of U101",
+                    "pos": {
+                        "x": 90.763465,
+                        "y": 108.316601
+                    },
+                    "uuid": "e647c58a-a02c-47a2-9ca0-19649747c1bc"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 17 [<no net>] of U101",
+                    "pos": {
+                        "x": 91.955694,
+                        "y": 108.252337
+                    },
+                    "uuid": "e80aa148-0a5e-4218-b7d9-dda6d088d06e"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 17 [<no net>] of U101",
+                    "pos": {
+                        "x": 91.265313,
+                        "y": 108.873959
+                    },
+                    "uuid": "814ea8c9-86d2-4ffe-8ed0-7d2033ab6982"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U201",
+                    "pos": {
+                        "x": 99.25,
+                        "y": 113.377
+                    },
+                    "uuid": "de7e99c7-f848-4682-9dfa-3d2b277fd914"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U201",
+                    "pos": {
+                        "x": 99.25,
+                        "y": 114.377
+                    },
+                    "uuid": "10d5fcf8-4dde-4c40-b413-ca628d28c991"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U201",
+                    "pos": {
+                        "x": 99.25,
+                        "y": 115.377
+                    },
+                    "uuid": "2fece448-0b5d-42ee-a782-7fcf21603d8b"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U201",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 113.377
+                    },
+                    "uuid": "31e6d890-3228-4a9c-ad36-4099920c7fa9"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U201",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 114.377
+                    },
+                    "uuid": "d51f2f4e-c2d1-4e19-8213-d4165f74cdf1"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U201",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 115.377
+                    },
+                    "uuid": "3d239734-f92b-46e1-a18f-dea2328c1655"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U201",
+                    "pos": {
+                        "x": 100.75,
+                        "y": 113.377
+                    },
+                    "uuid": "93b4889d-5f30-433a-bc36-6d90ec368601"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U201",
+                    "pos": {
+                        "x": 100.75,
+                        "y": 114.377
+                    },
+                    "uuid": "46fa8e19-d23d-4923-87ab-00d4baa072d9"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U201",
+                    "pos": {
+                        "x": 100.75,
+                        "y": 115.377
+                    },
+                    "uuid": "62bf373f-8bdf-4fcd-9550-bb1aad051411"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 17 [<no net>] of U201",
+                    "pos": {
+                        "x": 99.25,
+                        "y": 111.5
+                    },
+                    "uuid": "947b1cb1-1164-4be8-a4bd-f0a7f73c7566"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 17 [<no net>] of U201",
+                    "pos": {
+                        "x": 99.25,
+                        "y": 112.429
+                    },
+                    "uuid": "9ba9c966-94e9-4030-b074-fab50c3999bc"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 17 [<no net>] of U201",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 111.5
+                    },
+                    "uuid": "7c87cc0f-d2d1-4106-be21-29ee7764e922"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 17 [<no net>] of U201",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 112.429
+                    },
+                    "uuid": "fb55ff1f-7f25-4ad2-8284-316193a6b680"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 17 [<no net>] of U201",
+                    "pos": {
+                        "x": 100.75,
+                        "y": 111.5
+                    },
+                    "uuid": "657dce4b-5c17-479b-9292-0b5199c93406"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 17 [<no net>] of U201",
+                    "pos": {
+                        "x": 100.75,
+                        "y": 112.429
+                    },
+                    "uuid": "f45e5fdd-d122-44a9-a633-a85b2e11f728"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U301",
+                    "pos": {
+                        "x": 109.439188,
+                        "y": 109.508295
+                    },
+                    "uuid": "8e79a639-62f8-4cfa-8343-69e4e03cc88e"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U301",
+                    "pos": {
+                        "x": 110.925479,
+                        "y": 110.846557
+                    },
+                    "uuid": "c0df9b5b-7901-44d3-a43c-4b132f231175"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U301",
+                    "pos": {
+                        "x": 110.182334,
+                        "y": 110.177425
+                    },
+                    "uuid": "522295b1-f1f7-4837-9fbc-1642f2681ced"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U301",
+                    "pos": {
+                        "x": 111.427326,
+                        "y": 110.289198
+                    },
+                    "uuid": "17ec3424-ed1a-473f-bffe-10f8fbf647b8"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U301",
+                    "pos": {
+                        "x": 109.941036,
+                        "y": 108.950935
+                    },
+                    "uuid": "8913172d-98e1-4050-ad4c-acdea362551c"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U301",
+                    "pos": {
+                        "x": 110.684182,
+                        "y": 109.620067
+                    },
+                    "uuid": "577d9f15-f340-42cd-a82f-b308c832ff29"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U301",
+                    "pos": {
+                        "x": 110.442884,
+                        "y": 108.39358
+                    },
+                    "uuid": "6bb11ad3-6584-42df-896c-13eea9619a51"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U301",
+                    "pos": {
+                        "x": 111.186029,
+                        "y": 109.062708
+                    },
+                    "uuid": "71b751ac-a338-4642-b059-032ad9e2be65"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [<no net>] of U301",
+                    "pos": {
+                        "x": 111.929175,
+                        "y": 109.731839
+                    },
+                    "uuid": "30815d0a-1273-4c17-a9fd-ad9bbd123a12"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 17 [<no net>] of U301",
+                    "pos": {
+                        "x": 108.044306,
+                        "y": 108.252337
+                    },
+                    "uuid": "5ea4fd3b-b21a-43b6-9a31-2eb3cdd01b3d"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 17 [<no net>] of U301",
+                    "pos": {
+                        "x": 108.734687,
+                        "y": 108.873959
+                    },
+                    "uuid": "e3bc7587-9d60-42a3-8e7d-8be7750c708b"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 17 [<no net>] of U301",
+                    "pos": {
+                        "x": 109.236535,
+                        "y": 108.316601
+                    },
+                    "uuid": "bb49d6cb-41b1-4969-b4b7-b93ddeda4aa8"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 17 [<no net>] of U301",
+                    "pos": {
+                        "x": 108.546154,
+                        "y": 107.694977
+                    },
+                    "uuid": "9b3b918e-2d84-479d-9fad-94e84ba6e43d"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 17 [<no net>] of U301",
+                    "pos": {
+                        "x": 109.048002,
+                        "y": 107.137619
+                    },
+                    "uuid": "75ee7ba2-5ad6-488e-83ea-9b32b1ca1ba9"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 17 [<no net>] of U301",
+                    "pos": {
+                        "x": 109.738383,
+                        "y": 107.759241
+                    },
+                    "uuid": "1781bc73-6769-498d-b123-dcc619d34fd5"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad A1 [<no net>] of J3 on F.Cu",
+                    "pos": {
+                        "x": 114.60791,
+                        "y": 89.697747
+                    },
+                    "uuid": "b4e12161-2ddc-4edf-b16d-f75e72d196c1"
+                },
+                {
+                    "description": "Pad B12 [<no net>] of J3 on F.Cu",
+                    "pos": {
+                        "x": 114.60791,
+                        "y": 89.697747
+                    },
+                    "uuid": "8c94c2a7-1bfe-45f5-964d-d14529efd4c1"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad A4 [<no net>] of J3 on F.Cu",
+                    "pos": {
+                        "x": 114.052184,
+                        "y": 89.122276
+                    },
+                    "uuid": "e6640e92-d542-466d-bbb2-6671b95bfe05"
+                },
+                {
+                    "description": "Pad B9 [<no net>] of J3 on F.Cu",
+                    "pos": {
+                        "x": 114.052184,
+                        "y": 89.122276
+                    },
+                    "uuid": "f29979f2-5237-4c47-8994-1e8c276149a8"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad A9 [<no net>] of J3 on F.Cu",
+                    "pos": {
+                        "x": 110.648358,
+                        "y": 85.597511
+                    },
+                    "uuid": "e0b151ac-c901-462a-8bba-67fcb6d1c0c2"
+                },
+                {
+                    "description": "Pad B4 [<no net>] of J3 on F.Cu",
+                    "pos": {
+                        "x": 110.648358,
+                        "y": 85.597511
+                    },
+                    "uuid": "4bc52d58-d9e5-441d-aa42-13a0f0f8f1b1"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad A12 [<no net>] of J3 on F.Cu",
+                    "pos": {
+                        "x": 110.092631,
+                        "y": 85.022039
+                    },
+                    "uuid": "1a1168f1-4107-4847-8ed8-b4d2d60f3f33"
+                },
+                {
+                    "description": "Pad B1 [<no net>] of J3 on F.Cu",
+                    "pos": {
+                        "x": 110.092631,
+                        "y": 85.022039
+                    },
+                    "uuid": "fb0d7b2e-b7a3-4f09-adc0-87d0cfb1da41"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone 'THERMAL_W' [<no net>] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 106.772319,
+                        "y": 109.246604
+                    },
+                    "uuid": "06f3b82b-7217-41ff-836c-7f8a6687f6b2"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone 'THERMAL_V' [<no net>] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 97.66,
+                        "y": 111.22
+                    },
+                    "uuid": "727c8015-c2be-41d7-960e-61073ca44722"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone 'THERMAL_U' [<no net>] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 90.096149,
+                        "y": 105.768686
+                    },
+                    "uuid": "f765938a-44a3-4948-a960-fa7409102e4e"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        }
+    ]
+}

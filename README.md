@@ -6,6 +6,14 @@ Rev A is one round 6-layer board, 50 mm across, that sits on the back of the mot
 
 Personal learning and portfolio project. Not a commercial product.
 
+## Rev E mechanical proposal
+
+[Explore the two GaN layouts and rear motor housing](hardware/rev-e/) · [Power and PWM study](hardware/rev-e/Power.md) · [Feature gaps](hardware/rev-e/Features.md)
+
+![Rev E exploded rear module](hardware/rev-e/renders/split.png)
+
+The latest study keeps the recessed XT30 inside a 50 mm envelope. The two bridge footprints are separate, unrouted experiments. The schematic in hardware/power-board belongs to the earlier split design.
+
 ## What's here
 
 | Folder | What it holds |

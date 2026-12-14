@@ -1,0 +1,8 @@
+(fp_lib_table
+ (version 7)
+ (lib (name "gan_power")(type "KiCad")(uri "${KIPRJMOD}/gan_power.pretty")(options "")(descr "Rev E bridge footprint"))
+ (lib (name "Connector_JST")(type "KiCad")(uri "${KIPRJMOD}/Connector_JST.pretty")(options "")(descr "CAN footprint"))
+ (lib (name "Resistor_SMD")(type "KiCad")(uri "${KIPRJMOD}/Resistor_SMD.pretty")(options "")(descr "Study"))
+ (lib (name "Capacitor_SMD")(type "KiCad")(uri "${KIPRJMOD}/Capacitor_SMD.pretty")(options "")(descr "Study"))
+ (lib (name "LED_SMD")(type "KiCad")(uri "${KIPRJMOD}/LED_SMD.pretty")(options "")(descr "Study"))
+)
