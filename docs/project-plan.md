@@ -24,7 +24,7 @@ Why one round board: GaN switches fast, so the bus caps and magnetics stay small
 | Encoder | AS5047P on the bottom side, dead centre, over a shaft magnet |
 | Axes | 1 per board. FOC core still time-shares up to 4 axes; extra axes run on the HIL model |
 | Debug | USB-C (flashing, UART, logic power) + pogo-pin JTAG pads; USB isolation is a stretch goal |
-| CAN | Yes; isolated if it fits the height and area **(open)** |
+| CAN | Yes, non-isolated |
 | Sensorless | Out of scope (later software project) |
 | Budget | Under AUD $1k for boards + components; equipment already owned |
 
@@ -123,11 +123,7 @@ The 23 mm XC7A35T-FGG484 does not fit a 45 mm board. Small parts on LCSC:
 - **Pogo-pin pads:** a Tag-Connect TC2030-style 6-pad footprint (no legs) on the bottom side.
   - **Note:** FPGAs use **JTAG**, not SWD (SWD is the ARM microcontroller debug port). The 6 pads carry JTAG: VREF, TMS, TCK, TDO, TDI, GND. A small Xilinx-compatible JTAG adapter with a pogo cable plugs in here.
 - **No USB isolation in rev A** (agreed 14 Dec; isolation is a stretch goal). The CH347 is a high-speed USB part, and isolators that fast are big and costly. The PC ground joins the motor ground while USB is plugged in, so use a current-limited supply and keep the scope ground on board ground.
-- **CAN:** in rev A. Isolated is preferred:
-  - **Isolated (plan):** TI ISO1044 (SOIC-8, about 1.75 mm tall, about USD 1.18 at LCSC, 4,740 in stock) plus a TI **UCC12040** isolated 5 V module (SOIC-16 wide, **2.65 mm tall**, 500 mW, about USD 5.82 at LCSC, 845 in stock). Both fit under the 3.2 mm limit.
-  - **Catch: area.** The UCC12040 is about 10 x 10 mm, so isolated CAN takes about 130 mm² with the ISO1044 and its caps, around a tenth of one side of the board **(guess)**. The fit study decides.
-  - TI ISOW1044 (transceiver and supply in one 20-pin package) would be smaller still, but LCSC shows it out of stock or at odd prices.
-  - Non-isolated fallback: a TCAN1044-class transceiver in a 3 x 3 mm leadless package **(guess on part)**.
+- **CAN:** in rev A, **non-isolated** (agreed 14 Dec). A TCAN1044-class 3.3 V transceiver in a 3 x 3 mm leadless package **(guess on part, pick an LCSC-stocked one in the schematic)**. Isolation (ISO1044 + UCC12040) would need a 10 x 10 mm isolated supply, which isn't worth the space.
   - CAN-H, CAN-L and GND go to rim pads, with a solder-jumper 120 Ω terminator.
 - Test points for phases, PWM, ADC lines, rails and ground; LEDs for power, configured and fault.
 
@@ -179,7 +175,7 @@ Recommendation: stay with the AS5047P for rev A. Revisit only if the centre of t
 ## 10. Board
 
 - **6 layers.** JLC 6-layer: 0.8 to 2.0 mm thick, 1 or 2 oz outer, 0.5 to 2 oz inner ([JLCPCB](https://jlcpcb.com/6-layer-pcb)). Stackup not chosen yet. A thin board (0.8 to 1.0 mm) suits "flat" but carries less heat; 2 oz outer helps the current.
-- **Height rule:** no part taller than about 3.2 mm (agreed 14 Dec: up to double a 1206). The 1210 bus caps (about 2.5 mm), the UCC12040 (2.65 mm) and low-profile inductors fit. **USB-C:** a standard top-mount receptacle is about 3.2 to 3.3 mm, right on the limit, so plan on a **mid-mount** receptacle that sits in a board cutout and stands lower **(guess, check the part drawing)**. Only the soldered leads stand taller.
+- **Height rule:** no part taller than about 3.2 mm (agreed 14 Dec: up to double a 1206). The 1210 bus caps (about 2.5 mm) and low-profile inductors fit. **USB-C:** a standard top-mount receptacle is about 3.2 to 3.3 mm, right on the limit, so plan on a **mid-mount** receptacle that sits in a board cutout and stands lower **(guess, check the part drawing)**. Only the soldered leads stand taller.
 - **Space check (guess).** A 45 mm circle is about 1,590 mm² per side. The top side needs roughly 1,100 mm² (FPGA with fanout 260, bridges with caps 330, sensing 130, gate buck 60, USB-C 65, wire pads 125, holes 80, misc 50). The bottom carries the encoder, FPGA decoupling, regulators, flash, oscillator, CH347F and pogo pads. Tight but plausible; the fit study decides.
 - Previous two-board work (47 x 47 mm power board on branch `hw/power-board-47mm`, 3D stack mock-up on PR #2) is kept for reference. The half-bridge, current-sense and protection sheets can be reused.
 
@@ -207,9 +203,9 @@ Recommendation: stay with the AS5047P for rev A. Revisit only if the centre of t
 | Current sense and monitoring (INA241A3 x2, ADS7853, REF3030, ADS1115) | $25 to $45 |
 | AS5047P + magnet | $10 to $20 |
 | CH347F, USB-C, ESD | $5 to $10 |
-| CAN (ISO1044 + UCC12040, or non-isolated) | $2 to $15 |
+| CAN transceiver (non-isolated) | $1 to $3 |
 | Passives, shunts, TVS, leads + connector | $50 to $100 |
-| **Total** | **about $510 to $900** |
+| **Total** | **about $510 to $890** |
 
 1 USD = 1.52 AUD **(guess)**. Shipping and GST left out. One board populated per revision.
 
@@ -223,14 +219,13 @@ Recommendation: stay with the AS5047P for rev A. Revisit only if the centre of t
 
 ## 14. Open questions
 
-Answered 14 Dec: 10 A continuous, 20 A peak; height up to about 3.2 mm; non-isolated USB is fine (isolated is a stretch goal); CAN is in, isolated if it fits; INA241A3 with 1 mΩ shunts.
+Answered 14 Dec: 10 A continuous, 20 A peak; height up to about 3.2 mm; non-isolated USB is fine (isolated is a stretch goal); CAN is in, non-isolated; INA241A3 with 1 mΩ shunts.
 
 1. **Motor:** which frameless motor? Its inner bore and the actuator layout set the board size, mounting and encoder position.
 2. **Encoder position:** is the rotor shaft end free for an on-axis magnet under the board centre, or is it blocked by a gearbox or hollow shaft?
 3. **Thermal path:** about 3 W at 10 A **(guess)**. Thermal pad onto the actuator housing, an aluminium backplate, or air?
 4. **Board thickness:** 0.8, 1.0 or 1.6 mm? (A mid-mount USB-C needs to match the board thickness.)
 5. **Power leads:** leads to an XT30, leads into the harness, or pads for a carrier (see section 4)?
-6. **CAN isolation:** if the 10 x 10 mm UCC12040 doesn't fit the area, is non-isolated CAN OK for rev A?
 
 ## Sources
 

@@ -32,7 +32,7 @@ The point of GaN is a flat, small drive: fast switching means small caps and mag
 | 100 x 100 mm + 47 x 47 mm squares | Round, 45 mm or smaller |
 | XC7A35T-2FGG484I (23 mm BGA) | XC7S25-1CSGA225I (13 mm BGA, 0.8 mm pitch) |
 | Isolated USB-C with FT2232H | Non-isolated USB-C with CH347F (flashing, UART, logic power) + pogo-pin JTAG pads |
-| Isolated CAN (ISO1042) | CAN kept; isolated with ISO1044 + UCC12040 (2.65 mm tall) if the area fits, else non-isolated |
+| Isolated CAN (ISO1042) | CAN kept, non-isolated |
 | 48 V / 20 A RMS (v0.4) | 24 V, 10 A RMS, 20 A peak |
 | Encoder on a header | AS5047P on the board, bottom centre |
 | XT60, screw terminal, 100 µF electrolytic | Ceramics only on the board; U/V/W soldered to rim pads; supply connection open (leads to XT30, harness, or carrier pads) |
@@ -45,8 +45,8 @@ The point of GaN is a flat, small drive: fast switching means small caps and mag
 - **Heat:** about 3 W at 10 A **(guess)** in a small area, close to the FPGA.
 - **FPGA size:** the 23 mm FGG484 does not fit, so the FPGA moves to a 13 mm, 0.8 mm-pitch BGA. Harder to fan out, which 6 layers make up for.
 - **Encoder:** 20 A traces make stray magnetic fields, so the power parts sit on the rim and the centre stays quiet.
-- **USB not isolated:** saves room; the PC ground joins the motor ground while USB is in. Isolation is a stretch goal.
-- **Height:** a 3.2 mm limit keeps the 1210 bus caps and fits a UCC12040, but puts a standard USB-C receptacle right on the limit, so a mid-mount one is planned.
+- **USB and CAN not isolated:** saves room; the PC and CAN grounds join the motor ground. USB isolation is a stretch goal.
+- **Height:** a 3.2 mm limit keeps the 1210 bus caps, but puts a standard USB-C receptacle right on the limit, so a mid-mount one is planned.
 - **QDD encoder:** an on-axis magnet needs the shaft end free under the board centre, which a gearbox or hollow shaft can block.
 - **Thickness:** the XT60, the screw terminal and the 100 µF electrolytic from v0.4 are all too tall, so power goes through soldered leads.
 
