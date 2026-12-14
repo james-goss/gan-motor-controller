@@ -18,7 +18,7 @@ Why one round board: GaN switches fast, so the bus caps and magnetics stay small
 | Bus voltage | **24 V nominal, 28 V max** (6S LiPo, 25.2 V full; bench supply for bring-up) |
 | Phase current | **20 A peak, 10 A RMS continuous** (higher if the thermal path allows) |
 | Height | **No part taller than about 3.2 mm** (double a 1.6 mm-tall 1206 ceramic), apart from the soldered leads |
-| Motor | Frameless brushless, QDD actuator; exact motor not chosen |
+| Motor | Any standard frameless brushless set in a custom QDD actuator; magnet on the rotor shaft end |
 | PWM frequency | 200 kHz, 50 to 200 kHz settable |
 | Current loop rate | 20 to 50 kHz **(guess, decide in sim)** |
 | Encoder | AS5047P on the bottom side, dead centre, over a shaft magnet |
@@ -174,7 +174,11 @@ Alternatives worth a look (not checked for stock yet):
 
 Recommendation: stay with the AS5047P for rev A. Revisit only if the centre of the bottom side gets crowded (MA732) or if higher resolution is wanted later (MT6835).
 
-**QDD catch:** the AS5047P is on-axis, so it needs a small magnet on the end of the rotor shaft, right under the board's centre. Many QDD actuators put a planetary gear or a hollow shaft there. If the centre is blocked, an off-axis setup (ring magnet, or a sensor placed off centre) is needed instead **(open, depends on the actuator design)**.
+**Motor and magnet:** the exact frameless motor doesn't matter (agreed 14 Dec). Common frameless sets are about 50 to 80 mm across, for example the CubeMars RI50 and RI70, so a 45 mm board sits within the motor's outline. A motor rated about 5 to 10 A continuous suits this drive.
+
+- The magnet sits on the end of the rotor shaft, on axis, under the board centre. Use a diametrically magnetised disc, typically 6 mm across **(check the AS5047P datasheet for size, air gap and centring tolerance)**.
+- Many frameless rotors have a hollow bore, so the actuator needs a small cap or stub on the rotor to hold the magnet.
+- Bottom-side parts stand up to 3.2 mm, so the rotor and its cap must clear them everywhere except the magnet at the centre. Keep a small keep-out ring around the AS5047P free of tall parts **(guess at size, settle in the fit study)**.
 
 ## 10. Board
 
@@ -187,7 +191,7 @@ Recommendation: stay with the AS5047P for rev A. Revisit only if the centre of t
 
 | # | Milestone | Done when | Rough time **(guess)** |
 |---|---|---|---|
-| M0 | Plan v0.5 and open questions settled | Motor, encoder position, thermal path, stackup and power leads chosen | 1 week |
+| M0 | Plan v0.5 and open questions settled | Thermal path, stackup and power leads chosen | 1 week |
 | M1 | Python motor + FOC sim | Float and fixed-point FOC track an Iq step | 2 to 3 weeks |
 | M2 | HDL blocks in sim | Each testbench matches Python bit for bit | 3 to 4 weeks |
 | M3 | Fit study | 45 mm outline with FPGA, bridges, encoder, pads and USB-C placed on both sides | 1 week |
@@ -224,13 +228,11 @@ Recommendation: stay with the AS5047P for rev A. Revisit only if the centre of t
 
 ## 14. Open questions
 
-Answered 14 Dec: 6S LiPo, 28 V max, 50 V bus caps OK; 10 A continuous, 20 A peak; height up to about 3.2 mm; non-isolated USB is fine (isolated is a stretch goal); CAN is in, non-isolated; INA241A3 with 1 mΩ shunts.
+Answered 14 Dec: any standard frameless motor, magnet on the shaft end; 6S LiPo, 28 V max, 50 V bus caps OK; 10 A continuous, 20 A peak; height up to about 3.2 mm; non-isolated USB is fine (isolated is a stretch goal); CAN is in, non-isolated; INA241A3 with 1 mΩ shunts.
 
-1. **Motor:** which frameless motor? Its inner bore and the actuator layout set the board size, mounting and encoder position.
-2. **Encoder position:** is the rotor shaft end free for an on-axis magnet under the board centre, or is it blocked by a gearbox or hollow shaft?
-3. **Thermal path:** about 3 W at 10 A **(guess)**. Thermal pad onto the actuator housing, an aluminium backplate, or air?
-4. **Board thickness:** 0.8, 1.0 or 1.6 mm? (A mid-mount USB-C needs to match the board thickness.)
-5. **Power leads:** leads to an XT30, leads into the harness, or pads for a carrier (see section 4)?
+1. **Thermal path:** about 3 W at 10 A **(guess)**. A thermal pad onto the actuator's aluminium end cap (the same part that holds the stator) is the natural fit, or air only?
+2. **Board thickness:** 0.8, 1.0 or 1.6 mm? (A mid-mount USB-C needs to match the board thickness.)
+3. **Power leads:** leads to an XT30, leads into the harness, or pads for a carrier (see section 4)?
 
 ## Sources
 
