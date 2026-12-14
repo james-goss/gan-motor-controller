@@ -26,9 +26,9 @@ Before committing the bus geometry, get the motor drawing and confirm the bolt c
 | KiCad 10.0.8 check | R026 | R044 |
 |---|---:|---:|
 | Initial open items | 499 | 499 |
-| Open items now | 374 | 364 |
+| Open items now | 372 | 362 |
 | Other DRC / schematic parity / ERC violations | 0 / 0 / 0 | 0 / 0 / 0 |
-| Track segments / new through vias | 244 / 120 | 246 / 123 |
+| Track segments / new through vias | 264 / 122 | 266 / 125 |
 
 Open counts are KiCad ratsnest items. They do not measure percentage completion. See the individual JSON reports linked in the [project index](README.md).
 
@@ -48,3 +48,20 @@ Each [R026](026/Assembly-groups.csv) or [R044](044/Assembly-groups.csv) shortlis
 1. Quote double-sided Standard PCBA first. [JLCPCB's assembly guide](https://jlcpcb.com/blog/reduce-pcb-assembly-cost-prototype) explains the two-sided requirement. A larger disc alone will not eliminate the second assembly pass. Moving all rear parts also conflicts with the central motor-facing sensor and short bypass paths.
 2. Consolidate the 46 × 100 nF, 19 × 10 kΩ and 11 × 1 µF 0402 groups where voltage, effective capacitance under bias, tolerance and temperature allow. Check the [assembly fee schedule](https://jlcpcb.com/help/article/pcb-assembly-price) for feeder loading, inspection and through-hole charges. Standard assembly can charge for both Basic and Extended feeders.
 3. Compare 5 and 10 units with J1 and J4 fitted versus hand-installed. Include X-ray inspection of hidden joints and check the bridge, FPGA and sense component availability before committing footprints. Price R026 first to establish a baseline. Obtain separate quotes for R044 and the larger outline before claiming savings.
+
+## Test points
+
+[Front and rear probe map](Test-points.pdf) · [Coordinate table](Test-points.csv)
+
+Both boards have the same 14 exposed 1 mm pads. Seven face the removable cover and seven face the motor, so rear access requires the board off the motor. The map mirrors the rear view left to right. Coordinates on both faces use top-view board axes in mm from the shaft centre, positive right and down. Use the map for identification. The tiny pads have no printed reference labels.
+
+| Pads | Function |
+|---|---|
+| TP1–TP6 | BUS after R1, GATE5, SYS5, V33, AUX18 and CORE |
+| TP7–TP8 | Fault LED drive and bridge enable |
+| TP9–TP10 | Divided bus voltage and bus current amplifier output |
+| TP11–TP14 | Two local ground references per face, all common GND |
+
+J7 already exposes JTAG, V33 and GND. No extra stubs were added to the switching nodes, USB pair or FPGA clock. The pads have no paste apertures, no purchased parts and no pick-and-place entries. They are PCB-only footprints, so the schematic still has 197 references. Placement.csv includes the 14 additional PCB features.
+
+Run [check_probes.py](check_probes.py) with KiCad 10 Python after updating the board from the schematic or moving components. It checks the pad details, coordinates, local copper connection to each listed endpoint and ground-plane membership. A local connection may be part of an unfinished net. Before release, check end-to-end routing, probe-body clearance and access on assembled hardware. The current design is incomplete and must remain unpowered.

@@ -196,3 +196,17 @@ U6,SN74LVC1G74,B,19.98,-9.0,0.0,Package_SO:VSSOP-8_2.3x2mm_P0.5mm
 U7,SN74LVC1G08,B,15.2,14.3,90.0,Package_TO_SOT_SMD:SOT-23-5
 Y1,100 MHz osc,F,-10.75,-12.6,0.0,Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm
 Y2,8 MHz,B,7.0,-17.2,90.0,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm
+TP1,BUS,F,-16.62,-12.83,0,TestPoint:Probe_D1mm
+TP2,GATE5,B,-16.813333,-5.3,0,TestPoint:Probe_D1mm
+TP3,SYS5,F,-7.78,-2.3,0,TestPoint:Probe_D1mm
+TP4,V33,F,-17.81,5.7,0,TestPoint:Probe_D1mm
+TP5,AUX18,B,-10.8,-6.52,0,TestPoint:Probe_D1mm
+TP6,CORE,B,-10.55,-20.5,0,TestPoint:Probe_D1mm
+TP7,TRIPPED,F,-14.02,-6.25,0,TestPoint:Probe_D1mm
+TP8,ENABLE,B,14.09,18.55,0,TestPoint:Probe_D1mm
+TP9,V_MON,F,-15.58,6.9,0,TestPoint:Probe_D1mm
+TP10,I_BUS,B,9.75,1.1375,0,TestPoint:Probe_D1mm
+TP11,GND,F,-13.84,-8.25,0,TestPoint:Probe_D1mm
+TP12,GND,F,-13.52,6.7,0,TestPoint:Probe_D1mm
+TP13,GND,B,-12.4,-18.576667,0,TestPoint:Probe_D1mm
+TP14,GND,B,12.95,16.304167,0,TestPoint:Probe_D1mm

@@ -5281,6 +5281,77 @@
 			)
 		)
 	)
+	(footprint "TestPoint:Probe_D1mm"
+		(layer "F.Cu")
+		(uuid "5fb62698-72c0-4fba-bb73-e74b4e5580b8")
+		(at 82.19 105.7)
+		(descr "1 mm mask-open probe pad, no paste, PCB only")
+		(property "Reference" "TP4"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e703420c-5674-4100-ad66-678aa66aa18a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "V33"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "103cd955-7862-4d65-826d-e6fc90fd5948")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eeba2533-efdf-4c1c-96f4-8f233ddeaf72")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "81f3c705-c042-464f-a8b9-52557fca760c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0.65 0)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "740b10f7-9c9b-4320-8e90-f591d24447dd")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 1 1)
+			(layers "F.Cu" "F.Mask")
+			(net "V33")
+			(uuid "57179c68-713e-4053-8a37-fab510bf84aa")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "MountingHole:MountingHole_2.2mm_M2_Pad"
 		(layer "F.Cu")
 		(uuid "6282fef0-88ed-4d6b-8011-4afa5c3e92dd")
@@ -6288,6 +6359,77 @@
 				(xyz 0 0 0)
 			)
 		)
+	)
+	(footprint "TestPoint:Probe_D1mm"
+		(layer "F.Cu")
+		(uuid "72fdc074-d9b9-4ca1-a86c-0c818dd59181")
+		(at 83.38 87.17)
+		(descr "1 mm mask-open probe pad, no paste, PCB only")
+		(property "Reference" "TP1"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "20b8c546-5625-4332-b68b-e90622b29674")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BUS"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d85e0358-017d-48ef-aa21-50d1c8bf033e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e69f397c-29f3-46fd-bc9f-847d594c136d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5f152ec3-f451-4686-810e-78286c6b956d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0.65 0)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "ef4f7529-96d6-47eb-a323-3194045136b9")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 1 1)
+			(layers "F.Cu" "F.Mask")
+			(net "BUS")
+			(uuid "a523d596-25fd-4097-bf12-e2abe63207a5")
+		)
+		(embedded_fonts no)
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23-6"
 		(layer "F.Cu")
@@ -7346,6 +7488,77 @@
 				(xyz 0 0 0)
 			)
 		)
+	)
+	(footprint "TestPoint:Probe_D1mm"
+		(layer "F.Cu")
+		(uuid "8ba92f3a-f6b3-4feb-8df0-8faefe073aa1")
+		(at 92.22 97.7)
+		(descr "1 mm mask-open probe pad, no paste, PCB only")
+		(property "Reference" "TP3"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "936d3229-f2a4-4453-a01a-40a4940919df")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SYS5"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0666c2ea-2e96-473d-ab8f-85cd384a1862")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7aa9cb56-9136-4f24-8f1e-9de554ebb87a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fa32da1d-de5c-4925-8b28-55c09310f376")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0.65 0)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "01cf01e7-09a1-4fc5-9c17-60951e63d963")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 1 1)
+			(layers "F.Cu" "F.Mask")
+			(net "SYS5")
+			(uuid "f68b2bf5-8fc5-4d9d-8977-6fc7ee9eed94")
+		)
+		(embedded_fonts no)
 	)
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "F.Cu")
@@ -9934,6 +10147,77 @@
 			)
 		)
 	)
+	(footprint "TestPoint:Probe_D1mm"
+		(layer "F.Cu")
+		(uuid "ad386137-279e-488c-b100-1dffc24a0d01")
+		(at 84.42 106.9)
+		(descr "1 mm mask-open probe pad, no paste, PCB only")
+		(property "Reference" "TP9"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6daad253-9793-4c0b-b0c3-fc12baa49660")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "V_MON"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3530678c-f9a9-45e8-b67b-d74a1abe545c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d607821b-0f9a-40f3-952a-797e88b67d3f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "af736c79-eacc-44b9-90df-1b3ad9ec722e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0.65 0)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "5ae10c8d-5b61-4ed6-a787-f9c3ed8238a3")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 1 1)
+			(layers "F.Cu" "F.Mask")
+			(net "/Trip and telemetry/V_MON")
+			(uuid "a72dfb19-0e46-4f9e-97b7-00dc8819f0ec")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "LED_SMD:LED_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "b0034d5b-3d86-4f34-a382-6bfe5e8b9628")
@@ -10098,6 +10382,77 @@
 				(xyz 0 0 0)
 			)
 		)
+	)
+	(footprint "TestPoint:Probe_D1mm"
+		(layer "F.Cu")
+		(uuid "b043c889-7c3a-45cf-8a8d-22aba94d9c53")
+		(at 86.16 91.75)
+		(descr "1 mm mask-open probe pad, no paste, PCB only")
+		(property "Reference" "TP11"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "8c26156f-ce40-4ebc-91b2-f7666b0d290c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a4e94009-c6eb-4764-8e9b-c300d0a43904")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1218feda-c8db-4ea6-833c-be9340395275")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "256f0667-6277-40a0-ae22-2ea7277f2dc3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0.65 0)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "092c6c06-f4aa-4985-9787-bb7b6a810426")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 1 1)
+			(layers "F.Cu" "F.Mask")
+			(net "GND")
+			(uuid "fcbaeabb-de3e-4058-a595-187600f64f96")
+		)
+		(embedded_fonts no)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
@@ -11730,6 +12085,77 @@
 				(xyz 0 0 0)
 			)
 		)
+	)
+	(footprint "TestPoint:Probe_D1mm"
+		(layer "F.Cu")
+		(uuid "bddbaa10-f568-44bb-944a-c2e978a84ebc")
+		(at 86.48 106.7)
+		(descr "1 mm mask-open probe pad, no paste, PCB only")
+		(property "Reference" "TP12"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b84163a5-fccf-42d2-b45b-334d17803e8f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "001edb57-aa2d-4f9b-87e2-eddbabcc3f6a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8e69c2fe-862c-4d3a-b2f3-17639dc0b38f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "90b8d98d-e7bb-4b2c-aca7-e5a124a8dcb3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0.65 0)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "895caa29-e035-4fd3-9e84-5e783bf2a408")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 1 1)
+			(layers "F.Cu" "F.Mask")
+			(net "GND")
+			(uuid "52a4b2b4-c900-4499-8108-1bc71795c608")
+		)
+		(embedded_fonts no)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
@@ -13890,6 +14316,77 @@
 				(xyz 0 0 0)
 			)
 		)
+	)
+	(footprint "TestPoint:Probe_D1mm"
+		(layer "F.Cu")
+		(uuid "de564eb0-99b2-4023-a3d6-a01fadb56df3")
+		(at 85.98 93.75)
+		(descr "1 mm mask-open probe pad, no paste, PCB only")
+		(property "Reference" "TP7"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "1bf04dfb-e8f0-4f72-a568-8a8194c36235")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TRIPPED"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e2917c32-c6a2-4ceb-94d6-a751f1ca565d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d51c761e-dcdd-46fb-83c7-ddc1f9a0aadc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8b009fa8-dede-4624-85c7-b1304749fa55")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0.65 0)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "c63a9bfd-60a4-41b7-a566-ae7a0a8ee8dd")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 1 1)
+			(layers "F.Cu" "F.Mask")
+			(net "/CAN and LEDs/TRIPPED")
+			(uuid "2a57981f-a453-460f-87da-5a22f4c5f6a8")
+		)
+		(embedded_fonts no)
 	)
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "F.Cu")
@@ -21684,6 +22181,81 @@
 			)
 		)
 	)
+	(footprint "TestPoint:Probe_D1mm"
+		(layer "B.Cu")
+		(uuid "16e6b710-4a10-4378-a042-5b19b507f12e")
+		(at 87.6 81.423333 180)
+		(descr "1 mm mask-open probe pad, no paste, PCB only")
+		(property "Reference" "TP13"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "aa0be91d-67d1-4243-bda1-6833dd343383")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d5c1285d-dbf9-4018-992e-76e6e5f222ca")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7c701e62-329d-479b-87fe-99ed4f340cb9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "66700366-8d75-4842-b9cf-7bfca6b8439f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0.65 0)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "6e2a8186-f988-4dff-8a84-453971778381")
+		)
+		(pad "1" smd circle
+			(at 0 0 180)
+			(size 1 1)
+			(layers "B.Cu" "B.Mask")
+			(net "GND")
+			(uuid "4f6f4152-0e7f-4a71-ac60-74b4b13579f2")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "1938603a-d231-4a72-add0-e06deab16841")
@@ -23303,6 +23875,81 @@
 				(xyz 0 0 0)
 			)
 		)
+	)
+	(footprint "TestPoint:Probe_D1mm"
+		(layer "B.Cu")
+		(uuid "25088fee-33f8-4175-a0aa-c85bb6e7818f")
+		(at 112.95 116.304167 180)
+		(descr "1 mm mask-open probe pad, no paste, PCB only")
+		(property "Reference" "TP14"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "1ae726c7-3bb9-4ed5-b0a8-00f01eb68f8e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a8167a46-79df-489c-9187-6ebaeac4b4a3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3014f4ad-62a7-4062-bd3e-54656c6e36c4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a43dc899-7bac-47f8-a9e0-f1125eb80093")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0.65 0)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "87c3b97d-aa26-4d59-ba98-96267f83778c")
+		)
+		(pad "1" smd circle
+			(at 0 0 180)
+			(size 1 1)
+			(layers "B.Cu" "B.Mask")
+			(net "GND")
+			(uuid "77749823-e5a5-4e9c-944e-6704f13147d1")
+		)
+		(embedded_fonts no)
 	)
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
@@ -26991,6 +27638,81 @@
 			)
 		)
 	)
+	(footprint "TestPoint:Probe_D1mm"
+		(layer "B.Cu")
+		(uuid "5293ae9d-296a-43ee-96b5-02982068b1c7")
+		(at 89.45 79.5 180)
+		(descr "1 mm mask-open probe pad, no paste, PCB only")
+		(property "Reference" "TP6"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "94d69f0b-dd0c-4e74-a96a-be4731a12613")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "CORE"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "fc3a2710-e4b9-445c-8f12-2de271ade343")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "08cbe3bb-b6f4-477a-ae0f-e3ebe29f6d46")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6eed41d6-fc88-450b-acee-1b1e3467949a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0.65 0)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "6c4308de-e230-4870-9886-50060e3e35ce")
+		)
+		(pad "1" smd circle
+			(at 0 0 180)
+			(size 1 1)
+			(layers "B.Cu" "B.Mask")
+			(net "CORE")
+			(uuid "fcf01d12-73fe-4658-b6cf-295b8b1b77fc")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "547f2cfa-ab92-4700-b6f0-91f67d0cfac2")
@@ -29886,6 +30608,81 @@
 				(xyz 0 0 0)
 			)
 		)
+	)
+	(footprint "TestPoint:Probe_D1mm"
+		(layer "B.Cu")
+		(uuid "6ebc4826-57c1-4229-8cc5-e3b7d1b7906a")
+		(at 114.09 118.55 180)
+		(descr "1 mm mask-open probe pad, no paste, PCB only")
+		(property "Reference" "TP8"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "d5273777-bcd2-445d-9bf9-0314b625173c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "ENABLE"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ab41c272-d6e6-4e55-ac4a-1d44b2041da4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "df82c5b7-fcb7-4361-87b8-7e427ca1b6f8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "87b2c2da-5751-455c-9bfa-5156de9213f2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0.65 0)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "8e98bead-00a1-4cc2-83c3-551c531af133")
+		)
+		(pad "1" smd circle
+			(at 0 0 180)
+			(size 1 1)
+			(layers "B.Cu" "B.Mask")
+			(net "/ENABLE")
+			(uuid "5adc7eb9-55d1-4ce2-9614-a4e4ba15310b")
+		)
+		(embedded_fonts no)
 	)
 	(footprint "Resistor_SMD:R_2512_6332Metric"
 		(layer "B.Cu")
@@ -37008,6 +37805,81 @@
 			)
 		)
 	)
+	(footprint "TestPoint:Probe_D1mm"
+		(layer "B.Cu")
+		(uuid "cb0f0352-26f1-4154-97d5-e0201aa14378")
+		(at 83.186667 94.7 180)
+		(descr "1 mm mask-open probe pad, no paste, PCB only")
+		(property "Reference" "TP2"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "7b22372f-09c0-4282-9edc-430e9d3c294d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "GATE5"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "105b2155-9a7c-4f0a-9168-c9c2e2029b8d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "83ab41d1-139a-41e1-82a6-13bd731a9abe")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e26cd163-44aa-42f0-8b13-bc367f73fa9c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0.65 0)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "b5d144ca-27f3-4b98-9f1f-e7d9e372db5f")
+		)
+		(pad "1" smd circle
+			(at 0 0 180)
+			(size 1 1)
+			(layers "B.Cu" "B.Mask")
+			(net "GATE5")
+			(uuid "b05606a9-82d1-42c9-b0c2-ca202422ee38")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "B.Cu")
 		(uuid "ce7266c4-bef4-472b-9afc-b62cfdc25121")
@@ -38825,6 +39697,81 @@
 			)
 		)
 	)
+	(footprint "TestPoint:Probe_D1mm"
+		(layer "B.Cu")
+		(uuid "ea93b917-0e99-423b-a84e-3919503f14ed")
+		(at 89.2 93.48 180)
+		(descr "1 mm mask-open probe pad, no paste, PCB only")
+		(property "Reference" "TP5"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "f10984c9-4916-4e1a-a83c-e335d2ca0d57")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "AUX18"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "16a6c41b-d5b2-4d78-9c09-002ebe3aeb77")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "06d60596-7395-4269-8212-aa1eb8057303")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bc9c8721-fec2-4993-843c-e448e62a8b5c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0.65 0)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "006acb59-9321-4140-9512-d7f550b0e022")
+		)
+		(pad "1" smd circle
+			(at 0 0 180)
+			(size 1 1)
+			(layers "B.Cu" "B.Mask")
+			(net "AUX18")
+			(uuid "2db994e4-7640-4673-af08-6877bbf62b14")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "eb0b2426-4fb2-486d-a5a4-a6812dd68d06")
@@ -38982,6 +39929,81 @@
 				(xyz 0 0 0)
 			)
 		)
+	)
+	(footprint "TestPoint:Probe_D1mm"
+		(layer "B.Cu")
+		(uuid "ebab6cd7-39e5-4858-a4eb-fbb715da7eea")
+		(at 109.75 101.1375 180)
+		(descr "1 mm mask-open probe pad, no paste, PCB only")
+		(property "Reference" "TP10"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "aba2c54a-2f43-4c42-b1bc-408b2b61818b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "I_BUS"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "05b92f03-d622-4fa7-bc5d-47f61d89fda6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "9b1de5fc-87d9-4a32-b7c1-48d9eab231af")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7336c901-5c45-49ad-ac53-337810ea2475")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0.65 0)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "86df8f83-614d-49ab-a01d-f0538e0d746b")
+		)
+		(pad "1" smd circle
+			(at 0 0 180)
+			(size 1 1)
+			(layers "B.Cu" "B.Mask")
+			(net "/Power input/I_BUS")
+			(uuid "03114435-7506-44f9-9a94-293273873ac9")
+		)
+		(embedded_fonts no)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
@@ -41006,6 +42028,14 @@
 		(uuid "4a019fda-f5a1-4f17-889f-92afd8eca3f4")
 	)
 	(segment
+		(start 88.1125 91.75)
+		(end 86.16 91.75)
+		(width 0.18)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "4d5a2887-30d2-425a-a62e-0e04fa6de47c")
+	)
+	(segment
 		(start 101.95 118.53)
 		(end 101.136827 119.343173)
 		(width 0.235)
@@ -41238,6 +42268,14 @@
 		(uuid "a27dc5c0-d333-42ed-97ff-a052b4f6bba0")
 	)
 	(segment
+		(start 87.13 91.75)
+		(end 87.13 91.9)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "a41bd8dc-f5ee-4ac7-8cc6-5105df3d66ff")
+	)
+	(segment
 		(start 82.8 99.62)
 		(end 82.78 99.6)
 		(width 0.2)
@@ -41452,6 +42490,14 @@
 		(layer "F.Cu")
 		(net "GND")
 		(uuid "ec16730d-5677-4bbd-8a7d-62f2337891f8")
+	)
+	(segment
+		(start 85.38 105.6)
+		(end 86.48 106.7)
+		(width 0.18)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "ec783a6b-0764-42b2-af0a-d15ee8667e3a")
 	)
 	(segment
 		(start 103.9638 122.71174)
@@ -42270,6 +43316,14 @@
 		(uuid "b8ad279a-4639-4c95-8ee9-d6ec1b6ae954")
 	)
 	(via
+		(at 112.05 116.304167)
+		(size 0.45)
+		(drill 0.2)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "bc523881-7ea8-4a5d-bea1-00f0386f0ec9")
+	)
+	(via
 		(at 98.375 98.5875)
 		(size 0.55)
 		(drill 0.3)
@@ -42300,6 +43354,14 @@
 		(layers "F.Cu" "B.Cu")
 		(net "GND")
 		(uuid "c48506d6-0912-4244-a53f-67b01706f924")
+	)
+	(via
+		(at 87.13 91.9)
+		(size 0.45)
+		(drill 0.2)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "c51db486-779a-4b49-971f-74c9db6813f3")
 	)
 	(via
 		(at 80.675 88.47)
@@ -42558,6 +43620,14 @@
 		(uuid "2de84a4e-a19b-449b-8101-dc3146acf594")
 	)
 	(segment
+		(start 114.25 115.4375)
+		(end 113.383333 116.304167)
+		(width 0.18)
+		(layer "B.Cu")
+		(net "GND")
+		(uuid "2e8b0cbc-b70d-4db9-b2d4-2820cf1c2bcf")
+	)
+	(segment
 		(start 118.54 93.25)
 		(end 119.89 93.25)
 		(width 0.235)
@@ -42588,6 +43658,14 @@
 		(layer "B.Cu")
 		(net "GND")
 		(uuid "45e9382c-10f3-4694-80d6-a5a2e13e6c88")
+	)
+	(segment
+		(start 88.866667 81.423333)
+		(end 87.6 81.423333)
+		(width 0.18)
+		(layer "B.Cu")
+		(net "GND")
+		(uuid "4afbc09b-b348-4c9c-959c-bf9b26cec83a")
 	)
 	(segment
 		(start 91.1875 87.05)
@@ -42716,6 +43794,14 @@
 		(layer "B.Cu")
 		(net "GND")
 		(uuid "97b8c2a0-b62e-47ef-9b77-0aab432359a1")
+	)
+	(segment
+		(start 112.95 116.304167)
+		(end 112.05 116.304167)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "GND")
+		(uuid "9832f894-6c82-42ba-b96c-67bf0e92f553")
 	)
 	(segment
 		(start 115.71 117.1)
@@ -42910,6 +43996,22 @@
 		(uuid "f1b0258c-afb4-43c8-9a85-2a2fca42ca43")
 	)
 	(segment
+		(start 89.5 80.79)
+		(end 88.866667 81.423333)
+		(width 0.18)
+		(layer "B.Cu")
+		(net "GND")
+		(uuid "f5fd8a49-946d-4ca7-b4b0-d18948887a99")
+	)
+	(segment
+		(start 113.383333 116.304167)
+		(end 112.95 116.304167)
+		(width 0.18)
+		(layer "B.Cu")
+		(net "GND")
+		(uuid "f6e7f26b-48db-4976-9b43-095354616e98")
+	)
+	(segment
 		(start 96.296 121.98548)
 		(end 97.796 121.98548)
 		(width 0.235)
@@ -43036,6 +44138,14 @@
 		(layer "F.Cu")
 		(net "V33")
 		(uuid "049f7084-1085-4017-af12-0efc0ee83e1e")
+	)
+	(segment
+		(start 82.19 104.4)
+		(end 82.19 105.7)
+		(width 0.18)
+		(layer "F.Cu")
+		(net "V33")
+		(uuid "06e7aba6-c9cd-4253-9ff2-4098a8dad992")
 	)
 	(segment
 		(start 90.675 83.3)
@@ -43166,6 +44276,14 @@
 		(uuid "3ed84fc5-ca65-4d3b-b172-f8e09240a393")
 	)
 	(segment
+		(start 93.52 97.7)
+		(end 92.22 97.7)
+		(width 0.18)
+		(layer "F.Cu")
+		(net "SYS5")
+		(uuid "dbc54040-f131-4cbc-8eff-91cc826f099f")
+	)
+	(segment
 		(start 93.0625 98.1575)
 		(end 93.52 97.7)
 		(width 0.2)
@@ -43204,6 +44322,22 @@
 		(layer "F.Cu")
 		(net "BUS")
 		(uuid "ae1fb93f-4a1e-4057-a653-2cc68a57d0bc")
+	)
+	(segment
+		(start 84.68 88.47)
+		(end 83.38 87.17)
+		(width 0.18)
+		(layer "F.Cu")
+		(net "BUS")
+		(uuid "b67cb954-15c4-40f8-9751-426cd54d2162")
+	)
+	(segment
+		(start 84.68 93.75)
+		(end 85.98 93.75)
+		(width 0.18)
+		(layer "F.Cu")
+		(net "/CAN and LEDs/TRIPPED")
+		(uuid "d6f1f4ec-b2fe-4cca-86b7-b092f8044063")
 	)
 	(segment
 		(start 82.505 93.75)
@@ -43334,6 +44468,22 @@
 		(uuid "e89acd2e-1fe3-486a-90c1-2c2f51b76cfd")
 	)
 	(segment
+		(start 84.02 97.2)
+		(end 84.02 95.533333)
+		(width 0.18)
+		(layer "B.Cu")
+		(net "GATE5")
+		(uuid "8655bcee-31a6-4059-a4cb-eeba6e974b46")
+	)
+	(segment
+		(start 84.02 95.533333)
+		(end 83.186667 94.7)
+		(width 0.18)
+		(layer "B.Cu")
+		(net "GATE5")
+		(uuid "d63aacd9-7224-4d18-9d1f-ee5d6d991b9f")
+	)
+	(segment
 		(start 82.505 92.43)
 		(end 83.66 92.43)
 		(width 0.22)
@@ -43428,6 +44578,14 @@
 		(layer "B.Cu")
 		(net "/Phase V half-bridge/V_LO")
 		(uuid "9f59ae96-01c4-498f-ac69-deb18001c8f8")
+	)
+	(segment
+		(start 84.42 105.6)
+		(end 84.42 106.9)
+		(width 0.18)
+		(layer "F.Cu")
+		(net "/Trip and telemetry/V_MON")
+		(uuid "09e7576f-6661-41fe-9f3d-6474f27a49dd")
 	)
 	(segment
 		(start 109.15248 105.41509)
@@ -43684,6 +44842,46 @@
 		(layer "B.Cu")
 		(net "/Phase U half-bridge/U_LO")
 		(uuid "e4aaa3f2-9fe7-47ed-a9a1-c44d84151918")
+	)
+	(segment
+		(start 90.95 79.5)
+		(end 89.45 79.5)
+		(width 0.18)
+		(layer "B.Cu")
+		(net "CORE")
+		(uuid "79f24c16-1dc0-404e-85b1-adbabf23d72c")
+	)
+	(segment
+		(start 89.2 92.18)
+		(end 89.2 93.48)
+		(width 0.18)
+		(layer "B.Cu")
+		(net "AUX18")
+		(uuid "479c842d-41e7-4208-8f93-4ce76eae5cd8")
+	)
+	(segment
+		(start 108.25 101.1375)
+		(end 109.75 101.1375)
+		(width 0.18)
+		(layer "B.Cu")
+		(net "/Power input/I_BUS")
+		(uuid "a858c9de-82f8-4346-916d-bf41c0f89fc0")
+	)
+	(segment
+		(start 114.09 117.7)
+		(end 114.09 118.55)
+		(width 0.18)
+		(layer "B.Cu")
+		(net "/ENABLE")
+		(uuid "0acfebab-d6ae-4b1d-97c3-886a120e590d")
+	)
+	(segment
+		(start 114.69 117.1)
+		(end 114.09 117.7)
+		(width 0.18)
+		(layer "B.Cu")
+		(net "/ENABLE")
+		(uuid "46375f01-21d9-45c3-af54-194d245e4ac6")
 	)
 	(segment
 		(start 116.4075 93.0275)

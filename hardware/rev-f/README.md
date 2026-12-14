@@ -2,6 +2,8 @@
 
 **Design review only.** Both KiCad projects have connected schematics and a first placement on a 50 mm, six-layer PCB. Both have partial routing. See the [copper views and FPGA clearance map](Routing.pdf) and [routing review](Routing.md). Do not fabricate, order a production BOM or energise these files.
 
+**[Front and rear probe map](Test-points.pdf)** · [Test point coordinates](Test-points.csv) · [Probe checks](Routing.md#test-points)
+
 [Download the offline viewer](Viewer.html) and open locally. Switch between the two power stages, open the cover or explode the stack. Select JST PH, USB-C or XT30 for a close-up. The LED controls simulate states.
 
 ![Fitted Ø55 motor and controller](renders/closed.png)
@@ -24,7 +26,7 @@ Open the project from its complete folder. The root sheet links to 13 circuits. 
 
 ## Checks and assumptions
 
-KiCad 10.0.8 reported zero ERC violations, zero schematic parity issues and no DRC violations apart from **374 unconnected items on R026 and 364 on R044**. L2 and L5 carry ground. The three Dwgs.User outlines reserve rear thermal contact areas pending electrical and thermal review.
+KiCad 10.0.8 reported zero ERC violations, zero schematic parity issues and no DRC violations apart from **372 unconnected items on R026 and 362 on R044**. L2 and L5 carry ground. The three Dwgs.User outlines reserve rear thermal contact areas pending electrical and thermal review.
 
 The 0.20 mm default clearance has local exceptions of 0.15 mm between pads on the same part and between IC pads and tracks, and 0.125 mm between U10 pads and vias. R044 needs 45 nominal 0.20 mm through holes in the switch packages, so that project uses a 0.20 mm minimum finished drill. Fabricator approval, via filling/capping, mask, paste and annular ring review are outstanding. A back-side component rule reserves the encoder area for U30, C30 and C31. [Geometric checks](geometry.txt) independently include the through-hole reserves. The smallest checked gap is 0.066 mm between the U40 courtyard and the J1 hole reserve. Review that margin before routing. The stock USB4105 footprint has about 0.194 mm between its locating holes and adjacent pads. A J3-only hole clearance rule permits 0.19 mm there, subject to fabricator approval. Other footprints retain 0.25 mm.
 
