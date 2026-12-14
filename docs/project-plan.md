@@ -15,7 +15,7 @@ Why one round board: GaN switches fast, so the bus caps and magnetics stay small
 | Item | Target |
 |---|---|
 | Board | Round, **45 mm diameter or smaller**, 6 layers, parts on both sides |
-| Bus voltage | **24 V** (parts rated for 48 V or more) |
+| Bus voltage | **24 V nominal, 28 V max** (6S LiPo, 25.2 V full; bench supply for bring-up) |
 | Phase current | **20 A peak, 10 A RMS continuous** (higher if the thermal path allows) |
 | Height | **No part taller than about 3.2 mm** (double a 1.6 mm-tall 1206 ceramic), apart from the soldered leads |
 | Motor | Frameless brushless, QDD actuator; exact motor not chosen |
@@ -131,18 +131,22 @@ The 23 mm XC7A35T-FGG484 does not fit a 45 mm board. Small parts on LCSC:
 
 - **3 x TI LMG2100R044** (100 V, 4.4 mΩ, 5.5 x 4.5 mm QFN). In stock at LCSC (7,246 on 13 Dec, USD 5.71). EPC23102 is the fallback.
 - **Losses at 24 V:** about 3 W at 10 A RMS and 200 kHz **(guess)**; bursts at 20 A peak are about 4 times that for the conduction part. On a 45 mm board the heat has nowhere to spread, so the cooling path matters (see open questions).
-- **Bus caps:** ceramic, 100 V X7R **1210, 4.7 µF**, about 12 of them spread across the three bridges (about 2.5 mm tall, under the 3.2 mm limit). This is the sizing already checked with `calcs/dc_bus_ripple.py` (about 0.5 V ripple at 24 V and 200 kHz).
-  - Bigger cases were considered (14 Dec). 2512 is a resistor size and rare for ceramic caps; the nearest are 1812 and 2220 **(guess on what was meant)**:
-
-    | Case | Typical 100 V value | Size | Parts for about 25 µF effective | Area **(guess)** |
-    |---|---|---|---|---|
-    | **1210 (pick)** | 4.7 µF | 3.2 x 2.5 mm | about 12 | about 100 mm² |
-    | 1812 | up to about 10 µF | 4.5 x 3.2 mm | about 6 to 8 | about 90 to 115 mm² |
-    | 2220 | up to about 10 µF | 5.7 x 5.0 mm | about 6 | about 170 mm² |
-
-  - Fewer, bigger caps don't save area on a 45 mm board, and each bridge wants its own small caps right at its pins to keep the switching loop tight. Large ceramic cases also crack more easily when the board flexes **(guess, common rule)**. So 1210 stays; 1812 is a fine swap if 1210 stock is short.
+- **Bus caps:** ceramic, **50 V X7R 1210, 10 µF**, 2 to 3 per bridge, about 8 in all (about 2.5 mm tall). 50 V is enough for a 28 V max supply (agreed 14 Dec). At 28 V a 50 V X7R keeps only about 35 to 50% of its value **(guess, check the maker's DC-bias curve)**, so about 8 x 10 µF gives roughly the 25 µF effective the ripple calc wanted. Rerun `calcs/dc_bus_ripple.py` with the real curve.
+  - Bigger cases were considered (14 Dec). 2512 is a resistor size and rare for ceramic caps; the nearest are 1812 and 2220. Fewer, bigger caps don't save area on a 45 mm board, and each bridge wants its own small caps right at its pins to keep the switching loop tight. Large ceramic cases also crack more easily when the board flexes **(guess, common rule)**. So 1210 stays; 1812 is a fine swap if stock is short.
 - **Low-profile magnetics:** the gate-driver buck and the 1.0 V core buck need inductors under 3.2 mm tall; common 3 x 3 mm and 4 x 4 mm molded inductors fit **(guess, pick in the schematic)**.
-- **Regen:** no brake chopper. One bus TVS, an FPGA braking limit and an FPGA overvoltage cut-off.
+- **Regen:** no brake chopper. On a LiPo the battery soaks up most regen; on a bench supply it can't, so the FPGA braking limit matters there. One bus TVS and an FPGA overvoltage cut-off back it up.
+- **Voltage ratings for 28 V max:**
+
+    | Part | Rating | Margin at 28 V |
+    |---|---|---|
+    | LMG2100R044 | 100 V | Large, so ringing is not a worry |
+    | Bus caps | 50 V | OK; derating covered above |
+    | Bus TVS | SMBJ30A-class: 30 V stand-off, about 48 V clamp **(guess, check the datasheet)** | Clamps below the 50 V caps |
+    | INA241A3 | -5 to 110 V common mode | Large |
+    | Gate-driver buck (VBUS to 5 V) | 60 V input class **(pick in the schematic)** | Survives anything up to the TVS clamp |
+    | VBUS divider to the ADS1115 | Scaled for about 35 V full scale **(guess)** | Reads past the overvoltage trip |
+
+- **Trip points (guess):** overvoltage about 30 V; undervoltage about 19.8 V (3.3 V per cell, protects the LiPo).
 - **Overcurrent:** comparator on a DC-link shunt pulls gate enable low in hardware; the FPGA latches it.
 - **Slow monitoring:** bus voltage, bus current and an NTC on a small I2C ADC (ADS1115), as on the 47 mm board.
 - **Assembly:** JLC assembles both sides, including the BGA and the GaN parts (X-ray). Two-sided assembly costs more **(guess on how much)**.
@@ -212,14 +216,15 @@ Recommendation: stay with the AS5047P for rev A. Revisit only if the centre of t
 ## 13. Safety
 
 - Current-limited bench supply for all bring-up, fused supply lead, e-stop within reach.
-- Bring up at 5 V (USB only), 12 V, then 24 V. One phase before three.
+- Bring up at 5 V (USB only), 12 V, then 24 V on a current-limited bench supply. One phase before three.
+- **LiPo:** a 6S pack can deliver hundreds of amps into a short. Fuse the battery lead, and only move to the battery after the board has run on the bench supply.
 - The board sits on a spinning motor: clamp the motor, strain-relieve the soldered leads, safety glasses on.
 - No brake chopper, so keep the regen limit low on a bench supply.
 - USB is not isolated: keep the scope ground on the board ground, not on a phase.
 
 ## 14. Open questions
 
-Answered 14 Dec: 10 A continuous, 20 A peak; height up to about 3.2 mm; non-isolated USB is fine (isolated is a stretch goal); CAN is in, non-isolated; INA241A3 with 1 mΩ shunts.
+Answered 14 Dec: 6S LiPo, 28 V max, 50 V bus caps OK; 10 A continuous, 20 A peak; height up to about 3.2 mm; non-isolated USB is fine (isolated is a stretch goal); CAN is in, non-isolated; INA241A3 with 1 mΩ shunts.
 
 1. **Motor:** which frameless motor? Its inner bore and the actuator layout set the board size, mounting and encoder position.
 2. **Encoder position:** is the rotor shaft end free for an on-axis magnet under the board centre, or is it blocked by a gearbox or hollow shaft?

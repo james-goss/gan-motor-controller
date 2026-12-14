@@ -15,7 +15,7 @@ The point of GaN is a flat, small drive: fast switching means small caps and mag
 | GaN | 3 x LMG2100R044, EPC23102 fallback |
 | Sourcing | LCSC parts, JLC assembly |
 | Budget | Under AUD $1k for boards + components |
-| Ratings | 24 V bus, parts rated for 48 V or more |
+| GaN rating | 100 V parts (large margin) |
 | PWM | 200 kHz, 50 to 200 kHz settable |
 | Current sensing | Inline shunts + INA241 + ADS7853 + REF3030 (now INA241A3 with 1 mΩ shunts, all LCSC) |
 | Regen | No brake chopper: bus TVS, FPGA braking limit, FPGA overvoltage cut-off |
@@ -33,7 +33,8 @@ The point of GaN is a flat, small drive: fast switching means small caps and mag
 | XC7A35T-2FGG484I (23 mm BGA) | XC7S25-1CSGA225I (13 mm BGA, 0.8 mm pitch) |
 | Isolated USB-C with FT2232H | Non-isolated USB-C with CH347F (flashing, UART, logic power) + pogo-pin JTAG pads |
 | Isolated CAN (ISO1042) | CAN kept, non-isolated |
-| 48 V / 20 A RMS (v0.4) | 24 V, 10 A RMS, 20 A peak |
+| 48 V / 20 A RMS (v0.4) | 6S LiPo, 24 V nominal, 28 V max; 10 A RMS, 20 A peak |
+| 100 V bus caps and TVS sized for 48 V | 50 V bus caps, TVS sized for 28 V |
 | Encoder on a header | AS5047P on the board, bottom centre |
 | XT60, screw terminal, 100 µF electrolytic | Ceramics only on the board; U/V/W soldered to rim pads; supply connection open (leads to XT30, harness, or carrier pads) |
 | Dual-axis target | One axis per board |
