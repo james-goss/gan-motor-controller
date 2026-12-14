@@ -60,7 +60,7 @@ At 45 mm there is no room for an XT60 or a screw terminal, and both are tall. Pr
 
 | Connection | Proposal | Why |
 |---|---|---|
-| VBUS, GND | **Open.** Lead: two plated through-holes on the rim for 16 AWG silicone wire (about 2 mm hole, 4 mm pad) **(guess)**. See options below | Flat board, 20 A peak OK for short 16 AWG leads |
+| VBUS, GND | **Open.** Leading idea: two plated through-holes on the rim for 16 AWG silicone wire (about 2 mm hole, 4 mm pad) **(guess)**. See options below | Flat board, 20 A peak OK for short 16 AWG leads |
 | U, V, W | Three plated holes or large pads on the rim, one beside each bridge; motor leads solder straight on | Shortest phase path, nothing tall on the board |
 | Logic power | USB-C 5 V runs the FPGA and logic on its own for debug, with gates held off | Flash and debug without the bus supply |
 | Gate driver 5 V | Small buck from VBUS only | No GaN switching on USB power |
