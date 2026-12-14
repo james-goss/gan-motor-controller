@@ -18,7 +18,7 @@ def poly(p):
     return Polygon([(p['x'] + a, p['y'] + b) for a, b in pts])
 
 import json, os
-parts = json.load(open('os.path.join(os.path.dirname(__file__),'..','..','hardware','fit-study','placement.json')')) if os.environ.get('USEJSON') else fpm.PARTS
+parts = json.load(open(os.path.join(os.path.dirname(__file__),'..','..','hardware','fit-study','placement.json'))) if os.environ.get('USEJSON') else fpm.PARTS
 for p in parts: p['poly'] = poly(p)
 board = Point(0, 0).buffer(R - EDGE, 256)
 issues = []
@@ -83,4 +83,4 @@ def draw(ax, side, title):
 fig, axs = plt.subplots(1, 2, figsize=(12, 6))
 draw(axs[0], 'F', 'Top (away from motor)')
 draw(axs[1], 'B', 'Bottom (faces motor), viewed from top side')
-plt.tight_layout(); plt.savefig('os.path.join(os.path.dirname(__file__),'..','..','hardware','fit-study','fit-model.png')', dpi=110)
+plt.tight_layout(); plt.savefig(os.path.join(os.path.dirname(__file__),'..','..','hardware','fit-study','fit-model.png'), dpi=110)
