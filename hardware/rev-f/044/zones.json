@@ -1,8 +1,8 @@
 [
   {
     "name": "THERMAL_U",
-    "layer": "B.Cu",
-    "kind": "copper",
+    "layer": "Dwgs.User",
+    "kind": "drawing_reserve",
     "pts": [
       [
         -9.903850560736092,
@@ -20,12 +20,13 @@
         -16.833761640551916,
         8.294460140906269
       ]
-    ]
+    ],
+    "target": "B.Cu"
   },
   {
     "name": "THERMAL_V",
-    "layer": "B.Cu",
-    "kind": "copper",
+    "layer": "Dwgs.User",
+    "kind": "drawing_reserve",
     "pts": [
       [
         -2.34,
@@ -43,12 +44,13 @@
         -5.1,
         18.06
       ]
-    ]
+    ],
+    "target": "B.Cu"
   },
   {
     "name": "THERMAL_W",
-    "layer": "B.Cu",
-    "kind": "copper",
+    "layer": "Dwgs.User",
+    "kind": "drawing_reserve",
     "pts": [
       [
         6.772319322976635,
@@ -66,7 +68,8 @@
         10.008629455691562,
         15.874537360775689
       ]
-    ]
+    ],
+    "target": "B.Cu"
   },
   {
     "name": "ENCODER_KEEPOUT",

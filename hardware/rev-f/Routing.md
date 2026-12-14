@@ -1,0 +1,50 @@
+# Rev F routing review
+
+**Recommendation — use the 60 mm motor if the mechanical envelope permits.** Keep the 55 mm assembly as the compact option. The [copper plots and FPGA map](Routing.pdf) show the actual 50 mm boards. Neither board is ready to order or power up.
+
+## Schematic review
+
+The remote pull heads available for inspection were #1–3, covering the plan, early mock-up and round board. The matching redraw was on `hw/rev-f-schematic-style` at 74e267a. The routing branch combines that redraw with fea081c, retaining the later USB4105 footprint and symbol mapping. The merged design has 13 subsheets plus the root. Restored the power symbol library association and excluded H1–H3, J7 and the three internal phase lands from the assembly BOM. These remain on the board.
+
+Compared netlists by reference and pin membership on each variant against fea081c. All 197 references and 273 nets including isolated unused pins matched after accounting for 94 renamed nets. Values, packages and DNP selections matched. [Pins.csv](Pins.csv) includes old aliases and present KiCad names. This checks for redraw regressions only. The protection and component questions in [Features.md](Features.md) remain open.
+
+## What fits
+
+| Motor and cover | PCB | Ideal disc area per face | Status |
+|---|---|---:|---|
+| Ø55 mm | Ø50 mm | 1,963.5 mm² | Current CAD |
+| Ø60 mm | Ø55 mm | 2,375.8 mm² | Estimate using the same 2.5 mm radial allowance |
+
+The extra 412.3 mm² per face (+21%) is a ring at the perimeter. Board flats, mounting holes, connector access, bearing geometry and thermal contacts reduce usable space. The current tightest checked courtyard to hole reserve gap is only 0.066 mm at U40/J1. It is a placement margin, not electrical clearance. The nominal connector gaps are in [geometry.txt](geometry.txt).
+
+Under U10 the 0.8 mm pitch gives 14 × 14 interstitial positions. A 0.45 mm via land clears the nearest 0.4 mm ball pad by about 0.141 mm. Testing each centre against rotated rear pad rectangles with a 0.425 mm exclusion radius leaves 49 candidates on either board. This is a conservative placement screen, before considering routes, existing vias and net assignment. Moving R90, R91, R92 and R94 alone would raise that to 61. Another 112 sites are blocked solely by bypass pads. Keep those capacitors, stagger them around a planned via pattern and recheck each supply loop.
+
+Before committing the bus geometry, get the motor drawing and confirm the bolt circle, rotor clearance and encoder gap. On the larger board move the service and regulator groups toward the perimeter, reposition the flash and straps, then spread the three bridge cells with their local bypass networks intact. Reposition the cooling contacts and ports with them. Preserve the centre encoder and clustered phase exits. Verify temperature rise with measured losses and the motor hot. Added area alone gives no reliable increase in continuous current.
+
+## Copper in this pass
+
+| KiCad 10.0.8 check | R026 | R044 |
+|---|---:|---:|
+| Initial open items | 499 | 499 |
+| Open items now | 374 | 364 |
+| Other DRC / schematic parity / ERC violations | 0 / 0 / 0 | 0 / 0 / 0 |
+| Track segments / new through vias | 244 / 120 | 246 / 123 |
+
+Open counts are KiCad ratsnest items. They do not measure percentage completion. See the individual JSON reports linked in the [project index](README.md).
+
+- L1 and L6 carry local routes. L2 and L5 are filled GND planes. L3 and L4 remain available for distribution and escape. Review ground overlap under switch nodes and return continuity before final pours.
+- Shifted C101/C201/C301 by 0.245 mm and reoriented local passives. Each of the six AND-output to bridge-input links uses one via. Surface lengths excluding the barrel are 2.77–3.11 mm on R026 and 3.33–3.48 mm on R044.
+- Connected local bootstrap loops and supply bypasses, some ADC filter, regulator, LED and CAN termination links, and ground returns. Thermal outlines on Dwgs.User reserve space only.
+- Next resolve FPGA escape and return vias, then co-design the bus, phase and Kelvin paths with the cooling stack. Finish regulator and FPGA power, gate commands, trip, configuration, SPI, CAN and USB. Check impedance, timing, fault behaviour, ripple, temperature rise and full DRC before release.
+
+## JLCPCB cost and fabrication
+
+Use six layers with conventional through vias for the first quote. Target [JLC06161H-3313](https://jlcpcb.com/impedance) at nominal 1.6 mm. The KiCad stack is still a placeholder with 35 µm inner copper. Replace it with the ordered dielectric and copper values including the thinner inner foil before calculating USB geometry or sizing power pours.
+
+The new routes use 0.45/0.20 or 0.55/0.30 mm land/drill pairs and avoid new via-in-pad. Check [JLCPCB limits and surcharges](https://jlcpcb.com/capabilities/pcb-capabilities) at order time. Local exceptions include 0.125 mm U10 pad-to-via, 0.15 mm IC pad-to-track and 0.19 mm for J3 locating holes. Review mask webs and drill registration. R044 already has 45 small plated holes in the bridge pads. Confirm how those footprint holes are classified and whether [filled and capped processing](https://jlcpcb.com/news/free-via-in-pad-6-20-layer-pcbs-pofv) covers them before assuming standard pricing.
+
+Each [R026](026/Assembly-groups.csv) or [R044](044/Assembly-groups.csv) shortlist groups 187 proposed placements (81 front, 106 rear) into 68 value/package combinations. These are sourcing worksheets. Exact MPNs, LCSC IDs, stock, feeder count and pricing remain unverified.
+
+1. Quote double-sided Standard PCBA first. [JLCPCB's assembly guide](https://jlcpcb.com/blog/reduce-pcb-assembly-cost-prototype) explains the two-sided requirement. A larger disc alone will not eliminate the second assembly pass. Moving all rear parts also conflicts with the central motor-facing sensor and short bypass paths.
+2. Consolidate the 46 × 100 nF, 19 × 10 kΩ and 11 × 1 µF 0402 groups where voltage, effective capacitance under bias, tolerance and temperature allow. Check the [assembly fee schedule](https://jlcpcb.com/help/article/pcb-assembly-price) for feeder loading, inspection and through-hole charges. Standard assembly can charge for both Basic and Extended feeders.
+3. Compare 5 and 10 units with J1 and J4 fitted versus hand-installed. Include X-ray inspection of hidden joints and check the bridge, FPGA and sense component availability before committing footprints. Price R026 first to establish a baseline. Obtain separate quotes for R044 and the larger outline before claiming savings.

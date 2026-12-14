@@ -1,6 +1,6 @@
 # Rev F · Rear-mounted GaN drive
 
-**Design review only.** Both KiCad projects have connected schematics and a first placement on a 50 mm, six-layer PCB. Neither has routed copper. Do not fabricate, order a production BOM or energise these files.
+**Design review only.** Both KiCad projects have connected schematics and a first placement on a 50 mm, six-layer PCB. Both have partial routing. See the [copper views and FPGA clearance map](Routing.pdf) and [routing review](Routing.md). Do not fabricate, order a production BOM or energise these files.
 
 [Download the offline viewer](Viewer.html) and open locally. Switch between the two power stages, open the cover or explode the stack. Select JST PH, USB-C or XT30 for a close-up. The LED controls simulate states.
 
@@ -8,10 +8,10 @@
 
 | KiCad 10 project | Schematic | Board | Checks |
 |---|---|---|---|
-| [R026 · 2.6 mΩ](026/Rev-F-026.kicad_pro) | [Root](026/Rev-F-026.kicad_sch) · [12-page PDF](026/Schematic.pdf) | [Placement](026/Rev-F-026.kicad_pcb) · [CSV](026/Placement.csv) | [ERC](026/ERC.json) · [DRC](026/DRC.json) |
-| [R044 · 4.4 mΩ](044/Rev-F-044.kicad_pro) | [Root](044/Rev-F-044.kicad_sch) · [12-page PDF](044/Schematic.pdf) | [Placement](044/Rev-F-044.kicad_pcb) · [CSV](044/Placement.csv) | [ERC](044/ERC.json) · [DRC](044/DRC.json) |
+| [R026 · 2.6 mΩ](026/Rev-F-026.kicad_pro) | [Root](026/Rev-F-026.kicad_sch) · [14-page PDF](026/Schematic.pdf) | [Board](026/Rev-F-026.kicad_pcb) · [CSV](026/Placement.csv) | [ERC](026/ERC.json) · [DRC](026/DRC.json) |
+| [R044 · 4.4 mΩ](044/Rev-F-044.kicad_pro) | [Root](044/Rev-F-044.kicad_sch) · [14-page PDF](044/Schematic.pdf) | [Board](044/Rev-F-044.kicad_pcb) · [CSV](044/Placement.csv) | [ERC](044/ERC.json) · [DRC](044/DRC.json) |
 
-Open the project from its complete folder. The root sheet links to 11 circuits. Global labels carry connections between sheets. Both versions contain 197 references, 102 named nets and the same signal assignments. They require separate PCBs. The [pin list](Pins.csv) records the KiCad netlist for each including unused balls. [Parts](Parts.csv) records values, population and footprint choices. These are design values with provisional packages.
+Open the project from its complete folder. The root sheet links to 13 circuits. Global labels carry connections between sheets. Both versions contain 197 references, 102 functional nets and the same signal assignments. They require separate PCBs. The [pin list](Pins.csv) records the KiCad netlist for each including unused balls. [Parts](Parts.csv) records values, population and footprint choices. These are design values with provisional packages.
 
 [Electrical review](Features.md) · [Enclosure dimensions and cooling](Mechanics.md) · [PWM and bus study](Power.md) · [Calculator](Study.html) · [STEP assembly](enclosure/Rear-module.step)
 
@@ -24,9 +24,9 @@ Open the project from its complete folder. The root sheet links to 11 circuits. 
 
 ## Checks and assumptions
 
-KiCad 10.0.8 reported zero ERC violations, zero schematic parity issues and zero other DRC violations on each project, **with 499 unconnected items per board**. Those are the actual routing backlog. No PCB traces or assigned power planes are implemented. The three unfilled, unassigned B.Cu polygons mark thermal reserves. Decide the permissible electrical potential and return paths before connecting or pouring copper.
+KiCad 10.0.8 reported zero ERC violations, zero schematic parity issues and no DRC violations apart from **374 unconnected items on R026 and 364 on R044**. L2 and L5 carry ground. The three Dwgs.User outlines reserve rear thermal contact areas pending electrical and thermal review.
 
-The 0.20 mm default clearance has a 0.15 mm exception for pads on the same component. R044 needs 45 nominal 0.20 mm through holes in the switch packages, so that project uses a 0.20 mm minimum finished drill. Fabricator approval, via filling/capping, mask, paste and annular ring review are outstanding. A back-side component rule reserves the encoder area for U30, C30 and C31. [Geometric checks](geometry.txt) independently include the through-hole reserves. The smallest checked gap is 0.066 mm between the U40 courtyard and the J1 hole reserve. Review that margin before routing. The stock USB4105 footprint has about 0.194 mm between its locating holes and adjacent pads. A J3-only hole clearance rule permits 0.19 mm there, subject to fabricator approval. Other footprints retain 0.25 mm.
+The 0.20 mm default clearance has local exceptions of 0.15 mm between pads on the same part and between IC pads and tracks, and 0.125 mm between U10 pads and vias. R044 needs 45 nominal 0.20 mm through holes in the switch packages, so that project uses a 0.20 mm minimum finished drill. Fabricator approval, via filling/capping, mask, paste and annular ring review are outstanding. A back-side component rule reserves the encoder area for U30, C30 and C31. [Geometric checks](geometry.txt) independently include the through-hole reserves. The smallest checked gap is 0.066 mm between the U40 courtyard and the J1 hole reserve. Review that margin before routing. The stock USB4105 footprint has about 0.194 mm between its locating holes and adjacent pads. A J3-only hole clearance rule permits 0.19 mm there, subject to fabricator approval. Other footprints retain 0.25 mm.
 
 The ERC result checks the symbols as drawn. Source terminals are designated on the input connectors and outgoing sides of the shunt and converter inductors. U41 represents the common SYS5 source for ERC. U50 feeds the same rail through a second ideal diode. Generic passive pins, custom symbols and global labels cannot establish the accuracy of pin functions, start-up, I/O voltages or fail-safe operation.
 

@@ -3,7 +3,7 @@
 Usage: python3 gen.py BASE_DIR
 BASE_DIR holds 026.net / 044.net exported from the original Rev F schematics
 (kicad-cli sch export netlist --format kicadsexpr) and old026/ old044/ with the
-original .kicad_sch and RevF.kicad_sym files (git show 4b45c85:...). Values, footprints, DNP flags
+original .kicad_sch and RevF.kicad_sym files (git show fea081c:...). Values, footprints, DNP flags
 and symbol UUIDs come from the original design, so only the drawing changes.
 """
 import os, re, sys, glob
