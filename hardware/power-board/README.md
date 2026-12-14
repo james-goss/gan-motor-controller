@@ -1,5 +1,7 @@
 # Power board (single axis)
 
+> **Superseded 14 Dec 2026.** Rev A is now one round board with the FPGA and the GaN stage together (see the [project plan](../../docs/project-plan.md)). This board is kept for reference; its half-bridge, current-sense and protection sheets can be reused. The newer 47 x 47 mm version is on branch `hw/power-board-47mm`.
+
 KiCad 10 schematic for the rev A GaN power board. Spec: the requirements spec doc and plan v0.4.
 
 | Sheet | File | Refs |

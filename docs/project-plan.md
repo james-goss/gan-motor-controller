@@ -1,0 +1,209 @@
+# Project plan: GaN BLDC/PMSM controller with FPGA FOC
+
+Draft v0.5, 14 Dec 2026. Values marked **(guess)** are estimates to check against datasheets, quotes or the bench. Decisions behind this version: [single round board design note](design-notes/2026-12-14-single-round-board.md).
+
+**What changed from v0.4:** the separate FPGA control board and GaN power boards are gone. Rev A is now **one round 6-layer board, 45 mm across or smaller,** with the FPGA, three GaN half-bridges and an AS5047P encoder on it, parts on both sides. One board drives one motor. Other decisions made since v0.4 (LCSC parts, no brake chopper, INA241 + ADC current sensing, 24 V) are folded in.
+
+## 1. Goal
+
+One standout resume project that looks like a finished product: a **flat, round, single-board GaN motor drive** with FOC running in FPGA fabric, sized to sit on the back of a motor. Finished beats ambitious.
+
+Why one round board: GaN switches fast, so the bus caps and magnetics stay small, so the whole drive can be thin. Stacking a control board over several power boards threw that away.
+
+## 2. Targets
+
+| Item | Target |
+|---|---|
+| Board | Round, **45 mm diameter or smaller**, 6 layers, parts on both sides |
+| Bus voltage | **24 V** (parts rated for 48 V or more) |
+| Phase current | **20 A peak**; 10 A RMS continuous **(guess, carried from v0.4, confirm)** |
+| PWM frequency | 200 kHz, 50 to 200 kHz settable |
+| Current loop rate | 20 to 50 kHz **(guess, decide in sim)** |
+| Encoder | AS5047P on the bottom side, dead centre, over a shaft magnet |
+| Axes | 1 per board. FOC core still time-shares up to 4 axes; extra axes run on the HIL model |
+| Debug | USB-C (flashing, UART, logic power) + pogo-pin JTAG pads |
+| Sensorless | Out of scope (later software project) |
+| Budget | Under AUD $1k for boards + components; equipment already owned |
+
+## 3. Board at a glance
+
+```
+            top side (faces away from motor)
+                    U pad
+              .-------------.
+        W pad/  bridge U     \         - 3 GaN bridges on the rim at 120 deg,
+            / bridge W  FPGA  \          each with its phase pad just outside
+           |   (13 mm BGA)     |       - VBUS/GND pads on the rim between
+           |   ADC  bus caps   |         two bridges
+            \ bridge V        /        - USB-C on the rim in the last gap
+     VBUS/GND \    USB-C     / V pad   - quiet logic in the middle
+               '-----------'
+
+            bottom side (faces motor)
+            - AS5047P at dead centre, nothing tall around it
+            - FPGA decoupling, regulators, flash, oscillator, USB bridge
+            - pogo-pin JTAG pads
+```
+
+All placement here is a first proposal **(guess)**. A fit study in KiCad comes before the schematic is final.
+
+- **One ground, one board.** No board-to-board connector. The FPGA is now centimetres from the switching nodes, so the stackup and placement do the noise job the board split used to do.
+- **Keep high current away from the centre.** 20 A in a trace makes a magnetic field that can upset the encoder. The bridges, shunts and power pads sit on the rim; the centre stays quiet **(guess on how far is far enough, check the AS5047P stray-field notes)**.
+- **FPGA a little off centre.** Its under-BGA decoupling and via field go on the bottom, so it should not sit right over the encoder.
+
+## 4. Power in and out
+
+At 45 mm there is no room for an XT60 or a screw terminal, and both are tall. Proposal:
+
+| Connection | Proposal | Why |
+|---|---|---|
+| VBUS, GND | Two plated through-holes on the rim for 16 AWG silicone wire (about 2 mm hole, 4 mm pad) **(guess)**, with an XT30 on the free end of the wires | Flat board, 20 A peak OK for short 16 AWG leads, XT30 keeps the plug-in keyed |
+| U, V, W | Three plated holes or large pads on the rim, one beside each bridge; motor leads solder straight on | Shortest phase path, nothing tall on the board |
+| Logic power | USB-C 5 V runs the FPGA and logic on its own for debug, with gates held off | Flash and debug without the bus supply |
+| Gate driver 5 V | Small buck from VBUS only | No GaN switching on USB power |
+
+- Logic rails (3.3 V, 1.8 V, 1.0 V) come from whichever of USB 5 V or the VBUS-derived 5 V is present, through an ideal-diode or Schottky OR **(guess, pick parts in the schematic)**.
+- Bulk input cap: the v0.4 100 µF electrolytic is too tall. Plan on ceramics on the board plus a damping cap or RC snubber at the XT30 end of the leads **(guess, check ringing in sim)**.
+- Reverse polarity: the keyed XT30 handles it, as the XT60 did.
+
+## 5. FPGA
+
+### Pick: AMD Spartan-7 XC7S25-1CSGA225I
+
+The 23 mm XC7A35T-FGG484 does not fit a 45 mm board. Small parts on LCSC:
+
+| Option | Package | Pitch | DSP | LCSC USD | LCSC stock |
+|---|---|---|---|---|---|
+| **XC7S25-1CSGA225I (pick)** | 13 x 13 mm BGA-225 | 0.8 mm | 80 | about 40 to 42 | 282 (Oct page), 195 (13 Dec) |
+| XC7S15-1CSGA225I | 13 x 13 mm BGA-225 | 0.8 mm | 20 | about 34 | 3 |
+| XC7A35T-2CSG324I | 15 x 15 mm BGA-324 | 0.8 mm | 90 | about 59 | 131 |
+| XC7A35T-1CSG324C | 15 x 15 mm BGA-324 | 0.8 mm | 90 | about 28 | 0 |
+
+- **Why the XC7S25:** smallest Xilinx package with enough DSP for one FOC axis plus the time-shared HIL axes, in stock, and the same footprint also takes the XC7S15 and XC7S6 if stock runs out.
+- **0.8 mm pitch** is the harder kind of BGA, but 6 layers give enough room to fan out 225 balls **(guess, check JLC via and pad rules for 6 layers)**.
+- Skipped: the 8 x 8 mm CPGA196 (0.5 mm pitch, needs microvias) and non-Xilinx parts (ECP5, Gowin), to stay on Vivado.
+- Stock moves fast. Buy the FPGA early.
+
+### Modules (each its own HDL file + testbench)
+
+1. **PWM:** centre-aligned, 3 phases, dead time, fault input that kills all gates at once. 200 MHz up/down counter gives 500 steps at 200 kHz.
+2. **ADC interface:** ADS7853 over SPI, sample point locked to the PWM centre.
+3. **Encoder reader:** AS5047P over SPI, timeout check.
+4. **Clarke and Park:** sine table in block RAM.
+5. **PI controllers** for Id and Iq, clamping and anti-windup; field weakening later.
+6. **SVPWM:** min/max injection.
+7. **Time-shared FOC pipeline:** one pipeline, per-axis state in BRAM. Axis 1 is the real motor, the rest run on the HIL model.
+8. **Protection:** overcurrent, over/under voltage, overtemperature, encoder timeout. Any fault latches PWM off.
+9. **Regen limit:** cap on braking current and deceleration (there is no brake chopper).
+10. **UART register interface:** targets, gains, live data to the GUI, save to flash.
+11. **Firmware update:** bitstream over USB into SPI flash, golden image via MultiBoot.
+
+### Tools
+
+- Q1.15 fixed point, 32-bit PI accumulators. Fixed-point Python model first, HDL checked bit for bit.
+- Vivado on an x86 Linux or Windows PC, used from the Mac. Icarus Verilog or Verilator + cocotb on the Mac.
+- openFPGALoader (runs on macOS) flashes over the USB-C bridge.
+
+## 6. Debug and programming
+
+- **USB-C bridge: WCH CH347F** in place of the FT2232H. 4 x 4 mm QFN-28, USB 2.0 high speed, JTAG + UART at once, about USD 2 at LCSC (8,417 in stock). openFPGALoader lists it as a supported cable ([cable list](https://trabucayre.github.io/openFPGALoader/compatibility/cable.html)). The FT2232H is 9 to 10 mm square and needs its own EEPROM and crystal, so it is a poor fit.
+  - Catch: Vivado's hardware manager does not drive a CH347 directly **(guess, there are third-party XVC bridges)**. Flashing uses openFPGALoader; live Vivado debug uses the pogo pads below.
+- **Pogo-pin pads:** a Tag-Connect TC2030-style 6-pad footprint (no legs) on the bottom side.
+  - **Note:** FPGAs use **JTAG**, not SWD (SWD is the ARM microcontroller debug port). The 6 pads carry JTAG: VREF, TMS, TCK, TDO, TDI, GND. A small Xilinx-compatible JTAG adapter with a pogo cable plugs in here.
+- **No USB isolation.** It is for debug on the bench, the CH347 is a high-speed USB part (USB isolators that fast are big and costly), and the board is too small. The PC ground joins the motor ground while USB is plugged in, so plug USB in before the bus supply and use a current-limited supply **(trade-off, flag if unhappy)**.
+- Test points for phases, PWM, ADC lines, rails and ground; LEDs for power, configured and fault.
+
+## 7. Power stage
+
+- **3 x TI LMG2100R044** (100 V, 4.4 mΩ, 5.5 x 4.5 mm QFN). In stock at LCSC (7,246 on 13 Dec, USD 5.71). EPC23102 is the fallback.
+- **Losses at 24 V:** about 3 W at 10 A RMS and 200 kHz **(guess)**; bursts at 20 A peak are about 4 times that for the conduction part. On a 45 mm board the heat has nowhere to spread, so the cooling path matters (see open questions).
+- **Bus caps:** ceramic, 100 V X7R 1210, spread across the three bridges. The v0.4 sizing (about 25 µF effective, about 12 x 4.7 µF) still holds; it may need trimming to fit **(guess, recheck ripple)**.
+- **Regen:** no brake chopper. One bus TVS, an FPGA braking limit and an FPGA overvoltage cut-off.
+- **Overcurrent:** comparator on a DC-link shunt pulls gate enable low in hardware; the FPGA latches it.
+- **Assembly:** JLC assembles both sides, including the BGA and the GaN parts (X-ray). Two-sided assembly costs more **(guess on how much)**.
+
+## 8. Current sensing
+
+**Inline phase shunts + INA241A2 + ADS7853 + REF3030** (picked 14 Dec, kept: small and simple).
+
+- 2 mΩ shunts in phases U and V. INA241A2 (gain 20) on a 3.0 V reference gives about ±37 A range, so 20 A peak sits at about 55% of full scale.
+- ADS7853 samples both phases at once; the FPGA sets the sample point.
+- Shunt loss at 20 A peak is 0.8 W per shunt for the burst **(check pulse rating of the shunt package)**.
+- **Flag:** INA241A2 had no LCSC listing on 14 Dec, which clashes with the LCSC-only rule. Options: JLC global sourcing, or INA241A3 (LCSC stocks it) with the shunt dropped to 1 mΩ to keep the range.
+
+## 9. Encoder
+
+**AS5047P** (14-bit, SPI, TSSOP-14). LCSC lists it at about USD 3 with 6,938 in stock (Dec page). It is the encoder ODrive-class drives use, so it is a safe pick.
+
+Alternatives worth a look (not checked for stock yet):
+
+| Part | Why consider | Catch |
+|---|---|---|
+| MagnTek MT6835 | 21-bit, SPI, cheap | Out of stock at LCSC in a 10 Dec copy |
+| MPS MA732 | 3 x 3 mm QFN, much smaller footprint | Lower accuracy without calibration |
+| MagnTek MT6701 | Very cheap, 14-bit | Slower, less proven in FOC drives |
+
+Recommendation: stay with the AS5047P for rev A. Revisit only if the centre of the bottom side gets crowded (MA732) or if higher resolution is wanted later (MT6835).
+
+## 10. Board
+
+- **6 layers.** JLC 6-layer: 0.8 to 2.0 mm thick, 1 or 2 oz outer, 0.5 to 2 oz inner ([JLCPCB](https://jlcpcb.com/6-layer-pcb)). Stackup not chosen yet. A thin board (0.8 to 1.0 mm) suits "flat" but carries less heat; 2 oz outer helps the current.
+- **Space check (guess).** A 45 mm circle is about 1,590 mm² per side. The top side needs roughly 1,100 mm² (FPGA with fanout 260, bridges with caps 330, sensing 130, gate buck 60, USB-C 65, wire pads 125, holes 80, misc 50). The bottom carries the encoder, FPGA decoupling, regulators, flash, oscillator, CH347F and pogo pads. Tight but plausible; the fit study decides.
+- Previous two-board work (47 x 47 mm power board on branch `hw/power-board-47mm`, 3D stack mock-up on PR #2) is kept for reference. The half-bridge, current-sense and protection sheets can be reused.
+
+## 11. Milestones
+
+| # | Milestone | Done when | Rough time **(guess)** |
+|---|---|---|---|
+| M0 | Plan v0.5 and open questions settled | Motor, mounting, thermal path and stackup chosen | 1 week |
+| M1 | Python motor + FOC sim | Float and fixed-point FOC track an Iq step | 2 to 3 weeks |
+| M2 | HDL blocks in sim | Each testbench matches Python bit for bit | 3 to 4 weeks |
+| M3 | Fit study | 45 mm outline with FPGA, bridges, encoder, pads and USB-C placed on both sides | 1 week |
+| M4 | Schematic | One KiCad project, ERC clean, every part on LCSC | 2 to 3 weeks |
+| M5 | Layout and order | DRC clean, JLC quote under budget, ordered | 3 to 4 weeks |
+| M6 | Bring-up | FPGA configures over USB; PWM with dead time on the scope; one phase into an R/L load | 2 weeks |
+| M7 | Spinning | Closed-loop FOC on a motor at 24 V, 20 A peak | 2 weeks |
+| M8 | Polish | GUI, firmware update, field weakening, photos and write-up | Ongoing |
+
+## 12. Budget (AUD) **(guess, redo after the fit study)**
+
+| Item | AUD |
+|---|---|
+| 6-layer PCB + JLC two-sided assembly, 2 revisions | $300 to $550 |
+| XC7S25, flash, oscillator, regulators | $75 to $100 |
+| 3 x LMG2100R044 + spares | $45 to $60 |
+| Current sense (INA241 x2, ADS7853, REF3030) | $20 to $40 |
+| AS5047P + magnet | $10 to $20 |
+| CH347F, USB-C, ESD | $5 to $10 |
+| Passives, shunts, TVS, XT30 + wire | $50 to $100 |
+| **Total** | **about $505 to $880** |
+
+1 USD = 1.52 AUD **(guess)**. Shipping and GST left out. One board populated per revision.
+
+## 13. Safety
+
+- Current-limited bench supply for all bring-up, fused supply lead, e-stop within reach.
+- Bring up at 5 V (USB only), 12 V, then 24 V. One phase before three.
+- The board sits on a spinning motor: clamp the motor, strain-relieve the soldered leads, safety glasses on.
+- No brake chopper, so keep the regen limit low on a bench supply.
+- USB is not isolated: keep the scope ground on the board ground, not on a phase.
+
+## 14. Open questions
+
+1. **Motor and mounting:** which motor does it bolt to (hole pattern, shaft magnet, air gap)?
+2. **Thermal path:** about 3 W continuous, more in 20 A bursts. Does the board press onto the motor housing through a thermal pad, or rely on air?
+3. **Thickness:** how thin is "very thin"? Board thickness (0.8, 1.0 or 1.6 mm) and the tallest part allowed (USB-C is about 3.2 mm).
+4. **Continuous current:** is 10 A RMS continuous still the target alongside 20 A peak?
+5. **CAN:** v0.4 had isolated CAN. Drop it for rev A (no room), or keep a non-isolated transceiver and two pads?
+6. **USB isolation:** OK to leave USB non-isolated (debug only)?
+7. **Power leads:** OK with soldered 16 AWG leads to an XT30, rather than a board connector?
+8. **INA241A2 sourcing:** global sourcing for the A2, or INA241A3 + 1 mΩ shunts from LCSC?
+
+## Sources
+
+- [XC7S25-1CSGA225I at LCSC](https://www.lcsc.com/product-detail/programmable-logic-device-cplds-fpgas_amd-xilinx-xc7s25-1csga225i_C1521710.html), [XC7S15-1CSGA225I](https://www.lcsc.com/product-detail/C1551112.html), [XC7A35T-2CSG324I](https://www.lcsc.com/product-detail/C2976031.html), [XC7A35T-1CSG324C](https://www.lcsc.com/product-detail/programmable-logic-device-cplds-fpgas_amd-xilinx-xc7a35t-1csg324c_C1521717.html) (cached LCSC pages, Oct to Dec 2026)
+- [AS5047P-ATSM at LCSC](https://www.lcsc.com/product-detail/C962063.html), [MT6835 at LCSC](https://www.lcsc.com/product-detail/C2932578.html)
+- [CH347F at LCSC](https://www.lcsc.com/product-detail/C18221627.html), [openFPGALoader cable list](https://trabucayre.github.io/openFPGALoader/compatibility/cable.html)
+- [JLCPCB 6-layer PCB](https://jlcpcb.com/6-layer-pcb), checked 14 Dec 2026
+- LMG2100R044, INA241, ADS7853 prices: LCSC, checked 13 and 14 Dec 2026, see the requirements spec
+- [BOOSTXL-LMG2100-MD user guide](https://www.ti.com/document-viewer/lit/html/SNOU216/GUID-8C3547F4-D4E0-4D66-B3CD-AF8B2D1863A6) (half-bridge layout reference)
