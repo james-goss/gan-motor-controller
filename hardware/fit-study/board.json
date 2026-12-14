@@ -1,5 +1,4 @@
 {
- "shape": "rounded_square",
- "size": 50.0,
- "corner_r": 5.0
+ "shape": "circle",
+ "diameter": 50.0
 }
