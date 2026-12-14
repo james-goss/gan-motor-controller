@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-14T23:29:42",
+    "date": "2026-12-15T07:31:23",
     "ignored_checks": [
         {
             "description": "Global label only appears once in the schematic",
@@ -28,62 +28,72 @@
     "sheets": [
         {
             "path": "/",
-            "uuid_path": "/2a45baed-31c8-538d-bc6f-1ce5c781e1fe",
+            "uuid_path": "/1bf46834-1814-522a-aca3-5f2ab3ac786d",
             "violations": []
         },
         {
-            "path": "/01    DC input and bias/",
-            "uuid_path": "/2a45baed-31c8-538d-bc6f-1ce5c781e1fe/e80063a4-7aa1-5461-a339-37b1d4c73ea1",
+            "path": "/Power input/",
+            "uuid_path": "/1bf46834-1814-522a-aca3-5f2ab3ac786d/94d58baa-30db-5282-b451-19344a9e9911",
             "violations": []
         },
         {
-            "path": "/02    Logic rails/",
-            "uuid_path": "/2a45baed-31c8-538d-bc6f-1ce5c781e1fe/b4e40279-3185-5460-801c-e3d46b738c09",
+            "path": "/Logic rails/",
+            "uuid_path": "/1bf46834-1814-522a-aca3-5f2ab3ac786d/019b0b1d-2596-5b00-88ad-df41e700eee8",
             "violations": []
         },
         {
-            "path": "/03    Phase U/",
-            "uuid_path": "/2a45baed-31c8-538d-bc6f-1ce5c781e1fe/502e8be2-c10e-55ae-9105-2e2d7ed095ec",
+            "path": "/Trip and telemetry/",
+            "uuid_path": "/1bf46834-1814-522a-aca3-5f2ab3ac786d/92b5abbf-dcba-506d-b61f-a40736b012bf",
             "violations": []
         },
         {
-            "path": "/04    Phase V/",
-            "uuid_path": "/2a45baed-31c8-538d-bc6f-1ce5c781e1fe/dc1e9ac0-be8c-5302-b89e-683169e08774",
+            "path": "/CAN and LEDs/",
+            "uuid_path": "/1bf46834-1814-522a-aca3-5f2ab3ac786d/7d59e8d8-79ac-5d90-a933-ad12142d26d1",
             "violations": []
         },
         {
-            "path": "/05    Phase W/",
-            "uuid_path": "/2a45baed-31c8-538d-bc6f-1ce5c781e1fe/b508016f-3b75-5e90-a77d-ab966c746aff",
+            "path": "/USB and JTAG/",
+            "uuid_path": "/1bf46834-1814-522a-aca3-5f2ab3ac786d/460c5704-fc21-5f73-b883-0d5c44822d24",
             "violations": []
         },
         {
-            "path": "/06    Current and position/",
-            "uuid_path": "/2a45baed-31c8-538d-bc6f-1ce5c781e1fe/90b95365-794c-5cbe-a64c-0a345a2a8b9c",
+            "path": "/FPGA IO/",
+            "uuid_path": "/1bf46834-1814-522a-aca3-5f2ab3ac786d/fc92eb30-cb81-5517-8ae7-7f8daa48055e",
             "violations": []
         },
         {
-            "path": "/07    Trip and telemetry/",
-            "uuid_path": "/2a45baed-31c8-538d-bc6f-1ce5c781e1fe/83d53a47-a9e7-5545-b828-7cfba23d7b8c",
+            "path": "/FPGA config/",
+            "uuid_path": "/1bf46834-1814-522a-aca3-5f2ab3ac786d/ad278c66-4477-55e8-9017-1ac88aa8ace7",
             "violations": []
         },
         {
-            "path": "/08    CAN and indicators/",
-            "uuid_path": "/2a45baed-31c8-538d-bc6f-1ce5c781e1fe/cbccc09a-76a1-5e65-887b-bcf829ab145c",
+            "path": "/FPGA power/",
+            "uuid_path": "/1bf46834-1814-522a-aca3-5f2ab3ac786d/e2c2600f-9918-52f8-8899-64b4f5601da3",
             "violations": []
         },
         {
-            "path": "/09    USB and service/",
-            "uuid_path": "/2a45baed-31c8-538d-bc6f-1ce5c781e1fe/ae941a15-7426-5f19-8b80-532e03116e00",
+            "path": "/Phase U half-bridge/",
+            "uuid_path": "/1bf46834-1814-522a-aca3-5f2ab3ac786d/b449d17c-de33-5a80-9593-57286d912adb",
             "violations": []
         },
         {
-            "path": "/10    Boot and decoupling/",
-            "uuid_path": "/2a45baed-31c8-538d-bc6f-1ce5c781e1fe/b0da6321-65bd-5908-b536-d60aef7252be",
+            "path": "/Phase V half-bridge/",
+            "uuid_path": "/1bf46834-1814-522a-aca3-5f2ab3ac786d/84c2118f-9898-5333-b192-bcdeededc9fd",
             "violations": []
         },
         {
-            "path": "/11    Spartan 7 pin assignment/",
-            "uuid_path": "/2a45baed-31c8-538d-bc6f-1ce5c781e1fe/823ec7dd-fa17-50c4-8d4e-dbc5f72e1bf1",
+            "path": "/Phase W half-bridge/",
+            "uuid_path": "/1bf46834-1814-522a-aca3-5f2ab3ac786d/68212878-a3e3-570b-ab61-a7795adabfb3",
+            "violations": []
+        },
+        {
+            "path": "/Encoder/",
+            "uuid_path": "/1bf46834-1814-522a-aca3-5f2ab3ac786d/e6c7823d-8421-5f4f-bf12-95fda8d719d2",
+            "violations": []
+        },
+        {
+            "path": "/Current sensing/",
+            "uuid_path": "/1bf46834-1814-522a-aca3-5f2ab3ac786d/0a86ba6e-f9da-5084-bcae-2a4d270cf161",
             "violations": []
         }
     ],

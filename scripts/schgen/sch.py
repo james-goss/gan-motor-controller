@@ -173,7 +173,7 @@ class Sheet:
             x, y = p.at
             s = ['(symbol (lib_id %s) (at %s %s %s)%s (unit %d) (exclude_from_sim no) (in_bom %s) (on_board %s) (dnp %s) (uuid %s)' % (
                 q(p.lib_id), x, y, p.rot, ' (mirror x)' if p.mirror else '', p.unit,
-                'yes' if in_bom else 'no', 'yes' if on_board else 'no', 'yes' if dnp else 'no', q(U()))]
+                'yes' if in_bom else 'no', 'yes' if on_board else 'no', 'yes' if dnp else 'no', q(getattr(p, 'uuid', None) or U()))]
             for k, v, pos, hide, just in props:
                 s.append('(property %s %s (at %s %s %s) %s)' % (q(k), q(v), pos[0], pos[1], p.rot if p.rot in (90, 270) else 0, eff(hide=hide, justify=just)))
             for n in pins:
