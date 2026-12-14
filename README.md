@@ -2,7 +2,7 @@
 
 A hobby brushless (BLDC/PMSM) motor controller built around GaN FETs, with field-oriented control (FOC) running on an FPGA.
 
-Rev A is one round 6-layer board, 45 mm across or smaller, that sits on the back of the motor: an AMD Spartan-7 FPGA, three TI LMG2100 GaN half-bridges, inline current sensing and an AS5047P encoder at the centre. 24 V (6S LiPo, 28 V max), 10 A continuous, 20 A peak. Built for a quasi-direct-drive actuator around a frameless motor.
+Rev A is one round 6-layer board, 50 mm across, that sits on the back of the motor: an AMD Spartan-7 FPGA, three TI LMG2100 GaN half-bridges, inline current sensing and an AS5047P encoder at the centre. 24 V (6S LiPo, 28 V max), 10 A continuous, 20 A peak. Built for a quasi-direct-drive actuator around a frameless motor.
 
 Personal learning and portfolio project. Not a commercial product.
 
