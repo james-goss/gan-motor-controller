@@ -3,7 +3,8 @@
 Run with KiCad's bundled Python (it has the pcbnew module), from the repo root:
   /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3 scripts/fitstudy/build_kicad.py
 
-What it makes: a 45 mm round, 6-layer, 1.6 mm board with every part from placement.json
+What it makes: a 6-layer, 1.6 mm board (outline from board.json: rev B is a 50 mm rounded
+square; without board.json, the rev A 45 mm circle) with every part from placement.json
 on its side (F = top, B = bottom, FB = through-hole, placed on top). No schematic, no nets,
 no tracks. Thermal patches go on B.Cu, the encoder keep-out is a rule area on the bottom.
 Parts whose footprint is not in the KiCad libraries get a plain box (courtyard + fab outline)
@@ -12,7 +13,7 @@ of the size in placement.json, and are listed at the end so they can be fixed.
 Coordinates in placement.json are mm from the board centre, y down (KiCad's way),
 rotation in degrees, counter-clockwise as seen from the top.
 """
-import json, os, sys
+import json, math, os, sys
 import pcbnew
 from pcbnew import FromMM, VECTOR2I
 
@@ -76,10 +77,31 @@ def flip(fp):
 
 
 def outline(board):
-    s = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_CIRCLE)
-    s.SetCenter(P(0, 0)); s.SetEnd(P(R, 0))
-    s.SetLayer(pcbnew.Edge_Cuts); s.SetWidth(FromMM(0.05))
-    board.Add(s)
+    """Board outline from board.json: a rounded square (size, corner_r), else the 45 mm circle."""
+    bj = os.path.join(OUT_DIR, 'board.json')
+    b = json.load(open(bj)) if os.path.exists(bj) else dict(shape='circle', diameter=2 * R)
+    if b['shape'] == 'circle':
+        s = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_CIRCLE)
+        s.SetCenter(P(0, 0)); s.SetEnd(P(b['diameter'] / 2, 0))
+        s.SetLayer(pcbnew.Edge_Cuts); s.SetWidth(FromMM(0.05))
+        board.Add(s)
+        return
+    h, r = b['size'] / 2, b['corner_r']
+    segs = []
+    for (x0, y0, x1, y1) in ((-h + r, -h, h - r, -h), (h, -h + r, h, h - r),
+                             (h - r, h, -h + r, h), (-h, h - r, -h, -h + r)):
+        s = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_SEGMENT)
+        s.SetStart(P(x0, y0)); s.SetEnd(P(x1, y1)); segs.append(s)
+    for sx, sy in ((1, -1), (1, 1), (-1, 1), (-1, -1)):
+        cx, cy = sx * (h - r), sy * (h - r)
+        s = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_ARC)
+        m = r / math.sqrt(2)
+        s.SetArcGeometry(P(cx, cy + sy * r) if sx * sy > 0 else P(cx + sx * r, cy),
+                         P(cx + sx * m, cy + sy * m),
+                         P(cx + sx * r, cy) if sx * sy > 0 else P(cx, cy + sy * r))
+        segs.append(s)
+    for s in segs:
+        s.SetLayer(pcbnew.Edge_Cuts); s.SetWidth(FromMM(0.05)); board.Add(s)
 
 
 def polygon_outline(pts):
