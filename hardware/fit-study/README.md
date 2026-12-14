@@ -28,6 +28,13 @@ Layout (top view, clock positions, 12 o'clock = FPGA):
 - Centre, top: phase-current ADC (ADS7853) + reference, right above the encoder. Bottom: encoder only, 4.8 mm keep-out.
 - Leads: 3.0 mm plated pads, 1.5 mm drill, for 16 AWG wire soldered in.
 
+DRC check (14 Dec): no courtyard overlaps, nothing past the edge except the USB-C mouth (on purpose), no hole hits a part on the other side.
+Expected only: U30/C30/C31 inside the encoder keep-out, netless pad clearances, 0.2 mm thermal vias under the default 0.3 mm hole rule.
+Small nudges made in `placement.json` after the round50 scripts (re-running them undoes these):
+- J101, J201, J301 (phase leads): 0.25 mm out and 0.25 mm sideways in each cell's own frame, same in all three cells, to clear the shunt and rim cap.
+- Y1: 0.25 mm right, clear of R310.
+- J3 (USB-C): 0.09 mm along the rim, clear of C109 and the FPGA. Mouth faces 316 deg, front 0.25 mm past the rim.
+
 Rebuild:
 
 ```
