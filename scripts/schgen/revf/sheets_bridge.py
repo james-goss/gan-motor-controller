@@ -13,7 +13,7 @@ def bridge(ph):
              if shunt else 'Phase W has no shunt. Its current is -(Iu + Iv).'])
 
     # ---------------- gate inhibit ----------------
-    s.box(15.24, 33.02, 104.14, 104.14, 'Gate inhibit')
+    s.box(15.24, 33.02, 104.14, 106.68, 'Gate inhibit')
     X, Y = 66.04, 63.5
     s.part(r('U02'), (X, Y))
     u = r('U02')
@@ -44,7 +44,7 @@ def bridge(ph):
     s.wire(y2, (76.2, y2[1])); s.lbl('%s_LO' % ph, (76.2, y2[1]))
 
     # ---------------- half-bridge ----------------
-    s.box(109.22, 33.02, 276.86, 124.46, 'GaN half-bridge (LMG2100)')
+    s.box(109.22, 33.02, 276.86, 106.68, 'GaN half-bridge (LMG2100)')
     X, Y = 160.02, 76.2
     q = r('U01')
     s.part(q, (X, Y), refpos=(X - 10.16, Y - 13.97), valpos=(X - 10.16, Y - 11.43), justify='left')
@@ -82,16 +82,17 @@ def bridge(ph):
     if shunt:
         s.wire(sw, (198.12, ys))
         s.hpart(r('R10'), 198.12, ys, refpos=(201.93, ys - 3.81), valpos=(201.93, ys + 3.81))
-        s.wire((205.74, ys), (246.38, ys))
+        s.wire((205.74, ys), (226.06, ys))
     else:
-        s.wire(sw, (246.38, ys))
-    s.part(r('J01'), (254.0, ys), refpos=(251.46, ys - 3.81), valpos=(251.46, ys + 3.81), justify='left')
+        s.wire(sw, (226.06, ys))
+    s.part(r('J01'), (233.68, ys), refpos=(231.14, ys - 3.81), valpos=(231.14, ys + 3.81), justify='left')
     if shunt:
         # Kelvin taps out to the current-sense sheet
-        s.wire((193.04, ys), (193.04, 109.22), (266.7, 109.22))
-        s.hl('SW_%s' % ph, (266.7, 109.22), 'output', side='right')
-        s.wire((210.82, ys), (210.82, 104.14), (266.7, 104.14))
-        s.hl('PH_%s' % ph, (266.7, 104.14), 'output', side='right')
-        s.text('Kelvin taps across R%d10 to the INA241 (current sensing sheet)' % n, (210.82, 116.84))
+        yk = ys + 12.7
+        s.wire((193.04, ys), (193.04, yk), (187.96, yk))
+        s.hl('SW_%s' % ph, (187.96, yk), 'output', side='left')
+        s.wire((210.82, ys), (210.82, yk), (215.9, yk))
+        s.hl('PH_%s' % ph, (215.9, yk), 'output', side='right')
+        s.text('Kelvin taps across R%d10 to the current amplifier' % n, (182.88, yk + 7.62))
     s.finish()
     return s

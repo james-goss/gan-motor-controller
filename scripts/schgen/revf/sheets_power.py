@@ -24,10 +24,10 @@ def power_input():
     s.flag((40.64, neg[1] + 5.08), rot=180)
     s.lbl('VIN', (48.26, y))
     s.hpart('R1', 88.9, y, refpos=(92.71, y - 3.81), valpos=(92.71, y - 6.35))
-    s.wire((96.52, y), (190.5, y))
+    s.wire((96.52, y), (182.88, y))
     s.rail('BUS', (109.22, y))
-    s.flag((190.5, y))
-    for c, x in (('C1', 124.46), ('C2', 139.7), ('C3', 154.94), ('C4', 177.8)):
+    s.flag((182.88, y))
+    for c, x in (('C1', 124.46), ('C2', 139.7), ('C3', 154.94), ('C4', 170.18)):
         s.decap(c, x, y)
     # DC-link current amplifier
     X, Y = 101.6, 88.9
@@ -43,7 +43,6 @@ def power_input():
     out = s.P('U5', '1')
     s.wire(out, (134.62, out[1]))
     s.hl('I_BUS', (134.62, out[1]), 'output', side='right')
-    s.text('Kelvin taps across R1', (55.88, 80.01))
 
     # ---------------- gate supply buck ----------------
     s.box(15.24, 109.22, 195.58, 162.56, 'Gate-drive supply GATE5 (LMR16006, 5 V)')
@@ -52,8 +51,8 @@ def power_input():
 
     # ---------------- SYS5 power-path ----------------
     s.box(203.2, 27.94, 284.48, 104.14, 'SYS5: GATE5 or USB (ideal-diode OR)')
-    o1 = ldo(s, 'U41', 238.76, 50.8, 'GATE5', 'C51', None, None)
-    o2 = ldo(s, 'U50', 238.76, 81.28, 'USB5', 'C52', None, None)
+    o1 = ldo(s, 'U41', 238.76, 50.8, 'GATE5', 'C51', None, None, tpos='tl')
+    o2 = ldo(s, 'U50', 238.76, 81.28, 'USB5', 'C52', None, None, tpos='tl')
     xj = 256.54
     s.wire(o1, (xj, o1[1]), (xj, o2[1]), o2)
     s.wire((xj, o1[1]), (276.86, o1[1]))

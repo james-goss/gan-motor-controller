@@ -87,7 +87,7 @@ def build(variant):
         r.wire((p[0] - 12.7, p[1]), p); r.lbl('ENABLE', (p[0] - 12.7, p[1]))
     # JTAG bus: USB bridge to configuration bank
     j1, j2 = up[JTAG], cf[JTAG]
-    r.bus(j1, (170.18, j1[1]), (170.18, j2[1]), j2)
+    r.bus(j1, (177.8, j1[1]), (177.8, j2[1]), j2)
     r.lbl(JTAG, (j1[0] + 2.54, j1[1]))
     # PWM bus to the three bridges
     pp = fp[PWM]

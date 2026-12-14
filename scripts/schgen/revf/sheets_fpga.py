@@ -57,9 +57,12 @@ def config():
     assert (cs[1], di[1], do[1]) == (fcs[1], fdi[1], fdo[1]), (cs, fcs)
     s.wire(cs, fcs); s.wire(di, fdi); s.wire(do, fdo)
     s.lbl('FLASH_CS', (172.72, cs[1])); s.lbl('FLASH_DI', (172.72, di[1])); s.lbl('FLASH_DO', (172.72, do[1]))
-    s.vpart('R93', 182.88, cs[1] - 7.62); s.rail('V33', (182.88, cs[1] - 7.62))
+    # pull-ups lifted clear of the flash labels; text kept outside the pair
+    s.vpart('R93', 182.88, cs[1] - 15.24, refpos=(180.34, cs[1] - 12.7), valpos=(180.34, cs[1] - 10.16), justify='right')
+    s.rail('V33', (182.88, cs[1] - 15.24)); s.wire((182.88, cs[1] - 7.62), (182.88, cs[1]))
     s.wire((190.5, pudc[1]), pudc)
-    s.vpart('R94', 190.5, pudc[1] - 7.62); s.rail('V33', (190.5, pudc[1] - 7.62))
+    s.vpart('R94', 190.5, pudc[1] - 12.7, refpos=(193.04, pudc[1] - 10.16), valpos=(193.04, pudc[1] - 7.62))
+    s.rail('V33', (190.5, pudc[1] - 12.7)); s.wire((190.5, pudc[1] - 5.08), (190.5, pudc[1]))
     tp = sorted([s.P('U45', k) for k in '837'], key=lambda p: p[0])
     yt = tp[0][1] - 7.62
     for p in tp:
@@ -107,7 +110,7 @@ def config():
     va = P(nm['VCCADC_0'])
     s.wire(va, (va[0] + 15.24, va[1])); s.rail('AUX18', (va[0] + 15.24, va[1]))
     s.decap('C1013', va[0] + 7.62, va[1])
-    _vcco(s, 1, XA, ['C1014', 'C1015'], rail_dy=10.16, cap_dx=10.16, left=True)
+    _vcco(s, 1, XA, ['C1014', 'C1015'], rail_dy=10.16, cap_dx=17.78, left=True)
     s.finish()
     return s
 
@@ -123,7 +126,7 @@ def io():
     _unit(s, 3, (X3, Y3), tpos='br')
     P3 = lambda n: s.P('U10', n, 3)
     clk = P3('B13')
-    s.part('Y1', (71.12, clk[1]), refpos=(76.2, clk[1] - 7.62), valpos=(76.2, clk[1] - 5.08), justify='left')
+    s.part('Y1', (71.12, clk[1]), refpos=(80.01, clk[1] - 10.16), valpos=(80.01, clk[1] - 7.62), justify='left')
     oe, gnd, out, vdd = [s.P('Y1', k) for k in '1234']
     if out[1] != clk[1]:
         s.wire(out, (out[0] + 2.54, out[1]), (out[0] + 2.54, clk[1]))
@@ -153,8 +156,8 @@ def io():
     _unit(s, 4, (X4, Y4), tpos='br')
     P4 = lambda n: s.P('U10', n, 4)
     pwm = [('U_H', 'M1'), ('U_L', 'L1'), ('V_H', 'M4'), ('V_L', 'M3'), ('W_H', 'N2'), ('W_L', 'M2')]
-    bus_fan(s, PWM_BUS, [(m, P4(k)) for m, k in pwm], 302.26, side='left',
-            hl=(281.94, P4('M1')[1] - 7.62), shape='output')
+    bus_fan(s, PWM_BUS, [(m, P4(k)) for m, k in pwm], 297.18, side='left',
+            hl=(276.86, P4("M1")[1] - 7.62), shape='output')
     for k, name, shape in (('P3', 'ARM', 'output'), ('N3', 'RUN', 'output'), ('P1', 'TRIPPED', 'input'),
                            ('N4', 'SDA', 'bidirectional'), ('P2', 'SCL', 'bidirectional'),
                            ('R4', 'CAN_TX', 'output'), ('R3', 'CAN_RX', 'input'), ('R2', 'STBY', 'output'),

@@ -159,7 +159,6 @@ def build(pinsrc):
     syms.append(stock('Device', 'LED', 'LED'))
     syms.append(stock('Device', 'Thermistor_NTC', 'Thermistor_NTC'))
     syms.append(stock('Device', 'Crystal_GND24', 'Crystal_GND24', pin_names={'1': 'X', '2': 'GND', '3': 'X', '4': 'GND'}))
-    syms.append(stock('Oscillator', 'ASE-xxxMHz', 'Oscillator_4pin', pin_names={'1': 'OE', '2': 'GND', '3': 'CLK', '4': 'VDD'}))
     syms.append(stock('Mechanical', 'MountingHole_Pad', 'MountingHole_Pad', pin_names={'1': 'CASE'}))
     syms.append(stock('Connector', 'USB_C_Receptacle_USB2.0_16P', 'USB_C_Receptacle', pin_names={'SH': 'SH'}))
     for r in ('VIN', 'BUS', 'GATE5', 'SYS5', 'USB5', 'V33', 'CORE', 'AUX18'):
@@ -195,8 +194,10 @@ def build(pinsrc):
     ic('SN74LVC2G08', 'U102', {'L': ['1', '2', None, '6', '5'], 'R': [None, '7', None, '3'], 'T': ['8'], 'B': ['4']}, w=15.24)
     # sensing
     ic('INA241A3', 'U103', {'L': ['8', None, '1', None, '7', '3', None, None], 'R': [None, '5'], 'T': ['6'], 'B': ['2', '4']}, w=15.24)
-    ic('ADS7853', 'U20', {'L': ['1', None, '8', None, None, '3', None, '6', None, None, None],
-                          'R': ['11', '12', '10', None, '13', '14', None, None, None, None, None], 'T': ['16', '9'], 'B': ['2', '7', '15', '4', '5']}, w=20.32)
+    ic('ADS7853', 'U20', {'L': [None, '1', None, '8', None, '3', None, '6', None, None, None],
+                          'R': [None, '11', '12', '10', None, '13', '14', None, None, None, None], 'T': ['16', '9'], 'B': ['2', '7', '15', '4', '5']}, w=25.4)
+    ic('Oscillator_4pin', 'Y1', {'L': [None, '1', None], 'R': [None, '3', None], 'T': [None, '4'], 'B': ['2', None]}, w=15.24, ref='Y',
+       desc='4-pin clock oscillator')
     ic('REF3030', 'U21', {'L': ['1'], 'R': ['2'], 'B': ['3']}, w=15.24)
     ic('AS5047P', 'U30', {'L': [None, '5'], 'R': ['1', '2', '4', '3', None, '7', '6', '14', None, '10', '9', '8'],
                           'T': ['11', '12'], 'B': ['13']}, w=20.32)
@@ -211,7 +212,7 @@ def build(pinsrc):
                          'R': ['23', None, '26', None, '25', None, '24', '9', None, '19', '22', '17', '18', '10', None, '4', '5', None,
                                '14', '16', '15', '13', '7', None, '11', '12', '8'],
                          'T': ['21', '6'], 'B': ['20', '29']}, w=20.32)
-    ic('USBLC6-2SC6', 'U47', {'L': ['3', None, '1'], 'R': ['4', None, '6'], 'T': ['5'], 'B': ['2']}, w=15.24)
+    ic('USBLC6-2SC6', 'U47', {'L': ['3', None, '1', None], 'R': ['4', None, '6', None], 'T': ['5'], 'B': ['2']}, w=15.24)
     ic('W25Q64JV', 'U45', {'L': [None, '6'], 'R': ['1', '5', '2'], 'T': ['8', '3', '7'], 'B': ['4', '9']}, w=20.32)
     syms.append(fpga(P['U10']))
     return syms

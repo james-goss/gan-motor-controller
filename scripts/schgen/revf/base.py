@@ -142,7 +142,11 @@ class S(Sheet):
 
     def power(self, name, at, rot=0, lib='power'):
         S._count['pwr'] += 1
-        return self.place('%s:%s' % (lib, name), '#PWR%03d' % S._count['pwr'], name, at, rot)
+        kw = {}
+        if name == 'GND' and rot in (90, 270):   # sideways ground: keep the text clear of the symbol
+            d = 5.08 if rot == 90 else -5.08
+            kw = dict(refpos=at, valpos=(round(at[0] + d, 4), at[1]))
+        return self.place('%s:%s' % (lib, name), '#PWR%03d' % S._count['pwr'], name, at, rot, **kw)
 
     def flag(self, at, rot=0, valpos=None, hide_val=True):
         S._count['flg'] += 1
@@ -316,9 +320,9 @@ def buck(s, u, X, Y, rin, cin, cboot, ind, rtop, rbot, couts, rout, diode=None, 
         s.decap(c, X + 58.42 + i * 10.16, sw[1])
 
 
-def ldo(s, u, X, Y, rin, cin, rout, cout, en_tie=True):
+def ldo(s, u, X, Y, rin, cin, rout, cout, en_tie=True, tpos='tr'):
     """3-terminal regulator / ideal diode: IN+EN left, OUT right, GND bottom."""
-    s.part(u, (X, Y))
+    s.part(u, (X, Y), tpos=tpos)
     pins = {pp['name']: s.P(u, pp['num']) for pp in s.parts[(u, 1)].ls.pins if not pp['hidden']}
     vin = pins.get('IN') or pins.get('VDD'); en = pins['EN']; out = pins['OUT']
     s.rail(rin, (X - 22.86, vin[1]))

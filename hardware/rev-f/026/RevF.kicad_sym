@@ -1561,194 +1561,6 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "Oscillator_4pin"
-		(pin_names
-			(offset 0.254)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "Y"
-			(at -5.08 6.35 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "ASE-xxxMHz"
-			(at 1.27 -6.35 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 17.78 -8.89 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at -2.54 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "3.3V CMOS SMD Crystal Clock Oscillator, Abracon"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "3.3V CMOS SMD Crystal Clock Oscillator"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_fp_filters" ""
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(symbol "Oscillator_4pin_0_1"
-			(rectangle
-				(start -5.08 5.08)
-				(end 5.08 -5.08)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type background)
-				)
-			)
-			(polyline
-				(pts
-					(xy -1.27 -0.762) (xy -1.016 -0.762) (xy -1.016 0.762) (xy -0.508 0.762) (xy -0.508 -0.762) (xy 0 -0.762)
-					(xy 0 0.762) (xy 0.508 0.762) (xy 0.508 -0.762) (xy 0.762 -0.762)
-				)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-		)
-		(symbol "Oscillator_4pin_1_1"
-			(pin input line
-				(at -7.62 0 0)
-				(length 2.54)
-				(name "OE"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 0 -7.62 90)
-				(length 2.54)
-				(name "GND"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin output line
-				(at 7.62 0 180)
-				(length 2.54)
-				(name "CLK"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 0 7.62 270)
-				(length 2.54)
-				(name "VDD"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
 	(symbol "MountingHole_Pad"
 		(pin_numbers
 			(hide yes)
@@ -3865,21 +3677,21 @@
 )
 (embedded_fonts no))
 (symbol "ADS7853" (pin_names (offset 0.762)) (exclude_from_sim no) (in_bom yes) (on_board yes)
-(property "Reference" "U" (at -10.16 16.51 0) (effects (font (size 1.27 1.27)) (justify left)))
-(property "Value" "ADS7853" (at -10.16 -16.51 0) (effects (font (size 1.27 1.27)) (justify left top)))
+(property "Reference" "U" (at -12.7 16.51 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "ADS7853" (at -12.7 -16.51 0) (effects (font (size 1.27 1.27)) (justify left top)))
 (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Description" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(symbol "ADS7853_1_1" (rectangle (start -10.16 15.24) (end 10.16 -15.24) (stroke (width 0.254) (type default)) (fill (type background)))
-(pin input line (at -12.7 12.7 0) (length 2.54) (name "AINP_A" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
-(pin input line (at -12.7 7.62 0) (length 2.54) (name "AINP_B" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))
-(pin passive line (at -12.7 0 0) (length 2.54) (name "REF_A" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
-(pin passive line (at -12.7 -5.08 0) (length 2.54) (name "REF_B" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
-(pin input line (at 12.7 12.7 180) (length 2.54) (name "CS" (effects (font (size 1.27 1.27)))) (number "11" (effects (font (size 1.27 1.27)))))
-(pin input line (at 12.7 10.16 180) (length 2.54) (name "SCLK" (effects (font (size 1.27 1.27)))) (number "12" (effects (font (size 1.27 1.27)))))
-(pin input line (at 12.7 7.62 180) (length 2.54) (name "SDI" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27)))))
-(pin output line (at 12.7 2.54 180) (length 2.54) (name "SDO_A" (effects (font (size 1.27 1.27)))) (number "13" (effects (font (size 1.27 1.27)))))
-(pin output line (at 12.7 0 180) (length 2.54) (name "SDO_B" (effects (font (size 1.27 1.27)))) (number "14" (effects (font (size 1.27 1.27)))))
+(symbol "ADS7853_1_1" (rectangle (start -12.7 15.24) (end 12.7 -15.24) (stroke (width 0.254) (type default)) (fill (type background)))
+(pin input line (at -15.24 10.16 0) (length 2.54) (name "AINP_A" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin input line (at -15.24 5.08 0) (length 2.54) (name "AINP_B" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))
+(pin passive line (at -15.24 0 0) (length 2.54) (name "REF_A" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+(pin passive line (at -15.24 -5.08 0) (length 2.54) (name "REF_B" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+(pin input line (at 15.24 10.16 180) (length 2.54) (name "CS" (effects (font (size 1.27 1.27)))) (number "11" (effects (font (size 1.27 1.27)))))
+(pin input line (at 15.24 7.62 180) (length 2.54) (name "SCLK" (effects (font (size 1.27 1.27)))) (number "12" (effects (font (size 1.27 1.27)))))
+(pin input line (at 15.24 5.08 180) (length 2.54) (name "SDI" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27)))))
+(pin output line (at 15.24 0 180) (length 2.54) (name "SDO_A" (effects (font (size 1.27 1.27)))) (number "13" (effects (font (size 1.27 1.27)))))
+(pin output line (at 15.24 -2.54 180) (length 2.54) (name "SDO_B" (effects (font (size 1.27 1.27)))) (number "14" (effects (font (size 1.27 1.27)))))
 (pin power_in line (at -2.54 17.78 270) (length 2.54) (name "AVDD" (effects (font (size 1.27 1.27)))) (number "16" (effects (font (size 1.27 1.27)))))
 (pin power_in line (at 2.54 17.78 270) (length 2.54) (name "DVDD" (effects (font (size 1.27 1.27)))) (number "9" (effects (font (size 1.27 1.27)))))
 (pin passive line (at -5.08 -17.78 90) (length 2.54) (name "AINM_A" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
@@ -3887,6 +3699,19 @@
 (pin power_in line (at 0 -17.78 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "15" (effects (font (size 1.27 1.27)))))
 (pin passive line (at 2.54 -17.78 90) (length 2.54) (name "RGND_A" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
 (pin passive line (at 5.08 -17.78 90) (length 2.54) (name "RGND_B" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+)
+(embedded_fonts no))
+(symbol "Oscillator_4pin" (pin_names (offset 0.762)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "Y" (at -7.62 6.35 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "Oscillator_4pin" (at -7.62 -6.35 0) (effects (font (size 1.27 1.27)) (justify left top)))
+(property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "4-pin clock oscillator" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Oscillator_4pin_1_1" (rectangle (start -7.62 5.08) (end 7.62 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
+(pin passive line (at -10.16 0 0) (length 2.54) (name "OE" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin output line (at 10.16 0 180) (length 2.54) (name "CLK" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 2.54 7.62 270) (length 2.54) (name "VDD" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at -2.54 -7.62 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
 )
 (embedded_fonts no))
 (symbol "REF3030" (pin_names (offset 0.762)) (exclude_from_sim no) (in_bom yes) (on_board yes)
@@ -4060,17 +3885,17 @@
 (embedded_fonts no))
 (symbol "USBLC6-2SC6" (pin_names (offset 0.762)) (exclude_from_sim no) (in_bom yes) (on_board yes)
 (property "Reference" "U" (at -7.62 6.35 0) (effects (font (size 1.27 1.27)) (justify left)))
-(property "Value" "USBLC6-2SC6" (at -7.62 -6.35 0) (effects (font (size 1.27 1.27)) (justify left top)))
+(property "Value" "USBLC6-2SC6" (at -7.62 -8.89 0) (effects (font (size 1.27 1.27)) (justify left top)))
 (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Description" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(symbol "USBLC6-2SC6_1_1" (rectangle (start -7.62 5.08) (end 7.62 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
+(symbol "USBLC6-2SC6_1_1" (rectangle (start -7.62 5.08) (end 7.62 -7.62) (stroke (width 0.254) (type default)) (fill (type background)))
 (pin passive line (at -10.16 2.54 0) (length 2.54) (name "IO2" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
 (pin passive line (at -10.16 -2.54 0) (length 2.54) (name "IO1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
 (pin passive line (at 10.16 2.54 180) (length 2.54) (name "IO2" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
 (pin passive line (at 10.16 -2.54 180) (length 2.54) (name "IO1" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
 (pin passive line (at 0 7.62 270) (length 2.54) (name "VBUS" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
-(pin passive line (at 0 -7.62 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 0 -10.16 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
 )
 (embedded_fonts no))
 (symbol "W25Q64JV" (pin_names (offset 0.762)) (exclude_from_sim no) (in_bom yes) (on_board yes)

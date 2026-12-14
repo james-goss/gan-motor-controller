@@ -93,19 +93,18 @@ def usb_jtag():
     s.flag((99.06, yv))
     s.gnd(s.P('U47', '2'))
     # CC pull-downs
-    s.wire(cc1, (cc1[0] + 7.62, cc1[1]))
-    s.hpart('R78', cc1[0] + 7.62, cc1[1], refpos=(cc1[0] + 11.43, cc1[1] - 5.08), valpos=(cc1[0] + 11.43, cc1[1] - 2.54))
-    s.rail('GND', (cc1[0] + 15.24, cc1[1]), rot=90)
-    s.wire(cc2, (cc2[0] + 25.4, cc2[1]))
-    s.hpart('R79', cc2[0] + 25.4, cc2[1], refpos=(cc2[0] + 29.21, cc2[1] - 5.08), valpos=(cc2[0] + 29.21, cc2[1] - 2.54))
-    s.rail('GND', (cc2[0] + 33.02, cc2[1]), rot=90)
+    s.wire(cc1, (cc1[0] + 5.08, cc1[1]))
+    s.hpart('R78', cc1[0] + 5.08, cc1[1], refpos=(cc1[0] + 8.89, cc1[1] - 5.08), valpos=(cc1[0] + 8.89, cc1[1] - 2.54))
+    s.rail('GND', (cc1[0] + 12.7, cc1[1]), rot=90)
+    s.wire(cc2, (cc2[0] + 22.86, cc2[1]))
+    s.hpart('R79', cc2[0] + 22.86, cc2[1], refpos=(cc2[0] + 26.67, cc2[1] - 5.08), valpos=(cc2[0] + 26.67, cc2[1] - 2.54))
+    s.rail('GND', (cc2[0] + 30.48, cc2[1]), rot=90)
     for k in ('A8', 'B8'):
         s.nc(s.P('J3', k))
-    for k in ('A1',):
-        s.gnd(s.P('J3', k))
     sh = s.P('J3', 'SH')
     a1 = s.P('J3', 'A1')
-    s.wire(sh, (sh[0], sh[1] + 2.54), (a1[0], sh[1] + 2.54), a1)
+    yg = max(sh[1], a1[1]) + 2.54
+    s.wire(sh, (sh[0], yg), (a1[0], yg)); s.wire(a1, (a1[0], yg)); s.gnd((a1[0], yg))
 
     # ---------------- J7 ----------------
     s.box(15.24, 124.46, 116.84, 160.02, 'Tag-Connect JTAG (TC2030)')
@@ -132,17 +131,17 @@ def usb_jtag():
     s.part('Y2', (cx, cy), rot=270, refpos=(cx - 12.7, cy + 6.35), valpos=(cx - 12.7, cy + 8.89), justify='left')
     y1, y3, y2g, y4g = s.P('Y2', '1'), s.P('Y2', '3'), s.P('Y2', '2'), s.P('Y2', '4')
     s.wire(y1, (cx, xi[1]), xi)
-    s.wire((142.24, xi[1]), (cx, xi[1]))
-    s.decap('C86', 142.24, xi[1])
+    s.wire((137.16, xi[1]), (cx, xi[1]))
+    s.decap('C86', 137.16, xi[1])
     xr = xo[0] - 2.54
     yl = y3[1] + 7.62
     s.wire(y3, (cx, yl), (xr, yl), (xr, xo[1]), xo)
     s.decap('C87', 157.48 + 2.54, yl)
-    for g in (y2g, y4g):
-        s.gnd(g)
+    for g in (y2g, y4g):   # case grounds point away from the crystal
+        s.rail('GND', g, rot=270 if g[0] < cx else 90)
     # power
     vcc, vio = s.P('U46', '21'), s.P('U46', '6')
-    yt = vcc[1] - 10.16
+    yt = vcc[1] - 15.24
     s.wire(vcc, (vcc[0], yt)); s.wire(vio, (vio[0], yt))
     s.wire((min(vcc[0], vio[0]), yt), (215.9, yt))
     s.rail('V33', (215.9, yt))
@@ -167,7 +166,7 @@ def usb_jtag():
     p = s.P('U46', '24')
     s.wire(p, (xe, p[1]))
     pts.append(('TDO', (xe, p[1])))
-    bus_fan(s, JTAG_BUS, pts, 241.3, side='right', hl=(251.46, 55.88), shape='bidirectional')
+    bus_fan(s, JTAG_BUS, pts, 254.0, side='right', hl=(259.08, 50.8), shape='bidirectional')
     # UART
     rx, tx = s.P('U46', '19'), s.P('U46', '22')
     s.wire(rx, (248.92, rx[1])); s.hl('UART_RX', (248.92, rx[1]), 'output', side='right')

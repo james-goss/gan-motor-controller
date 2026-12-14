@@ -14,13 +14,13 @@ def current_sense():
     def amp(n, ph, Y):
         r = lambda k: '%s%d%s' % (k[0], n, k[1:])
         u = r('U03')
-        X = 60.96
-        s.box(15.24, Y - 27.94, 109.22, Y + 25.4, 'Phase %s current amplifier' % ph)
+        X = 50.8
+        s.box(15.24, Y - 27.94, 101.6, Y + 25.4, 'Phase %s current amplifier' % ph)
         s.part(u, (X, Y), tpos='br')
         inp, inm, ref1, ref2 = s.P(u, '8'), s.P(u, '1'), s.P(u, '7'), s.P(u, '3')
-        s.hl('SW_%s' % ph, (22.86, inp[1]), 'input'); s.wire((22.86, inp[1]), inp)
-        s.hl('PH_%s' % ph, (22.86, inm[1]), 'input'); s.wire((22.86, inm[1]), inm)
-        s.wire(ref1, (38.1, ref1[1])); s.lbl('REF3', (38.1, ref1[1]))
+        s.hl('SW_%s' % ph, (30.48, inp[1]), 'input'); s.wire((30.48, inp[1]), inp)
+        s.hl('PH_%s' % ph, (30.48, inm[1]), 'input'); s.wire((30.48, inm[1]), inm)
+        s.wire(ref1, (30.48, ref1[1])); s.lbl('REF3', (30.48, ref1[1]))
         s.wire(ref2, (ref2[0] - 2.54, ref2[1]), (ref2[0] - 2.54, ref2[1] + 2.54)); s.gnd((ref2[0] - 2.54, ref2[1] + 2.54))
         g, rs = s.P(u, '2'), s.P(u, '4')
         yb = g[1] + 2.54
@@ -34,9 +34,9 @@ def current_sense():
         xr = out[0] + 5.08
         s.wire(out, (xr, out[1]))
         s.hpart(r('R11'), xr, out[1], refpos=(xr + 3.81, out[1] + 3.81), valpos=(xr + 3.81, out[1] + 6.35))
-        s.wire((xr + 7.62, out[1]), (96.52, out[1]))
+        s.wire((xr + 7.62, out[1]), (xr + 17.78, out[1]))
         s.decap(r('C12'), xr + 12.7, out[1])
-        s.lbl('ADC_%s' % ph, (96.52, out[1]))
+        s.lbl('ADC_%s' % ph, (xr + 17.78, out[1]))
 
     amp(1, 'U', 58.42)
     amp(2, 'V', 121.92)
@@ -64,7 +64,7 @@ def current_sense():
     s.rail('V33', (205.74, yt))
     # chip select pull-up, then the SPI bus to the FPGA
     cs = s.P('U20', '11')
-    s.part('R63', (215.9, cs[1] - 3.81), rot=180, refpos=(218.44, cs[1] - 5.08), valpos=(218.44, cs[1] - 2.54), justify='right')
+    s.part('R63', (215.9, cs[1] - 3.81), rot=180, refpos=(213.36, cs[1] - 5.08), valpos=(213.36, cs[1] - 2.54), justify='left')
     s.rail('V33', (215.9, cs[1] - 7.62))
     bus_fan(s, ADC_BUS, [('CS', cs), ('CLK', s.P('U20', '12')), ('DI', s.P('U20', '10')),
                          ('A', s.P('U20', '13')), ('B', s.P('U20', '14'))],
@@ -97,7 +97,7 @@ def encoder():
     s.notes(['AS5047P reads the diametric magnet on the motor shaft over SPI (mode 1).',
              'U30, C30 and C31 sit on the back of the board, centred on the shaft.',
              'ABI and UVW outputs are not used.'])
-    s.box(60.96, 33.02, 228.6, 142.24, 'Magnetic angle sensor (AS5047P)')
+    s.box(48.26, 33.02, 241.3, 142.24, 'Magnetic angle sensor (AS5047P)')
     X, Y = 127.0, 88.9
     s.part('U30', (X, Y), tpos='br')
     v1, v2 = s.P('U30', '11'), s.P('U30', '12')
@@ -136,8 +136,9 @@ def trip():
     s.vpart('R64', xd, ip[1] - 7.62); s.rail('V33', (xd, ip[1] - 7.62))
     s.vpart('R65', xd, ip[1]); s.gnd((xd, ip[1] + 7.62))
     s.wire((xd, ip[1]), ip); s.lbl('LIMIT', (57.15, ip[1]))
-    s.hl('I_BUS', (22.86, 86.36), 'input')
-    s.wire((22.86, 86.36), (58.42, 86.36), (58.42, im[1]), im)
+    yi = ip[1] + 15.24
+    s.hl('I_BUS', (22.86, yi), 'input')
+    s.wire((22.86, yi), (58.42, yi), (58.42, im[1]), im)
     vc = s.P('U4', '5')
     s.wire(vc, (X, vc[1] - 5.08), (91.44, vc[1] - 5.08)); s.rail('V33', (X, vc[1] - 5.08))
     s.decap('C78', 91.44, vc[1] - 5.08)
@@ -153,9 +154,9 @@ def trip():
     pre, vcc, clr = s.P('U6', '7'), s.P('U6', '8'), s.P('U6', '6')
     yt = pre[1] - 7.62
     s.wire(d, (d[0] - 5.08, d[1]), (d[0] - 5.08, yt))
-    s.wire((157.48, yt), (vcc[0], yt))
+    s.wire((149.86, yt), (vcc[0], yt))
     s.wire(pre, (pre[0], yt)); s.wire(vcc, (vcc[0], yt))
-    s.rail('V33', (157.48, yt)); s.decap('C79', 165.1, yt)
+    s.rail('V33', (149.86, yt)); s.decap('C79', 157.48, yt)
     s.gnd(s.P('U6', '4'))
     s.hl('ARM', (147.32, clk[1]), 'input'); s.wire((147.32, clk[1]), clk)
     s.vpart('R66', 157.48, clk[1]); s.gnd((157.48, clk[1] + 7.62))
@@ -176,7 +177,7 @@ def trip():
     s.vpart('R67', 261.62, 83.82); s.gnd((261.62, 91.44))
     s.wire(y, (271.78, y[1]))
     s.hl('ENABLE', (271.78, y[1]), 'output', side='right')
-    s.vpart('R68', 256.54, y[1]); s.gnd((256.54, y[1] + 7.62))
+    s.vpart('R68', 264.16, y[1]); s.gnd((264.16, y[1] + 7.62))
 
     # ---------------- telemetry ADC ----------------
     s.box(15.24, 106.68, 205.74, 165.1, 'Telemetry ADC (ADS1115, I2C 0x48)')
