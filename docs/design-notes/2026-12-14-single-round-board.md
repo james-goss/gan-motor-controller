@@ -48,7 +48,7 @@ The point of GaN is a flat, small drive: fast switching means small caps and mag
 - **Encoder:** 20 A traces make stray magnetic fields, so the power parts sit on the rim and the centre stays quiet.
 - **USB and CAN not isolated:** saves room; the PC and CAN grounds join the motor ground. USB isolation is a stretch goal.
 - **Height:** a 3.2 mm limit keeps the 1210 bus caps, but puts a standard USB-C receptacle right on the limit, so a mid-mount one is planned.
-- **QDD encoder:** an on-axis magnet needs the shaft end free under the board centre, which a gearbox or hollow shaft can block.
+- **QDD encoder:** the magnet goes on the rotor shaft end under the board centre. Frameless rotors are often hollow, so the actuator needs a small magnet cap. Any standard frameless motor works.
 - **Thickness:** the XT60, the screw terminal and the 100 µF electrolytic from v0.4 are all too tall, so power goes through soldered leads.
 
 ## Superseded work
