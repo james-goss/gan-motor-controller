@@ -2,7 +2,7 @@
 
 ## Decision
 
-Rev A becomes **one thin, round 6-layer board, 45 mm across or smaller,** carrying the FPGA, three GaN half-bridges and an AS5047P encoder at the bottom centre. Parts go on both sides. 24 V, 10 A continuous, 20 A peak. Target use: a quasi-direct-drive actuator around a frameless motor. No part taller than a right-angle through-hole USB-C. This replaces the v0.4 split of one FPGA control board plus up to four 47 x 47 mm power boards.
+Rev A becomes **one thin, round 6-layer board, 50 mm across** (first set at 45 mm or smaller; the fit study moved it to 50 mm), carrying the FPGA, three GaN half-bridges and an AS5047P encoder at the bottom centre. Parts go on both sides. 24 V, 10 A continuous, 20 A peak. Target use: a quasi-direct-drive actuator around a frameless motor. No part taller than a right-angle through-hole USB-C. This replaces the v0.4 split of one FPGA control board plus up to four 47 x 47 mm power boards.
 
 ## Why
 
@@ -29,7 +29,7 @@ The point of GaN is a flat, small drive: fast switching means small caps and mag
 | Control board + power board(s) | One board |
 | Board-to-board connector, digital-only link | None; one ground plane |
 | 4 layers, parts on the top only | 6 layers, parts on both sides |
-| 100 x 100 mm + 47 x 47 mm squares | Round, 45 mm or smaller |
+| 100 x 100 mm + 47 x 47 mm squares | Round, 50 mm |
 | XC7A35T-2FGG484I (23 mm BGA) | XC7S25-1CSGA225I (13 mm BGA, 0.8 mm pitch) |
 | Isolated USB-C with FT2232H | Non-isolated USB-C with CH347F (flashing, UART, logic power) + pogo-pin JTAG pads |
 | Isolated CAN (ISO1042) | CAN kept, non-isolated |

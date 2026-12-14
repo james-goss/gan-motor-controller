@@ -2,7 +2,7 @@
 
 Draft v0.5, 14 Dec 2026. Values marked **(guess)** are estimates to check against datasheets, quotes or the bench. Decisions behind this version: [single round board design note](design-notes/2026-12-14-single-round-board.md).
 
-**What changed from v0.4:** the separate FPGA control board and GaN power boards are gone. Rev A is now **one round 6-layer board, 45 mm across or smaller,** with the FPGA, three GaN half-bridges and an AS5047P encoder on it, parts on both sides. One board drives one frameless motor in a quasi-direct-drive actuator. Other decisions made since v0.4 (LCSC parts, no brake chopper, INA241 + ADC current sensing, 24 V) are folded in.
+**What changed from v0.4:** the separate FPGA control board and GaN power boards are gone. Rev A is now **one round 6-layer board, 50 mm across,** with the FPGA, three GaN half-bridges and an AS5047P encoder on it, parts on both sides. One board drives one frameless motor in a quasi-direct-drive actuator. Other decisions made since v0.4 (LCSC parts, no brake chopper, INA241 + ADC current sensing, 24 V) are folded in.
 
 ## 1. Goal
 
@@ -14,7 +14,7 @@ Why one round board: GaN switches fast, so the bus caps and magnetics stay small
 
 | Item | Target |
 |---|---|
-| Board | Round, **45 mm diameter or smaller**, 6 layers, parts on both sides |
+| Board | Round, **50 mm diameter** (decided 14 Dec after the fit study; 45 mm was too tight), 6 layers, parts on both sides |
 | Bus voltage | **24 V nominal, 28 V max** (6S LiPo, 25.2 V full; bench supply for bring-up) |
 | Phase current | **20 A peak, 10 A RMS continuous** (higher if the thermal path allows) |
 | Height | **No part taller than a right-angle through-hole USB-C** (about 3.5 mm **(guess, check the chosen part)**); power leads not much taller |
@@ -31,24 +31,24 @@ Why one round board: GaN switches fast, so the bus caps and magnetics stay small
 ## 3. Board at a glance
 
 ```
-            top side (faces away from motor)
-                    U pad
-              .-------------.
-        W pad/  bridge U     \         - 3 GaN bridges on the rim at 120 deg,
-            / bridge W  FPGA  \          each with its phase pad just outside
-           |   (13 mm BGA)     |       - VBUS/GND pads on the rim between
-           |   ADC  bus caps   |         two bridges
-            \ bridge V        /        - USB-C on the rim in the last gap
-     VBUS/GND \    USB-C     / V pad   - quiet logic in the middle
-               '-----------'
+            top side (faces away from motor), 50 mm round
+                      hole
+              .-----  FPGA  -----.         - 3 identical GaN bridge cells at 3, 6
+       flash, /    (13 mm BGA)    \  USB-C   and 9 o'clock, phase lead beside each
+       clock /                     \         - FPGA at 12 o'clock
+            | bridge W   ADC   bridge U |    - USB-C at 1-2, power in at 4-5,
+       CAN,  \           REF           /     CAN + JTAG at 7-8
+       hole   \                       / VBUS/GND + hole
+               '----- bridge V ------'
 
             bottom side (faces motor)
-            - AS5047P at dead centre, nothing tall around it
-            - FPGA decoupling, regulators, flash, oscillator, USB bridge
+            - AS5047P at dead centre, 4.8 mm keep-out around it
+            - bare-copper thermal patch under each bridge, onto the actuator
+            - FPGA decoupling under the BGA, regulators, CH347F, CAN transceiver
             - pogo-pin JTAG pads
 ```
 
-All placement here is a first proposal **(guess)**. A fit study in KiCad comes before the schematic is final.
+Placement comes from the fit study (14 Dec, branch `hw/fit-study`). It still moves during schematic and layout.
 
 - **One ground, one board.** No board-to-board connector. The FPGA is now centimetres from the switching nodes, so the stackup and placement do the noise job the board split used to do.
 - **Keep high current away from the centre.** 20 A in a trace makes a magnetic field that can upset the encoder. The bridges, shunts and power pads sit on the rim; the centre stays quiet **(guess on how far is far enough, check the AS5047P stray-field notes)**.
@@ -56,11 +56,11 @@ All placement here is a first proposal **(guess)**. A fit study in KiCad comes b
 
 ## 4. Power in and out
 
-At 45 mm there is no room for an XT60 or a screw terminal, and both are tall. Proposal:
+At 50 mm there is no room for an XT60 or a screw terminal, and both are tall. Proposal:
 
 | Connection | Proposal | Why |
 |---|---|---|
-| VBUS, GND | **Open.** Leading idea: two plated through-holes on the rim for 16 AWG silicone wire (about 2 mm hole, 4 mm pad) **(guess)**. See options below | Flat board, 20 A peak OK for short 16 AWG leads |
+| VBUS, GND | **Open.** Leading idea (used in the fit study): two plated holes near the rim for 16 AWG silicone wire, 3.0 mm pad, 1.5 mm drill **(guess)**. See options below | Flat board, 20 A peak OK for short 16 AWG leads |
 | U, V, W | Three plated holes or large pads on the rim, one beside each bridge; motor leads solder straight on | Shortest phase path, nothing tall on the board |
 | Logic power | USB-C 5 V runs the FPGA and logic on its own for debug, with gates held off | Flash and debug without the bus supply |
 | Gate driver 5 V | Small buck from VBUS only | No GaN switching on USB power |
@@ -81,7 +81,7 @@ Options for the supply end (open):
 
 ### Pick: AMD Spartan-7 XC7S25-1CSGA225I
 
-The 23 mm XC7A35T-FGG484 does not fit a 45 mm board. Small parts on LCSC:
+The 23 mm XC7A35T-FGG484 does not fit a 50 mm board. Small parts on LCSC:
 
 | Option | Package | Pitch | DSP | LCSC USD | LCSC stock |
 |---|---|---|---|---|---|
@@ -133,7 +133,7 @@ The 23 mm XC7A35T-FGG484 does not fit a 45 mm board. Small parts on LCSC:
 - **Losses at 24 V:** about 3 W at 10 A RMS and 200 kHz **(guess)**; bursts at 20 A peak are about 4 times that for the conduction part.
 - **Cooling (agreed 14 Dec):** the board's bottom presses onto the actuator's aluminium end cap (the part that holds the stator) through a thermal pad. Heat goes from each GaN part through thermal vias to bare bottom copper under the bridges, so that patch of the bottom side stays free of parts. Pad thickness has to cover the tallest bottom-side part elsewhere, or the end cap gets a pocket for them **(guess, settle with the mock-ups)**.
 - **Bus caps:** ceramic, **50 V X7R 1210, 10 µF**, 2 to 3 per bridge, about 8 in all (about 2.5 mm tall). 50 V is enough for a 28 V max supply (agreed 14 Dec). At 28 V a 50 V X7R keeps only about 35 to 50% of its value **(guess, check the maker's DC-bias curve)**, so about 8 x 10 µF gives roughly the 25 µF effective the ripple calc wanted. Rerun `calcs/dc_bus_ripple.py` with the real curve.
-  - Bigger cases were considered (14 Dec). 2512 is a resistor size and rare for ceramic caps; the nearest are 1812 and 2220. Fewer, bigger caps don't save area on a 45 mm board, and each bridge wants its own small caps right at its pins to keep the switching loop tight. Large ceramic cases also crack more easily when the board flexes **(guess, common rule)**. So 1210 stays; 1812 is a fine swap if stock is short.
+  - Bigger cases were considered (14 Dec). 2512 is a resistor size and rare for ceramic caps; the nearest are 1812 and 2220. Fewer, bigger caps don't save area on a 50 mm board, and each bridge wants its own small caps right at its pins to keep the switching loop tight. Large ceramic cases also crack more easily when the board flexes **(guess, common rule)**. So 1210 stays; 1812 is a fine swap if stock is short.
 - **Low-profile magnetics:** the gate-driver buck and the 1.0 V core buck need inductors under the USB-C height; common 3 x 3 mm and 4 x 4 mm molded inductors fit **(guess, pick in the schematic)**.
 - **Regen:** no brake chopper. On a LiPo the battery soaks up most regen; on a bench supply it can't, so the FPGA braking limit matters there. One bus TVS and an FPGA overvoltage cut-off back it up.
 - **Voltage ratings for 28 V max:**
@@ -175,7 +175,7 @@ Alternatives worth a look (not checked for stock yet):
 
 Recommendation: stay with the AS5047P for rev A. Revisit only if the centre of the bottom side gets crowded (MA732) or if higher resolution is wanted later (MT6835).
 
-**Motor and magnet:** the exact frameless motor doesn't matter (agreed 14 Dec). Common frameless sets are about 50 to 80 mm across, for example the CubeMars RI50 and RI70, so a 45 mm board sits within the motor's outline. A motor rated about 5 to 10 A continuous suits this drive.
+**Motor and magnet:** the exact frameless motor doesn't matter (agreed 14 Dec). Common frameless sets are about 50 to 80 mm across, for example the CubeMars RI50 and RI70, so a 50 mm board suits a motor of about 50 mm OD and up (about 60 mm and up once the housing is counted **(guess)**). A motor rated about 5 to 10 A continuous suits this drive.
 
 - The magnet sits on the end of the rotor shaft, on axis, under the board centre. Use a diametrically magnetised disc, typically 6 mm across **(check the AS5047P datasheet for size, air gap and centring tolerance)**.
 - Many frameless rotors have a hollow bore, so the actuator needs a small cap or stub on the rotor to hold the magnet.
@@ -186,7 +186,7 @@ Recommendation: stay with the AS5047P for rev A. Revisit only if the centre of t
 - **6 layers, 1.6 mm.** JLC 6-layer: 0.8 to 2.0 mm thick, 1 or 2 oz outer, 0.5 to 2 oz inner ([JLCPCB](https://jlcpcb.com/6-layer-pcb)). Stackup not chosen yet; 2 oz outer helps the current.
 - **Height rule (agreed 14 Dec):** nothing taller than a **right-angle through-hole USB-C** receptacle on the rim (about 3.5 mm **(guess)**). The 1210 bus caps (about 2.5 mm) and molded inductors fit under it. Power leads may be a little taller.
 - **Thickness:** not critical (14 Dec). Plan on **1.6 mm**, JLC's standard, stiffest option, which also suits a through-hole USB-C **(guess on stackup, pick at layout)**.
-- **Space check (guess).** A 45 mm circle is about 1,590 mm² per side. The top side needs roughly 1,100 mm² (FPGA with fanout 260, bridges with caps 330, sensing 130, gate buck 60, USB-C 65, wire pads 125, holes 80, misc 50). The bottom carries the encoder, FPGA decoupling, regulators, flash, oscillator, CH347F and pogo pads. Tight but plausible; the fit study decides.
+- **Fit study (14 Dec), branch `hw/fit-study`.** Every part placed in KiCad with its real footprint. A 45 mm circle was too tight (36 courtyard overlaps), so the board is **50 mm round** (about 1,960 mm² per side). Layout: three identical bridge cells at 3, 6 and 9 o'clock, FPGA at 12, USB-C at 1 to 2, power in at 4 to 5, CAN and JTAG at 7 to 8, the phase ADC in the middle over the encoder. Details and renders: `hardware/fit-study/README.md`.
 - Previous two-board work (47 x 47 mm power board on branch `hw/power-board-47mm`, 3D stack mock-up on PR #2) is kept for reference. The half-bridge, current-sense and protection sheets can be reused.
 
 ## 11. Milestones
@@ -196,7 +196,7 @@ Recommendation: stay with the AS5047P for rev A. Revisit only if the centre of t
 | M0 | Plan v0.5 merged | PR reviewed and merged | Days |
 | M1 | Python motor + FOC sim | Float and fixed-point FOC track an Iq step | 2 to 3 weeks |
 | M2 | HDL blocks in sim | Each testbench matches Python bit for bit | 3 to 4 weeks |
-| M3 | Fit study | 45 mm outline with FPGA, bridges, encoder, pads and USB-C placed on both sides | 1 week |
+| M3 | Fit study | 50 mm outline with FPGA, bridges, encoder, pads and USB-C placed on both sides (done 14 Dec, branch `hw/fit-study`) | 1 week |
 | M4 | Schematic | One KiCad project, ERC clean, every part on LCSC | 2 to 3 weeks |
 | M5 | Layout and order | DRC clean, JLC quote under budget, ordered | 3 to 4 weeks |
 | M6 | Bring-up | FPGA configures over USB; PWM with dead time on the scope; one phase into an R/L load | 2 weeks |
