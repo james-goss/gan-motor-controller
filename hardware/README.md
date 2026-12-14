@@ -1,10 +1,17 @@
 # Hardware
 
-KiCad 10 project files for the controller board.
+KiCad 10 project files.
+
+## Boards
+
+| Folder | Board | Status |
+|---|---|---|
+| `motor-board/` (not started) | Rev A: one round 6-layer board, 50 mm, FPGA + 3 GaN half-bridges + encoder, parts on both sides | Waiting on the open questions in the [plan](../docs/project-plan.md) |
+| [`power-board/`](power-board/) | Old two-board design: single-axis GaN power board | Superseded 14 Dec 2026, kept for reference |
 
 ## Layout
 
-- One KiCad project per board, in its own subfolder (for example `hardware/power-stage/`).
+- One KiCad project per board, in its own subfolder.
 - Keep project-specific symbols, footprints and 3D models inside that subfolder, so the project opens anywhere.
 
 ## Checks
