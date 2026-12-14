@@ -163,7 +163,53 @@ LMR38010 = box_symbol(
      'LCSC': 'C5219310', 'MPN': 'LMR38010SDDAR'},
     '80 V 1 A synchronous buck converter, internal compensation, SO PowerPAD-8', 'buck regulator')
 
-ALL = [LMG2100, AND2, AMC3306, INA241, LMV7235, ADS1115, LM75B, LMR38010, XC6206]
+
+INA241A2 = box_symbol(
+    'INA241A2', 'U', 15.24, 20.32,
+    [('input', 'L', 2.54, 'IN-', '1', False),
+     ('input', 'L', -2.54, 'IN+', '8', False),
+     ('output', 'R', 0, 'OUT', '5', False),
+     ('power_in', 'T', 0, 'VS', '6', False),
+     ('passive', 'B', 2.54, 'RSVD', '4', False),
+     ('power_in', 'B', -5.08, 'GND', '2', False),
+     ('input', 'B', 0, 'REF2', '3', False),
+     ('input', 'B', 5.08, 'REF1', '7', False)],
+    {'Footprint': 'Package_SO:VSSOP-8_3x3mm_P0.65mm', 'Datasheet': 'https://www.ti.com/lit/ds/symlink/ina241a.pdf',
+     'LCSC': '', 'MPN': 'INA241A2IDGKR'},
+    'Current sense amplifier, -5 to 110 V common mode, PWM rejection, gain 20 V/V, VSSOP-8', 'current sense amplifier')
+
+ADS7853 = box_symbol(
+    'ADS7853', 'U', 25.4, 30.48,
+    [('input', 'L', 10.16, 'AINP_A', '1', False),
+     ('input', 'L', 5.08, 'AINM_A', '2', False),
+     ('input', 'L', -5.08, 'AINP_B', '8', False),
+     ('input', 'L', -10.16, 'AINM_B', '7', False),
+     ('input', 'R', 10.16, 'SCLK', '12', False),
+     ('input', 'R', 5.08, 'CS', '11', False),
+     ('input', 'R', 0, 'SDI', '10', False),
+     ('output', 'R', -5.08, 'SDO_A', '13', False),
+     ('output', 'R', -10.16, 'SDO_B', '14', False),
+     ('passive', 'T', -10.16, 'REFIO_A', '3', False),
+     ('passive', 'T', -5.08, 'REFIO_B', '6', False),
+     ('power_in', 'T', 5.08, 'AVDD', '16', False),
+     ('power_in', 'T', 10.16, 'DVDD', '9', False),
+     ('power_in', 'B', -7.62, 'REFGND_A', '4', False),
+     ('power_in', 'B', -2.54, 'REFGND_B', '5', False),
+     ('power_in', 'B', 2.54, 'GND', '15', False)],
+    {'Footprint': 'Package_SO:TSSOP-16_4.4x5mm_P0.65mm', 'Datasheet': 'https://www.ti.com/lit/ds/symlink/ads7853.pdf',
+     'LCSC': 'C2861290', 'MPN': 'ADS7853IPWR'},
+    'Dual simultaneous-sampling 14-bit 1 MSPS SAR ADC, SPI, TSSOP-16', 'ADC')
+
+REF3030 = box_symbol(
+    'REF3030', 'U', 15.24, 10.16,
+    [('power_in', 'L', 0, 'IN', '1', False),
+     ('power_out', 'R', 0, 'OUT', '2', False),
+     ('power_in', 'B', 0, 'GND', '3', False)],
+    {'Footprint': 'Package_TO_SOT_SMD:SOT-23-3', 'Datasheet': 'https://www.ti.com/lit/ds/symlink/ref30.pdf',
+     'LCSC': 'C38423', 'MPN': 'REF3030AIDBZR'},
+    '3.0 V 0.2 % series voltage reference, 25 mA, SOT-23', 'voltage reference')
+
+ALL = [LMG2100, AND2, INA241, INA241A2, ADS7853, REF3030, LMV7235, ADS1115, XC6206]
 
 def write(path):
     with open(path, 'w') as f:
