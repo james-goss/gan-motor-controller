@@ -120,6 +120,7 @@ The 23 mm XC7A35T-FGG484 does not fit a 45 mm board. Small parts on LCSC:
 - **Bus caps:** ceramic, 100 V X7R 1210, spread across the three bridges. The v0.4 sizing (about 25 µF effective, about 12 x 4.7 µF) still holds; it may need trimming to fit **(guess, recheck ripple)**.
 - **Regen:** no brake chopper. One bus TVS, an FPGA braking limit and an FPGA overvoltage cut-off.
 - **Overcurrent:** comparator on a DC-link shunt pulls gate enable low in hardware; the FPGA latches it.
+- **Slow monitoring:** bus voltage, bus current and an NTC on a small I2C ADC (ADS1115), as on the 47 mm board.
 - **Assembly:** JLC assembles both sides, including the BGA and the GaN parts (X-ray). Two-sided assembly costs more **(guess on how much)**.
 
 ## 8. Current sensing
@@ -172,11 +173,11 @@ Recommendation: stay with the AS5047P for rev A. Revisit only if the centre of t
 | 6-layer PCB + JLC two-sided assembly, 2 revisions | $300 to $550 |
 | XC7S25, flash, oscillator, regulators | $75 to $100 |
 | 3 x LMG2100R044 + spares | $45 to $60 |
-| Current sense (INA241 x2, ADS7853, REF3030) | $20 to $40 |
+| Current sense and monitoring (INA241 x2, ADS7853, REF3030, ADS1115) | $25 to $45 |
 | AS5047P + magnet | $10 to $20 |
 | CH347F, USB-C, ESD | $5 to $10 |
 | Passives, shunts, TVS, XT30 + wire | $50 to $100 |
-| **Total** | **about $505 to $880** |
+| **Total** | **about $510 to $885** |
 
 1 USD = 1.52 AUD **(guess)**. Shipping and GST left out. One board populated per revision.
 
@@ -205,5 +206,5 @@ Recommendation: stay with the AS5047P for rev A. Revisit only if the centre of t
 - [AS5047P-ATSM at LCSC](https://www.lcsc.com/product-detail/C962063.html), [MT6835 at LCSC](https://www.lcsc.com/product-detail/C2932578.html)
 - [CH347F at LCSC](https://www.lcsc.com/product-detail/C18221627.html), [openFPGALoader cable list](https://trabucayre.github.io/openFPGALoader/compatibility/cable.html)
 - [JLCPCB 6-layer PCB](https://jlcpcb.com/6-layer-pcb), checked 14 Dec 2026
-- LMG2100R044, INA241, ADS7853 prices: LCSC, checked 13 and 14 Dec 2026, see the requirements spec
+- LMG2100R044, INA241, ADS7853 prices: LCSC, checked 13 and 14 Dec 2026, see the [requirements spec](https://claude.ai/artifact/YKuTEWrg2ph4wfKLqMe1Xd) (private doc)
 - [BOOSTXL-LMG2100-MD user guide](https://www.ti.com/document-viewer/lit/html/SNOU216/GUID-8C3547F4-D4E0-4D66-B3CD-AF8B2D1863A6) (half-bridge layout reference)
