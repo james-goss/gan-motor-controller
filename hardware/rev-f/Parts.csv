@@ -110,7 +110,7 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 026,J1,DC input and bias,AMASS XT30PW-M,gan_power:XT30PW_M_inset,Proposed
 026,J101,Phase U,PHASE_U,TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm,Board feature
 026,J201,Phase V,PHASE_V,TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm,Board feature
-026,J3,USB and service,USB-C,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,Proposed
+026,J3,USB and service,USB-C,Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,Proposed
 026,J301,Phase W,PHASE_W,TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm,Board feature
 026,J4,CAN and indicators,S3B-PH-K,Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal,Proposed
 026,J7,USB and service,JTAG pogo (TC2030),Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical,Board feature
@@ -307,7 +307,7 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 044,J1,DC input and bias,AMASS XT30PW-M,gan_power:XT30PW_M_inset,Proposed
 044,J101,Phase U,PHASE_U,TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm,Board feature
 044,J201,Phase V,PHASE_V,TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm,Board feature
-044,J3,USB and service,USB-C,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,Proposed
+044,J3,USB and service,USB-C,Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,Proposed
 044,J301,Phase W,PHASE_W,TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm,Board feature
 044,J4,CAN and indicators,S3B-PH-K,Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal,Proposed
 044,J7,USB and service,JTAG pogo (TC2030),Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical,Board feature

@@ -6,3 +6,6 @@
  (condition "A.intersectsArea('ENCODER_KEEPOUT') && A.Reference != 'U30' && A.Reference != 'C30' && A.Reference != 'C31'")
  (layer B.Cu)
  (constraint disallow footprint))
+(rule "USB4105 locating pegs to adjacent J3 pads"
+ (condition "A.Reference == 'J3' && B.Reference == 'J3'")
+ (constraint hole_clearance (min 0.19mm)))

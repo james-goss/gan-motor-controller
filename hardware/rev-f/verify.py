@@ -54,9 +54,13 @@ for var in ('026','044'):
         assert pt.distance(Point(d['J'+str(j)+'01']['loc']))<.001
     print('adjacent package centre spacing',round(math.dist(d['U101']['loc'],d['U201']['loc']),3),'mm')
 
-    # Nominal solid outline from the AMASS drawing, excluding tolerance.
-    xt=box(15.4,-4.95,24.4,4.95).union(box(20.2,-6.65,22.6,6.65))
-    assert Point(0,0).buffer(25,256).contains(xt)
-    assert 13.3 < 14.8 and 10.2 < 14.8
-    assert 1.595 + 5 < 7.1 and 1.595+2.5+5.6/2 < 7.1
-    print('Roof gap',round(7.1-(1.595+5),3),'mm. Face to PCB flat',round(24.4-24.05,2),'mm. Nominal outer corner radius',round(math.hypot(24.4,4.95),3))
+    # The rounded relief between USB anchors is contained inside this conservative box.
+    relief=rotate(box(23.25,-2.8,26,2.8),-45.35,origin=(0,0))
+    for k in d:
+        if k!='J3':assert not shapes[k].intersects(relief),k
+    for k,radius in [('H1',1.95),('H2',1.95),('H3',1.95)]:
+        centre=Point(d[k]['loc'])
+        assert abs(centre.distance(Point(0,0))-22.15)<.001
+        for j in d:
+            if j!=k:assert shapes[j].distance(centre)>radius,(k,j)
+    print('M2 supports clear, USB centre relief clear of adjacent courtyards')

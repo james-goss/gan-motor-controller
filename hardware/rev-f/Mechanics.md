@@ -1,25 +1,38 @@
-# The rear cap and connector faces
+# Ø55 mm rear cap and motor
 
-[Offline assembly viewer](Viewer.html) · [Exploded](renders/split.png) · [Open](renders/open.png) · [Fitted](renders/closed.png) · [STEP assembly](enclosure/Rear-module.step) · [Carrier](enclosure/Carrier.step) · [Lid](enclosure/Lid.step) · [CadQuery source](enclosure/housing.py)
+[Viewer](Viewer.html) · [Exploded](renders/split.png) · [Open](renders/open.png) · [STEP assembly](enclosure/Rear-module.step) · [Carrier](enclosure/Carrier.step) · [Lid](enclosure/Lid.step) · [Mount ring](enclosure/Mount-ring.step) · [CadQuery source](enclosure/housing.py)
 
-![Fitted rear cap](renders/closed.png)
+![Fitted assembly](renders/closed.png)
 
-The 64 mm diameter is retained at the mounting flange only. The 56 mm cylindrical body has a 51.4 mm bore, a **2.3 mm radial wall** and three local fastener ears. A 50 mm PCB has 0.7 mm nominal radial clearance away from ports. The carrier starts at −4.2 mm and the cover ends at +7.8 mm. The resulting **12.0 mm** is measured from the illustrative mounting face and excludes the 2.8 mm adapter flange. With that flange the stack from the stator end is 14.8 mm. The three recessed screw heads represent low-profile hardware. Confirm available head height, counterbore web, grip length and torque.
+## Cylindrical stack
 
-The 60 mm stator and 64 mm flange are placeholders. Confirm motor pilot, hole pattern, bearing, rear shaft travel, cable bend radius, tooling and mounting before manufacturing. The STEP assembly contains the mechanical parts and example motor. The HTML adds the KiCad board. The screw threads, PCB screws, external mates, strain relief, seals and wiring are omitted.
+The illustrative motor, adapter ring, carrier and cover share a **55 mm outside diameter**. A 50.8 mm bore leaves a 2.1 mm radial wall and 0.4 mm nominal radial PCB clearance. The cover stack adds 12.0 mm from the ring face or 14.8 mm from the stator end including the 2.8 mm ring. The PCB remains within a 50 mm circle. The three connector mouths extend past the local board edge but remain inside the cylindrical envelope.
 
-## Ports
+The M2 screws share H1–H3 on a 44.3 mm pitch circle. Their 3.88 mm example heads sit 0.06 mm below the cover surface in 4.22 mm counterbores. The 4.8 mm insulating spacers bear on the PCB mounting areas. Check the 0.43 mm counterbore floor, clamp loads, insulation, screw length, thread depth, preload and the actual motor pilot before machining. The rendering omits screw shafts and threads. The ring includes three lead holes aligned to U, V and W. The STEP file shows the mechanical assembly. The interactive viewer adds the selected KiCad board.
 
-Coordinates in the placement CSV use X right and Y down, relative to the board centre at 100,100 mm in KiCad. CAD reverses Y. Z zero is the nominal PCB underside. Mating planes are nominal and do not include tolerance stack or the plugged-in cable.
+## Connector fit
 
-| Port | View | Design and remaining fit work |
-|---|---|---|
-| J4 CAN | [JST PH](renders/canView.png) | [JST PH](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf) S3B-PH-K, 2 mm pitch. Pin 1 CAN H, 2 CAN L, 3 ground. Use PHR-3. Pin row X −21.75 mm, model face X −28.00 mm. The front extends 3 mm beyond the board radius. Corner tips extend slightly beyond the round shell. Opening width 10.4 mm. Check latch and wire access. |
-| J3 service | [USB-C](renders/usbView.png) | 44° from DC. A local flat at radial distance 25.38 mm aligns the substitute receptacle with the cover. Opening width 13.2 mm. Check the final shell, overmould, solder tabs, board setback and insertion travel. |
-| J1 DC | [XT30](renders/dcView.png) | [AMASS XT30PW-M](https://www.triopak.fi/files/product/Amass/XT30PW%20SPEC.pdf). PCB chord X 24.05 mm, local cover and model face X 24.40 mm, so just 0.35 mm overhang. Nominal front corner radius 24.897 mm. Pin 1 at board Y +2.5 is provisionally VIN. Confirm moulded polarity and actual holes with the physical pair before routing. |
-| J101/201/301 | [Board](renders/Rev-F-026-top.png) | Soldered U, V and W on radius 22.35 mm at 30° intervals. Feed through the floor holes into the motor. Check actual wire diameter, grommets, assembly sequence and strain relief. |
+![USB-C close-up](renders/usbView.png)
 
-The XT30 roof pocket reaches 7.1 mm over a 6.595 mm model, leaving 0.505 mm air and a 0.7 mm nominal roof web. The [XT30U-F](https://www.china-amass.com/public/upload/20240608/810c62b3f7ace2287989748538eb2a6b.pdf) nominal 5.6 mm profile centred at Z 4.095 leaves only 0.205 mm above the mating plug. Check full engagement and shoulder clearance with a printed section. Retention loads must not flex the capacitors. The JST pocket reaches Z 6.9 over a 6.445 mm header. No port is sealed.
+The radial dimensions below are measured from the shaft. Each overhang is measured on the connector centreline. The final column gives the smallest nominal gap between the projected connector mesh vertices at the wall and the rounded opening. It is a geometric estimate for the unmated board.
+
+| Port | Opening W × H | PCB edge | Face | Overhang | Minimum gap |
+|---|---:|---:|---:|---:|---:|
+| [J4 · JST PH](renders/canView.png) | 8.60 × 5.55 | 25.00 | 27.15 | 2.15 | 0.338 |
+| [J3 · USB-C](renders/usbView.png) | 9.64 × 3.86 | 23.25 | 25.725 | 2.475 | 0.267 |
+| [J1 · XT30](renders/dcView.png) | 10.90 × 6.10 | 24.05 | 25.50 | 1.45 | 0.481 |
+
+All dimensions are in mm. The underside of the board is Z = 0. The CSV uses X right and Y down from the board centre. CAD reverses Y. The case splits through USB centre height at Z = 3.325 so the cover can lift over the connectors.
+
+- **CAN** uses a [JST PH](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf) S3B-PH-K header with PHR-3 housing. Pins 1, 2 and 3 are CAN H, CAN L and ground. The opening narrows from 10.4 to 8.6 mm. The 7.9 mm model has 0.35 mm side gaps. Moving the header inward by 0.85 mm keeps its outer corners inside the smaller diameter.
+- **USB-C** uses the [GCT USB4105](https://gct.co/files/drawings/usb4105.pdf) footprint and model at 45.35°. The 5.6 mm wide relief between the shield anchors has 0.6 mm internal radii. The centreline recess in the PCB accounts for 1.75 mm of the overhang. The mouth projects 0.725 mm beyond the uncut 25 mm radius. A rounded 12.4 × 5.9 mm outer pocket reaches radius 26.04, leaving the mouth 0.315 mm behind its local shoulder. The nominal remaining wall there is 0.64 mm. Check plug insertion depth, overmould size and wall stiffness with the selected cable.
+- **DC** uses the [AMASS XT30PW-M](https://www.triopak.fi/files/product/Amass/XT30PW%20SPEC.pdf) advanced by 1.10 mm. Its face is 2.0 mm behind the outermost cylinder tangent. The opening fits the narrower nose and hides the retention ears. A nominal [10.2 × 5.6 mm mating plug](https://www.china-amass.com/public/upload/20240608/810c62b3f7ace2287989748538eb2a6b.pdf) has 0.35 mm lateral and 0.25 mm vertical clearance per side before corner, tolerance and alignment effects. Confirm full travel, grip access and polarity on real hardware. Pin 1 is provisionally VIN.
+
+## Acceptance checks
+
+[Geometry report](geometry.txt) · [Board checks](verify.py) · [Port checks](ports.py)
+
+Do not tighten the openings further without a measured stack. For example, a combined 0.20 mm shift toward the closest USB corner consumes most of the 0.267 mm nominal gap. The board has 0.4 mm radial play in the bore before location by the fasteners. Control position relative to the port datums and check rotation, PCB thickness, solder height, finish and lid alignment. Test both shell halves and actual plugged cables together before freezing dimensions. The assembly is unsealed. Harnesses, plug bodies, bearing details and motor-specific attachment remain illustrative or omitted.
 
 ## Cooling and feedback
 
