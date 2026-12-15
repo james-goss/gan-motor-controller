@@ -39,7 +39,15 @@ def extract(v):
         for t in b.GetTracks():
             if t.GetNetname() != net:
                 continue
-            assert isinstance(t, pcb.PCB_VIA), net
+            # The high-impedance amplifier branches take no motor current.
+            # Exclude their 0.15 mm traces and PH_U crossover from the sheet mesh.
+            if not isinstance(t, pcb.PCB_VIA):
+                assert t.GetWidth() == 150000 and net.startswith("/Current sensing/")
+                continue
+            if t.GetDrillValue() == 200000:
+                assert net.endswith("/PH_U")
+                continue
+            assert t.GetDrillValue() == 300000
             vias.append([*[x / 1e6 - 100 for x in t.GetPosition()],
                          t.GetDrillValue() / 1e6, t.GetWidth(pcb.F_Cu) / 1e6])
         return dict(net=net, copper=copper, contacts=contacts, vias=vias)

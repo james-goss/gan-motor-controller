@@ -33,3 +33,22 @@ for var in ["026","044"]:
   gap=corner-np.linalg.norm(np.maximum(a,0),axis=1)-np.minimum(np.max(a,axis=1),0)
   print(k,'face',front,'overhang',round(front-edge,3),'minimum nominal aperture gap',round(gap.min(),3))
   assert gap.min()>.15
+ # Optional regression check for blocked openings in the actual STEP export.
+ if '--solids' in sys.argv:
+  import cadquery as cq
+  from OCP.BRepClass3d import BRepClass3d_SolidClassifier
+  from OCP.gp import gp_Pnt
+  from OCP.TopAbs import TopAbs_IN
+  for part in ('Carrier','Lid'):
+   path=Path(__file__).parent/'enclosure'/(part+'.step')
+   solid=cq.importers.importStep(str(path)).solids()
+   assert solid.size()==1 and solid.val().isValid()
+   classifier=BRepClass3d_SolidClassifier(solid.val().wrapped)
+   for ref in ('J1','J3','J4','C3','L40','U10','U101','U30'):
+    # KiCad GLB Y is height. STEP Y points up in the board plan.
+    for x,z,y in np.unique(np.concatenate(r[ref]).round(4),axis=0):
+     if (part=='Lid') != (z>3.325):
+      continue
+     classifier.Perform(gp_Pnt(x,-y,z),.001)
+     assert classifier.State()!=TopAbs_IN,(var,part,ref,x,-y,z)
+   print(part,'selected mesh vertices clear of STEP material')

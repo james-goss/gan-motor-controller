@@ -1,4 +1,4 @@
-026 minimum edge gap between checked outlines including hole reserves (0.06000000000000227, 'C4', 'D1')
+026 minimum edge gap between checked outlines including hole reserves (0.049999999999999815, 'C41', 'L40')
 U101 back reserve 50.89 mm2, boss border 0.236 mm
 U201 back reserve 50.89 mm2, boss border 0.236 mm
 U301 back reserve 50.89 mm2, boss border 0.236 mm
@@ -8,7 +8,7 @@ J4 J3 courtyard gap 0.139 mm
 J3 U10 courtyard gap 0.09 mm
 Matched shunts at 22.85 mm, mirrored amplifier and bypass centres
 M2 supports clear, USB centre relief clear of adjacent courtyards
-044 minimum edge gap between checked outlines including hole reserves (0.06000000000000227, 'C3', 'D1')
+044 minimum edge gap between checked outlines including hole reserves (0.049999999999999815, 'C41', 'L40')
 U101 back reserve 50.89 mm2, boss border 0.236 mm
 U201 back reserve 50.89 mm2, boss border 0.236 mm
 U301 back reserve 50.89 mm2, boss border 0.236 mm
@@ -22,7 +22,11 @@ R026
 J3 face 28.225 overhang 2.475 minimum nominal aperture gap 0.267
 J4 face 29.65 overhang 2.15 minimum nominal aperture gap 0.338
 J1 face 28.38 overhang 1.58 minimum nominal aperture gap 0.481
+Carrier selected mesh vertices clear of STEP material
+Lid selected mesh vertices clear of STEP material
 R044
 J3 face 28.225 overhang 2.475 minimum nominal aperture gap 0.267
 J4 face 29.65 overhang 2.15 minimum nominal aperture gap 0.338
 J1 face 28.38 overhang 1.58 minimum nominal aperture gap 0.481
+Carrier selected mesh vertices clear of STEP material
+Lid selected mesh vertices clear of STEP material

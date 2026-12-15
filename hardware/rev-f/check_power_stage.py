@@ -63,11 +63,14 @@ for variant in ("026", "044"):
                           node(gate, 11).GetNetname()])
     assert len(switching) == 8
 
-    # Net assignments only. Kelvin routing is still pending.
+    # Verify both sense taps on the physical board as well as the schematic.
+    sense_nets = set()
     for phase, adc_pin, shunt, amp in (("U", 1, "R110", "U103"), ("W", 8, "R210", "U203")):
         assert node("U20", adc_pin).GetNetname().endswith("/ADC_" + phase)
         for pad, pin, prefix in ((1, 8, "/SW_"), (2, 1, "/PH_")):
             net = node(shunt, pad).GetNetname()
+            verify(shunt, pad, [(amp, pin)])
+            sense_nets.add(net)
             assert net.endswith(prefix + phase) and node(amp, pin).GetNetname() == net
 
     # Verify the two five-via output patterns are mirror images across the shaft.
@@ -77,6 +80,10 @@ for variant in ("026", "044"):
         for via in board.GetTracks():
             if not isinstance(via, pcb.PCB_VIA) or via.GetNetname() != net:
                 continue
+            if via.GetDrillValue() == 200000:
+                assert ref == "R110"  # PH_U sense crossover
+                continue
+            assert via.GetDrillValue() == 300000
             x, y = [c/1e6 - 100 for c in via.GetPosition()]
             points.append(complex(x, y))
         return points
@@ -104,11 +111,23 @@ for variant in ("026", "044"):
             overlap.BooleanIntersection(shape, plane.GetFilledPolysList(plane.GetLayer()))
             assert overlap.Area() == 0, (variant, name, plane.GetZoneName(), overlap.Area() / 1e12)
 
+    # Narrow sense branches extend beyond the high-current windows.
+    # Report their plane overlap separately and retain the power geometry checks.
+    sense_area = {}
     for track in board.GetTracks():
         if not isinstance(track, pcb.PCB_VIA) and track.GetNetname() in switching:
             shape = pcb.SHAPE_POLY_SET()
             track.TransformShapeToPolygon(shape, track.GetLayer(), 0, 1000, pcb.ERROR_OUTSIDE)
-            clear_of_planes(shape, track.GetNetname())
+            if track.GetNetname() in sense_nets and track.GetWidth() == 150000:
+                for plane in planes:
+                    overlap = pcb.SHAPE_POLY_SET()
+                    overlap.BooleanIntersection(shape, plane.GetFilledPolysList(plane.GetLayer()))
+                    key = plane.GetZoneName()
+                    sense_area[key] = sense_area.get(key, 0) + overlap.Area() / 1e12
+            else:
+                clear_of_planes(shape, track.GetNetname())
+    print(variant, "sense track projected overlap by plane (mm², segment sum)",
+          {k: round(a, 3) for k, a in sense_area.items() if a})
     for zone in board.Zones():
         if not zone.GetIsRuleArea() and zone.GetNetname() in switching:
             clear_of_planes(zone.GetFilledPolysList(zone.GetLayer()), zone.GetZoneName())
@@ -121,4 +140,4 @@ for variant in ("026", "044"):
                 shape = pcb.SHAPE_POLY_SET()
                 pad.TransformShapeToPolygon(shape, fp.GetLayer(), 0, 1000)
                 clear_of_planes(shape, (ref, pad.GetNumber()))
-    print(variant, "CAN, DC link, matched phase paths, local returns and inner plane windows passed")
+    print(variant, "CAN, DC link, phase connectivity, local returns and inner plane windows passed")

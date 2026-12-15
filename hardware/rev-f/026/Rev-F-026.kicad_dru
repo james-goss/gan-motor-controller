@@ -15,3 +15,12 @@
 (rule "CSGA225 interstitial via clearance"
  (condition "A.Type == 'Pad' && A.Reference == 'U10' && B.Type == 'Via'")
  (constraint clearance (min 0.125mm)))
+(rule "CSGA225 signal escape between 0.4 mm balls"
+ (condition "A.Type == 'Pad' && A.Reference == 'U10' && B.Type == 'Track'")
+ (constraint clearance (min 0.125mm)))
+(rule "Signal pairs at 0.15 mm width"
+ (condition "A.Type == 'Track' && B.Type == 'Track' && A.Width == 0.15mm && B.Width == 0.15mm")
+ (constraint clearance (min 0.15mm)))
+(rule "Signal escape beside through vias"
+ (condition "A.Type == 'Track' && B.Type == 'Via' && A.Width == 0.15mm")
+ (constraint clearance (min 0.175mm)))

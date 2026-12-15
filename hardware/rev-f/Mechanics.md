@@ -6,13 +6,25 @@
 
 ## Cylindrical stack
 
-The illustrative motor, adapter ring, carrier and cover share a **60 mm outside diameter**. A 55.8 mm bore leaves a 2.1 mm radial wall and 0.4 mm nominal radial PCB clearance. The cover stack adds 12.0 mm from the ring face or 14.8 mm from the stator end including the 2.8 mm ring. The PCB remains nominally 55 mm across. The three connector mouths extend past the local board edge but remain inside the cylindrical envelope.
+The illustrative motor, adapter ring, carrier and cover share a **60 mm outside diameter**. A 55.8 mm bore leaves a 2.1 mm radial wall and 0.4 mm nominal radial PCB clearance. The cover and carrier measure **9.95 mm over the main section** and **11.65 mm at the connector hood**, measured from the ring face. The proposed 2.0 mm adapter brings the maximum extension from the stator to 13.65 mm. The previous dimensions were 12.0 mm throughout and 14.8 mm including the adapter. The PCB remains nominally 55 mm across. The three connector mouths extend past the local board edge but remain inside the cylindrical envelope.
 
-The M2 screws share H1–H3 on a 49.3 mm pitch circle. Their 3.88 mm example heads sit 0.06 mm below the cover surface in 4.22 mm counterbores. The 4.8 mm insulating spacers bear on the PCB mounting areas. Check the 0.43 mm counterbore floor, clamp loads, insulation, screw length, thread depth, preload and the actual motor pilot before machining. The rendering omits screw shafts and threads. The ring includes three lead holes aligned to U, V and W. The STEP file shows the mechanical assembly. The interactive viewer adds the selected KiCad board.
+The M2 screws share H1–H3 on a 49.3 mm pitch circle. Their 3.88 mm example heads sit 0.06 mm below the cover surface in 4.22 mm counterbores. The 3.1 mm insulating spacers bear on the PCB mounting areas. Check the 0.43 mm counterbore floor, clamp loads, insulation, screw length, thread depth, preload and the actual motor pilot before machining. The rendering omits screw shafts and threads. The ring includes three lead holes aligned to U, V and W. The STEP file shows the mechanical assembly. The interactive viewer adds the selected KiCad board.
+
+### Reduced stack
+
+![Controller by itself](renders/case.png)
+
+Select **Enclosure only** in the viewer. The carrier, lid, light pipes, contacts and PCB remain visible. **With motor** restores the illustrative motor and mounting ring. **Side** looks directly at the ports.
+
+The lower floor is now at −2.95 mm with a 0.90 mm web. Optional C3 and C4 extend to about −2.585 mm, leaving 0.365 mm nominal. The main ceiling is at +4.70 mm. The 1210 capacitor models reach +4.095 mm. The raised hood preserves space for the PH and XT30, which reach +6.445 and +6.595 mm respectively. Removing more height uniformly would compromise those ports. The top and bottom cooling bosses shorten while the interface pad thicknesses stay fixed.
+
+The adapter thickness and example shaft extension are assumptions. Check the proposed 2.0 mm ring for usable thread engagement and confirm the motor drawing before machining. Keep the encoder magnet face at −2.40 mm relative to the board. Check component maxima, solder protrusions, insulation, runout, tolerance stack and lid deflection. Nominal mesh samples cannot certify the fit of actual hardware.
 
 ## Connector fit
 
 ![USB-C close-up](renders/usbView.png)
+
+The optional `python3 ports.py --solids` check compares selected mesh vertices including all three ports with the actual lid and carrier STEP files. Both variants passed. The check samples vertices and does not test every triangle or the mating plugs.
 
 The radial dimensions below are measured from the shaft. Each overhang is measured on the connector centreline. The final column gives the smallest nominal gap between the projected connector mesh vertices at the wall and the rounded opening. It is a geometric estimate for the unmated board.
 

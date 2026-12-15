@@ -1,10 +1,10 @@
 # Rev F · Rear-mounted GaN drive
 
-**Design review only.** Both KiCad projects have connected schematics and placement on a 55 mm, six-layer PCB. Both have partial routing. See the [copper views and FPGA clearance map](Routing.pdf) and [routing review](Routing.md). Do not fabricate, order a production BOM or energise these files.
+**Design review only.** Both KiCad projects have connected schematics and placement on a 55 mm, six-layer PCB. Both have a complete first routing pass. See the [copper views and FPGA clearance map](Routing.pdf) and [routing review](Routing.md). Do not fabricate, order a production BOM or energise these files.
 
 **[Front and rear probe map](Test-points.pdf)** · [Test point coordinates](Test-points.csv) · [Probe checks](Routing.md#test-points)
 
-[Download the offline viewer](Viewer.html) and open locally. Switch between the two power stages, open the cover or explode the stack. Select JST PH, USB-C or XT30 for a close-up. The LED controls simulate states.
+[Download the offline viewer](Viewer.html) and open locally. Choose **Enclosure only** to hide the stator, rotor and mounting ring. Use **Side** to see the stepped profile. Both bridge options work in the fitted, open and exploded views. Select JST PH, USB-C or XT30 for a close-up. The LED controls simulate states.
 
 ![Fitted Ø60 motor and controller](renders/closed.png)
 
@@ -27,9 +27,9 @@ Open the project from its complete folder. The root sheet links to 13 circuits. 
 
 ## Checks and assumptions
 
-KiCad 10.0.8 reported zero ERC violations, zero schematic parity issues and no DRC violations apart from **175 unconnected items on R026 and 174 on R044**. The DC bus and phase power paths have copper continuity. L2 and L5 carry ground. L3 shares the bus and FPGA core in separate regions. L4 distributes V33 and AUX18 and carries parallel phase pours in the motor sector. See the [phase current calculations](Phase-loss.md). The U and W current sense pairs remain open. The three Dwgs.User outlines reserve rear thermal contact areas pending electrical and thermal review.
+KiCad 10.0.8 reported zero ERC violations, zero schematic parity issues and **zero DRC violations and zero open connections** after refill on both boards. The DC bus and phase power paths have copper continuity. L2 is the main ground reference. L5 shares ground with signal escapes. L3 shares the bus and FPGA core in separate regions. L4 distributes V33 and AUX18 and carries parallel phase pours in the motor sector. See the [phase current calculations](Phase-loss.md). The U and W sense traces are connected. Review switching pickup and the USB, clock and PWM paths in [Routing.md](Routing.md) and the [route measurements](Route-lengths.csv). The three Dwgs.User outlines reserve rear thermal contact areas pending electrical and thermal review.
 
-The 0.20 mm default clearance has local exceptions of 0.15 mm between pads on the same part and between IC pads and tracks, and 0.125 mm between U10 pads and vias. R044 needs 45 nominal 0.20 mm through holes in the switch packages, so that project uses a 0.20 mm minimum finished drill. Fabricator approval, via filling/capping, mask, paste and annular ring review are outstanding. A back-side component rule reserves the encoder area for U30, C30 and C31. [Geometric checks](geometry.txt) independently include the through-hole reserves. The smallest checked gap is 0.060 mm between the D1 and C3/C4 courtyard outlines. Check placement tolerances before release. The stock USB4105 footprint has about 0.194 mm between its locating holes and adjacent pads. A J3-only hole clearance rule permits 0.19 mm there, subject to fabricator approval. Other footprints retain 0.25 mm.
+The 0.20 mm default clearance has local exceptions of 0.15 mm between pads on the same part and between IC pads and tracks, 0.125 mm from U10 pads to tracks and vias, 0.15 mm between 0.15 mm tracks and 0.175 mm from these tracks to vias. R044 needs 45 nominal 0.20 mm through holes in the switch packages, so that project uses a 0.20 mm minimum finished drill. Fabricator approval, via filling/capping, mask, paste and annular ring review are outstanding. A back-side component rule reserves the encoder area for U30, C30 and C31. [Geometric checks](geometry.txt) independently include the through-hole reserves. The smallest checked gap is 0.050 mm between C41 and L40. Check placement tolerances before release. The stock USB4105 footprint has about 0.194 mm between its locating holes and adjacent pads. A J3-only hole clearance rule permits 0.19 mm there, subject to fabricator approval. Other footprints retain 0.25 mm.
 
 The ERC result checks the symbols as drawn. Source terminals are designated on the input connectors and outgoing sides of the shunt and converter inductors. U41 represents the common SYS5 source for ERC. U50 feeds the same rail through a second ideal diode. Generic passive pins, custom symbols and global labels cannot establish the accuracy of pin functions, start-up, I/O voltages or fail-safe operation.
 
@@ -38,16 +38,17 @@ Run from this folder with KiCad 10 installed. Refresh the geometry with KiCad's 
 ```sh
 for v in 026 044; do
   kicad-cli sch erc --format json -o "$v/ERC.json" "$v/Rev-F-$v.kicad_sch"
-  kicad-cli pcb drc --schematic-parity --format json -o "$v/DRC.json" "$v/Rev-F-$v.kicad_pcb"
+  kicad-cli pcb drc --refill-zones --schematic-parity --format json -o "$v/DRC.json" "$v/Rev-F-$v.kicad_pcb"
   kicad-cli sch export pdf -o "$v/Schematic.pdf" "$v/Rev-F-$v.kicad_sch"
 done
 # Run the three connectivity checks with KiCad 10 Python and pcbnew.
 python3 check_power_stage.py
 python3 check_probes.py
 python3 check_fpga_power.py
+python3 route_metrics.py
 python3 export_courtyards.py
 python3 verify.py
-python3 ports.py  # NumPy, reads the embedded KiCad meshes in Viewer.html
+python3 ports.py --solids  # NumPy and CadQuery, checks selected viewer vertices against STEP
 ```
 
 The project-local libraries include [KiCad library assets](https://www.kicad.org/libraries/license/) and adapted footprints. The [XT30 model](https://jlcpcb.com/partdetail/AMASS-XT30PWM/C431092) and R044 package model follow Rev E. The larger bridge and LED bodies are approximations. See [model source](enclosure/component_models.py). KiCad's standard 3D libraries are needed for all stock models. The offline viewer embeds rendered geometry and the Three.js licence.
