@@ -1,11 +1,11 @@
 026 minimum edge gap between checked outlines including hole reserves (0.06599672369898739, 'J1.3', 'U40')
-U101 back reserve 50.89 mm2, boss border 0.236 mm
+U101 back reserve 33.48 mm2, boss border 0.3 mm
 U201 back reserve 50.89 mm2, boss border 0.236 mm
 U301 back reserve 50.89 mm2, boss border 0.236 mm
 adjacent package centre spacing 10.575 mm
 M2 supports clear, USB centre relief clear of adjacent courtyards
 044 minimum edge gap between checked outlines including hole reserves (0.06599672369898739, 'J1.3', 'U40')
-U101 back reserve 50.89 mm2, boss border 0.236 mm
+U101 back reserve 33.48 mm2, boss border 0.3 mm
 U201 back reserve 50.89 mm2, boss border 0.236 mm
 U301 back reserve 50.89 mm2, boss border 0.236 mm
 adjacent package centre spacing 10.738 mm

@@ -36,7 +36,7 @@ Do not tighten the openings further without a measured stack. For example, a com
 
 ## Cooling and feedback
 
-The three bridges use 48° centre spacing, about 10.58 mm apart on R026 and 10.74 mm on R044. Each lid boss is 4.2 × 5.6 mm at radius 13.6 mm with a nominal 0.50 mm insulating pad. Each underside boss is 4.8 × 5.6 mm at radius 14.8 mm with a 0.56 mm dielectric pad inside a reserved copper polygon. The nominal minimum polygon border is 0.236 mm. Keep conductive metal isolated from all live nodes. The model does not verify dielectric rating, compression, flatness or clamp load.
+The three bridges use 48° centre spacing, about 10.58 mm apart on R026 and 10.74 mm on R044. Each lid boss is 4.2 × 5.6 mm at radius 13.6 mm with a nominal 0.50 mm insulating pad. Each underside boss is 4.8 × 5.6 mm at radius 14.8 mm with a 0.56 mm dielectric pad inside a reserved outline on Dwgs.User. Moving the phase shunts reduced the U reserve from 50.89 to 33.48 mm² (5.4 × 6.2 mm). The nominal margin around the unchanged boss is 0.30 mm for U and 0.236 mm for V and W. Check actual copper coverage, heat spreading and shunt clearance before fixing the cooling design. Keep conductive metal isolated from all live nodes. The model does not verify dielectric rating, compression, flatness or clamp load.
 
 The central 11.2 mm aperture clears a 6 × 2 mm example magnet. Its face at −2.4 mm is about 1.315 mm from the encoder package face. Check field strength at the die, eccentricity and runout over temperature. The five light pipes follow the LED row. Verify optical leakage and carrier clearance with the final assembly.
 

@@ -4,7 +4,8 @@ Usage: python3 gen.py BASE_DIR
 BASE_DIR holds 026.net / 044.net exported from the original Rev F schematics
 (kicad-cli sch export netlist --format kicadsexpr) and old026/ old044/ with the
 original .kicad_sch and RevF.kicad_sym files (git show fea081c:...). Values, footprints, DNP flags
-and symbol UUIDs come from the original design, so only the drawing changes.
+and symbol UUIDs come from the original design. Each bridge now has local
+AGND and HS return nets. Pin 15 is passive to model its internal return.
 """
 import os, re, sys, glob
 from base import S, Design, REVF, G

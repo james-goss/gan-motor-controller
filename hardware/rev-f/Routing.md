@@ -17,9 +17,9 @@ Compared netlists by reference and pin membership on each variant against fea081
 
 The extra 412.3 mm² per face (+21%) is a ring at the perimeter. Board flats, mounting holes, connector access, bearing geometry and thermal contacts reduce usable space. The current tightest checked courtyard to hole reserve gap is only 0.066 mm at U40/J1. It is a placement margin, not electrical clearance. The nominal connector gaps are in [geometry.txt](geometry.txt).
 
-Under U10 the 0.8 mm pitch gives 14 × 14 interstitial positions. A 0.45 mm via land clears the nearest 0.4 mm ball pad by about 0.141 mm. Testing each centre against rotated rear pad rectangles with a 0.425 mm exclusion radius now leaves 115 candidates on either board, up from 49 before the second routing pass. Within this grid 26 positions carry supply vias and 31 carry ground vias. The 58 remaining sites are geometric candidates only. Check the signal fanout against existing routes, vias, reference planes and clearances. See page 5 of the [updated layer plots](Routing.pdf).
+Under U10 the 0.8 mm pitch gives 14 × 14 interstitial positions. A 0.45 mm via land clears the nearest 0.4 mm ball pad by about 0.141 mm. Testing each centre against rotated rear pad rectangles with a 0.425 mm exclusion radius now leaves 115 candidates on either board, up from 49 before the second routing pass. Within this grid 26 positions carry supply vias and 31 carry ground vias. The 58 remaining sites are geometric candidates only. Check the signal fanout against existing routes, vias, reference planes and clearances. See page 7 of the [updated layer plots](Routing.pdf).
 
-Before committing the bus geometry, get the motor drawing and confirm the bolt circle, rotor clearance and encoder gap. On the larger board move the service and regulator groups toward the perimeter, reposition the flash and straps, then spread the three bridge cells with their local bypass networks intact. Reposition the cooling contacts and ports with them. Preserve the centre encoder and clustered phase exits. Verify temperature rise with measured losses and the motor hot. Added area alone gives no reliable increase in continuous current.
+Before freezing the bus geometry, get the motor drawing and confirm the bolt circle, rotor clearance and encoder gap. On the larger board move the service and regulator groups toward the perimeter, reposition the flash and straps, then spread the three bridge cells with their local bypass networks intact. Reposition the cooling contacts and ports with them. Preserve the centre encoder and clustered phase exits. Verify temperature rise with measured losses and the motor hot. Added area alone gives no reliable increase in continuous current.
 
 ## Copper in this pass
 
@@ -27,16 +27,35 @@ Before committing the bus geometry, get the motor drawing and confirm the bolt c
 |---|---:|---:|
 | Initial open items | 499 | 499 |
 | Before FPGA power routing | 372 | 362 |
-| Open items now | 227 | 218 |
+| After FPGA power routing | 227 | 218 |
+| Open items now | 182 | 181 |
 | Other DRC / schematic parity / ERC violations | 0 / 0 / 0 | 0 / 0 / 0 |
-| Track segments / new through vias | 475 / 207 | 474 / 211 |
+| Track segments / through vias | 487 / 279 | 488 / 262 |
 
 Open counts are KiCad ratsnest items. They do not measure percentage completion. See the individual JSON reports linked in the [project index](README.md).
 
-- L1 and L6 carry local routes. L2 and L5 are filled GND planes. L3 distributes CORE. L4 has separate V33 and AUX18 pours. Review ground overlap under switch nodes and return continuity before final pours.
+- L1 and L6 carry local routes. L2 and L5 are filled GND planes. L3 distributes BUS and CORE separately. L4 has separate V33 and AUX18 pours. All four inner layers have windows under the phase switching copper.
 - Shifted C101/C201/C301 by 0.245 mm and reoriented local passives. Each of the six AND-output to bridge-input links uses one via. Surface lengths excluding the barrel are 2.77–3.11 mm on R026 and 3.33–3.48 mm on R044.
 - Connected local bootstrap loops and supply bypasses, some ADC filter, regulator, LED and CAN termination links, and ground returns. Thermal outlines on Dwgs.User reserve space only.
-- Next resolve FPGA signal escape and regulator input, bootstrap and feedback loops, then co-design the bus, phase and Kelvin paths with the cooling stack. Finish remaining supply branches, gate commands, trip, configuration, SPI, CAN and USB. Check impedance, timing, fault behaviour, ripple, temperature rise and full DRC before release.
+- Next route the U and V Kelvin pairs, then resolve FPGA signal escape and regulator input, bootstrap and feedback loops. Finish remaining supply branches, gate commands, trip, configuration, SPI, CAN and USB. Check impedance, timing, fault behaviour, ripple, temperature rise and full DRC before release.
+
+## DC link and phase routing
+
+Pages 1–3 of [Routing.pdf](Routing.pdf) show R026. Pages 4–6 show R044. Both use the same layer assignments. The DC bus benefits from broad overlapping supply and return paths. Excess switched copper adds capacitance to nearby planes and can inject noise at each edge, so each phase uses only a local polygon and a short route to its terminal.
+
+| Path | Copper |
+|---|---|
+| DC input | J1 to R1 on VIN, with D1 across the input. Six 0.55/0.30 mm vias take the post-shunt BUS to the L3 trunk. U5 has separate sense routes near R1. Verify pickup error at the two-terminal shunt. |
+| Bridge supplies | Front BUS and PGND polygons couple the local DC-link capacitors to each bridge. L2 and L5 provide the shared ground return. |
+| U | U101 to four vias, rear R110 and J101. |
+| V | U201 to eight vias on R026 or six on R044, rear R210 and J201. |
+| W | U301 directly to J301 on the front. |
+
+**Schematic change since the redraw.** Comparing exported netlists found exactly 15 pin assignments changed on each board. Each bridge now has two local returns, bringing the count to 279 nets including unused pins. AGND pin 15 returns the two driver bypass capacitors. HS pin 11 returns the bootstrap capacitor. The corresponding connections to the low-side source and SW are internal to the package. Pin 15 is modelled as passive for ERC. Keep these paths separate from the external power pours. See the pin tables and section 8.4 of [TI R026](https://www.ti.com/lit/ds/symlink/lmg2100r026.pdf#page=19) and [TI R044](https://www.ti.com/lit/ds/symlink/lmg2100r044.pdf#page=19).
+
+**Placement tradeoff.** R110 moved toward the telemetry circuitry. R210 moved into the former R110 location to shorten the V current path. This reduces the [U cooling reserve](Mechanics.md) and leaves longer sense paths to U103 and U203. Pins 1 and 8 of both amplifiers still need paired Kelvin connections directly at the shunt pads. Review amplifier placement, coupling into the ADC and temperature sensor, and clearance at H2 before locking these routes.
+
+Run [check_power_stage.py](check_power_stage.py) with KiCad 10 Python after refilling. It checks the DC and phase paths, shunt separation, local returns and overlap of selected switching pads, traces and pours with the four filled inner planes. Keep signal return paths clear of the windows. Check narrow sections, via current sharing, voltage drop, switch overshoot, EMI and temperature on the actual stack. Continuity alone establishes no current rating.
 
 ## FPGA power routing
 

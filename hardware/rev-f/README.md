@@ -13,7 +13,7 @@
 | [R026 · 2.6 mΩ](026/Rev-F-026.kicad_pro) | [Root](026/Rev-F-026.kicad_sch) · [14-page PDF](026/Schematic.pdf) | [Board](026/Rev-F-026.kicad_pcb) · [CSV](026/Placement.csv) | [ERC](026/ERC.json) · [DRC](026/DRC.json) |
 | [R044 · 4.4 mΩ](044/Rev-F-044.kicad_pro) | [Root](044/Rev-F-044.kicad_sch) · [14-page PDF](044/Schematic.pdf) | [Board](044/Rev-F-044.kicad_pcb) · [CSV](044/Placement.csv) | [ERC](044/ERC.json) · [DRC](044/DRC.json) |
 
-Open the project from its complete folder. The root sheet links to 13 circuits. Global labels carry connections between sheets. Both versions contain 197 references, 102 functional nets and the same signal assignments. They require separate PCBs. The [pin list](Pins.csv) records the KiCad netlist for each including unused balls. [Parts](Parts.csv) records values, population and footprint choices. These are design values with provisional packages.
+Open the project from its complete folder. The root sheet links to 13 circuits. Global labels carry connections between sheets. Both versions contain 197 references, 108 functional nets and the same signal assignments. They require separate PCBs. The [pin list](Pins.csv) records the KiCad netlist for each including unused balls. [Parts](Parts.csv) records values, population and footprint choices. These are design values with provisional packages.
 
 [Electrical review](Features.md) · [Enclosure dimensions and cooling](Mechanics.md) · [PWM and bus study](Power.md) · [Calculator](Study.html) · [STEP assembly](enclosure/Rear-module.step)
 
@@ -26,7 +26,7 @@ Open the project from its complete folder. The root sheet links to 13 circuits. 
 
 ## Checks and assumptions
 
-KiCad 10.0.8 reported zero ERC violations, zero schematic parity issues and no DRC violations apart from **227 unconnected items on R026 and 218 on R044**. L2 and L5 carry ground. L3 and L4 now distribute FPGA power. The three Dwgs.User outlines reserve rear thermal contact areas pending electrical and thermal review.
+KiCad 10.0.8 reported zero ERC violations, zero schematic parity issues and no DRC violations apart from **182 unconnected items on R026 and 181 on R044**. The DC bus and phase power paths have copper continuity. L2 and L5 carry ground. L3 shares the bus and FPGA core in separate regions. L4 distributes V33 and AUX18. The U and V current sense pairs remain open. The three Dwgs.User outlines reserve rear thermal contact areas pending electrical and thermal review.
 
 The 0.20 mm default clearance has local exceptions of 0.15 mm between pads on the same part and between IC pads and tracks, and 0.125 mm between U10 pads and vias. R044 needs 45 nominal 0.20 mm through holes in the switch packages, so that project uses a 0.20 mm minimum finished drill. Fabricator approval, via filling/capping, mask, paste and annular ring review are outstanding. A back-side component rule reserves the encoder area for U30, C30 and C31. [Geometric checks](geometry.txt) independently include the through-hole reserves. The smallest checked gap is 0.066 mm between the U40 courtyard and the J1 hole reserve. Review that margin before routing. The stock USB4105 footprint has about 0.194 mm between its locating holes and adjacent pads. A J3-only hole clearance rule permits 0.19 mm there, subject to fabricator approval. Other footprints retain 0.25 mm.
 
@@ -40,6 +40,10 @@ for v in 026 044; do
   kicad-cli pcb drc --schematic-parity --format json -o "$v/DRC.json" "$v/Rev-F-$v.kicad_pcb"
   kicad-cli sch export pdf -o "$v/Schematic.pdf" "$v/Rev-F-$v.kicad_sch"
 done
+# Run the three connectivity checks with KiCad 10 Python and pcbnew.
+python3 check_power_stage.py
+python3 check_probes.py
+python3 check_fpga_power.py
 python3 export_courtyards.py
 python3 verify.py
 python3 ports.py  # NumPy, reads the embedded KiCad meshes in Viewer.html

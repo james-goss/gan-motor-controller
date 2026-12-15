@@ -1,0 +1,88 @@
+"""KiCad 10 Python. Check filled copper after refilling both Rev F boards."""
+from pathlib import Path
+import pcbnew as pcb
+
+root = Path(__file__).resolve().parent
+for variant in ("026", "044"):
+    board = pcb.LoadBoard(str(root / variant / f"Rev-F-{variant}.kicad_pcb"))
+    board.BuildConnectivity()
+    network = board.GetConnectivity()
+    parts = {fp.GetReference(): fp for fp in board.GetFootprints()}
+
+    def node(ref, pin):
+        return parts[ref].FindPadByNumber(str(pin))
+
+    def connected(ref, pin):
+        pad = node(ref, pin)
+        return {q.m_Uuid.AsString() for q in network.GetConnectedItems(pad)
+                if isinstance(q, pcb.PAD)} | {pad.m_Uuid.AsString()}
+
+    def verify(ref, pin, expected):
+        actual = connected(ref, pin)
+        for target, number in expected:
+            pads = [q for q in parts[target].Pads() if q.GetNumber() == str(number)]
+            assert pads and all(q.m_Uuid.AsString() in actual for q in pads), (
+                variant, ref, pin, target, number)
+
+    # The two sides of each shunt must stay distinct. Check DC branches including DNP lands.
+    for ref in ("R1", "R110", "R210"):
+        assert node(ref, 1).GetNetname() != node(ref, 2).GetNetname()
+        assert connected(ref, 1).isdisjoint(connected(ref, 2))
+    for ref, pin in (("R1", 1), ("R1", 2)):
+        net = node(ref, pin).GetNetname()
+        verify(ref, pin, [(r, q.GetNumber()) for r, fp in parts.items()
+                          for q in fp.Pads() if q.GetNetname() == net])
+    verify("J1", 2, [(ref, 2) for ref in ("D1", "C1", "C2", "C3", "C4", "C40")])
+    verify("R1", 1, [("J1", 1), ("D1", 1), ("U5", 3)])
+    verify("R1", 2, [("U5", 4), ("TP1", 1)])
+    switching = set()
+    for i in (1, 2, 3):
+        gate, terminal, shunt = f"U{i}01", f"J{i}01", f"R{i}10"
+        verify("R1", 2, [(gate, 7)])
+        pgnd = (6, 17, 18) if variant == "026" else (6, 17)
+        verify("J1", 2, [(gate, j) for j in pgnd])
+        for j in (4, 5, 6, 9, 10):
+            verify("R1", 2, [(f"C{i}{j:02}", 1)])
+            verify("J1", 2, [(f"C{i}{j:02}", 2)])
+        verify(gate, 15, [(f"C{i}01", 2), (f"C{i}02", 2)])
+        verify(gate, 11, [(f"C{i}03", 2)])
+        assert node(gate, 11).GetNetname() != node(gate, 5).GetNetname()
+        assert node(gate, 15).GetNetname() != node(gate, 6).GetNetname()
+        if i < 3:
+            verify(shunt, 1, [(gate, 5)])
+            verify(shunt, 2, [(terminal, 1)])
+        else:
+            verify(terminal, 1, [(gate, 5)])
+        switching.update([node(gate, 5).GetNetname(), node(terminal, 1).GetNetname(),
+                          node(gate, 11).GetNetname()])
+    assert len(switching) == 8
+
+    # Compare projected switching lands and filled outer polygons to actual inner fills.
+    internal = (pcb.In1_Cu, pcb.In2_Cu, pcb.In3_Cu, pcb.In4_Cu)
+    planes = [z for z in board.Zones() if not z.GetIsRuleArea() and z.GetLayer() in internal]
+    assert {z.GetLayer() for z in planes} == set(internal)
+
+    def clear_of_planes(shape, name):
+        for plane in planes:
+            overlap = pcb.SHAPE_POLY_SET()
+            overlap.BooleanIntersection(shape, plane.GetFilledPolysList(plane.GetLayer()))
+            assert overlap.Area() == 0, (variant, name, plane.GetZoneName(), overlap.Area() / 1e12)
+
+    for track in board.GetTracks():
+        if not isinstance(track, pcb.PCB_VIA) and track.GetNetname() in switching:
+            shape = pcb.SHAPE_POLY_SET()
+            track.TransformShapeToPolygon(shape, track.GetLayer(), 0, 1000, pcb.ERROR_OUTSIDE)
+            clear_of_planes(shape, track.GetNetname())
+    for zone in board.Zones():
+        if not zone.GetIsRuleArea() and zone.GetNetname() in switching:
+            clear_of_planes(zone.GetFilledPolysList(zone.GetLayer()), zone.GetZoneName())
+    for ref, fp in parts.items():
+        if ref not in ("U101", "U201", "U301", "R110", "R210", "J101", "J201", "J301",
+                       "C103", "C203", "C303"):
+            continue
+        for pad in fp.Pads():
+            if pad.GetNetname() in switching:
+                shape = pcb.SHAPE_POLY_SET()
+                pad.TransformShapeToPolygon(shape, fp.GetLayer(), 0, 1000)
+                clear_of_planes(shape, (ref, pad.GetNumber()))
+    print(variant, "DC link, phase paths, local returns and inner plane windows passed")

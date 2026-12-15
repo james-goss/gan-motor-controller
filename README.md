@@ -12,7 +12,7 @@ Personal learning and portfolio project. Not a commercial product.
 
 ![Rev F rear module](hardware/rev-f/renders/split.png)
 
-Rev F links 197 schematic references to a 50 mm placement for each bridge option. Both have [partial routing](hardware/rev-f/Routing.md) with 227 open connections on R026 and 218 on R044. Use these for design review only. [Rev E](hardware/rev-e/) preserves the earlier placement study.
+Rev F links 197 schematic references to a 50 mm placement for each bridge option. Both have [partial routing](hardware/rev-f/Routing.md) with 182 open connections on R026 and 181 on R044. Use these for design review only. [Rev E](hardware/rev-e/) preserves the earlier placement study.
 
 ## What's here
 

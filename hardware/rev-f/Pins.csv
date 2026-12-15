@@ -20,7 +20,7 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 026,C1009,1,1,CORE,passive,CORE
 026,C1009,2,2,GND,passive,GND
 026,C101,1,1,GATE5,passive,GATE5
-026,C101,2,2,GND,passive,GND
+026,C101,2,2,GND,passive,/Phase U half-bridge/AGND_U
 026,C1010,1,1,CORE,passive,CORE
 026,C1010,2,2,GND,passive,GND
 026,C1011,1,1,AUX18,passive,AUX18
@@ -42,7 +42,7 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 026,C1019,1,1,V33,passive,V33
 026,C1019,2,2,GND,passive,GND
 026,C102,1,1,GATE5,passive,GATE5
-026,C102,2,2,GND,passive,GND
+026,C102,2,2,GND,passive,/Phase U half-bridge/AGND_U
 026,C1020,1,1,V33,passive,V33
 026,C1020,2,2,GND,passive,GND
 026,C1021,1,1,CORE,passive,CORE
@@ -50,7 +50,7 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 026,C1022,1,1,V33,passive,V33
 026,C1022,2,2,GND,passive,GND
 026,C103,1,1,HB_U,passive,Net-(U101-HB)
-026,C103,2,2,SW_U,passive,/Current sensing/SW_U
+026,C103,2,2,SW_U,passive,/Phase U half-bridge/HS_U
 026,C104,1,1,BUS,passive,BUS
 026,C104,2,2,GND,passive,GND
 026,C105,1,1,BUS,passive,BUS
@@ -72,11 +72,11 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 026,C20,1,1,SYS5,passive,SYS5
 026,C20,2,2,GND,passive,GND
 026,C201,1,1,GATE5,passive,GATE5
-026,C201,2,2,GND,passive,GND
+026,C201,2,2,GND,passive,/Phase V half-bridge/AGND_V
 026,C202,1,1,GATE5,passive,GATE5
-026,C202,2,2,GND,passive,GND
+026,C202,2,2,GND,passive,/Phase V half-bridge/AGND_V
 026,C203,1,1,HB_V,passive,Net-(U201-HB)
-026,C203,2,2,SW_V,passive,/Current sensing/SW_V
+026,C203,2,2,SW_V,passive,/Phase V half-bridge/HS_V
 026,C204,1,1,BUS,passive,BUS
 026,C204,2,2,GND,passive,GND
 026,C205,1,1,BUS,passive,BUS
@@ -100,11 +100,11 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 026,C30,1,1,V33,passive,V33
 026,C30,2,2,GND,passive,GND
 026,C301,1,1,GATE5,passive,GATE5
-026,C301,2,2,GND,passive,GND
+026,C301,2,2,GND,passive,/Phase W half-bridge/AGND_W
 026,C302,1,1,GATE5,passive,GATE5
-026,C302,2,2,GND,passive,GND
+026,C302,2,2,GND,passive,/Phase W half-bridge/AGND_W
 026,C303,1,1,HB_W,passive,Net-(U301-HB)
-026,C303,2,2,PH_W,passive,Net-(J301-PHASE)
+026,C303,2,2,PH_W,passive,/Phase W half-bridge/HS_W
 026,C304,1,1,BUS,passive,BUS
 026,C304,2,2,GND,passive,GND
 026,C305,1,1,BUS,passive,BUS
@@ -584,11 +584,11 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 026,U101,8,NC,NC,no_connect,unconnected-(U101-NC-Pad8)
 026,U101,9,NC,NC,no_connect,unconnected-(U101-NC-Pad9)
 026,U101,10,HB,HB_U,passive,Net-(U101-HB)
-026,U101,11,HS,SW_U,passive,/Current sensing/SW_U
+026,U101,11,HS,SW_U,passive,/Phase U half-bridge/HS_U
 026,U101,12,HI,U_HI,input,/Phase U half-bridge/U_HI
 026,U101,13,LI,U_LO,input,/Phase U half-bridge/U_LO
 026,U101,14,VCC,GATE5,power_in,GATE5
-026,U101,15,AGND,GND,power_in,GND
+026,U101,15,AGND,GND,passive,/Phase U half-bridge/AGND_U
 026,U101,16,NC,NC,no_connect,unconnected-(U101-NC-Pad16)
 026,U101,17,PGND,GND,power_in,GND
 026,U101,18,PGND,GND,power_in,GND
@@ -634,11 +634,11 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 026,U201,8,NC,NC,no_connect,unconnected-(U201-NC-Pad8)
 026,U201,9,NC,NC,no_connect,unconnected-(U201-NC-Pad9)
 026,U201,10,HB,HB_V,passive,Net-(U201-HB)
-026,U201,11,HS,SW_V,passive,/Current sensing/SW_V
+026,U201,11,HS,SW_V,passive,/Phase V half-bridge/HS_V
 026,U201,12,HI,V_HI,input,/Phase V half-bridge/V_HI
 026,U201,13,LI,V_LO,input,/Phase V half-bridge/V_LO
 026,U201,14,VCC,GATE5,power_in,GATE5
-026,U201,15,AGND,GND,power_in,GND
+026,U201,15,AGND,GND,passive,/Phase V half-bridge/AGND_V
 026,U201,16,NC,NC,no_connect,unconnected-(U201-NC-Pad16)
 026,U201,17,PGND,GND,power_in,GND
 026,U201,18,PGND,GND,power_in,GND
@@ -685,11 +685,11 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 026,U301,8,NC,NC,no_connect,unconnected-(U301-NC-Pad8)
 026,U301,9,NC,NC,no_connect,unconnected-(U301-NC-Pad9)
 026,U301,10,HB,HB_W,passive,Net-(U301-HB)
-026,U301,11,HS,PH_W,passive,Net-(J301-PHASE)
+026,U301,11,HS,PH_W,passive,/Phase W half-bridge/HS_W
 026,U301,12,HI,W_HI,input,/Phase W half-bridge/W_HI
 026,U301,13,LI,W_LO,input,/Phase W half-bridge/W_LO
 026,U301,14,VCC,GATE5,power_in,GATE5
-026,U301,15,AGND,GND,power_in,GND
+026,U301,15,AGND,GND,passive,/Phase W half-bridge/AGND_W
 026,U301,16,NC,NC,no_connect,unconnected-(U301-NC-Pad16)
 026,U301,17,PGND,GND,power_in,GND
 026,U301,18,PGND,GND,power_in,GND
@@ -849,7 +849,7 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,C1009,1,1,CORE,passive,CORE
 044,C1009,2,2,GND,passive,GND
 044,C101,1,1,GATE5,passive,GATE5
-044,C101,2,2,GND,passive,GND
+044,C101,2,2,GND,passive,/Phase U half-bridge/AGND_U
 044,C1010,1,1,CORE,passive,CORE
 044,C1010,2,2,GND,passive,GND
 044,C1011,1,1,AUX18,passive,AUX18
@@ -871,7 +871,7 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,C1019,1,1,V33,passive,V33
 044,C1019,2,2,GND,passive,GND
 044,C102,1,1,GATE5,passive,GATE5
-044,C102,2,2,GND,passive,GND
+044,C102,2,2,GND,passive,/Phase U half-bridge/AGND_U
 044,C1020,1,1,V33,passive,V33
 044,C1020,2,2,GND,passive,GND
 044,C1021,1,1,CORE,passive,CORE
@@ -879,7 +879,7 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,C1022,1,1,V33,passive,V33
 044,C1022,2,2,GND,passive,GND
 044,C103,1,1,HB_U,passive,Net-(U101-HB)
-044,C103,2,2,SW_U,passive,/Current sensing/SW_U
+044,C103,2,2,SW_U,passive,/Phase U half-bridge/HS_U
 044,C104,1,1,BUS,passive,BUS
 044,C104,2,2,GND,passive,GND
 044,C105,1,1,BUS,passive,BUS
@@ -901,11 +901,11 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,C20,1,1,SYS5,passive,SYS5
 044,C20,2,2,GND,passive,GND
 044,C201,1,1,GATE5,passive,GATE5
-044,C201,2,2,GND,passive,GND
+044,C201,2,2,GND,passive,/Phase V half-bridge/AGND_V
 044,C202,1,1,GATE5,passive,GATE5
-044,C202,2,2,GND,passive,GND
+044,C202,2,2,GND,passive,/Phase V half-bridge/AGND_V
 044,C203,1,1,HB_V,passive,Net-(U201-HB)
-044,C203,2,2,SW_V,passive,/Current sensing/SW_V
+044,C203,2,2,SW_V,passive,/Phase V half-bridge/HS_V
 044,C204,1,1,BUS,passive,BUS
 044,C204,2,2,GND,passive,GND
 044,C205,1,1,BUS,passive,BUS
@@ -929,11 +929,11 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,C30,1,1,V33,passive,V33
 044,C30,2,2,GND,passive,GND
 044,C301,1,1,GATE5,passive,GATE5
-044,C301,2,2,GND,passive,GND
+044,C301,2,2,GND,passive,/Phase W half-bridge/AGND_W
 044,C302,1,1,GATE5,passive,GATE5
-044,C302,2,2,GND,passive,GND
+044,C302,2,2,GND,passive,/Phase W half-bridge/AGND_W
 044,C303,1,1,HB_W,passive,Net-(U301-HB)
-044,C303,2,2,PH_W,passive,Net-(J301-PHASE)
+044,C303,2,2,PH_W,passive,/Phase W half-bridge/HS_W
 044,C304,1,1,BUS,passive,BUS
 044,C304,2,2,GND,passive,GND
 044,C305,1,1,BUS,passive,BUS
@@ -1413,11 +1413,11 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,U101,8,NC,NC,no_connect,unconnected-(U101-NC-Pad8)
 044,U101,9,NC,NC,no_connect,unconnected-(U101-NC-Pad9)
 044,U101,10,HB,HB_U,passive,Net-(U101-HB)
-044,U101,11,HS,SW_U,passive,/Current sensing/SW_U
+044,U101,11,HS,SW_U,passive,/Phase U half-bridge/HS_U
 044,U101,12,HI,U_HI,input,/Phase U half-bridge/U_HI
 044,U101,13,LI,U_LO,input,/Phase U half-bridge/U_LO
 044,U101,14,VCC,GATE5,power_in,GATE5
-044,U101,15,AGND,GND,power_in,GND
+044,U101,15,AGND,GND,passive,/Phase U half-bridge/AGND_U
 044,U101,16,NC,NC,no_connect,unconnected-(U101-NC-Pad16)
 044,U101,17,PGND,GND,power_in,GND
 044,U102,1,1A,U_H,input,/PWM.U_H
@@ -1462,11 +1462,11 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,U201,8,NC,NC,no_connect,unconnected-(U201-NC-Pad8)
 044,U201,9,NC,NC,no_connect,unconnected-(U201-NC-Pad9)
 044,U201,10,HB,HB_V,passive,Net-(U201-HB)
-044,U201,11,HS,SW_V,passive,/Current sensing/SW_V
+044,U201,11,HS,SW_V,passive,/Phase V half-bridge/HS_V
 044,U201,12,HI,V_HI,input,/Phase V half-bridge/V_HI
 044,U201,13,LI,V_LO,input,/Phase V half-bridge/V_LO
 044,U201,14,VCC,GATE5,power_in,GATE5
-044,U201,15,AGND,GND,power_in,GND
+044,U201,15,AGND,GND,passive,/Phase V half-bridge/AGND_V
 044,U201,16,NC,NC,no_connect,unconnected-(U201-NC-Pad16)
 044,U201,17,PGND,GND,power_in,GND
 044,U202,1,1A,V_H,input,/PWM.V_H
@@ -1512,11 +1512,11 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,U301,8,NC,NC,no_connect,unconnected-(U301-NC-Pad8)
 044,U301,9,NC,NC,no_connect,unconnected-(U301-NC-Pad9)
 044,U301,10,HB,HB_W,passive,Net-(U301-HB)
-044,U301,11,HS,PH_W,passive,Net-(J301-PHASE)
+044,U301,11,HS,PH_W,passive,/Phase W half-bridge/HS_W
 044,U301,12,HI,W_HI,input,/Phase W half-bridge/W_HI
 044,U301,13,LI,W_LO,input,/Phase W half-bridge/W_LO
 044,U301,14,VCC,GATE5,power_in,GATE5
-044,U301,15,AGND,GND,power_in,GND
+044,U301,15,AGND,GND,passive,/Phase W half-bridge/AGND_W
 044,U301,16,NC,NC,no_connect,unconnected-(U301-NC-Pad16)
 044,U301,17,PGND,GND,power_in,GND
 044,U302,1,1A,W_H,input,/PWM.W_H

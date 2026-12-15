@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-15T07:31:23",
+    "date": "2026-12-15T08:17:46",
     "ignored_checks": [
         {
             "description": "Global label only appears once in the schematic",
@@ -73,27 +73,27 @@
         },
         {
             "path": "/Phase U half-bridge/",
-            "uuid_path": "/1bf46834-1814-522a-aca3-5f2ab3ac786d/b449d17c-de33-5a80-9593-57286d912adb",
+            "uuid_path": "/1bf46834-1814-522a-aca3-5f2ab3ac786d/f190d67a-2f10-5cc9-a6c8-0543239bc318",
             "violations": []
         },
         {
             "path": "/Phase V half-bridge/",
-            "uuid_path": "/1bf46834-1814-522a-aca3-5f2ab3ac786d/84c2118f-9898-5333-b192-bcdeededc9fd",
+            "uuid_path": "/1bf46834-1814-522a-aca3-5f2ab3ac786d/e86fd54a-9f1f-5bd0-a3cc-3969b352ad9e",
             "violations": []
         },
         {
             "path": "/Phase W half-bridge/",
-            "uuid_path": "/1bf46834-1814-522a-aca3-5f2ab3ac786d/68212878-a3e3-570b-ab61-a7795adabfb3",
+            "uuid_path": "/1bf46834-1814-522a-aca3-5f2ab3ac786d/38a6f5ca-4841-5df3-aafa-1c26da8a80ee",
             "violations": []
         },
         {
             "path": "/Encoder/",
-            "uuid_path": "/1bf46834-1814-522a-aca3-5f2ab3ac786d/e6c7823d-8421-5f4f-bf12-95fda8d719d2",
+            "uuid_path": "/1bf46834-1814-522a-aca3-5f2ab3ac786d/05b4a189-c0bc-5b01-a8df-6191268c7049",
             "violations": []
         },
         {
             "path": "/Current sensing/",
-            "uuid_path": "/1bf46834-1814-522a-aca3-5f2ab3ac786d/0a86ba6e-f9da-5084-bcae-2a4d270cf161",
+            "uuid_path": "/1bf46834-1814-522a-aca3-5f2ab3ac786d/61de4953-d2da-5f92-8c96-3a36bb93b3a6",
             "violations": []
         }
     ],

@@ -188,6 +188,8 @@ def build(pinsrc):
     for v, src in (('LMG2100R026', 'U101'), ('LMG2100R044', 'U101_044')):
         if src not in P:
             continue
+        # AGND is the internally referenced low-side source, used only for local bypass.
+        P[src]['15'] = ('AGND', 'passive')
         pg = [k for k in ('6', '17', '18') if k in P[src]]
         ic(v, src, {'L': ['12', '13', None, None, '14', None, '15', None], 'R': ['7', None, '10', '11', None, '5', None, None], 'B': pg},
            w=20.32, hidden=('1', '2', '3', '4', '8', '9', '16'))

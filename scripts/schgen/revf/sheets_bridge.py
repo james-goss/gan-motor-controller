@@ -55,9 +55,13 @@ def bridge(ph):
     # gate-drive supply with its two caps
     s.wire(vc, (119.38, vc[1]))
     s.rail('GATE5', (119.38, vc[1]))
-    s.decap(r('C01'), 139.7, vc[1])
-    s.decap(r('C02'), 129.54, vc[1])
-    s.wire(ag, (147.32, ag[1]), (147.32, ag[1] + 5.08)); s.gnd((147.32, ag[1] + 5.08))
+    # TI section 8.4.1: isolate driver bypass from the external PGND pour.
+    yg = round(ag[1] + 5.08, 4)
+    for cap, x in [('C01', 139.7), ('C02', 129.54)]:
+        s.vpart(r(cap), x, vc[1], refpos=(x - 2.54, vc[1] + 2.54), valpos=(x - 2.54, vc[1] + 5.08), justify='right')
+        s.wire((x, vc[1] + 7.62), (x, yg))
+    s.wire(ag, (147.32, yg), (129.54, yg))
+    s.lbl('AGND_' + ph, (129.54, yg), 180)
     # power ground pins tied together
     pg = sorted([s.P(q, k) for k in ('6', '17', '18') if k in [pp['num'] for pp in s.parts[(q, 1)].ls.pins]])
     yb = pg[0][1] + 2.54
@@ -74,9 +78,12 @@ def bridge(ph):
         s.decap(r(c), 182.88 + i * 15.24, yr)
     # bootstrap
     xb = 180.34
-    s.wire(hb, (xb, hb[1]))
-    s.vpart(r('C03'), xb, hb[1])
-    s.wire(hs, (172.72, hs[1]), (172.72, sw[1]))
+    # HS is internally tied to SW. Keep the bootstrap return local.
+    s.wire(hb, (176.53, hb[1]), (176.53, 71.12), (xb, 71.12))
+    s.vpart(r('C03'), xb, 71.12)
+    s.wire(hs, (176.53, hs[1]), (176.53, 78.74), (xb, 78.74))
+    s.wire((xb, 78.74), (195.58, 78.74), (195.58, 76.2))
+    s.lbl('HS_' + ph, (195.58, 76.2))
     # switch node -> shunt -> phase pad
     ys = sw[1]
     if shunt:
