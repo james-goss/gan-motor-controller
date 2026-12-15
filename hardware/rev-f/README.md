@@ -1,12 +1,12 @@
 # Rev F · Rear-mounted GaN drive
 
-**Design review only.** Both KiCad projects have connected schematics and a first placement on a 50 mm, six-layer PCB. Both have partial routing. See the [copper views and FPGA clearance map](Routing.pdf) and [routing review](Routing.md). Do not fabricate, order a production BOM or energise these files.
+**Design review only.** Both KiCad projects have connected schematics and placement on a 55 mm, six-layer PCB. Both have partial routing. See the [copper views and FPGA clearance map](Routing.pdf) and [routing review](Routing.md). Do not fabricate, order a production BOM or energise these files.
 
 **[Front and rear probe map](Test-points.pdf)** · [Test point coordinates](Test-points.csv) · [Probe checks](Routing.md#test-points)
 
 [Download the offline viewer](Viewer.html) and open locally. Switch between the two power stages, open the cover or explode the stack. Select JST PH, USB-C or XT30 for a close-up. The LED controls simulate states.
 
-![Fitted Ø55 motor and controller](renders/closed.png)
+![Fitted Ø60 motor and controller](renders/closed.png)
 
 | KiCad 10 project | Schematic | Board | Checks |
 |---|---|---|---|
@@ -20,15 +20,15 @@ Open the project from its complete folder. The root sheet links to 13 circuits. 
 ## What changed from Rev E
 
 - Added the integrated FPGA, driver, sensing, protection, configuration, power and service circuits. Placed 72 additional parts and linked the footprints to schematic symbols. Phase leads still exit internally at 30° intervals.
-- Matched the motor, mounting ring and cover at **Ø55 mm**. The three recessed screws share the board mounting axes. There are no external ears.
+- Matched the motor, mounting ring and cover at **Ø60 mm**. The three recessed screws share the board mounting axes. There are no external ears.
 - All three board connectors overhang their local PCB edges. J3 now uses the GCT USB4105 footprint and corresponding 3D model. The rounded USB port includes a shallow shoulder pocket. See the [port measurements](Mechanics.md) and [USB detail](renders/usbView.png).
 - Preserved both GaN options, five indicators, the central magnetic encoder, and separate insulated interfaces on both sides of the power stages.
 
 ## Checks and assumptions
 
-KiCad 10.0.8 reported zero ERC violations, zero schematic parity issues and no DRC violations apart from **182 unconnected items on R026 and 181 on R044**. The DC bus and phase power paths have copper continuity. L2 and L5 carry ground. L3 shares the bus and FPGA core in separate regions. L4 distributes V33 and AUX18. The U and V current sense pairs remain open. The three Dwgs.User outlines reserve rear thermal contact areas pending electrical and thermal review.
+KiCad 10.0.8 reported zero ERC violations, zero schematic parity issues and no DRC violations apart from **182 unconnected items on R026 and 181 on R044**. The DC bus and phase power paths have copper continuity. L2 and L5 carry ground. L3 shares the bus and FPGA core in separate regions. L4 distributes V33 and AUX18 and carries parallel phase pours in the motor sector. See the [phase current calculations](Phase-loss.md). The U and V current sense pairs remain open. The three Dwgs.User outlines reserve rear thermal contact areas pending electrical and thermal review.
 
-The 0.20 mm default clearance has local exceptions of 0.15 mm between pads on the same part and between IC pads and tracks, and 0.125 mm between U10 pads and vias. R044 needs 45 nominal 0.20 mm through holes in the switch packages, so that project uses a 0.20 mm minimum finished drill. Fabricator approval, via filling/capping, mask, paste and annular ring review are outstanding. A back-side component rule reserves the encoder area for U30, C30 and C31. [Geometric checks](geometry.txt) independently include the through-hole reserves. The smallest checked gap is 0.066 mm between the U40 courtyard and the J1 hole reserve. Review that margin before routing. The stock USB4105 footprint has about 0.194 mm between its locating holes and adjacent pads. A J3-only hole clearance rule permits 0.19 mm there, subject to fabricator approval. Other footprints retain 0.25 mm.
+The 0.20 mm default clearance has local exceptions of 0.15 mm between pads on the same part and between IC pads and tracks, and 0.125 mm between U10 pads and vias. R044 needs 45 nominal 0.20 mm through holes in the switch packages, so that project uses a 0.20 mm minimum finished drill. Fabricator approval, via filling/capping, mask, paste and annular ring review are outstanding. A back-side component rule reserves the encoder area for U30, C30 and C31. [Geometric checks](geometry.txt) independently include the through-hole reserves. The smallest checked gap is 0.060 mm between the D1 and C3/C4 courtyard outlines. Check placement tolerances before release. The stock USB4105 footprint has about 0.194 mm between its locating holes and adjacent pads. A J3-only hole clearance rule permits 0.19 mm there, subject to fabricator approval. Other footprints retain 0.25 mm.
 
 The ERC result checks the symbols as drawn. Source terminals are designated on the input connectors and outgoing sides of the shunt and converter inductors. U41 represents the common SYS5 source for ERC. U50 feeds the same rail through a second ideal diode. Generic passive pins, custom symbols and global labels cannot establish the accuracy of pin functions, start-up, I/O voltages or fail-safe operation.
 

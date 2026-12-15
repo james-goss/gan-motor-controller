@@ -24,10 +24,10 @@ for var in ["026","044"]:
  for k in g['scenes'][0]['nodes']:rec(k,np.eye(4))
  for k,ang in [('J3',45.35),('J4',180),('J1',0)]:
   x,z,y=np.concatenate(r[k]).T;t=np.deg2rad(ang);v=np.array([x*np.cos(t)-y*np.sin(t),x*np.sin(t)+y*np.cos(t),z]).T
-  front,edge,width,height,mid,corner=dict(J3=(25.725,23.25,9.64,3.86,3.325,1.83),J1=(25.5,24.05,10.90,6.1,4.095,.62),J4=(27.15,25,8.60,5.55,4.02,.38))[k]
+  front,edge,width,height,mid,corner=dict(J3=(28.225,25.75,9.64,3.86,3.325,1.83),J1=(28.38,26.8,10.90,6.1,4.095,.62),J4=(29.65,27.5,8.60,5.55,4.02,.38))[k]
   assert abs(v[:,0].max()-front)<.002
-  assert np.max(np.hypot(v[:,0],v[:,1]))<=27.5
-  w=v[np.hypot(v[:,0],v[:,1])>25.399]
+  assert np.max(np.hypot(v[:,0],v[:,1]))<=30.0
+  w=v[np.hypot(v[:,0],v[:,1])>27.899]
   # Signed distance from the projected vertices to the rounded port.
   a=np.abs(w[:,1:]-[0,mid])-[width/2-corner,height/2-corner]
   gap=corner-np.linalg.norm(np.maximum(a,0),axis=1)-np.minimum(np.max(a,axis=1),0)

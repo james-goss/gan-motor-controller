@@ -57,9 +57,18 @@ for variant in ("026", "044"):
                           node(gate, 11).GetNetname()])
     assert len(switching) == 8
 
-    # Compare projected switching lands and filled outer polygons to actual inner fills.
+    # Require the additional copper while keeping power and ground clear of it.
+    expected = {node(f"U{i}01", 5).GetNetname() for i in (1, 2, 3)}
+    expected.update(node(r, 2).GetNetname() for r in ("R110", "R210"))
+    for layer in (pcb.In3_Cu, pcb.B_Cu):
+        actual = {z.GetNetname() for z in board.Zones() if not z.GetIsRuleArea()
+                  and z.GetLayer() == layer and z.GetNetname() in switching
+                  and z.GetFilledPolysList(layer).Area() > 0}
+        assert actual == expected, (variant, layer, actual)
+    # Compare projected switching lands and polygons to all unrelated inner fills.
     internal = (pcb.In1_Cu, pcb.In2_Cu, pcb.In3_Cu, pcb.In4_Cu)
-    planes = [z for z in board.Zones() if not z.GetIsRuleArea() and z.GetLayer() in internal]
+    planes = [z for z in board.Zones() if not z.GetIsRuleArea()
+              and z.GetLayer() in internal and z.GetNetname() not in switching]
     assert {z.GetLayer() for z in planes} == set(internal)
 
     def clear_of_planes(shape, name):

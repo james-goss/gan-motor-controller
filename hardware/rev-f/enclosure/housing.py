@@ -3,8 +3,8 @@ Z=0 is PCB underside. See README before considering detailed mechanical design."
 import cadquery as c, math
 from pathlib import Path
 out=Path(__file__).resolve().parent
-capR,bore,wallZ=27.5,25.4,6.4
-motorR=27.5 # Example stator radius, not a vendor model
+capR,bore,wallZ=30.0,27.9,6.4
+motorR=30.0 # Example stator radius, not a vendor model
 def disk(r,z,h,b=0):
  p=c.Workplane('XY',origin=(0,0,z)).circle(r)
  if b:p=p.circle(b)
@@ -33,11 +33,11 @@ def port(angle,width,height,z,rad,start=23):
  cutter=c.Workplane('XY').box(31-start,width,height).edges('|X').fillet(rad)
  return cutter.translate(((31+start)/2,0,z)).rotate((0,0,0),(0,0,1),angle)
 # Contact window, plug shoulder relief and power connector opening.
-windows=[port(45.35,9.64,3.86,split,1.83),port(45.35,12.4,5.9,split,2.7,26.04),
+windows=[port(45.35,9.64,3.86,split,1.83),port(45.35,12.4,5.9,split,2.7,28.54),
          port(180,8.60,5.55,4.02,.38,18.9),port(0,10.90,6.10,4.095,.62,24.3)]
 for t in windows:
  lid=lid.cut(t);rim=rim.cut(t)
-lid=lid.cut(block(10,14.15,1.15,19.6,0,5.99))
+lid=lid.cut(block(10,14.15,1.15,22.7,0,5.99))
 base=c.Assembly(name='base')
 cover=c.Assembly(name='cover')
 motor=c.Assembly(name='motor')
@@ -45,7 +45,7 @@ tim=c.Assembly(name='pads')
 # Shared M2 axes. The spacers set the stack independently of pad compression.
 flange=disk(motorR,-7,2.8,19.6)
 for i,a in enumerate(angles):
- x,y=xy(a,22.15)
+ x,y=xy(a,24.65)
  lid=lid.cut(disk(1.16,6,4).translate((x,y,0))).cut(disk(2.11,6.83,2).translate((x,y,0)))
  head=disk(1.94,6.83,.91).cut(c.Workplane('XY').polygon(6,1.72).extrude(1).translate((0,0,7.15)))
  add(cover,head.translate((x,y,0)),f'Flush screw {i+1}',dark)
@@ -65,11 +65,11 @@ for i,a in enumerate([-138,-90,-42]):
 # Cut flutes into lid, avoiding LED window row. Remaining web 1.1 mm.
 for i in range(-5,6):
  y=3.55*i
- w=2*math.sqrt(24**2-y*y)
+ w=2*math.sqrt(26**2-y*y)
  left=-w/2 if i<1 or i>3 else -15
  right=min(w/2,13) if abs(y)<9 else w/2
  cut=c.Workplane('XY',origin=((left+right)/2,y,7.5)).slot2D(right-left,1.85).extrude(1)
- for a in angles:cut=cut.cut(disk(2.9,7.2,2).translate((*xy(a,22.15),0)))
+ for a in angles:cut=cut.cut(disk(2.9,7.2,2).translate((*xy(a,24.65),0)))
  lid=lid.cut(cut)
 for i,col in enumerate([(.97,.55,.05),(.21,.86,.39),(.21,.86,.39),(.07,.48,1),(.91,.09,.08)]):
  x,y=-17.98,11.53-1.32*i
@@ -79,8 +79,8 @@ assert len(lid.solids().vals())==len(rim.solids().vals())==1
 assert lid.intersect(rim).val().Volume()<1e-6
 add(cover,lid,'Fluted lid and three contact bosses',blue)
 add(base,rim,'Carrier with magnet aperture',dark)
-flange=flange.cut(disk(27.6,-5.05,.23,27.25))
-add(motor,disk(27.5,-5.05,.23,27.25),'Flush accent',gold)
+flange=flange.cut(disk(30.1,-5.05,.23,29.75))
+add(motor,disk(30.0,-5.05,.23,29.75),'Flush accent',gold)
 add(motor,flange,'Internal mounting ring',blue)
 stator=disk(motorR,-23,16,22.4).edges('<Z').fillet(.22)
 for n in range(7):stator=stator.cut(disk(motorR+.1,-21+2*n,.12,motorR-.05))
@@ -93,7 +93,7 @@ add(motor,disk(15.8,-22.7,15.6,4.05),'Rotor envelope',grey)
 add(motor,disk(4,-25,20.6),'Shaft',al)
 add(motor,disk(3,-4.4,2),'Magnet',gold)
 for part in [lid,rim,flange,stator]:
- assert part.cut(disk(27.5001,-30,50)).val().Volume()<1e-6
+ assert part.cut(disk(30.0001,-30,50)).val().Volume()<1e-6
 c.exporters.export(flange,str(out/'Mount-ring.step'))
 for n,a in [('Carrier',base),('Lid',cover),('Motor',motor),('Interface',tim)]:save(n,a)
 assembly.export(str(out/'Rear-module.step'))

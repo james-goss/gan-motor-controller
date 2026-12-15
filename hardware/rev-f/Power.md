@@ -37,6 +37,8 @@ I adapted TI equations 3–5 on page 17 to a rotating sinusoidal load. Mean abso
 
 At equal 100 °C bridge watts, 10 A on R044 maps to **12.84 A on R026**, or **12.44 A** when both designs also pay for two 1 mΩ phase shunts. At 25 °C the corresponding estimates are 11.88 and 11.57 A. At 12 A and 100 °C, R026 plus the two shunts dissipate about 2.39 W. A 20 A sinusoidal peak corresponds to 14.14 A RMS before ripple. It is a separate burst target. A stalled rotor can concentrate loss in one leg. Validate that condition separately.
 
+See the [phase copper calculations](Phase-loss.md) for the 55 mm board. Add the copper loss separately when using the totals above.
+
 These figures exclude dynamic on-resistance, driver overhead, bootstrap recovery, PWM harmonic current, DC shunt and connector losses, PCB losses, motor losses, regulators and FPGA. Total board heat will be higher. Do not turn TI's package current numbers or the equal-loss calculation into a board rating.
 
 ## How frequency buys space

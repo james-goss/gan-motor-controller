@@ -13,7 +13,7 @@ for var in ('026','044'):
     assert {'R1','R110','R210','U103','U203','RT1','D10','D11','D12','D13','D14'}<=set(d)
     layers={k:r['Face'] for k,r in rows.items()}
     shapes={}
-    board=Point(0,0).buffer(25,256).intersection(box(-26,-26,24.05,26))
+    board=Point(0,0).buffer(27.5,256).difference(box(26.8,-4,28,4))
     assert len(d['J1']['pads'])==4
     for num,pt,w,h in d['J1']['pads']:
         assert board.contains(Point(pt).buffer(max(w,h)/2+.25))
@@ -55,12 +55,12 @@ for var in ('026','044'):
     print('adjacent package centre spacing',round(math.dist(d['U101']['loc'],d['U201']['loc']),3),'mm')
 
     # The rounded relief between USB anchors is contained inside this conservative box.
-    relief=rotate(box(23.25,-2.8,26,2.8),-45.35,origin=(0,0))
+    relief=rotate(box(25.75,-2.8,28,2.8),-45.35,origin=(0,0))
     for k in d:
         if k!='J3':assert not shapes[k].intersects(relief),k
     for k,radius in [('H1',1.95),('H2',1.95),('H3',1.95)]:
         centre=Point(d[k]['loc'])
-        assert abs(centre.distance(Point(0,0))-22.15)<.001
+        assert abs(centre.distance(Point(0,0))-24.65)<.001
         for j in d:
             if j!=k:assert shapes[j].distance(centre)>radius,(k,j)
     print('M2 supports clear, USB centre relief clear of adjacent courtyards')
