@@ -1,18 +1,14 @@
 # GaN Motor Controller
 
-A hobby brushless (BLDC/PMSM) motor controller built around GaN FETs, with field-oriented control (FOC) running on an FPGA.
+Rev G is a 55 mm six-layer BLDC/PMSM controller for a 60 mm rear motor module. It combines a Spartan-7 FPGA, three integrated GaN half-bridges, U/W current sensing and a magnetic encoder. Field-oriented control is planned.
 
-Rev A is one round 6-layer board, 50 mm across, that sits on the back of the motor: an AMD Spartan-7 FPGA, three TI LMG2100 GaN half-bridges, inline current sensing and an AS5047P encoder at the centre. 24 V (6S LiPo, 28 V max), 10 A continuous, 20 A peak. Built for a quasi-direct-drive actuator around a frameless motor.
+## Rev G engineering review
 
-Personal learning and portfolio project. Not a commercial product.
+[KiCad projects and 3D viewer](hardware/rev-g/) · [Review and limits](hardware/rev-g/Review.md) · [Layer plots](hardware/rev-g/Routing.pdf) · [Previous Rev F](hardware/rev-f/)
 
-## Rev F integrated design
+![Rev G assembly](hardware/rev-g/renders/split.png)
 
-[KiCad projects, schematic PDFs and interactive viewer](hardware/rev-f/) · [Connector views and enclosure](hardware/rev-f/Mechanics.md) · [Electrical review](hardware/rev-f/Features.md) · [Loss study](hardware/rev-f/Power.md)
-
-![Rev F rear module](hardware/rev-f/renders/split.png)
-
-Rev F links 197 schematic references to a 55 mm PCB inside a 60 mm rear module for each bridge option. See the [phase copper study](hardware/rev-f/Phase-loss.md). Both have [six-layer routing](hardware/rev-f/Routing.md) with zero open connections after refill. Signal integrity, supply margins and physical fit still need review. Use these for design review only. [Rev E](hardware/rev-e/) preserves the earlier placement study.
+Both layouts are routed. The ADC pin map changed. The 15 A RMS phase target requires prototype testing and input-current derating. Fabrication is on hold.
 
 ## What's here
 

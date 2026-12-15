@@ -1,0 +1,31 @@
+# Phase paths at 15 A RMS
+
+[Design review](Review.md) · [Results and mesh convergence](Phase-loss.csv) · [Filled copper plots](Routing.pdf)
+
+Balanced sinusoidal currents, 100 °C copper and 0.025 mm mesh. The previous mirrored design at e3a2345 dissipated 0.897 and 0.928 W at this load. The new estimate is **0.657 and 0.702 W**. Two 1 mΩ shunts add another 0.450 W. Phase V runs directly to its terminal.
+
+| Board | Path | mΩ | mV RMS | mW | Highest barrel segment A RMS |
+|---|---|---:|---:|---:|---:|
+| R026 | U | 1.105 | 16.58 | 249 | 2.82 |
+| R026 | V | 0.871 | 13.07 | 196 | 3.15 |
+| R026 | W | 0.945 | 14.18 | 213 | 2.60 |
+| R044 | U | 1.241 | 18.62 | 279 | 2.65 |
+| R044 | V | 0.961 | 14.42 | 216 | 2.79 |
+| R044 | W | 0.918 | 13.76 | 206 | 3.40 |
+
+The outer-only case suppresses conduction in both inner films. The 250 mW column is an illustrative per-path budget. Barrel current scales with phase current and is uneven. The most loaded barrel section reaches roughly 4.8 A at the sinusoidal crest on R044 W. No via ampacity is implied.
+
+## Method and limits
+
+1. [Export](export_phase.py) the filled KiCad zones, switch pads, shunt pads, motor lands and same-net through vias. The paths run from bridge pin 5 to the phase land, split at each shunt. U and W each sum two separate solves. The model excludes the narrow amplifier sense branches and their two U crossover vias from the motor path. The recalculation after routing gives the same tabulated losses. V runs directly to the terminal.
+2. [Solve](phase_loss.py) a square resistor mesh on each sheet. Use 35 µm on L1/L6, 17.5 µm on L3/L4, a 1.60 mm board and inner phase layers at 0.55 and 1.05 mm from the front. Use 20 µm barrel plating and nominal 0.30 mm holes for the phase vias. These are modelling assumptions. Replace them with the fabricator's actual stack and plating minima. KiCad's nominal inner thickness remains 35 µm.
+3. Use [annealed copper](https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular31e3.pdf#page=55) with resistivity 1.7241 × 10⁻⁸ Ω m at 20 °C and temperature coefficient 0.00393/K. At 100 °C this gives about 0.647 mΩ/square externally, 1.295 mΩ/square internally and 1.92 mΩ per full via using R = ρL/(πdt). The solver connects barrels at each contacted layer and computes current sharing. Loss is I²R and drop is IR.
+4. Treat device lands, shunt contacts, via rings and the plated terminal as equipotential contacts. The terminal can accept current from each layer. This optimistic model excludes pad contact resistance, solder, barrel spreading at the lug, etch tolerance, package parasitics and three-dimensional crowding. Halving mesh pitch from 0.05 to 0.025 mm changed the six L4 estimates by less than 1.8%. That checks discretisation only.
+5. RMS scaling assumes resistive current sharing. Switching edges, skin and proximity effects, thermal gradients, cooling contact, stall, phase imbalance and the hot stator need separate analysis. Verify drop by four-wire measurement, temperature under load, EMI and switching overshoot on completed hardware. Keep the boards unpowered until the electrical review is complete.
+
+Reproduce after refilling both boards. Use the KiCad 10 Python interpreter for the first command and Python with NumPy, SciPy and Shapely 2 for the second.
+
+```sh
+"$KICAD_PYTHON" export_phase.py > phase.json
+python3 phase_loss.py < phase.json > Phase-loss.csv
+```

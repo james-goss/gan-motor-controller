@@ -1,0 +1,2606 @@
+(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0")
+(uuid "e9f75319-b10e-53c3-8f94-4e612bba1f71")
+(paper "A4")
+(title_block (title "Power input, DC link and 5 V supplies") (date "2026-12-16") (rev "G") (company "gan-motor-controller")
+)
+(lib_symbols
+(symbol "RevF:XT30_Male" (pin_names (offset 0.762)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "J" (at -5.08 3.81 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "XT30_Male" (at -5.08 -6.35 0) (effects (font (size 1.27 1.27)) (justify left top)))
+(property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "XT30 PCB plug" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "XT30_Male_1_1" (rectangle (start -5.08 2.54) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
+(pin passive line (at 7.62 0 180) (length 2.54) (name "POS" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 7.62 -2.54 180) (length 2.54) (name "NEG" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+)
+(embedded_fonts no))
+	(symbol "power:PWR_FLAG"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "RevF:D_TVS"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "D_Zener"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Zener diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "D_TVS_0_1"
+			(polyline
+				(pts
+					(xy -1.27 -1.27) (xy -1.27 1.27) (xy -0.762 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 0) (xy -1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "D_TVS_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "power:GND"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "GND_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "GND_1_1"
+			(pin power_in line
+				(at 0 0 270)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "RevF:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "RevF:BUS"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BUS"
+			(at 0 3.556 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power rail BUS"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "BUS_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "BUS_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "RevF:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "RevF:INA241A3_BUS" (pin_names (offset 0.762)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "U" (at -7.62 6.35 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "INA241A3_BUS" (at -7.62 -6.35 0) (effects (font (size 1.27 1.27)) (justify left top)))
+(property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "INA241A3_BUS_1_1" (rectangle (start -7.62 5.08) (end 7.62 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
+(pin input line (at -10.16 2.54 0) (length 2.54) (name "IN-" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -2.54 0) (length 2.54) (name "IN+" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))
+(pin output line (at 10.16 0 180) (length 2.54) (name "OUT" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 0 7.62 270) (length 2.54) (name "VS" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 0 7.62 270) (length 2.54) (hide yes) (name "REF1" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 0 -7.62 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 0 -7.62 90) (length 2.54) (hide yes) (name "RES" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 0 -7.62 90) (length 2.54) (hide yes) (name "REF2" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+)
+(embedded_fonts no))
+	(symbol "RevF:V33"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "V33"
+			(at 0 3.556 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power rail V33"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "V33_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "V33_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "RevF:LMR16006Y" (pin_names (offset 0.762)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "U" (at -7.62 6.35 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "LMR16006Y" (at -7.62 -8.89 0) (effects (font (size 1.27 1.27)) (justify left top)))
+(property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "LMR16006Y_1_1" (rectangle (start -7.62 5.08) (end 7.62 -7.62) (stroke (width 0.254) (type default)) (fill (type background)))
+(pin power_in line (at -10.16 2.54 0) (length 2.54) (name "VIN" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+(pin passive line (at -10.16 -2.54 0) (length 2.54) (name "SHDN" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 10.16 2.54 180) (length 2.54) (name "CB" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin output line (at 10.16 0 180) (length 2.54) (name "SW" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+(pin input line (at 10.16 -5.08 180) (length 2.54) (name "FB" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 0 -10.16 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+)
+(embedded_fonts no))
+	(symbol "RevF:L"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "L"
+			(at -1.27 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "L"
+			(at 1.905 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Inductor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "inductor choke coil reactor magnetic"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "L_0_1"
+			(arc
+				(start 0 2.54)
+				(mid 0.6323 1.905)
+				(end 0 1.27)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 0 1.27)
+				(mid 0.6323 0.635)
+				(end 0 0)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 0 0)
+				(mid 0.6323 -0.635)
+				(end 0 -1.27)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 0 -1.27)
+				(mid 0.6323 -1.905)
+				(end 0 -2.54)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "L_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "RevF:D_Schottky"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "D_Schottky"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Schottky diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "diode Schottky"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "D_Schottky_0_1"
+			(polyline
+				(pts
+					(xy -1.905 0.635) (xy -1.905 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.635 -1.27) (xy -0.635 -0.635)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 0) (xy -1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "D_Schottky_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "RevF:GATE5"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GATE5"
+			(at 0 3.556 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power rail GATE5"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "GATE5_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "GATE5_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "RevF:MAX40200" (pin_names (offset 0.762)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "U" (at -7.62 6.35 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "MAX40200" (at -7.62 -6.35 0) (effects (font (size 1.27 1.27)) (justify left top)))
+(property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "MAX40200_1_1" (rectangle (start -7.62 5.08) (end 7.62 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
+(pin power_in line (at -10.16 2.54 0) (length 2.54) (name "VDD" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -2.54 0) (length 2.54) (name "EN" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 10.16 2.54 180) (length 2.54) (name "OUT" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 0 -7.62 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+(pin no_connect line (at 0 0 0) (length 0) (hide yes) (name "NC" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+)
+(embedded_fonts no))
+	(symbol "RevF:USB5"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "USB5"
+			(at 0 3.556 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power rail USB5"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "USB5_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "USB5_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "RevF:SYS5"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SYS5"
+			(at 0 3.556 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power rail SYS5"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "SYS5_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "SYS5_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "RevF:MountingHole_Pad"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "H"
+			(at 0 6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole_Pad"
+			(at 0 4.445 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole with connection"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "mounting hole"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "MountingHole_Pad_0_1"
+			(circle
+				(center 0 1.27)
+				(radius 1.27)
+				(stroke
+					(width 1.27)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "MountingHole_Pad_1_1"
+			(pin input line
+				(at 0 -2.54 90)
+				(length 2.54)
+				(name "CASE"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
+(text "Notes" (exclude_from_sim no) (at 17.78 172.72 0) (effects (font (size 1.524 1.524) (bold yes)) (justify left bottom)) (uuid "4575179f-767c-5b09-bf58-aad876bfe44f"))
+(text "1. J1 XT30 takes the 6S pack (28 V max). D1 clamps transients on VIN before the DC-link shunt R1." (exclude_from_sim no) (at 17.78 177.165 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1ef88f95-42cb-53e5-8689-122cddbc7356"))
+(text "2. U5 reads R1 at 50 mV/A. REF1 to V33, REF2 and RES to GND. I_BUS zero = V33/2." (exclude_from_sim no) (at 17.78 180.975 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "54377938-fb5d-52ae-a2fe-c3ac054065c0"))
+(text "3. C3 and C4 are optional bulk positions (DNP)." (exclude_from_sim no) (at 17.78 184.785 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "91b8557d-9db1-5206-bc3e-be56f65ae4c6"))
+(text "4. GATE5 powers the GaN drivers. SYS5 is GATE5 or USB 5 V through ideal diodes U41 and U50." (exclude_from_sim no) (at 17.78 188.595 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "dc86cb75-6a07-585e-a1cb-28d0794f79a9"))
+(rectangle (start 15.24 27.94) (end 195.58 104.14) (stroke (width 0) (type dash)) (fill (type none)) (uuid "a417429d-467b-57ae-aa44-dbd6f0caa8ee"))
+(text "Power input and DC link" (exclude_from_sim no) (at 16.51 31.75 0) (effects (font (size 1.524 1.524) (bold yes)) (justify left bottom)) (uuid "47dc5f57-0c7c-5249-aeae-ade4703eaae6"))
+(label "VIN" (at 48.26 60.96 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a2f13bac-666b-5d06-8534-e56e1c80374a"))
+(hierarchical_label "I_BUS" (shape output) (at 134.62 88.9 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "653037f2-1c51-552a-9610-70fe602bb9f2"))
+(rectangle (start 15.24 109.22) (end 195.58 162.56) (stroke (width 0) (type dash)) (fill (type none)) (uuid "f850449a-7fdc-5f54-a994-f85e22379936"))
+(text "Gate-drive supply GATE5 (LMR16006, 5 V)" (exclude_from_sim no) (at 16.51 113.03 0) (effects (font (size 1.524 1.524) (bold yes)) (justify left bottom)) (uuid "53964f5d-b254-572f-980d-9c96f402c4d5"))
+(no_connect (at 66.04 137.16) (uuid "38fe19af-d8ea-5ad0-a1f3-e39a68b3d2a0"))
+(rectangle (start 203.2 27.94) (end 284.48 104.14) (stroke (width 0) (type dash)) (fill (type none)) (uuid "2dcc1f7b-7af1-5009-ac0d-db6efd6b3eaa"))
+(text "SYS5: GATE5 or USB (ideal-diode OR)" (exclude_from_sim no) (at 204.47 31.75 0) (effects (font (size 1.524 1.524) (bold yes)) (justify left bottom)) (uuid "2685b267-fd43-5196-ba92-7b031d94b0a3"))
+(rectangle (start 203.2 109.22) (end 284.48 139.7) (stroke (width 0) (type dash)) (fill (type none)) (uuid "3173592c-2355-5222-8db4-7e25da9c9499"))
+(text "Mounting holes (isolated)" (exclude_from_sim no) (at 204.47 113.03 0) (effects (font (size 1.524 1.524) (bold yes)) (justify left bottom)) (uuid "805db7b3-c48e-5c16-a63d-623294b71ab0"))
+(no_connect (at 218.44 127.0) (uuid "e55f95df-f475-509e-a535-c6d2ec15659f"))
+(no_connect (at 241.3 127.0) (uuid "3082aa87-8023-54c4-adff-8c3a7effeb89"))
+(no_connect (at 264.16 127.0) (uuid "e9caed95-4bf0-5340-8910-2da43cd357be"))
+(junction (at 60.96 60.96) (diameter 0) (color 0 0 0 0) (uuid "1d6b62e9-7ceb-5f82-8b46-28f971b50dd2"))
+(junction (at 73.66 60.96) (diameter 0) (color 0 0 0 0) (uuid "f527a008-35df-544b-9d90-6c12ea35d906"))
+(junction (at 85.09 60.96) (diameter 0) (color 0 0 0 0) (uuid "4e8fa5b6-05d2-5e5f-bbb6-39f33977c2ac"))
+(junction (at 45.72 68.58) (diameter 0) (color 0 0 0 0) (uuid "7f6e6252-c6c3-5b61-b17a-7394475d16dd"))
+(junction (at 100.33 60.96) (diameter 0) (color 0 0 0 0) (uuid "20854f38-54ac-5d11-8f22-96a6f028c51d"))
+(junction (at 109.22 60.96) (diameter 0) (color 0 0 0 0) (uuid "9c49a016-e981-5093-b5c6-320b828a8e6b"))
+(junction (at 124.46 60.96) (diameter 0) (color 0 0 0 0) (uuid "d33ca137-cecd-5fb6-ba4f-b402bd3c32b2"))
+(junction (at 139.7 60.96) (diameter 0) (color 0 0 0 0) (uuid "416ffe12-d327-57b1-8554-8302babd3340"))
+(junction (at 154.94 60.96) (diameter 0) (color 0 0 0 0) (uuid "3f2ec581-5079-520d-9df3-d6b97704d75f"))
+(junction (at 170.18 60.96) (diameter 0) (color 0 0 0 0) (uuid "3dbe0b13-52b2-5191-9ef6-8f7933fd512f"))
+(junction (at 101.6 76.2) (diameter 0) (color 0 0 0 0) (uuid "3b8bf654-92ef-5a9e-926f-18a41b40ab06"))
+(junction (at 48.26 124.46) (diameter 0) (color 0 0 0 0) (uuid "b849b561-9658-5a04-aec6-46b44ceafd4c"))
+(junction (at 99.06 134.62) (diameter 0) (color 0 0 0 0) (uuid "1285eeca-ea5d-560a-8085-7433c6bb3906"))
+(junction (at 101.6 134.62) (diameter 0) (color 0 0 0 0) (uuid "88b0aaa2-ee95-502d-9ea2-8ffc9e4a11b3"))
+(junction (at 124.46 134.62) (diameter 0) (color 0 0 0 0) (uuid "fc0897fe-f8ca-5198-86c2-48e2f2053337"))
+(junction (at 134.62 134.62) (diameter 0) (color 0 0 0 0) (uuid "ca1409aa-5143-5a90-ab26-66bfd0ca191f"))
+(junction (at 139.7 134.62) (diameter 0) (color 0 0 0 0) (uuid "15a86c13-46c3-5fb8-8d0b-281bd0a702ba"))
+(junction (at 124.46 142.24) (diameter 0) (color 0 0 0 0) (uuid "f8934215-a31e-5fa5-903f-6229ec448700"))
+(junction (at 222.25 48.26) (diameter 0) (color 0 0 0 0) (uuid "30d91c98-787e-5f3a-b5ba-e94defefb64f"))
+(junction (at 228.6 48.26) (diameter 0) (color 0 0 0 0) (uuid "e119900a-39ac-5f65-a354-86c6bfea3996"))
+(junction (at 222.25 78.74) (diameter 0) (color 0 0 0 0) (uuid "034d7108-634f-5dce-a497-1124d3426efa"))
+(junction (at 228.6 78.74) (diameter 0) (color 0 0 0 0) (uuid "0dd725ec-a479-53e7-b5d0-5648624f9996"))
+(junction (at 256.54 48.26) (diameter 0) (color 0 0 0 0) (uuid "f16d9e1d-d6fa-5773-8466-08471ad47be8"))
+(junction (at 256.54 78.74) (diameter 0) (color 0 0 0 0) (uuid "1d59fcbe-9a73-5848-8e69-9248012efbe3"))
+(junction (at 266.7 48.26) (diameter 0) (color 0 0 0 0) (uuid "24be85f4-1ebf-5111-9666-a7183953be4c"))
+(wire (pts (xy 38.1 60.96) (xy 48.26 60.96)) (stroke (width 0) (type default)) (uuid "cbc938dc-aaa4-5202-8a5e-599e7d3d909c"))
+(wire (pts (xy 48.26 60.96) (xy 60.96 60.96)) (stroke (width 0) (type default)) (uuid "bc262819-f7ce-5404-88da-5287b3f6a358"))
+(wire (pts (xy 60.96 60.96) (xy 73.66 60.96)) (stroke (width 0) (type default)) (uuid "77f3245e-7bea-596d-8ca4-8ce1663c0ca9"))
+(wire (pts (xy 73.66 60.96) (xy 85.09 60.96)) (stroke (width 0) (type default)) (uuid "3f1e0651-6c31-57b4-8936-f2f9f4f5556f"))
+(wire (pts (xy 85.09 60.96) (xy 88.9 60.96)) (stroke (width 0) (type default)) (uuid "115e8715-10f1-5785-9bc6-28ad367cd4e6"))
+(wire (pts (xy 38.1 63.5) (xy 45.72 63.5)) (stroke (width 0) (type default)) (uuid "49098d11-88c9-5fc2-a177-519c9681969e"))
+(wire (pts (xy 45.72 63.5) (xy 45.72 68.58)) (stroke (width 0) (type default)) (uuid "4f61b04a-509d-520d-9861-8d1d3d6e3747"))
+(wire (pts (xy 45.72 68.58) (xy 45.72 73.66)) (stroke (width 0) (type default)) (uuid "d92877bc-b572-5279-a771-5676eb8bfe6b"))
+(wire (pts (xy 45.72 68.58) (xy 40.64 68.58)) (stroke (width 0) (type default)) (uuid "3b9678ce-3759-5100-8276-65520564ddd4"))
+(wire (pts (xy 96.52 60.96) (xy 100.33 60.96)) (stroke (width 0) (type default)) (uuid "207e5246-3b56-5d02-89bc-2ae37dfd4045"))
+(wire (pts (xy 100.33 60.96) (xy 109.22 60.96)) (stroke (width 0) (type default)) (uuid "23ae6bb7-5ea6-557e-8c44-2c769c7a9103"))
+(wire (pts (xy 109.22 60.96) (xy 124.46 60.96)) (stroke (width 0) (type default)) (uuid "b1c5d67f-0c14-54fe-90e4-e3c556f25b78"))
+(wire (pts (xy 124.46 60.96) (xy 139.7 60.96)) (stroke (width 0) (type default)) (uuid "eaa71945-d96b-513d-8c0a-a01ed46a9114"))
+(wire (pts (xy 139.7 60.96) (xy 154.94 60.96)) (stroke (width 0) (type default)) (uuid "0748d524-6aab-5f4a-bb14-571d4b11e598"))
+(wire (pts (xy 154.94 60.96) (xy 170.18 60.96)) (stroke (width 0) (type default)) (uuid "a9063db7-d619-54ba-840f-e642df2ef25b"))
+(wire (pts (xy 170.18 60.96) (xy 182.88 60.96)) (stroke (width 0) (type default)) (uuid "64f2a8e3-ccdf-5d9f-b5ec-c7343329518b"))
+(wire (pts (xy 100.33 60.96) (xy 100.33 71.12)) (stroke (width 0) (type default)) (uuid "16727976-ef5b-5a7c-97b2-43cf797048aa"))
+(wire (pts (xy 100.33 71.12) (xy 88.9 71.12)) (stroke (width 0) (type default)) (uuid "180a92cb-db20-5f38-aa2b-c070aea69681"))
+(wire (pts (xy 88.9 71.12) (xy 88.9 86.36)) (stroke (width 0) (type default)) (uuid "4b19ebdd-3efe-5b8e-8103-38d3a1ae008c"))
+(wire (pts (xy 88.9 86.36) (xy 91.44 86.36)) (stroke (width 0) (type default)) (uuid "2c7ba794-73b8-58b0-b281-72ee1381925c"))
+(wire (pts (xy 85.09 60.96) (xy 85.09 91.44)) (stroke (width 0) (type default)) (uuid "c50d4bee-c2aa-5989-999d-25d55d3b83d9"))
+(wire (pts (xy 85.09 91.44) (xy 91.44 91.44)) (stroke (width 0) (type default)) (uuid "b285e5a6-d430-59ed-bd41-1de4f2cd15bf"))
+(wire (pts (xy 101.6 81.28) (xy 101.6 76.2)) (stroke (width 0) (type default)) (uuid "946ab888-371f-5d36-9fca-0f362aa5c1ff"))
+(wire (pts (xy 101.6 76.2) (xy 115.57 76.2)) (stroke (width 0) (type default)) (uuid "039d1dd1-193d-524d-8663-46f4df53d871"))
+(wire (pts (xy 111.76 88.9) (xy 134.62 88.9)) (stroke (width 0) (type default)) (uuid "fd1c65a0-2d8b-59e9-8003-27e840de6a7f"))
+(wire (pts (xy 35.56 124.46) (xy 48.26 124.46)) (stroke (width 0) (type default)) (uuid "61f43c66-5416-59d9-8a2a-11d94c5dc1fb"))
+(wire (pts (xy 48.26 124.46) (xy 60.96 124.46)) (stroke (width 0) (type default)) (uuid "ae59a948-3f2f-50b5-bca9-d3be61693093"))
+(wire (pts (xy 60.96 124.46) (xy 60.96 132.08)) (stroke (width 0) (type default)) (uuid "b67169ab-5c3a-52ec-b44d-37470a7bbb55"))
+(wire (pts (xy 60.96 132.08) (xy 66.04 132.08)) (stroke (width 0) (type default)) (uuid "17014e7a-aee7-541d-9cae-4ea1d0c6b203"))
+(wire (pts (xy 86.36 132.08) (xy 91.44 132.08)) (stroke (width 0) (type default)) (uuid "5d58dc2c-5b6d-5a68-aac7-28e5ecbfcf44"))
+(wire (pts (xy 91.44 132.08) (xy 91.44 121.92)) (stroke (width 0) (type default)) (uuid "f4fe51c3-62f9-5ef5-81c1-c53b484bc2aa"))
+(wire (pts (xy 99.06 121.92) (xy 99.06 134.62)) (stroke (width 0) (type default)) (uuid "48a47268-cf4a-51bc-9169-f79165bed0d2"))
+(wire (pts (xy 86.36 134.62) (xy 99.06 134.62)) (stroke (width 0) (type default)) (uuid "7f1ce6ad-7641-5754-907d-bbb11dcb6139"))
+(wire (pts (xy 99.06 134.62) (xy 101.6 134.62)) (stroke (width 0) (type default)) (uuid "dbc40249-4929-5a56-a6d7-be86f9392cc0"))
+(wire (pts (xy 101.6 134.62) (xy 106.68 134.62)) (stroke (width 0) (type default)) (uuid "26864846-4bf9-592b-88c4-44b99b59c701"))
+(wire (pts (xy 114.3 134.62) (xy 124.46 134.62)) (stroke (width 0) (type default)) (uuid "6b18d7c8-b2e3-5d7b-a768-57617de7663b"))
+(wire (pts (xy 124.46 134.62) (xy 134.62 134.62)) (stroke (width 0) (type default)) (uuid "79556856-0d7b-5c77-8bd6-f3b6579e9f84"))
+(wire (pts (xy 134.62 134.62) (xy 139.7 134.62)) (stroke (width 0) (type default)) (uuid "115d169c-af55-5cac-9ca4-0deda386e961"))
+(wire (pts (xy 139.7 134.62) (xy 144.78 134.62)) (stroke (width 0) (type default)) (uuid "e9167e3d-101f-5777-8bff-afc4d5b04fe6"))
+(wire (pts (xy 86.36 139.7) (xy 88.9 139.7)) (stroke (width 0) (type default)) (uuid "72b1f261-49b0-51a1-a752-879ffbafb8bf"))
+(wire (pts (xy 88.9 139.7) (xy 88.9 152.4)) (stroke (width 0) (type default)) (uuid "b90433fd-b678-5591-8b55-158e7c712038"))
+(wire (pts (xy 88.9 152.4) (xy 119.38 152.4)) (stroke (width 0) (type default)) (uuid "ea5f9fbe-e5c3-5210-adbc-85bbcab42aeb"))
+(wire (pts (xy 119.38 152.4) (xy 119.38 142.24)) (stroke (width 0) (type default)) (uuid "7f11653a-8ac5-535a-ab9d-d928cd22301d"))
+(wire (pts (xy 119.38 142.24) (xy 124.46 142.24)) (stroke (width 0) (type default)) (uuid "a8e8ded6-6ab9-5c60-8986-483a3b93299a"))
+(wire (pts (xy 215.9 48.26) (xy 222.25 48.26)) (stroke (width 0) (type default)) (uuid "e4dae13c-bdcf-53b6-a722-4656b4c75cac"))
+(wire (pts (xy 222.25 48.26) (xy 228.6 48.26)) (stroke (width 0) (type default)) (uuid "d683cae2-73ce-52bc-8981-b454ef60a707"))
+(wire (pts (xy 228.6 48.26) (xy 228.6 53.34)) (stroke (width 0) (type default)) (uuid "b6755966-2f82-520a-9bdf-481e3e72bff9"))
+(wire (pts (xy 215.9 78.74) (xy 222.25 78.74)) (stroke (width 0) (type default)) (uuid "56664025-214c-50d0-8e17-67d38118878d"))
+(wire (pts (xy 222.25 78.74) (xy 228.6 78.74)) (stroke (width 0) (type default)) (uuid "6f203641-50df-516a-8f82-6b805fe6d145"))
+(wire (pts (xy 228.6 78.74) (xy 228.6 83.82)) (stroke (width 0) (type default)) (uuid "ff8502e6-98f1-5384-80e3-9c80fddc0c9c"))
+(wire (pts (xy 248.92 48.26) (xy 256.54 48.26)) (stroke (width 0) (type default)) (uuid "95b42bf7-9ded-5c80-b5b1-28ae0546e929"))
+(wire (pts (xy 256.54 48.26) (xy 256.54 78.74)) (stroke (width 0) (type default)) (uuid "a2c6464a-9528-5790-8ffd-17458aa47cac"))
+(wire (pts (xy 256.54 78.74) (xy 248.92 78.74)) (stroke (width 0) (type default)) (uuid "8d66ba81-c8ce-501f-ad86-8501e781d8f3"))
+(wire (pts (xy 256.54 48.26) (xy 266.7 48.26)) (stroke (width 0) (type default)) (uuid "65c54d8a-25bf-543b-8a7b-809ae28f710e"))
+(wire (pts (xy 266.7 48.26) (xy 276.86 48.26)) (stroke (width 0) (type default)) (uuid "0587ee2d-9f2e-563a-893d-76cdda57ca49"))
+(wire (pts (xy 256.54 78.74) (xy 256.54 83.82)) (stroke (width 0) (type default)) (uuid "47aec4f7-6cae-576d-91f9-faab0bc05b53"))
+(symbol (lib_id "RevF:XT30_Male") (at 30.48 60.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "baf9292c-69de-55f4-8167-fd088376342e")
+(property "Reference" "J1" (at 25.4 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "AMASS XT30PW-M" (at 25.4 54.61 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "gan_power:XT30PW_M_inset" (at 30.48 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 30.48 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "XT30 PCB plug" (at 30.48 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "4c5481fa-9865-59f9-befb-c0f95a5fb05c"))
+(pin "2" (uuid "91297dab-8b4a-5684-9e41-eb37f4e6d6ee"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "J1") (unit 1))
+)))
+(symbol (lib_id "power:PWR_FLAG") (at 73.66 60.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8802e2ed-37ea-595d-ab68-6f4638ac25eb")
+(property "Reference" "#FLG009" (at 73.66 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "PWR_FLAG" (at 73.66 57.15 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Footprint" "" (at 73.66 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 73.66 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Special symbol for telling ERC where power comes from" (at 73.66 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "f69f171b-db1a-5c92-92aa-5e43ddcb8863"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#FLG009") (unit 1))
+)))
+(symbol (lib_id "RevF:D_TVS") (at 60.96 64.77 270) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bd2b814c-1574-5724-806e-a7a3e2d3b027")
+(property "Reference" "D1" (at 64.77 63.5 270) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Value" "SMBJ30A" (at 64.77 66.04 270) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Footprint" "Diode_SMD:D_SMB" (at 60.96 64.77 270) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 60.96 64.77 270) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Zener diode" (at 60.96 64.77 270) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "cffa24a7-febc-5055-88df-cc703889ef06"))
+(pin "2" (uuid "9d0e4c22-ed32-5724-b564-466f6b4869af"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "D1") (unit 1))
+)))
+(symbol (lib_id "power:GND") (at 60.96 68.58 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ce9d43ee-ae02-53b7-ac41-3ef1b0427ebf")
+(property "Reference" "#PWR216" (at 60.96 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GND" (at 60.96 72.39 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 60.96 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 60.96 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 60.96 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "9b9818ef-d08f-562d-a547-efce52ff9a3a"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR216") (unit 1))
+)))
+(symbol (lib_id "power:GND") (at 45.72 73.66 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0edb2498-04ea-531f-956b-55d6dd538d18")
+(property "Reference" "#PWR217" (at 45.72 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GND" (at 45.72 77.47 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 45.72 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 45.72 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 45.72 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "792563fe-f080-57d5-9d2d-cb03ba118f37"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR217") (unit 1))
+)))
+(symbol (lib_id "power:PWR_FLAG") (at 40.64 68.58 180) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5c08d910-b70d-5576-a692-d47f67e7fd90")
+(property "Reference" "#FLG010" (at 40.64 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "PWR_FLAG" (at 40.64 72.39 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Footprint" "" (at 40.64 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 40.64 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Special symbol for telling ERC where power comes from" (at 40.64 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "21ad1f50-b516-5e5d-a5d3-175888707f7d"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#FLG010") (unit 1))
+)))
+(symbol (lib_id "RevF:R") (at 92.71 60.96 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "cb60dd1e-57b3-5877-9bf0-7cdfcdb1badd")
+(property "Reference" "R1" (at 92.71 57.15 90) (effects (font (size 1.27 1.27))))
+(property "Value" "1m 2512 DC link" (at 92.71 54.61 90) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Resistor_SMD:R_2512_6332Metric" (at 92.71 60.96 90) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 92.71 60.96 90) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Resistor" (at 92.71 60.96 90) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "ea545675-8d44-5641-9ae2-431be8ce6b07"))
+(pin "2" (uuid "1db30f09-6c57-5495-af27-7a6636db662c"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "R1") (unit 1))
+)))
+(symbol (lib_id "RevF:BUS") (at 109.22 60.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2c9d5409-530b-5ea2-aa51-d4c34a6a24ce")
+(property "Reference" "#PWR218" (at 109.22 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "BUS" (at 109.22 57.15 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 109.22 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 109.22 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power rail BUS" (at 109.22 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "2ad51fd9-4a43-5463-8891-956da823228e"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR218") (unit 1))
+)))
+(symbol (lib_id "power:PWR_FLAG") (at 182.88 60.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c000016f-cdf7-5758-beb2-47b0a9b6e0f8")
+(property "Reference" "#FLG011" (at 182.88 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "PWR_FLAG" (at 182.88 57.15 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Footprint" "" (at 182.88 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 182.88 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Special symbol for telling ERC where power comes from" (at 182.88 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "9781630a-2e1f-5c5c-80d7-c370ec157e95"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#FLG011") (unit 1))
+)))
+(symbol (lib_id "RevF:C") (at 124.46 64.77 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "125145bd-4415-556b-96fc-a12c3c3e6a10")
+(property "Reference" "C1" (at 127.0 63.49999999999999 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "10u 50V" (at 127.0 66.03999999999999 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Capacitor_SMD:C_1210_3225Metric" (at 124.46 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 124.46 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Unpolarized capacitor" (at 124.46 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "e20399de-5a92-590f-98de-c424ecd8b372"))
+(pin "2" (uuid "08269c8a-8cb3-585e-afa6-ca35c3d446d9"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "C1") (unit 1))
+)))
+(symbol (lib_id "power:GND") (at 124.46 68.58 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "fa590fc1-b1f4-5d78-9ffe-ae8b296c0be1")
+(property "Reference" "#PWR219" (at 124.46 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GND" (at 124.46 72.39 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 124.46 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 124.46 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 124.46 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "9046e9b0-f147-5e9e-bef9-bcb4ea97f564"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR219") (unit 1))
+)))
+(symbol (lib_id "RevF:C") (at 139.7 64.77 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "17a4a88d-e989-58dd-9486-75f64fde3d9c")
+(property "Reference" "C2" (at 142.23999999999998 63.49999999999999 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "10u 50V" (at 142.23999999999998 66.03999999999999 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Capacitor_SMD:C_1210_3225Metric" (at 139.7 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 139.7 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Unpolarized capacitor" (at 139.7 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "4dc40bea-ee70-5e8e-88f4-c9e1c77f4a1e"))
+(pin "2" (uuid "d37b1712-4dfb-5854-8ac8-1099f3edf82b"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "C2") (unit 1))
+)))
+(symbol (lib_id "power:GND") (at 139.7 68.58 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ec20eb92-35ce-5f36-8ac6-64b4c332a3f9")
+(property "Reference" "#PWR220" (at 139.7 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GND" (at 139.7 72.39 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 139.7 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 139.7 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 139.7 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "ef86f91b-aef7-5873-b672-80b6ebf7f5a6"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR220") (unit 1))
+)))
+(symbol (lib_id "RevF:C") (at 154.94 64.77 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "6e247e02-b9f2-5d09-976c-1442eede17f6")
+(property "Reference" "C3" (at 157.48 63.49999999999999 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "10u 50V option" (at 157.48 66.03999999999999 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Capacitor_SMD:C_1210_3225Metric" (at 154.94 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 154.94 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Unpolarized capacitor" (at 154.94 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "0e8adc31-bbfc-51ac-b3db-9bf123dd94f8"))
+(pin "2" (uuid "6768e50c-deb2-5708-aa5b-8e9e3f6b55cd"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "C3") (unit 1))
+)))
+(symbol (lib_id "power:GND") (at 154.94 68.58 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d99faea5-ccaf-5885-9ee6-cf6678756804")
+(property "Reference" "#PWR221" (at 154.94 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GND" (at 154.94 72.39 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 154.94 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 154.94 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 154.94 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "05dbfc94-aca2-5a29-ad4a-5a977da60653"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR221") (unit 1))
+)))
+(symbol (lib_id "RevF:C") (at 170.18 64.77 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "0ae5b5c1-6268-5729-99a8-7eb120ef1381")
+(property "Reference" "C4" (at 172.72 63.49999999999999 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "10u 50V option" (at 172.72 66.03999999999999 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Capacitor_SMD:C_1210_3225Metric" (at 170.18 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 170.18 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Unpolarized capacitor" (at 170.18 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "66cf45e8-e6a5-5e90-91fb-fab427baf787"))
+(pin "2" (uuid "d701bbd3-ba93-5b1d-a5ab-49a998246c1b"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "C4") (unit 1))
+)))
+(symbol (lib_id "power:GND") (at 170.18 68.58 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0ce6ea0e-3088-5dc6-9331-665220d37ad5")
+(property "Reference" "#PWR222" (at 170.18 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GND" (at 170.18 72.39 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 170.18 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 170.18 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 170.18 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "856b9e70-e2b3-56d2-8922-cfb4b381893d"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR222") (unit 1))
+)))
+(symbol (lib_id "RevF:INA241A3_BUS") (at 101.6 88.9 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "897f292c-495d-51a3-adce-abc0010fb9e0")
+(property "Reference" "U5" (at 110.49 95.25 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "INA241A3" (at 110.49 97.79 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Package_SO:VSSOP-8_3x3mm_P0.65mm" (at 101.6 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 101.6 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "" (at 101.6 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "e0193926-2df6-50ba-b83a-4a4adaecd180"))
+(pin "2" (uuid "2b717517-ea92-5950-a565-85dce82c646e"))
+(pin "3" (uuid "3a0b711f-38e0-553e-a1bd-35261484d680"))
+(pin "4" (uuid "160f6e97-7ab6-51b4-8513-e21c676c5627"))
+(pin "5" (uuid "8cca2229-e1e8-55ae-9627-5d2cfff4931b"))
+(pin "6" (uuid "96628bd6-fc0d-50ca-82ed-eee0bf19a3a8"))
+(pin "7" (uuid "fca8d6a2-c847-5484-b002-53d33aa3bae5"))
+(pin "8" (uuid "b74a3500-af5c-5a94-9ad4-f110ef771774"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "U5") (unit 1))
+)))
+(symbol (lib_id "RevF:V33") (at 101.6 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "34b81728-7c85-5b77-bed7-026971d1785c")
+(property "Reference" "#PWR223" (at 101.6 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "V33" (at 101.6 72.39 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 101.6 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 101.6 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power rail V33" (at 101.6 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "ce55a0a9-e0ed-59a8-b295-a7202288a72c"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR223") (unit 1))
+)))
+(symbol (lib_id "RevF:C") (at 115.57 80.01 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d5261634-70af-5373-a34f-66c7325ba39b")
+(property "Reference" "C77" (at 118.11 78.74000000000001 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "100n" (at 118.11 81.28 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 115.57 80.01 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 115.57 80.01 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Unpolarized capacitor" (at 115.57 80.01 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "e7407632-2e07-51f1-b2f7-3d4359c38a49"))
+(pin "2" (uuid "8cf8b272-c6cd-54d0-81ef-30fd4bc444a1"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "C77") (unit 1))
+)))
+(symbol (lib_id "power:GND") (at 115.57 83.82000000000001 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "edf073c4-cd4f-581a-b2f4-5a68965ddd2f")
+(property "Reference" "#PWR224" (at 115.57 83.82000000000001 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GND" (at 115.57 87.63000000000001 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 115.57 83.82000000000001 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 115.57 83.82000000000001 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 115.57 83.82000000000001 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "c040e22c-69d0-5f44-8d99-5c12ef807ede"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR224") (unit 1))
+)))
+(symbol (lib_id "power:GND") (at 101.6 96.52 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "01483f31-40d2-57ed-8c3c-cb0736d61d16")
+(property "Reference" "#PWR225" (at 101.6 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GND" (at 101.6 100.33 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 101.6 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 101.6 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 101.6 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "82a8d45a-61eb-5d3e-b5d7-9573e74e99de"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR225") (unit 1))
+)))
+(symbol (lib_id "RevF:LMR16006Y") (at 76.2 134.62 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8990ff72-9ba2-5441-b99b-412a7c546f35")
+(property "Reference" "U40" (at 68.58 123.19 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "LMR16006Y" (at 68.58 125.73 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 76.2 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 76.2 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "" (at 76.2 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "e43d812a-b90e-5f39-a163-218f46c9a455"))
+(pin "2" (uuid "f1f117b0-8f26-5d8c-8606-a54dda62aebd"))
+(pin "3" (uuid "6896a598-7639-5f18-8926-e7f5dc78f088"))
+(pin "4" (uuid "b465c734-aecc-56c6-b6f6-b6e466938ea1"))
+(pin "5" (uuid "70f4ba88-f496-524b-bc84-ff53ed709639"))
+(pin "6" (uuid "ad066d52-ab33-5dcf-9485-8b9267abdf9a"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "U40") (unit 1))
+)))
+(symbol (lib_id "RevF:BUS") (at 35.56 124.46000000000001 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "63579fbe-ac5f-5052-ae54-1c2f8c9edfec")
+(property "Reference" "#PWR226" (at 35.56 124.46000000000001 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "BUS" (at 35.56 120.65 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 35.56 124.46000000000001 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 35.56 124.46000000000001 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power rail BUS" (at 35.56 124.46000000000001 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "50999d47-35f8-589f-96ec-a7b18a02880b"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR226") (unit 1))
+)))
+(symbol (lib_id "RevF:C") (at 48.260000000000005 128.27 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bad651a4-c5b1-56f8-adf2-7df3d59b57d5")
+(property "Reference" "C40" (at 50.800000000000004 127.00000000000001 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "1u 50V" (at 50.800000000000004 129.54000000000002 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 48.260000000000005 128.27 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 48.260000000000005 128.27 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Unpolarized capacitor" (at 48.260000000000005 128.27 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "2aabe9b1-94e1-5706-b676-d2db039a4b8d"))
+(pin "2" (uuid "4f752644-c0ba-52a6-9275-f419bb1d77f3"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "C40") (unit 1))
+)))
+(symbol (lib_id "power:GND") (at 48.260000000000005 132.08 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "fabf778c-5c7e-57e4-bb5f-67358384088d")
+(property "Reference" "#PWR227" (at 48.260000000000005 132.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GND" (at 48.260000000000005 135.89000000000001 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 48.260000000000005 132.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 48.260000000000005 132.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 48.260000000000005 132.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "a98bda40-a32f-5d18-94c9-37c1ad2160e4"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR227") (unit 1))
+)))
+(symbol (lib_id "power:GND") (at 76.2 144.78 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "32fa6f0b-ab03-598d-b0de-e25af75a346b")
+(property "Reference" "#PWR228" (at 76.2 144.78 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GND" (at 76.2 148.59 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 76.2 144.78 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 76.2 144.78 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 76.2 144.78 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "a718490a-ca46-590b-a6c9-8abbab9674fd"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR228") (unit 1))
+)))
+(symbol (lib_id "RevF:C") (at 95.25 121.92 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "988c50b3-49a0-5c1f-8082-b5036c21fed2")
+(property "Reference" "C50" (at 95.25 118.11 90) (effects (font (size 1.27 1.27))))
+(property "Value" "100n" (at 95.25 125.73 90) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 95.25 121.92 90) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 95.25 121.92 90) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Unpolarized capacitor" (at 95.25 121.92 90) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "dec13243-a6fb-5856-8703-2d416e06af6f"))
+(pin "2" (uuid "adc4ed13-8ba1-54ea-bdbd-e4345be606c4"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "C50") (unit 1))
+)))
+(symbol (lib_id "RevF:L") (at 110.49 134.62 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9ff1f306-42e1-537a-870d-e28c361fdf67")
+(property "Reference" "L40" (at 110.49000000000001 128.27 90) (effects (font (size 1.27 1.27))))
+(property "Value" "22uH" (at 110.49000000000001 130.81 90) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Inductor_SMD:L_Bourns-SRN4018" (at 110.49 134.62 90) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 110.49 134.62 90) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Inductor" (at 110.49 134.62 90) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "4243f6e9-b3ad-50d6-aa3d-6780d3e0398b"))
+(pin "2" (uuid "fd1a98af-223e-58e5-99c5-ff45e4b2cd27"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "L40") (unit 1))
+)))
+(symbol (lib_id "RevF:D_Schottky") (at 101.6 138.43 270) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a383a6e3-656a-5089-8ad4-abb265857b3b")
+(property "Reference" "D5" (at 105.41 137.16 270) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Value" "60V Schottky 1A" (at 105.41 139.70000000000002 270) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Footprint" "Diode_SMD:D_SOD-123F" (at 101.6 138.43 270) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 101.6 138.43 270) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Schottky diode" (at 101.6 138.43 270) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "fc8f06af-7b7f-51d7-9c78-8c55fd2cb74d"))
+(pin "2" (uuid "d99f984e-1b8a-5118-8a56-772fca222abb"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "D5") (unit 1))
+)))
+(symbol (lib_id "power:GND") (at 101.6 142.24 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "76ac0ea4-b8b4-590f-b426-84988d89fc79")
+(property "Reference" "#PWR229" (at 101.6 142.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GND" (at 101.6 146.05 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 101.6 142.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 101.6 142.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 101.6 142.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "df446e9c-5fff-5803-b910-29926c977ab4"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR229") (unit 1))
+)))
+(symbol (lib_id "RevF:GATE5") (at 144.78 134.62 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "917580cc-d085-5363-b9ad-300fded9351d")
+(property "Reference" "#PWR230" (at 144.78 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GATE5" (at 144.78 130.81 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 144.78 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 144.78 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power rail GATE5" (at 144.78 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "a63b5acc-5b5a-5b5e-9270-d54e045ad4a0"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR230") (unit 1))
+)))
+(symbol (lib_id "power:PWR_FLAG") (at 139.7 134.62 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0a0cbb42-5f6e-5b64-9b4a-0f384bf72af6")
+(property "Reference" "#FLG012" (at 139.7 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "PWR_FLAG" (at 139.7 130.81 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Footprint" "" (at 139.7 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 139.7 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Special symbol for telling ERC where power comes from" (at 139.7 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "18619c3d-ea17-5d50-b41d-27f4bef28ba0"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#FLG012") (unit 1))
+)))
+(symbol (lib_id "RevF:R") (at 124.46000000000001 138.43 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "60cc1f54-05e5-535a-8c38-310a700da85a")
+(property "Reference" "R50" (at 127.00000000000001 137.16 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "55k6" (at 127.00000000000001 139.70000000000002 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 124.46000000000001 138.43 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 124.46000000000001 138.43 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Resistor" (at 124.46000000000001 138.43 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "c555f9e2-e802-51be-aca7-a08e9b8bbfe5"))
+(pin "2" (uuid "64d2710e-b457-59fb-ab99-d7acd6f4431b"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "R50") (unit 1))
+)))
+(symbol (lib_id "RevF:R") (at 124.46000000000001 146.05 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "92435054-91b2-5803-8fa7-da8f3e04e3b0")
+(property "Reference" "R51" (at 127.00000000000001 144.78 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "10k" (at 127.00000000000001 147.32000000000002 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 124.46000000000001 146.05 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 124.46000000000001 146.05 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Resistor" (at 124.46000000000001 146.05 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "9a734d40-71d9-5273-817a-454c8252a9de"))
+(pin "2" (uuid "86494e7f-c75e-5cbf-9085-94322ef6bc59"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "R51") (unit 1))
+)))
+(symbol (lib_id "power:GND") (at 124.46000000000001 149.86 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "39a2a983-7f96-5daa-9795-326beec1c76d")
+(property "Reference" "#PWR231" (at 124.46000000000001 149.86 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GND" (at 124.46000000000001 153.67000000000002 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 124.46000000000001 149.86 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 124.46000000000001 149.86 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 124.46000000000001 149.86 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "2ebb6249-a9e9-5af5-ab1b-24c8a062e8cf"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR231") (unit 1))
+)))
+(symbol (lib_id "RevF:C") (at 134.62 138.43 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2584d4e7-46c7-516b-8d4d-d9fc6530ea0c")
+(property "Reference" "C41" (at 137.16 137.16 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "22u" (at 137.16 139.70000000000002 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 134.62 138.43 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 134.62 138.43 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Unpolarized capacitor" (at 134.62 138.43 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "d80d36c1-510a-5e13-8d64-b3a3aa43a192"))
+(pin "2" (uuid "b83b4b9c-231d-52a3-8813-eb38a9b67df0"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "C41") (unit 1))
+)))
+(symbol (lib_id "power:GND") (at 134.62 142.24 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "483429a9-cbf6-53e9-bd30-4e4d2784165d")
+(property "Reference" "#PWR232" (at 134.62 142.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GND" (at 134.62 146.05 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 134.62 142.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 134.62 142.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 134.62 142.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "694ecfef-0bae-5d85-8d2c-2739de99c510"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR232") (unit 1))
+)))
+(symbol (lib_id "RevF:MAX40200") (at 238.76 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5c5fb9ed-ca36-5fc4-972a-b2936c5c7825")
+(property "Reference" "U41" (at 231.14 41.91 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "MAX40200" (at 231.14 44.45 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 238.76 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 238.76 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "" (at 238.76 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "ef7feac5-1e1f-58f3-82ff-37e6602c103b"))
+(pin "2" (uuid "991f26a0-b26e-505d-a245-a4e4550a7ab1"))
+(pin "3" (uuid "0e404f38-43eb-5c05-ac4b-b250246b2d78"))
+(pin "4" (uuid "a22429d9-a190-5587-976c-eff7a2ed08eb"))
+(pin "5" (uuid "3d0138d1-c60b-5691-8dc2-52d159bac035"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "U41") (unit 1))
+)))
+(symbol (lib_id "RevF:GATE5") (at 215.89999999999998 48.26 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9fe8eef6-a2df-5ee7-a87b-cb63f5606df5")
+(property "Reference" "#PWR233" (at 215.89999999999998 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GATE5" (at 215.89999999999998 44.449999999999996 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 215.89999999999998 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 215.89999999999998 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power rail GATE5" (at 215.89999999999998 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "c41672f1-0f77-5955-964e-b36f5cc6c7c0"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR233") (unit 1))
+)))
+(symbol (lib_id "RevF:C") (at 222.25 52.07 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3d3162ee-66ff-5ca9-8994-aa0048b599a2")
+(property "Reference" "C51" (at 224.79 50.8 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "1u" (at 224.79 53.34 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 222.25 52.07 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 222.25 52.07 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Unpolarized capacitor" (at 222.25 52.07 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "3fbb4c2e-206b-5ba1-b8a8-66aef3dbe277"))
+(pin "2" (uuid "b18c9038-4fd8-5f38-827b-19c34afe2c40"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "C51") (unit 1))
+)))
+(symbol (lib_id "power:GND") (at 222.25 55.879999999999995 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "01f6749e-334f-5735-a5cf-1962e7d347dd")
+(property "Reference" "#PWR234" (at 222.25 55.879999999999995 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GND" (at 222.25 59.69 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 222.25 55.879999999999995 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 222.25 55.879999999999995 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 222.25 55.879999999999995 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "3852a90e-b0fb-5f68-8acb-e0cfe7d7d0d3"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR234") (unit 1))
+)))
+(symbol (lib_id "power:GND") (at 238.76 58.42 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8dd6ca77-bd06-56b8-957c-82a7407c00e5")
+(property "Reference" "#PWR235" (at 238.76 58.42 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GND" (at 238.76 62.230000000000004 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 238.76 58.42 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 238.76 58.42 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 238.76 58.42 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "c3afcef2-8ef2-569b-ab9a-788ac50eeb5b"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR235") (unit 1))
+)))
+(symbol (lib_id "RevF:MAX40200") (at 238.76 81.28 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a9e45682-795e-5924-97ea-7b6873ef0f53")
+(property "Reference" "U50" (at 231.14 72.39 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "MAX40200" (at 231.14 74.93 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 238.76 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 238.76 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "" (at 238.76 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "6c60ab86-4938-579c-bdc2-3854928237a9"))
+(pin "2" (uuid "74a9bd9e-8645-5c52-b9a1-7cba08909ab5"))
+(pin "3" (uuid "70f83209-e4cf-590e-a670-c8458ea5a525"))
+(pin "4" (uuid "fec1f597-3156-581f-a955-928ec4fa557d"))
+(pin "5" (uuid "a06b5516-d2d6-51ad-8191-bcd9442c1b1e"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "U50") (unit 1))
+)))
+(symbol (lib_id "RevF:USB5") (at 215.89999999999998 78.74 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4044545f-a8fd-58ff-92af-ace56d2ac490")
+(property "Reference" "#PWR236" (at 215.89999999999998 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "USB5" (at 215.89999999999998 74.92999999999999 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 215.89999999999998 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 215.89999999999998 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power rail USB5" (at 215.89999999999998 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "88e7ebad-9efe-55af-8e44-b54d197c27dc"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR236") (unit 1))
+)))
+(symbol (lib_id "RevF:C") (at 222.25 82.55 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "556a4458-b2a9-53b6-8aa0-8f35d2c806fa")
+(property "Reference" "C52" (at 224.79 81.28 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "1u" (at 224.79 83.82 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 222.25 82.55 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 222.25 82.55 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Unpolarized capacitor" (at 222.25 82.55 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "d5037c31-f1e9-5a33-823a-82431fa85539"))
+(pin "2" (uuid "57d5a4da-5641-5dd1-9132-c998a5b5fc9f"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "C52") (unit 1))
+)))
+(symbol (lib_id "power:GND") (at 222.25 86.36 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "263c2d60-b883-590f-8002-6c672ab3d5ad")
+(property "Reference" "#PWR237" (at 222.25 86.36 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GND" (at 222.25 90.17 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 222.25 86.36 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 222.25 86.36 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 222.25 86.36 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "c29f6933-4535-5f75-af35-08bd5d5b917a"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR237") (unit 1))
+)))
+(symbol (lib_id "power:GND") (at 238.76 88.9 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "72bdba50-423c-55ee-9f73-309bef5f0e36")
+(property "Reference" "#PWR238" (at 238.76 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GND" (at 238.76 92.71000000000001 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 238.76 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 238.76 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 238.76 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "b24ba5f0-54a1-565e-ba73-3ce16e93d43b"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR238") (unit 1))
+)))
+(symbol (lib_id "RevF:C") (at 266.7 52.07 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "795b29e8-84b2-5858-86ce-da56c308cae3")
+(property "Reference" "C53" (at 269.24 50.8 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "1u" (at 269.24 53.34 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 266.7 52.07 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 266.7 52.07 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Unpolarized capacitor" (at 266.7 52.07 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "5d055a87-0fa3-56c5-b4f8-bb9d17d56c9a"))
+(pin "2" (uuid "88bb7a26-bcf7-51d5-ba50-774073b9a3fd"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "C53") (unit 1))
+)))
+(symbol (lib_id "power:GND") (at 266.7 55.879999999999995 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "af4d278c-1e88-5a7e-a5b7-ec004d2e46da")
+(property "Reference" "#PWR239" (at 266.7 55.879999999999995 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GND" (at 266.7 59.69 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 266.7 55.879999999999995 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 266.7 55.879999999999995 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 266.7 55.879999999999995 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "52ad3512-69d6-5f72-b795-de003f444ea4"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR239") (unit 1))
+)))
+(symbol (lib_id "RevF:SYS5") (at 276.86 48.26 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "40907f50-88be-55d1-8f9e-b14e3397e961")
+(property "Reference" "#PWR240" (at 276.86 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "SYS5" (at 276.86 44.449999999999996 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 276.86 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 276.86 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Power rail SYS5" (at 276.86 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "5d84a134-7eb1-57fe-82b6-5394904c0764"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#PWR240") (unit 1))
+)))
+(symbol (lib_id "power:PWR_FLAG") (at 256.54 83.82 180) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7e35e630-b677-595b-b203-b6e9ad14fe7b")
+(property "Reference" "#FLG013" (at 256.54 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "PWR_FLAG" (at 256.54 87.63 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Footprint" "" (at 256.54 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 256.54 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Special symbol for telling ERC where power comes from" (at 256.54 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "553f5334-e141-5562-97c6-1247fd6b2f8b"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "#FLG013") (unit 1))
+)))
+(symbol (lib_id "RevF:MountingHole_Pad") (at 218.44 124.46 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "6ef779e6-79b6-509f-b0ca-e142bb484126")
+(property "Reference" "H1" (at 220.98 123.19 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "M2" (at 220.98 125.73 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_Pad" (at 218.44 124.46 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 218.44 124.46 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Mounting Hole with connection" (at 218.44 124.46 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "48e00f42-8931-5776-ab02-7a2e6bce426f"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "H1") (unit 1))
+)))
+(symbol (lib_id "RevF:MountingHole_Pad") (at 241.3 124.46 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "e317c570-6ac1-5c3f-b670-342dd04bc8e0")
+(property "Reference" "H2" (at 243.84 123.19 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "M2" (at 243.84 125.73 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_Pad" (at 241.3 124.46 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 241.3 124.46 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Mounting Hole with connection" (at 241.3 124.46 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "d007feff-80dd-51c7-946b-c4e3d5c9328e"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "H2") (unit 1))
+)))
+(symbol (lib_id "RevF:MountingHole_Pad") (at 264.15999999999997 124.46 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "4e15e550-9f24-50a1-a047-8994e9e1422c")
+(property "Reference" "H3" (at 266.7 123.19 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "M2" (at 266.7 125.73 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_Pad" (at 264.15999999999997 124.46 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 264.15999999999997 124.46 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Mounting Hole with connection" (at 264.15999999999997 124.46 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "e6b6ba8b-f2c5-5ee3-b3a4-a787a69a691a"))
+(instances (project "Rev-G-044"
+(path "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb" (reference "H3") (unit 1))
+)))
+(embedded_fonts no))

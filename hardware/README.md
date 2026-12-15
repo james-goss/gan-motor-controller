@@ -6,7 +6,8 @@ KiCad 10 project files.
 
 | Folder | Board | Status |
 |---|---|---|
-| `motor-board/` (not started) | Rev A: one round 6-layer board, 50 mm, FPGA + 3 GaN half-bridges + encoder, parts on both sides | Waiting on the open questions in the [plan](../docs/project-plan.md) |
+| [Rev G](rev-g/) | 55 mm integrated controller, supervised reset and revised ADC routing | Routed, engineering review |
+| [Rev F](rev-f/) | Previous integrated controller | Archived comparison |
 | [`power-board/`](power-board/) | Old two-board design: single-axis GaN power board | Superseded 14 Dec 2026, kept for reference |
 
 ## Layout
