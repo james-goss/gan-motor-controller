@@ -8,7 +8,7 @@ ENC_BUS = 'ENC{CS CLK DI DO}'
 def current_sense():
     s = S('Phase current sensing', 'current-sense.kicad_sch')
     s.notes(['INA241A3 amplifies each phase shunt (Kelvin taps from the bridge sheets). REF1 = REF3 gives a mid-scale offset.',
-             'Phase W current is not measured: Iw = -(Iu + Iv). ADS7853 samples U and V at the same instant.',
+             'ADS7853 samples U on A and W on B simultaneously. Reconstruct phase V as Iv = -(Iu + Iw).',
              'R60 and R61 (0R) let each ADC reference be fed or isolated separately.'])
 
     def amp(n, ph, Y):
@@ -39,13 +39,13 @@ def current_sense():
         s.lbl('ADC_%s' % ph, (xr + 17.78, out[1]))
 
     amp(1, 'U', 58.42)
-    amp(2, 'V', 121.92)
+    amp(2, 'W', 121.92)
 
     # ---------------- ADC ----------------
     s.box(116.84, 30.48, 284.48, 106.68, 'Dual simultaneous ADC (ADS7853)')
     X, Y = 190.5, 73.66
     s.part('U20', (X, Y), tpos='br')
-    for pin, name in (('1', 'ADC_U'), ('8', 'ADC_V'), ('3', 'REFA'), ('6', 'REFB')):
+    for pin, name in (('1', 'ADC_U'), ('8', 'ADC_W'), ('3', 'REFA'), ('6', 'REFB')):
         p = s.P('U20', pin)
         s.wire((p[0] - 12.7, p[1]), p); s.lbl(name, (p[0] - 12.7, p[1]))
     bp = sorted([s.P('U20', k) for k in ('2', '7', '15', '4', '5')])

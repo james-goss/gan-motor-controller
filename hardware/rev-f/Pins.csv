@@ -93,7 +93,7 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 026,C210,2,2,GND,passive,GND
 026,C211,1,1,V33,passive,V33
 026,C211,2,2,GND,passive,GND
-026,C212,1,1,ADC_V,passive,/Current sensing/ADC_V
+026,C212,1,1,ADC_V,passive,/Current sensing/ADC_W
 026,C212,2,2,GND,passive,GND
 026,C3,1,1,BUS,passive,BUS
 026,C3,2,2,GND,passive,GND
@@ -215,7 +215,7 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 026,J1,1,POS,VIN,power_out,/Power input/VIN
 026,J1,2,NEG,GND,power_out,GND
 026,J101,1,PHASE,PH_U,passive,/Current sensing/PH_U
-026,J201,1,PHASE,PH_V,passive,/Current sensing/PH_V
+026,J201,1,PHASE,PH_V,passive,Net-(J201-PHASE)
 026,J3,A1,GND,GND,passive,GND
 026,J3,A4,VBUS,USB5,power_out,USB5
 026,J3,A5,CC1,CC1,passive,Net-(J3-CC1)
@@ -233,7 +233,7 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 026,J3,B9,VBUS,USB5,passive,USB5
 026,J3,B12,GND,GND,passive,GND
 026,J3,SH,SH,GND,passive,GND
-026,J301,1,PHASE,PH_W,passive,Net-(J301-PHASE)
+026,J301,1,PHASE,PH_W,passive,/Current sensing/PH_W
 026,J4,1,H,CAN_H,passive,/CAN and LEDs/CAN_H
 026,J4,2,L,CAN_L,passive,/CAN and LEDs/CAN_L
 026,J4,3,GND,GND,passive,GND
@@ -275,10 +275,10 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 026,R201,2,2,GND,passive,GND
 026,R202,1,1,V_L,passive,/PWM.V_L
 026,R202,2,2,GND,passive,GND
-026,R210,1,1,SW_V,passive,/Current sensing/SW_V
-026,R210,2,2,PH_V,passive,/Current sensing/PH_V
+026,R210,1,1,SW_V,passive,/Current sensing/SW_W
+026,R210,2,2,PH_V,passive,/Current sensing/PH_W
 026,R211,1,1,IS_V,passive,Net-(U203-OUT)
-026,R211,2,2,ADC_V,passive,/Current sensing/ADC_V
+026,R211,2,2,ADC_V,passive,/Current sensing/ADC_W
 026,R301,1,1,W_H,passive,/PWM.W_H
 026,R301,2,2,GND,passive,GND
 026,R302,1,1,W_L,passive,/PWM.W_L
@@ -615,7 +615,7 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 026,U20,5,RGND_B,GND,passive,GND
 026,U20,6,REF_B,REFB,passive,/Current sensing/REFB
 026,U20,7,AINM_B,GND,passive,GND
-026,U20,8,AINP_B,ADC_V,input,/Current sensing/ADC_V
+026,U20,8,AINP_B,ADC_V,input,/Current sensing/ADC_W
 026,U20,9,DVDD,V33,power_in,V33
 026,U20,10,SDI,ADC_DI,input,/ADC.DI
 026,U20,11,CS,ADC_CS,input,/ADC.CS
@@ -628,7 +628,7 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 026,U201,2,NC,NC,no_connect,unconnected-(U201-NC-Pad2)
 026,U201,3,NC,NC,no_connect,unconnected-(U201-NC-Pad3)
 026,U201,4,NC,NC,no_connect,unconnected-(U201-NC-Pad4)
-026,U201,5,SW,SW_V,output,/Current sensing/SW_V
+026,U201,5,SW,SW_V,output,Net-(J201-PHASE)
 026,U201,6,PGND,GND,power_in,GND
 026,U201,7,VIN,BUS,power_in,BUS
 026,U201,8,NC,NC,no_connect,unconnected-(U201-NC-Pad8)
@@ -650,14 +650,14 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 026,U202,6,2B,ENABLE,input,/ENABLE
 026,U202,7,1Y,V_HI,output,/Phase V half-bridge/V_HI
 026,U202,8,VCC,V33,power_in,V33
-026,U203,1,IN-,PH_V,input,/Current sensing/PH_V
+026,U203,1,IN-,PH_V,input,/Current sensing/PH_W
 026,U203,2,GND,GND,power_in,GND
 026,U203,3,REF2,GND,passive,GND
 026,U203,4,RES,GND,passive,GND
 026,U203,5,OUT,IS_V,output,Net-(U203-OUT)
 026,U203,6,VS,V33,power_in,V33
 026,U203,7,REF1,REF3,passive,/Current sensing/REF3
-026,U203,8,IN+,SW_V,input,/Current sensing/SW_V
+026,U203,8,IN+,SW_V,input,/Current sensing/SW_W
 026,U21,1,IN,SYS5,power_in,SYS5
 026,U21,2,OUT,REF3,output,/Current sensing/REF3
 026,U21,3,GND,GND,power_in,GND
@@ -679,7 +679,7 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 026,U301,2,NC,NC,no_connect,unconnected-(U301-NC-Pad2)
 026,U301,3,NC,NC,no_connect,unconnected-(U301-NC-Pad3)
 026,U301,4,NC,NC,no_connect,unconnected-(U301-NC-Pad4)
-026,U301,5,SW,PH_W,output,Net-(J301-PHASE)
+026,U301,5,SW,PH_W,output,/Current sensing/SW_W
 026,U301,6,PGND,GND,power_in,GND
 026,U301,7,VIN,BUS,power_in,BUS
 026,U301,8,NC,NC,no_connect,unconnected-(U301-NC-Pad8)
@@ -922,7 +922,7 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,C210,2,2,GND,passive,GND
 044,C211,1,1,V33,passive,V33
 044,C211,2,2,GND,passive,GND
-044,C212,1,1,ADC_V,passive,/Current sensing/ADC_V
+044,C212,1,1,ADC_V,passive,/Current sensing/ADC_W
 044,C212,2,2,GND,passive,GND
 044,C3,1,1,BUS,passive,BUS
 044,C3,2,2,GND,passive,GND
@@ -1044,7 +1044,7 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,J1,1,POS,VIN,power_out,/Power input/VIN
 044,J1,2,NEG,GND,power_out,GND
 044,J101,1,PHASE,PH_U,passive,/Current sensing/PH_U
-044,J201,1,PHASE,PH_V,passive,/Current sensing/PH_V
+044,J201,1,PHASE,PH_V,passive,Net-(J201-PHASE)
 044,J3,A1,GND,GND,passive,GND
 044,J3,A4,VBUS,USB5,power_out,USB5
 044,J3,A5,CC1,CC1,passive,Net-(J3-CC1)
@@ -1062,7 +1062,7 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,J3,B9,VBUS,USB5,passive,USB5
 044,J3,B12,GND,GND,passive,GND
 044,J3,SH,SH,GND,passive,GND
-044,J301,1,PHASE,PH_W,passive,Net-(J301-PHASE)
+044,J301,1,PHASE,PH_W,passive,/Current sensing/PH_W
 044,J4,1,H,CAN_H,passive,/CAN and LEDs/CAN_H
 044,J4,2,L,CAN_L,passive,/CAN and LEDs/CAN_L
 044,J4,3,GND,GND,passive,GND
@@ -1104,10 +1104,10 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,R201,2,2,GND,passive,GND
 044,R202,1,1,V_L,passive,/PWM.V_L
 044,R202,2,2,GND,passive,GND
-044,R210,1,1,SW_V,passive,/Current sensing/SW_V
-044,R210,2,2,PH_V,passive,/Current sensing/PH_V
+044,R210,1,1,SW_V,passive,/Current sensing/SW_W
+044,R210,2,2,PH_V,passive,/Current sensing/PH_W
 044,R211,1,1,IS_V,passive,Net-(U203-OUT)
-044,R211,2,2,ADC_V,passive,/Current sensing/ADC_V
+044,R211,2,2,ADC_V,passive,/Current sensing/ADC_W
 044,R301,1,1,W_H,passive,/PWM.W_H
 044,R301,2,2,GND,passive,GND
 044,R302,1,1,W_L,passive,/PWM.W_L
@@ -1443,7 +1443,7 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,U20,5,RGND_B,GND,passive,GND
 044,U20,6,REF_B,REFB,passive,/Current sensing/REFB
 044,U20,7,AINM_B,GND,passive,GND
-044,U20,8,AINP_B,ADC_V,input,/Current sensing/ADC_V
+044,U20,8,AINP_B,ADC_V,input,/Current sensing/ADC_W
 044,U20,9,DVDD,V33,power_in,V33
 044,U20,10,SDI,ADC_DI,input,/ADC.DI
 044,U20,11,CS,ADC_CS,input,/ADC.CS
@@ -1456,7 +1456,7 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,U201,2,NC,NC,no_connect,unconnected-(U201-NC-Pad2)
 044,U201,3,NC,NC,no_connect,unconnected-(U201-NC-Pad3)
 044,U201,4,NC,NC,no_connect,unconnected-(U201-NC-Pad4)
-044,U201,5,SW,SW_V,output,/Current sensing/SW_V
+044,U201,5,SW,SW_V,output,Net-(J201-PHASE)
 044,U201,6,PGND,GND,power_in,GND
 044,U201,7,VIN,BUS,power_in,BUS
 044,U201,8,NC,NC,no_connect,unconnected-(U201-NC-Pad8)
@@ -1477,14 +1477,14 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,U202,6,2B,ENABLE,input,/ENABLE
 044,U202,7,1Y,V_HI,output,/Phase V half-bridge/V_HI
 044,U202,8,VCC,V33,power_in,V33
-044,U203,1,IN-,PH_V,input,/Current sensing/PH_V
+044,U203,1,IN-,PH_V,input,/Current sensing/PH_W
 044,U203,2,GND,GND,power_in,GND
 044,U203,3,REF2,GND,passive,GND
 044,U203,4,RES,GND,passive,GND
 044,U203,5,OUT,IS_V,output,Net-(U203-OUT)
 044,U203,6,VS,V33,power_in,V33
 044,U203,7,REF1,REF3,passive,/Current sensing/REF3
-044,U203,8,IN+,SW_V,input,/Current sensing/SW_V
+044,U203,8,IN+,SW_V,input,/Current sensing/SW_W
 044,U21,1,IN,SYS5,power_in,SYS5
 044,U21,2,OUT,REF3,output,/Current sensing/REF3
 044,U21,3,GND,GND,power_in,GND
@@ -1506,7 +1506,7 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,U301,2,NC,NC,no_connect,unconnected-(U301-NC-Pad2)
 044,U301,3,NC,NC,no_connect,unconnected-(U301-NC-Pad3)
 044,U301,4,NC,NC,no_connect,unconnected-(U301-NC-Pad4)
-044,U301,5,SW,PH_W,output,Net-(J301-PHASE)
+044,U301,5,SW,PH_W,output,/Current sensing/SW_W
 044,U301,6,PGND,GND,power_in,GND
 044,U301,7,VIN,BUS,power_in,BUS
 044,U301,8,NC,NC,no_connect,unconnected-(U301-NC-Pad8)

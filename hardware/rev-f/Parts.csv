@@ -130,7 +130,7 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 026,R14,CAN and LEDs,2k2,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R201,Phase V half-bridge,10k,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R202,Phase V half-bridge,10k,Resistor_SMD:R_0402_1005Metric,Proposed
-026,R210,Phase V half-bridge,1m 2512,Resistor_SMD:R_2512_6332Metric,Proposed
+026,R210,Phase W half-bridge,1m 2512,Resistor_SMD:R_2512_6332Metric,Proposed
 026,R211,Current sensing,22R,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R301,Phase W half-bridge,10k,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R302,Phase W half-bridge,10k,Resistor_SMD:R_0402_1005Metric,Proposed
@@ -327,7 +327,7 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 044,R14,CAN and LEDs,2k2,Resistor_SMD:R_0402_1005Metric,Proposed
 044,R201,Phase V half-bridge,10k,Resistor_SMD:R_0402_1005Metric,Proposed
 044,R202,Phase V half-bridge,10k,Resistor_SMD:R_0402_1005Metric,Proposed
-044,R210,Phase V half-bridge,1m 2512,Resistor_SMD:R_2512_6332Metric,Proposed
+044,R210,Phase W half-bridge,1m 2512,Resistor_SMD:R_2512_6332Metric,Proposed
 044,R211,Current sensing,22R,Resistor_SMD:R_0402_1005Metric,Proposed
 044,R301,Phase W half-bridge,10k,Resistor_SMD:R_0402_1005Metric,Proposed
 044,R302,Phase W half-bridge,10k,Resistor_SMD:R_0402_1005Metric,Proposed

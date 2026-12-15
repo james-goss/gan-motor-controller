@@ -24,6 +24,11 @@ for variant in ("026", "044"):
             assert pads and all(q.m_Uuid.AsString() in actual for q in pads), (
                 variant, ref, pin, target, number)
 
+    # Check the complete CAN pair at the connector, termination and transceiver.
+    for pin, transceiver in [(1, 7), (2, 6)]:
+        verify("J4", pin, [("JP1", pin), ("U48", transceiver)])
+    verify("J1", 2, [("J4", 3), ("U48", 2), ("U48", 9)])
+
     # The two sides of each shunt must stay distinct. Check DC branches including DNP lands.
     for ref in ("R1", "R110", "R210"):
         assert node(ref, 1).GetNetname() != node(ref, 2).GetNetname()
@@ -48,7 +53,8 @@ for variant in ("026", "044"):
         verify(gate, 11, [(f"C{i}03", 2)])
         assert node(gate, 11).GetNetname() != node(gate, 5).GetNetname()
         assert node(gate, 15).GetNetname() != node(gate, 6).GetNetname()
-        if i < 3:
+        if i != 2:
+            shunt = "R110" if i == 1 else "R210"
             verify(shunt, 1, [(gate, 5)])
             verify(shunt, 2, [(terminal, 1)])
         else:
@@ -57,6 +63,27 @@ for variant in ("026", "044"):
                           node(gate, 11).GetNetname()])
     assert len(switching) == 8
 
+    # Net assignments only. Kelvin routing is still pending.
+    for phase, adc_pin, shunt, amp in (("U", 1, "R110", "U103"), ("W", 8, "R210", "U203")):
+        assert node("U20", adc_pin).GetNetname().endswith("/ADC_" + phase)
+        for pad, pin, prefix in ((1, 8, "/SW_"), (2, 1, "/PH_")):
+            net = node(shunt, pad).GetNetname()
+            assert net.endswith(prefix + phase) and node(amp, pin).GetNetname() == net
+
+    # Verify the two five-via output patterns are mirror images across the shaft.
+    def output_pattern(ref):
+        net = node(ref, 2).GetNetname()
+        points = []
+        for via in board.GetTracks():
+            if not isinstance(via, pcb.PCB_VIA) or via.GetNetname() != net:
+                continue
+            x, y = [c/1e6 - 100 for c in via.GetPosition()]
+            points.append(complex(x, y))
+        return points
+
+    u = output_pattern("R110")
+    w = output_pattern("R210")
+    assert len(u) == len(w) == 5 and all(min(abs(x+y.conjugate()) for y in w) < .001 for x in u)
     # Require the additional copper while keeping power and ground clear of it.
     expected = {node(f"U{i}01", 5).GetNetname() for i in (1, 2, 3)}
     expected.update(node(r, 2).GetNetname() for r in ("R110", "R210"))
@@ -94,4 +121,4 @@ for variant in ("026", "044"):
                 shape = pcb.SHAPE_POLY_SET()
                 pad.TransformShapeToPolygon(shape, fp.GetLayer(), 0, 1000)
                 clear_of_planes(shape, (ref, pad.GetNumber()))
-    print(variant, "DC link, phase paths, local returns and inner plane windows passed")
+    print(variant, "CAN, DC link, matched phase paths, local returns and inner plane windows passed")

@@ -45,9 +45,9 @@ def extract(v):
         return dict(net=net, copper=copper, contacts=contacts, vias=vias)
     results = {}
     for i, ph in enumerate('UVW', 1):
-        bridge, shunt, lug = (f'U{i}01', 5), f'R{i}10', (f'J{i}01', 1)
+        bridge, shunt, lug = (f'U{i}01', 5), ('R110' if i == 1 else 'R210'), (f'J{i}01', 1)
         results[ph] = ([connection(bridge, (shunt, 1)), connection((shunt, 2), lug)]
-                       if i < 3 else [connection(bridge, lug)])
+                       if i != 2 else [connection(bridge, lug)])
     return results
 
 print(json.dumps({v: extract(v) for v in ['026','044']}))

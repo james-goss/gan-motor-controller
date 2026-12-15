@@ -58,15 +58,15 @@ def build(variant):
     br = {}
     for i, ph in enumerate('UVW'):
         pins = [L('%s_H' % ph, 'input', 7.62), L('%s_L' % ph, 'input', 12.7), L('ENABLE', 'input', 17.78)]
-        if ph != 'W':
+        if ph != 'V':
             pins += [R('SW_%s' % ph, 'output', 7.62), R('PH_%s' % ph, 'output', 12.7)]
         br[ph] = add(bridge(ph), 'Phase %s half-bridge' % ph, (279.4, 30.48 + i * 35.56), (45.72, 25.4), pins, 10 + i)
     en = add(encoder(), 'Encoder', (279.4, 142.24), (45.72, 15.24), [L(ENC, 'bidirectional', 7.62)], 13)
 
     # ---------------- column 5: current sensing ----------------
-    cs = add(current_sense(), 'Current sensing', (345.44, 30.48), (45.72, 55.88),
-             [L('SW_U', 'input', 7.62), L('PH_U', 'input', 12.7), L('SW_V', 'input', 43.18), L('PH_V', 'input', 48.26),
-              L(ADC, 'bidirectional', 53.34)], 14)
+    cs = add(current_sense(), 'Current sensing', (345.44, 30.48), (45.72, 91.44),
+             [L('SW_U', 'input', 7.62), L('PH_U', 'input', 12.7), L('SW_W', 'input', 78.74), L('PH_W', 'input', 83.82),
+              L(ADC, 'bidirectional', 88.9)], 14)
 
     # ---------------- wiring ----------------
     r.wire(pin['I_BUS'], tp['I_BUS'])
@@ -104,7 +104,7 @@ def build(variant):
     r.bus((bx, min(ys + [pp[1]])), (bx, max(ys)))
     r.lbl(PWM, (bx, 96.52), rot=90)
     # SW / PH Kelvin taps to the current amplifiers
-    for ph in 'UV':
+    for ph in 'UW':
         for n in ('SW_' + ph, 'PH_' + ph):
             r.wire(br[ph][n], cs[n])
     # ADC bus to the current-sense sheet, routed under the bridges

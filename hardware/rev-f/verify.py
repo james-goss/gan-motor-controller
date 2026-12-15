@@ -54,8 +54,22 @@ for var in ('026','044'):
         assert pt.distance(Point(d['J'+str(j)+'01']['loc']))<.001
     print('adjacent package centre spacing',round(math.dist(d['U101']['loc'],d['U201']['loc']),3),'mm')
 
+    # Reflection symmetry for the two sensed phases, reflected amplifier centres.
+    for k, a in [('R110', 225), ('R210', 315)]:
+        r = math.radians(a)
+        assert abs(d[k]['rot'] - a) < .001
+        assert math.dist(d[k]['loc'], (22.85*math.cos(r), -22.85*math.sin(r))) < .001
+    for left, right in [('R110','R210'), ('U103','U203'), ('C111','C211')]:
+        x,y = d[left]['loc']
+        assert math.dist((-x,y), d[right]['loc']) < .001
+    for k, a in [('J1',0), ('J4',117.25), ('J3',143.25)]:
+        assert abs(d[k]['rot'] - a) < .001
+    for a,b in [('J1','J4'),('J4','J3'),('J3','U10')]:
+        print(a,b,'courtyard gap', round(shapes[a].distance(shapes[b]),3),'mm')
+    print('Matched shunts at 22.85 mm, mirrored amplifier and bypass centres')
+
     # The rounded relief between USB anchors is contained inside this conservative box.
-    relief=rotate(box(25.75,-2.8,28,2.8),-45.35,origin=(0,0))
+    relief=rotate(box(25.75,-2.8,28,2.8),-53.25,origin=(0,0))
     for k in d:
         if k!='J3':assert not shapes[k].intersects(relief),k
     for k,radius in [('H1',1.95),('H2',1.95),('H3',1.95)]:

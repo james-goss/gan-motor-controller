@@ -19,7 +19,9 @@ The extra 412.3 mm² per face (+21%) is a ring at the perimeter. Connector relie
 
 Under U10 the 0.8 mm pitch gives 14 × 14 interstitial positions. A 0.45 mm via land clears the nearest 0.4 mm ball pad by about 0.141 mm. Testing each centre against rotated rear pad rectangles with a 0.425 mm exclusion radius now leaves 115 candidates on either board, up from 49 before the second routing pass. Within this grid 26 positions carry supply vias and 31 carry ground vias. The 58 remaining sites are geometric candidates only. Check the signal fanout against existing routes, vias, reference planes and clearances. See page 7 of the [updated layer plots](Routing.pdf).
 
-The connector centres follow the new perimeter. J3 and its CC resistors moved out 2.5 mm, leaving the bridge IC and crystal farther from the shield anchors. U40 and surrounding parts shifted 3.1 mm toward the DC connector. The U6 group shifted 2.5 mm. Check the USB differential escape and the U40 switching loop to L40 before locking these locations. The rear FPGA bypass field remains deliberately compact.
+XT30, side-entry JST PH and USB-C sit at 0°, 27.25° and 53.25°. The J1–J4 and J4–J3 courtyard gaps are 0.157 and 0.139 mm. J3 clears U10 by 0.090 mm. Check all three mated plugs together before release. U48 and JP1 follow J4. Both CAN lines connect on B.Cu to the termination and transceiver. Logic and supply routing remain incomplete. Check the USB escape and U40 switching loop.
+
+U6 and U7 with their local parts occupy the previous CAN sector on the left. TP8 and TP14 moved with the enable circuit. Review the interlock path before routing. C2 sits beside R1. The rear FPGA bypass field stays compact.
 
 The M2 axes moved to a 49.3 mm pitch circle. Confirm the motor drawing, rotor clearance and encoder gap. The three bridge positions, cooling contacts, 30° phase exits and front indicator row stay fixed. Added perimeter area by itself gives no reliable increase in continuous current.
 
@@ -30,16 +32,16 @@ The M2 axes moved to a 49.3 mm pitch circle. Confirm the motor drawing, rotor cl
 | Initial open items | 499 | 499 |
 | Before FPGA power routing | 372 | 362 |
 | After FPGA power routing | 227 | 218 |
-| Open items now | 182 | 181 |
+| Open items now | 175 | 174 |
 | Other DRC / schematic parity / ERC violations | 0 / 0 / 0 | 0 / 0 / 0 |
-| Track segments / through vias | 488 / 298 | 489 / 282 |
+| Track segments / through vias | 494 / 300 | 494 / 281 |
 
 Open counts are KiCad ratsnest items. They do not measure percentage completion. See the individual JSON reports linked in the [project index](README.md).
 
 - L1 and L6 carry local routes. L2 and L5 are filled GND planes. L3 distributes BUS and CORE separately. L4 has separate V33 and AUX18 pours. L2, L3 and L5 have windows beneath the phase paths. L4 carries five separate phase polygons outside the logic planes.
 - Shifted C101/C201/C301 by 0.245 mm and reoriented local passives. Each of the six AND-output to bridge-input links uses one via. Surface lengths excluding the barrel are 2.77–3.11 mm on R026 and 3.33–3.48 mm on R044.
 - Connected local bootstrap loops and supply bypasses, some ADC filter, regulator, LED and CAN termination links, and ground returns. Thermal outlines on Dwgs.User reserve space only.
-- Next route the U and V Kelvin pairs, then resolve FPGA signal escape and regulator input, bootstrap and feedback loops. Finish remaining supply branches, gate commands, trip, configuration, SPI, CAN and USB. Check impedance, timing, fault behaviour, ripple, temperature rise and full DRC before release.
+- Next route the U and W Kelvin pairs, then resolve FPGA signal escape and regulator input, bootstrap and feedback loops. Finish remaining supply branches, gate commands, trip, configuration, SPI, CAN and USB. Check impedance, timing, fault behaviour, ripple, temperature rise and full DRC before release.
 
 ## DC link and phase routing
 
@@ -49,15 +51,15 @@ Pages 1–3 of [Routing.pdf](Routing.pdf) show R026. Pages 4–6 show R044. Both
 |---|---|
 | DC input | J1 to R1 on VIN, with D1 across the input. Six 0.55/0.30 mm vias take the post-shunt BUS to the L3 trunk. U5 has separate sense routes near R1. Verify pickup error at the two-terminal shunt. |
 | Bridge supplies | Front BUS and PGND polygons couple the local DC-link capacitors to each bridge. L2 and L5 provide the shared ground return. |
-| U | U101 to four vias, rear R110 and J101. |
-| V | U201 to eight vias on R026 or six on R044, rear R210 and J201. |
-| W | U301 to J301 on the front with five vias to parallel rear and L4 paths. |
+| U | U101 via four bridge vias to rear R110, then J101. |
+| V | U201 to eight vias on R026 or six on R044, direct to J201. |
+| W | U301 via five bridge vias to rear R210, then J301. |
 
-**Schematic change since the redraw.** Comparing exported netlists found exactly 15 pin assignments changed on each board. Each bridge now has two local returns, bringing the count to 279 nets including unused pins. AGND pin 15 returns the two driver bypass capacitors. HS pin 11 returns the bootstrap capacitor. The corresponding connections to the low-side source and SW are internal to the package. Pin 15 is modelled as passive for ERC. Keep these paths separate from the external power pours. See the pin tables and section 8.4 of [TI R026](https://www.ti.com/lit/ds/symlink/lmg2100r026.pdf#page=19) and [TI R044](https://www.ti.com/lit/ds/symlink/lmg2100r044.pdf#page=19).
+**Earlier driver return change, before the shunt swap.** Comparing exported netlists found exactly 15 pin assignments changed on each board. Each bridge now has two local returns, bringing the count to 279 nets including unused pins. AGND pin 15 returns the two driver bypass capacitors. HS pin 11 returns the bootstrap capacitor. The corresponding connections to the low-side source and SW are internal to the package. Pin 15 is modelled as passive for ERC. Keep these paths separate from the external power pours. See the pin tables and section 8.4 of [TI R026](https://www.ti.com/lit/ds/symlink/lmg2100r026.pdf#page=19) and [TI R044](https://www.ti.com/lit/ds/symlink/lmg2100r044.pdf#page=19).
 
-**Placement tradeoff.** The compact board put R110 near telemetry to get around the U cooling contact. Moving H2 outward freed a diagonal corridor. R110 now sits at (−16.0, 15.6) mm beside J101. R210 moved outward to (−6.4, 14.8) mm between the U and V cooling contacts. U103 and C111 moved toward the perimeter. Both shunts still need paired Kelvin connections to pins 1 and 8 of their amplifiers. Review sense lengths, especially the V pair, before routing. The reduced U reserve remains unchanged from the compact layout.
+**U and W sensing.** R110 and R210 now mirror each other at (±16.157, 16.157) mm on a 22.85 mm radius. U103/U203 and C111/C211 also mirror across the shaft. The U thermal reserve is restored. R210 retains its ADC channel B reference and moves to sheet W. Use the KiCad net column in Pins.csv. Original aliases record the previous mapping. See [firmware mapping](Features.md). Both Kelvin pairs to amplifier pins 8 and 1 remain open.
 
-Each shunt has five new through vias on each side connecting the rear pour to its L4 counterpart. The plated terminals accept both layers. W now uses L1, L4 and L6. At 12 A RMS per phase the [copper model](Phase-loss.md) estimates a 22% total reduction from adding L4 to the revised outer copper. Layer count alone does not specify ampacity.
+The shunt outputs have mirrored copper and five mirrored via positions each. The bridge ends differ to accommodate pin orientations and bypasses. All three paths use L1, L4 and L6. At 12 A RMS per phase the [copper model](Phase-loss.md) predicts about 21% less dissipation with L4 than with the same outer copper alone. The 3D preview omits zone geometry and some shunt markings. Use the filled KiCad boards and layer plots for copper review.
 
 Run [check_power_stage.py](check_power_stage.py) with KiCad 10 Python after refilling. It checks the DC and phase paths, shunt separation, local returns and overlap of selected switching pads, traces and pours with the filled inner ground and supply planes. Keep signal return paths clear of the windows. Check narrow sections, via current sharing, voltage drop, switch overshoot, EMI and temperature on the actual stack. Continuity alone establishes no current rating.
 

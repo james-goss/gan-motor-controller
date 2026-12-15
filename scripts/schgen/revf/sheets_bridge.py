@@ -5,12 +5,14 @@ from base import S, G
 def bridge(ph):
     n = 'UVW'.index(ph) + 1
     r = lambda k: '%s%d%02d' % (k[0], n, int(k[1:]))   # 'C01' -> 'C101'
-    shunt = ph != 'W'
+    shunt = ph != 'V'
+    # Reference numbers track ADC channels A and B.
+    sense = 1 if ph == 'U' else 2
     s = S('Phase %s half-bridge' % ph, 'bridge-%s.kicad_sch' % ph.lower())
     s.notes(['Gate inhibit: each gate input is PWM AND ENABLE, so a cleared ENABLE turns both GaN switches off.',
              'Generate complementary PWM with dead time in the FPGA. Keep bypass and bootstrap loops short.',
-             ('Shunt R%d10 has Kelvin taps (SW_%s, PH_%s) to the INA241 on the current sensing sheet.' % (n, ph, ph))
-             if shunt else 'Phase W has no shunt. Its current is -(Iu + Iv).'])
+             ('Shunt R%d10 has Kelvin taps (SW_%s, PH_%s) to the INA241 on the current sensing sheet.' % (sense, ph, ph))
+             if shunt else 'Phase V has no shunt. Its current is -(Iu + Iw).'])
 
     # ---------------- gate inhibit ----------------
     s.box(15.24, 33.02, 104.14, 106.68, 'Gate inhibit')
@@ -88,7 +90,7 @@ def bridge(ph):
     ys = sw[1]
     if shunt:
         s.wire(sw, (198.12, ys))
-        s.hpart(r('R10'), 198.12, ys, refpos=(201.93, ys - 3.81), valpos=(201.93, ys + 3.81))
+        s.hpart('R%d10' % sense, 198.12, ys, refpos=(201.93, ys - 3.81), valpos=(201.93, ys + 3.81))
         s.wire((205.74, ys), (226.06, ys))
     else:
         s.wire(sw, (226.06, ys))
@@ -100,6 +102,6 @@ def bridge(ph):
         s.hl('SW_%s' % ph, (187.96, yk), 'output', side='left')
         s.wire((210.82, ys), (210.82, yk), (215.9, yk))
         s.hl('PH_%s' % ph, (215.9, yk), 'output', side='right')
-        s.text('Kelvin taps across R%d10 to the current amplifier' % n, (182.88, yk + 7.62))
+        s.text('Kelvin taps across R%d10 to the current amplifier' % sense, (182.88, yk + 7.62))
     s.finish()
     return s

@@ -33,8 +33,8 @@ def port(angle,width,height,z,rad,start=23):
  cutter=c.Workplane('XY').box(31-start,width,height).edges('|X').fillet(rad)
  return cutter.translate(((31+start)/2,0,z)).rotate((0,0,0),(0,0,1),angle)
 # Contact window, plug shoulder relief and power connector opening.
-windows=[port(45.35,9.64,3.86,split,1.83),port(45.35,12.4,5.9,split,2.7,28.54),
-         port(180,8.60,5.55,4.02,.38,18.9),port(0,10.90,6.10,4.095,.62,24.3)]
+windows=[port(53.25,9.64,3.86,split,1.83),port(53.25,12.4,5.9,split,2.7,28.54),
+         port(27.25,8.60,5.55,4.02,.38,18.9),port(0,10.90,6.10,4.095,.62,24.3)]
 for t in windows:
  lid=lid.cut(t);rim=rim.cut(t)
 lid=lid.cut(block(10,14.15,1.15,22.7,0,5.99))

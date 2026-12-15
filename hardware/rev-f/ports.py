@@ -22,7 +22,7 @@ for var in ["026","044"]:
   for k in n.get('children',[]):rec(k,M,group)
  r={}
  for k in g['scenes'][0]['nodes']:rec(k,np.eye(4))
- for k,ang in [('J3',45.35),('J4',180),('J1',0)]:
+ for k,ang in [('J3',53.25),('J4',27.25),('J1',0)]:
   x,z,y=np.concatenate(r[k]).T;t=np.deg2rad(ang);v=np.array([x*np.cos(t)-y*np.sin(t),x*np.sin(t)+y*np.cos(t),z]).T
   front,edge,width,height,mid,corner=dict(J3=(28.225,25.75,9.64,3.86,3.325,1.83),J1=(28.38,26.8,10.90,6.1,4.095,.62),J4=(29.65,27.5,8.60,5.55,4.02,.38))[k]
   assert abs(v[:,0].max()-front)<.002

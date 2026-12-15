@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-15T08:17:49",
+    "date": "2026-12-15T19:02:11",
     "ignored_checks": [
         {
             "description": "Global label only appears once in the schematic",
@@ -78,12 +78,12 @@
         },
         {
             "path": "/Phase V half-bridge/",
-            "uuid_path": "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/8aa05530-6b6f-5da8-8de8-200bc1362bfb",
+            "uuid_path": "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/bc07f6f0-4a83-5a29-9f0d-4a7194359266",
             "violations": []
         },
         {
             "path": "/Phase W half-bridge/",
-            "uuid_path": "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/3a2c55a6-f070-5d6d-8ee4-5bf5797fe304",
+            "uuid_path": "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/d512faed-1dd0-54d0-8c35-959fbd104de6",
             "violations": []
         },
         {
