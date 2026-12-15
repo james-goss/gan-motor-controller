@@ -1,10 +1,12 @@
 # Rev F · Rear-mounted GaN drive
 
-**Design review only.** Both KiCad projects have connected schematics and placement on a 55 mm, six-layer PCB. Both have a complete first routing pass. See the [copper views and FPGA clearance map](Routing.pdf) and [routing review](Routing.md). Do not fabricate, order a production BOM or energise these files.
+**Design review only.** Both KiCad projects have connected schematics and placement on a 55 mm, six-layer PCB. Both have a complete first routing pass. See the [copper views and signal measurements](Routing.pdf) and [routing review](Routing.md). Do not fabricate, order a production BOM or energise these files.
+
+**[Full design review, return paths and current targets](Review.md)** · [Ground map](renders/returns.png)
 
 **[Front and rear probe map](Test-points.pdf)** · [Test point coordinates](Test-points.csv) · [Probe checks](Routing.md#test-points)
 
-[Download the offline viewer](Viewer.html) and open locally. Choose **Enclosure only** to hide the stator, rotor and mounting ring. Use **Side** to see the stepped profile. Both bridge options work in the fitted, open and exploded views. Select JST PH, USB-C or XT30 for a close-up. The LED controls simulate states.
+[Download the offline viewer](Viewer.html) and open locally. Choose **Enclosure only** to hide the stator, rotor and mounting ring. Use **Side** to see the uniform 11.65 mm profile. Both bridge options work in the fitted, open and exploded views. Select JST PH, USB-C or XT30 for a close-up. The LED controls simulate states.
 
 ![Fitted Ø60 motor and controller](renders/closed.png)
 

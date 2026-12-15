@@ -15,8 +15,8 @@ PLATING = .020
 def union(rings):
     return sh.union_all([sh.Polygon(p[0], p[1:]).buffer(0) for p in rings])
 
-def solve(path, pitch, inner):
-    films = (.035, inner, .035)
+def solve(path, pitch, inner, depths=Z):
+    films = (.035, *([inner] * (len(depths)-2)), .035)
     terminals = [[union(s) for s in group] for group in path['contacts']]
     zones = [union(s) for s in path['copper']]
     vias = path['vias']
@@ -45,7 +45,7 @@ def solve(path, pitch, inner):
             # Treat the annular land as equipotential, including the hole boundary.
             mask |= disk
             nodes[disk] = count
-            ends[k].append((count, Z[j]))
+            ends[k].append((count, depths[j]))
             count += 1
         free = mask & (nodes < 0)
         nodes[free] = np.arange(count, count + free.sum())

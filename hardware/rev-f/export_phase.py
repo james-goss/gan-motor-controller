@@ -58,4 +58,5 @@ def extract(v):
                        if i != 2 else [connection(bridge, lug)])
     return results
 
-print(json.dumps({v: extract(v) for v in ['026','044']}))
+if __name__ == "__main__":
+    print(json.dumps({v: extract(v) for v in ['026','044']}))
