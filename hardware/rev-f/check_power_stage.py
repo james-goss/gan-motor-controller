@@ -25,6 +25,17 @@ for variant in ("026", "044"):
                 variant, ref, pin, target, number)
 
     # Check the complete CAN pair at the connector, termination and transceiver.
+    # All six open drains can clear the latch even with no configured FPGA.
+    for amp, comp, avg in (("U103", "U51", "R125"), ("U203", "U52", "R126")):
+        verify(amp, 5, [(comp, 2), (comp, 5), (avg, 1)])
+        assert parts[amp].GetValue() == "INA241A2"
+    verify("R125", 2, [("R126", 2), ("U53", 2), ("U53", 5)])
+    for i, inputs in enumerate([[("U51",3),("U52",3)], [("U53",3)],
+                                [("U53",6)], [("U51",6),("U52",6)]]):
+        verify(f"R{120+i}", 2, [(f"R{121+i}", 1)] + inputs)
+    verify("U4", 3, [("R64",2), ("R65",1)])
+    verify("U6", 5, [("U7",1)])
+    assert parts["U5"].GetValue() == "INA241A3"
     for pin, transceiver in [(1, 7), (2, 6)]:
         verify("J4", pin, [("JP1", pin), ("U48", transceiver)])
     verify("J1", 2, [("J4", 3), ("U48", 2), ("U48", 9)])
@@ -38,8 +49,11 @@ for variant in ("026", "044"):
         verify(ref, pin, [(r, q.GetNumber()) for r, fp in parts.items()
                           for q in fp.Pads() if q.GetNetname() == net])
     verify("J1", 2, [(ref, 2) for ref in ("D1", "C1", "C2", "C3", "C4", "C40")])
-    verify("R1", 1, [("J1", 1), ("D1", 1), ("U5", 3)])
-    verify("R1", 2, [("U5", 4), ("TP1", 1)])
+    verify("R1", 1, [("J1", 1), ("D1", 1), ("U5", 8)])
+    verify("R1", 2, [("U5", 1), ("TP1", 1)])
+    verify("U6", 6, [("U4", 1), ("R127", 2)] + [(f"U{i}", pin) for i in (51,52,53) for pin in (1,7)])
+    verify("U5", 5, [("U49", 5), ("U4", 4), ("TP10", 1)])
+    assert not any(t.GetLayer() in (pcb.In1_Cu, pcb.In4_Cu) for t in board.GetTracks() if not isinstance(t, pcb.PCB_VIA))
     switching = set()
     for i in (1, 2, 3):
         gate, terminal, shunt = f"U{i}01", f"J{i}01", f"R{i}10"
@@ -73,7 +87,7 @@ for variant in ("026", "044"):
             sense_nets.add(net)
             assert net.endswith(prefix + phase) and node(amp, pin).GetNetname() == net
 
-    # Verify the two five-via output patterns are mirror images across the shaft.
+    # Verify the two eight-via output patterns are mirror images across the shaft.
     def output_pattern(ref):
         net = node(ref, 2).GetNetname()
         points = []
@@ -90,11 +104,11 @@ for variant in ("026", "044"):
 
     u = output_pattern("R110")
     w = output_pattern("R210")
-    assert len(u) == len(w) == 5 and all(min(abs(x+y.conjugate()) for y in w) < .001 for x in u)
+    assert len(u) == len(w) == 8 and all(min(abs(x+y.conjugate()) for y in w) < .001 for x in u)
     # Require the additional copper while keeping power and ground clear of it.
     expected = {node(f"U{i}01", 5).GetNetname() for i in (1, 2, 3)}
     expected.update(node(r, 2).GetNetname() for r in ("R110", "R210"))
-    for layer in (pcb.In3_Cu, pcb.B_Cu):
+    for layer in (pcb.In2_Cu, pcb.In3_Cu, pcb.B_Cu):
         actual = {z.GetNetname() for z in board.Zones() if not z.GetIsRuleArea()
                   and z.GetLayer() == layer and z.GetNetname() in switching
                   and z.GetFilledPolysList(layer).Area() > 0}

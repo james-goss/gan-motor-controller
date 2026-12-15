@@ -97,6 +97,9 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 026,C90,USB and JTAG,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
 026,C91,FPGA config,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
 026,C92,FPGA IO,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C95,Current sensing,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C96,Current sensing,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+026,C97,Current sensing,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
 026,D1,Power input,SMBJ30A,Diode_SMD:D_SMB,Proposed
 026,D10,CAN and LEDs,LED 24V amber,LED_SMD:LED_0402_1005Metric,Proposed
 026,D11,CAN and LEDs,LED 5V green,LED_SMD:LED_0402_1005Metric,Proposed
@@ -126,6 +129,14 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 026,R110,Phase U half-bridge,1m 2512,Resistor_SMD:R_2512_6332Metric,Proposed
 026,R111,Current sensing,22R,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R12,CAN and LEDs,2k2,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R120,Current sensing,2k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R121,Current sensing,1k5,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R122,Current sensing,3k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R123,Current sensing,1k5,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R124,Current sensing,2k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R125,Current sensing,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R126,Current sensing,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R127,Current sensing,2k2,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R13,CAN and LEDs,1k,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R14,CAN and LEDs,2k2,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R201,Phase V half-bridge,10k,Resistor_SMD:R_0402_1005Metric,Proposed
@@ -140,7 +151,7 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 026,R61,Current sensing,0R,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R62,Encoder,10k,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R63,Current sensing,10k,Resistor_SMD:R_0402_1005Metric,Proposed
-026,R64,Trip and telemetry,23k2,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R64,Trip and telemetry,2k49,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R65,Trip and telemetry,10k,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R66,Trip and telemetry,10k,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R67,Trip and telemetry,10k,Resistor_SMD:R_0402_1005Metric,Proposed
@@ -167,19 +178,19 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 026,R93,FPGA config,4k7,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R94,FPGA config,4k7,Resistor_SMD:R_0402_1005Metric,Proposed
 026,RT1,Trip and telemetry,10k NTC,Resistor_SMD:R_0402_1005Metric,Proposed
-026,U10,FPGA IO / FPGA config / FPGA power,XC7S25-1CSGA225I,Package_BGA:Xilinx_CSGA225,Proposed
+026,U10,FPGA IO,XC7S25-1CSGA225I,Package_BGA:Xilinx_CSGA225,Proposed
 026,U101,Phase U half-bridge,LMG2100R026,gan_power:TI_VBN0018A_study,Proposed
 026,U102,Phase U half-bridge,SN74LVC2G08,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Proposed
-026,U103,Current sensing,INA241A3,Package_SO:VSSOP-8_3x3mm_P0.65mm,Proposed
+026,U103,Current sensing,INA241A2,Package_SO:VSSOP-8_3x3mm_P0.65mm,Proposed
 026,U20,Current sensing,ADS7853,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,Proposed
 026,U201,Phase V half-bridge,LMG2100R026,gan_power:TI_VBN0018A_study,Proposed
 026,U202,Phase V half-bridge,SN74LVC2G08,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Proposed
-026,U203,Current sensing,INA241A3,Package_SO:VSSOP-8_3x3mm_P0.65mm,Proposed
+026,U203,Current sensing,INA241A2,Package_SO:VSSOP-8_3x3mm_P0.65mm,Proposed
 026,U21,Current sensing,REF3030,Package_TO_SOT_SMD:SOT-23,Proposed
 026,U30,Encoder,AS5047P,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,Proposed
 026,U301,Phase W half-bridge,LMG2100R026,gan_power:TI_VBN0018A_study,Proposed
 026,U302,Phase W half-bridge,SN74LVC2G08,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Proposed
-026,U4,Trip and telemetry,TLV3201,Package_TO_SOT_SMD:SOT-23-5,Proposed
+026,U4,Trip and telemetry,TLV9021,Package_TO_SOT_SMD:SOT-23-5,Proposed
 026,U40,Power input,LMR16006Y,Package_TO_SOT_SMD:SOT-23-6,Proposed
 026,U41,Power input,MAX40200,Package_TO_SOT_SMD:SOT-23-5,Proposed
 026,U42,Logic rails,TPS562242,Package_TO_SOT_SMD:SOT-563,Proposed
@@ -190,8 +201,11 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 026,U47,USB and JTAG,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,Proposed
 026,U48,CAN and LEDs,TCAN1044AVDRBRQ1,Package_SON:VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm,Proposed
 026,U49,Trip and telemetry,ADS1115,Package_SO:MSOP-10_3x3mm_P0.5mm,Proposed
-026,U5,Power input,INA293A2,Package_TO_SOT_SMD:SOT-23-5,Proposed
+026,U5,Power input,INA241A3,Package_SO:VSSOP-8_3x3mm_P0.65mm,Proposed
 026,U50,Power input,MAX40200,Package_TO_SOT_SMD:SOT-23-5,Proposed
+026,U51,Current sensing,TLV9022,Package_SO:VSSOP-8_3x3mm_P0.65mm,Proposed
+026,U52,Current sensing,TLV9022,Package_SO:VSSOP-8_3x3mm_P0.65mm,Proposed
+026,U53,Current sensing,TLV9022,Package_SO:VSSOP-8_3x3mm_P0.65mm,Proposed
 026,U6,Trip and telemetry,SN74LVC1G74,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Proposed
 026,U7,Trip and telemetry,SN74LVC1G08,Package_TO_SOT_SMD:SOT-23-5,Proposed
 026,Y1,FPGA IO,100 MHz osc,Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm,Proposed
@@ -294,6 +308,9 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 044,C90,USB and JTAG,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
 044,C91,FPGA config,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
 044,C92,FPGA IO,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C95,Current sensing,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C96,Current sensing,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C97,Current sensing,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
 044,D1,Power input,SMBJ30A,Diode_SMD:D_SMB,Proposed
 044,D10,CAN and LEDs,LED 24V amber,LED_SMD:LED_0402_1005Metric,Proposed
 044,D11,CAN and LEDs,LED 5V green,LED_SMD:LED_0402_1005Metric,Proposed
@@ -323,6 +340,14 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 044,R110,Phase U half-bridge,1m 2512,Resistor_SMD:R_2512_6332Metric,Proposed
 044,R111,Current sensing,22R,Resistor_SMD:R_0402_1005Metric,Proposed
 044,R12,CAN and LEDs,2k2,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R120,Current sensing,2k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R121,Current sensing,1k5,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R122,Current sensing,3k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R123,Current sensing,1k5,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R124,Current sensing,2k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R125,Current sensing,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R126,Current sensing,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R127,Current sensing,2k2,Resistor_SMD:R_0402_1005Metric,Proposed
 044,R13,CAN and LEDs,1k,Resistor_SMD:R_0402_1005Metric,Proposed
 044,R14,CAN and LEDs,2k2,Resistor_SMD:R_0402_1005Metric,Proposed
 044,R201,Phase V half-bridge,10k,Resistor_SMD:R_0402_1005Metric,Proposed
@@ -337,7 +362,7 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 044,R61,Current sensing,0R,Resistor_SMD:R_0402_1005Metric,Proposed
 044,R62,Encoder,10k,Resistor_SMD:R_0402_1005Metric,Proposed
 044,R63,Current sensing,10k,Resistor_SMD:R_0402_1005Metric,Proposed
-044,R64,Trip and telemetry,23k2,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R64,Trip and telemetry,2k49,Resistor_SMD:R_0402_1005Metric,Proposed
 044,R65,Trip and telemetry,10k,Resistor_SMD:R_0402_1005Metric,Proposed
 044,R66,Trip and telemetry,10k,Resistor_SMD:R_0402_1005Metric,Proposed
 044,R67,Trip and telemetry,10k,Resistor_SMD:R_0402_1005Metric,Proposed
@@ -364,19 +389,19 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 044,R93,FPGA config,4k7,Resistor_SMD:R_0402_1005Metric,Proposed
 044,R94,FPGA config,4k7,Resistor_SMD:R_0402_1005Metric,Proposed
 044,RT1,Trip and telemetry,10k NTC,Resistor_SMD:R_0402_1005Metric,Proposed
-044,U10,FPGA IO / FPGA config / FPGA power,XC7S25-1CSGA225I,Package_BGA:Xilinx_CSGA225,Proposed
+044,U10,FPGA IO,XC7S25-1CSGA225I,Package_BGA:Xilinx_CSGA225,Proposed
 044,U101,Phase U half-bridge,LMG2100R044,gan_power:TI_VQFN-17_RAR0017B,Proposed
 044,U102,Phase U half-bridge,SN74LVC2G08,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Proposed
-044,U103,Current sensing,INA241A3,Package_SO:VSSOP-8_3x3mm_P0.65mm,Proposed
+044,U103,Current sensing,INA241A2,Package_SO:VSSOP-8_3x3mm_P0.65mm,Proposed
 044,U20,Current sensing,ADS7853,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,Proposed
 044,U201,Phase V half-bridge,LMG2100R044,gan_power:TI_VQFN-17_RAR0017B,Proposed
 044,U202,Phase V half-bridge,SN74LVC2G08,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Proposed
-044,U203,Current sensing,INA241A3,Package_SO:VSSOP-8_3x3mm_P0.65mm,Proposed
+044,U203,Current sensing,INA241A2,Package_SO:VSSOP-8_3x3mm_P0.65mm,Proposed
 044,U21,Current sensing,REF3030,Package_TO_SOT_SMD:SOT-23,Proposed
 044,U30,Encoder,AS5047P,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,Proposed
 044,U301,Phase W half-bridge,LMG2100R044,gan_power:TI_VQFN-17_RAR0017B,Proposed
 044,U302,Phase W half-bridge,SN74LVC2G08,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Proposed
-044,U4,Trip and telemetry,TLV3201,Package_TO_SOT_SMD:SOT-23-5,Proposed
+044,U4,Trip and telemetry,TLV9021,Package_TO_SOT_SMD:SOT-23-5,Proposed
 044,U40,Power input,LMR16006Y,Package_TO_SOT_SMD:SOT-23-6,Proposed
 044,U41,Power input,MAX40200,Package_TO_SOT_SMD:SOT-23-5,Proposed
 044,U42,Logic rails,TPS562242,Package_TO_SOT_SMD:SOT-563,Proposed
@@ -387,8 +412,11 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 044,U47,USB and JTAG,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,Proposed
 044,U48,CAN and LEDs,TCAN1044AVDRBRQ1,Package_SON:VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm,Proposed
 044,U49,Trip and telemetry,ADS1115,Package_SO:MSOP-10_3x3mm_P0.5mm,Proposed
-044,U5,Power input,INA293A2,Package_TO_SOT_SMD:SOT-23-5,Proposed
+044,U5,Power input,INA241A3,Package_SO:VSSOP-8_3x3mm_P0.65mm,Proposed
 044,U50,Power input,MAX40200,Package_TO_SOT_SMD:SOT-23-5,Proposed
+044,U51,Current sensing,TLV9022,Package_SO:VSSOP-8_3x3mm_P0.65mm,Proposed
+044,U52,Current sensing,TLV9022,Package_SO:VSSOP-8_3x3mm_P0.65mm,Proposed
+044,U53,Current sensing,TLV9022,Package_SO:VSSOP-8_3x3mm_P0.65mm,Proposed
 044,U6,Trip and telemetry,SN74LVC1G74,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Proposed
 044,U7,Trip and telemetry,SN74LVC1G08,Package_TO_SOT_SMD:SOT-23-5,Proposed
 044,Y1,FPGA IO,100 MHz osc,Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm,Proposed

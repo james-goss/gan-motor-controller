@@ -32,38 +32,14 @@ def analyse(v,paths,items):
             report.writerow([v,side+1,n,*[round(i,5) for i in (area.area,area.difference(plane).area,area.intersection(window).area,area.intersection(gaps).area)]])
     for ph,ps in paths.items():
         for j,path in enumerate(ps):
-            n=path['net']
-            top,mid,bot=map(union,path['copper'])
-            extras={}
-            for l in (1,2,4):
-                obs=merge(q for k,i,m,q in shapes if m!=n and i in (l,-1) and k!='window' and q.bounds[3]>4)
-                extras[l]=rings(mid.intersection(window).difference(obs.buffer(.205)).buffer(-.09).buffer(.09))
-            via_sites=[]
-            if j==0:
-                avoid=merge(q for k,i,m,q in shapes if k!='window' and q.bounds[3]>4 and (k not in ('track','zone') or m!=n))
-                available=mid.intersection(top).buffer(-.28).difference(avoid.buffer(.49))
-                src=union(path['contacts'][0][0]).centroid
-                for _ in range(2):
-                    points=[s.Point(x/10,y/10) for x in range(round(src.x*10)-45,round(src.x*10)+46) for y in range(round(src.y*10)-45,round(src.y*10)+46)]
-                    pts=[p for p in points if available.contains(p)]
-                    if not pts:break
-                    p=min(pts,key=src.distance)
-                    via_sites.append([p.x,p.y,.3,.55])
-                    sites.writerow([v,ph,p.x,p.y,int(reserve.distance(p)<.275)])
-                    available=available.difference(p.buffer(.82))
-                print(v,ph,'extra candidates',via_sites,flush=True)
-            for design,ls,extra in [('base',[0,3,5],False),('vias',[0,3,5],True),('L3',[0,2,3,5],False),('L3_vias',[0,2,3,5],True),('six',[0,1,2,3,4,5],False),('both',[0,1,2,3,4,5],True)]:
-                def expand(orig,fill):
-                    return [orig[{0:0,3:1,5:2}[l]] if l in (0,3,5) else fill.get(l,[]) for l in ls]
-                contacts=[expand(c,{} if j==0 and ph!='V' else {l:c[1]for l in ls}) for c in path['contacts']]
-                board=dict(net=n,copper=expand(path['copper'],extras),contacts=contacts,vias=path['vias']+(via_sites if extra else []))
-                depths=[(0,.13,.55,1.05,1.47,1.6)[l]for l in ls]
-                r,i=solve(board,.05,.0175,depths)
-                study.writerow([v,ph,n,design,len(board['vias']),round(r,5),round(i*12,3),round(r*144,3)])
+            for x,y,drill,land in path['vias']:
+                sites.writerow([v,ph,x,y,int(reserve.distance(s.Point(x,y))<land/2)])
+            r,i=solve(path,.05,.0175)
+            study.writerow([v,ph,path['net'],'L1_L3_L4_L6',len(path['vias']),round(r,5),round(i*15,3),round(r*225,3)])
 with open('Via-options.csv','w') as candidates,open('Return-screen.csv','w') as f,open('Phase-options.csv','w') as h:
     sites=csv.writer(candidates,lineterminator='\n')
     sites.writerow(['variant','phase','x_mm','y_mm','land_intersects_thermal_reserve'])
     report=csv.writer(f,lineterminator='\n');study=csv.writer(h,lineterminator='\n')
     report.writerow('variant,outer_layer,net,track_mm2,off_plane_mm2,over_window_mm2,over_inner_trace_corridor_mm2'.split(','))
-    study.writerow('variant,phase,net,option,vias,mohm,max_via_12A,loss_mW_12A'.split(','))
+    study.writerow('variant,phase,net,option,vias,mohm,max_via_15A,loss_mW_15A'.split(','))
     for v,parts in json.load(sys.stdin).items():analyse(v,*parts)

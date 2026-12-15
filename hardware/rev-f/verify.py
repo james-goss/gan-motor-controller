@@ -9,7 +9,7 @@ for var in ('026','044'):
     folder=root/var
     rows={r['Reference']:r for r in csv.DictReader((folder/'Placement.csv').open())}
     d=json.loads((folder/'courtyards.json').read_text())
-    assert len(d)==211 and all('TP'+str(i) in d for i in range(1,15)) and set(rows)==set(d) and not {'R310','U303','C311','R311','C312'}&set(d)
+    assert len(d)==225 and all('TP'+str(i) in d for i in range(1,15)) and set(rows)==set(d) and not {'R310','U303','C311','R311','C312'}&set(d)
     assert {'R1','R110','R210','U103','U203','RT1','D10','D11','D12','D13','D14'}<=set(d)
     layers={k:r['Face'] for k,r in rows.items()}
     shapes={}
@@ -40,8 +40,8 @@ for var in ('026','044'):
     assert min(checks)[0]>0,min(checks)
     print(var,'minimum edge gap between checked outlines including hole reserves',min(checks))
     for n,ang in enumerate([-48,0,48],1):
-        top=rotate(box(-2.1,10.8,2.1,16.4),-ang,origin=(0,0))
-        low=rotate(box(-2.4,12,2.4,17.6),-ang,origin=(0,0))
+        top=rotate(box(-2.1,12.1,2.1,17.7),-ang,origin=(0,0))
+        low=rotate(box(-2.4,13.3,2.4,17.6 if ang else 18.9),-ang,origin=(0,0))
         zone=shapes['THERMAL_'+'UVW'[n-1]]
         assert zone.contains(low)
         ref='U'+str(n)+'01'
@@ -50,7 +50,7 @@ for var in ('026','044'):
         print(ref,'back reserve',round(zone.area,2),'mm2, boss border',round(low.distance(zone.boundary),3),'mm')
     for j,ang in enumerate([-30,0,30],1):
         a=math.radians(ang)
-        pt=Point(22.35*math.sin(a),22.35*math.cos(a))
+        pt=Point(23.65*math.sin(a),23.65*math.cos(a))
         assert pt.distance(Point(d['J'+str(j)+'01']['loc']))<.001
     print('adjacent package centre spacing',round(math.dist(d['U101']['loc'],d['U201']['loc']),3),'mm')
 

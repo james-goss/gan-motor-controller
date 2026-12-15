@@ -1,3 +1,5 @@
+> **Earlier routing study at e3a2345.** See the [current review](Review.md) for updated placement, sensing, protection, ground layers, copper, thermal assumptions and open issues. Linked plots and data files now show the new routing.
+
 # PWM frequency, losses and DC link
 
 Use **150 kHz as the first comparison point** with an R026, 24 V and a 25 µH phase. Keep 125 and 200 kHz in the test plan. This is a conditional choice. A measurement of incremental phase inductance at operating current, capacitor bias curves or a different ripple target can change it.

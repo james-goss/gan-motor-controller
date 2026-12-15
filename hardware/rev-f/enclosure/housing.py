@@ -56,13 +56,13 @@ for i,a in enumerate(angles):
  rim=rim.union(disk(1.95,-2.95,2.95).translate((x,y,0))).cut(disk(1.16,-4.6,5).translate((x,y,0)))
  flange=flange.cut(disk(.8,-6,3.2).translate((x,y,0)))
 for i,a in enumerate([-138,-90,-42]):
- x,y=xy(a,13.6)
+ x,y=xy(a,14.9)
  lid=lid.union(block(4.2,5.6,3.55,x,y,2.9,a+90))
  add(tim,block(4.2,5.6,.50,x,y,2.4,a+90),f'Insulating gap pad {i+1}',(.21,.79,.68))
- x,y=xy(a,14.8)
- rim=rim.union(block(4.8,5.6,2.35,x,y,-2.95,a+90))
- add(base,block(4.8,5.6,.56,x,y,-.6,a+90),f'Underside dielectric pad {i+1}',(.21,.79,.68))
- x,y=xy([-120,-90,-60][i],22.35)
+ x,y=xy(a,16.1 if i==1 else 15.45)
+ rim=rim.union(block(4.8,5.6 if i==1 else 4.3,2.35,x,y,-2.95,a+90))
+ add(base,block(4.8,5.6 if i==1 else 4.3,.56,x,y,-.6,a+90),f'Underside dielectric pad {i+1}',(.21,.79,.68))
+ x,y=xy([-120,-90,-60][i],23.65)
  flange=flange.cut(disk(2.35,-6,3.1).translate((x,y,0)))
  rim=rim.cut(disk(2.35,-6,4).translate((x,y,0)))
 # Cut flutes into lid, avoiding LED window row. Remaining web 1.1 mm.

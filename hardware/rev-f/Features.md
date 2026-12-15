@@ -1,3 +1,5 @@
+> **Earlier routing study at e3a2345.** See the [current review](Review.md) for updated placement, sensing, protection, ground layers, copper, thermal assumptions and open issues. Linked plots and data files now show the new routing.
+
 # Electrical review · Rev F
 
 The integrated design replaces the two-board interface in the historical power-board project. The old board and Rev E are preserved for comparison. Rev F has no separate inter-board connector, isolated current converters or FPGA control firmware.

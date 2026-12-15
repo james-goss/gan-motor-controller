@@ -1,6 +1,6 @@
 # Rev F · Rear-mounted GaN drive
 
-**Design review only.** Both KiCad projects have connected schematics and placement on a 55 mm, six-layer PCB. Both have a complete first routing pass. See the [copper views and signal measurements](Routing.pdf) and [routing review](Routing.md). Do not fabricate, order a production BOM or energise these files.
+**Design review only.** Both KiCad projects have connected schematics and placement on a 55 mm, six-layer PCB. Both have a dedicated ground and four-layer phase routing revision. The 15 A RMS phase target requires qualification. See the [copper views and signal measurements](Routing.pdf) and [routing review](Routing.md). Do not fabricate, order a production BOM or energise these files.
 
 **[Full design review, return paths and current targets](Review.md)** · [Ground map](renders/returns.png)
 
@@ -15,7 +15,7 @@
 | [R026 · 2.6 mΩ](026/Rev-F-026.kicad_pro) | [Root](026/Rev-F-026.kicad_sch) · [14-page PDF](026/Schematic.pdf) | [Board](026/Rev-F-026.kicad_pcb) · [CSV](026/Placement.csv) | [ERC](026/ERC.json) · [DRC](026/DRC.json) |
 | [R044 · 4.4 mΩ](044/Rev-F-044.kicad_pro) | [Root](044/Rev-F-044.kicad_sch) · [14-page PDF](044/Schematic.pdf) | [Board](044/Rev-F-044.kicad_pcb) · [CSV](044/Placement.csv) | [ERC](044/ERC.json) · [DRC](044/DRC.json) |
 
-Open the project from its complete folder. The root sheet links to 13 circuits. Global labels carry connections between sheets. Both versions contain 197 references, 108 functional nets and the same signal assignments. They require separate PCBs. The [pin list](Pins.csv) records the KiCad netlist for each including unused balls. [Parts](Parts.csv) records values, population and footprint choices. These are design values with provisional packages.
+Open the project from its complete folder. The root sheet links to 13 circuits. Global labels carry connections between sheets. Both versions contain 225 placed references including test and mechanical features and the same signal assignments. They require separate PCBs. The [pin list](Pins.csv) records the KiCad netlist for each including unused balls. [Parts](Parts.csv) records values, population and footprint choices. These are design values with provisional packages.
 
 [Electrical review](Features.md) · [Enclosure dimensions and cooling](Mechanics.md) · [PWM and bus study](Power.md) · [Calculator](Study.html) · [STEP assembly](enclosure/Rear-module.step)
 
@@ -29,7 +29,7 @@ Open the project from its complete folder. The root sheet links to 13 circuits. 
 
 ## Checks and assumptions
 
-KiCad 10.0.8 reported zero ERC violations, zero schematic parity issues and **zero DRC violations and zero open connections** after refill on both boards. The DC bus and phase power paths have copper continuity. L2 is the main ground reference. L5 shares ground with signal escapes. L3 shares the bus and FPGA core in separate regions. L4 distributes V33 and AUX18 and carries parallel phase pours in the motor sector. See the [phase current calculations](Phase-loss.md). The U and W sense traces are connected. Review switching pickup and the USB, clock and PWM paths in [Routing.md](Routing.md) and the [route measurements](Route-lengths.csv). The three Dwgs.User outlines reserve rear thermal contact areas pending electrical and thermal review.
+KiCad 10.0.8 reported zero ERC violations, zero schematic parity issues and **zero DRC violations and zero open connections** after refill on both boards. The DC bus and phase power paths have copper continuity. L2 and L5 are dedicated grounds with local switching windows. L3 and L4 carry parallel phase copper, power distribution and signal routing. See the [phase current calculations](Phase-loss.md). The U and W sense traces are connected. Review switching pickup and the USB, clock and PWM paths in [Review.md](Review.md) and the [route measurements](Route-lengths.csv). The three Dwgs.User outlines reserve rear thermal contact areas pending electrical and thermal review.
 
 The 0.20 mm default clearance has local exceptions of 0.15 mm between pads on the same part and between IC pads and tracks, 0.125 mm from U10 pads to tracks and vias, 0.15 mm between 0.15 mm tracks and 0.175 mm from these tracks to vias. R044 needs 45 nominal 0.20 mm through holes in the switch packages, so that project uses a 0.20 mm minimum finished drill. Fabricator approval, via filling/capping, mask, paste and annular ring review are outstanding. A back-side component rule reserves the encoder area for U30, C30 and C31. [Geometric checks](geometry.txt) independently include the through-hole reserves. The smallest checked gap is 0.050 mm between C41 and L40. Check placement tolerances before release. The stock USB4105 footprint has about 0.194 mm between its locating holes and adjacent pads. A J3-only hole clearance rule permits 0.19 mm there, subject to fabricator approval. Other footprints retain 0.25 mm.
 

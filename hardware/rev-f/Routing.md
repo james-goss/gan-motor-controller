@@ -1,3 +1,5 @@
+> **Earlier routing study at e3a2345.** See the [current review](Review.md) for updated placement, sensing, protection, ground layers, copper, thermal assumptions and open issues. Linked plots and data files now show the new routing.
+
 # Rev F routing review
 
 **Current layout — Ø55 mm PCB inside an illustrative Ø60 mm motor and cover.** See [all six copper layers, the rear placement comparison and the loss chart](Routing.pdf) and [phase current calculations](Phase-loss.md). Both variants have complete first-pass connectivity under the committed project rules. Electrical and mechanical qualification remain open. Do not order or energise them.

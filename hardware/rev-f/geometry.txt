@@ -1,18 +1,18 @@
 026 minimum edge gap between checked outlines including hole reserves (0.049999999999999815, 'C41', 'L40')
-U101 back reserve 50.89 mm2, boss border 0.236 mm
-U201 back reserve 50.89 mm2, boss border 0.236 mm
-U301 back reserve 50.89 mm2, boss border 0.236 mm
-adjacent package centre spacing 10.575 mm
+U101 back reserve 28.36 mm2, boss border 0.25 mm
+U201 back reserve 34.71 mm2, boss border 0.25 mm
+U301 back reserve 28.36 mm2, boss border 0.25 mm
+adjacent package centre spacing 11.633 mm
 J1 J4 courtyard gap 0.157 mm
 J4 J3 courtyard gap 0.139 mm
 J3 U10 courtyard gap 0.09 mm
 Matched shunts at 22.85 mm, mirrored amplifier and bypass centres
 M2 supports clear, USB centre relief clear of adjacent courtyards
 044 minimum edge gap between checked outlines including hole reserves (0.049999999999999815, 'C41', 'L40')
-U101 back reserve 50.89 mm2, boss border 0.236 mm
-U201 back reserve 50.89 mm2, boss border 0.236 mm
-U301 back reserve 50.89 mm2, boss border 0.236 mm
-adjacent package centre spacing 10.738 mm
+U101 back reserve 28.36 mm2, boss border 0.25 mm
+U201 back reserve 34.71 mm2, boss border 0.25 mm
+U301 back reserve 28.36 mm2, boss border 0.25 mm
+adjacent package centre spacing 11.795 mm
 J1 J4 courtyard gap 0.157 mm
 J4 J3 courtyard gap 0.139 mm
 J3 U10 courtyard gap 0.09 mm

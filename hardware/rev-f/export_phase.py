@@ -13,13 +13,13 @@ def polygons(shape):
 def extract(v):
     b = pcb.LoadBoard(str(Path(__file__).resolve().parent / v / f'Rev-F-{v}.kicad_pcb'))
     fp = {f.GetReference(): f for f in b.GetFootprints()}
-    layers = [pcb.F_Cu, pcb.In3_Cu, pcb.B_Cu]
+    layers = [pcb.F_Cu, pcb.In2_Cu, pcb.In3_Cu, pcb.B_Cu]
     def connection(src, dst):
         pads = [[q for q in fp[ref].Pads() if q.GetNumber() == str(pin)]
                 for ref, pin in [src, dst]]
         net = pads[0][0].GetNetname()
         assert all(q.GetNetname() == net for group in pads for q in group)
-        copper = [[], [], []]
+        copper = [[], [], [], []]
         for z in b.Zones():
             if z.GetIsRuleArea() or z.GetNetname() != net:
                 continue
@@ -27,7 +27,7 @@ def extract(v):
             copper[layers.index(layer)].extend(polygons(z.GetFilledPolysList(layer)))
         contacts = []
         for group in pads:
-            terminal = [[], [], []]
+            terminal = [[], [], [], []]
             for q in group:
                 for j, layer in enumerate(layers):
                     if q.IsOnLayer(layer):
@@ -45,7 +45,7 @@ def extract(v):
                 assert t.GetWidth() == 150000 and net.startswith("/Current sensing/")
                 continue
             if t.GetDrillValue() == 200000:
-                assert net.endswith("/PH_U")
+                assert net.startswith("/Current sensing/")
                 continue
             assert t.GetDrillValue() == 300000
             vias.append([*[x / 1e6 - 100 for x in t.GetPosition()],

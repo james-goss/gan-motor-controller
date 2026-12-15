@@ -1,61 +1,11 @@
-variant,phase,net,option,vias,mohm,max_via_12A,loss_mW_12A
-026,U,/Current sensing/SW_U,base,9,0.93402,2.14,134.498
-026,U,/Current sensing/SW_U,vias,11,0.82596,1.75,118.938
-026,U,/Current sensing/SW_U,L3,9,0.84049,2.395,121.03
-026,U,/Current sensing/SW_U,L3_vias,11,0.74283,1.99,106.967
-026,U,/Current sensing/SW_U,six,9,0.72177,2.857,103.935
-026,U,/Current sensing/SW_U,both,11,0.63432,2.468,91.343
-026,U,/Current sensing/PH_U,base,5,0.42479,1.232,61.169
-026,U,/Current sensing/PH_U,vias,5,0.42479,1.232,61.169
-026,U,/Current sensing/PH_U,L3,5,0.38623,1.332,55.617
-026,U,/Current sensing/PH_U,L3_vias,5,0.38623,1.332,55.617
-026,U,/Current sensing/PH_U,six,5,0.32112,1.664,46.241
-026,U,/Current sensing/PH_U,both,5,0.32112,1.664,46.241
-026,V,Net-(J201-PHASE),base,8,1.30191,2.248,187.475
-026,V,Net-(J201-PHASE),vias,10,1.16756,2.339,168.128
-026,V,Net-(J201-PHASE),L3,8,1.00614,2.411,144.884
-026,V,Net-(J201-PHASE),L3_vias,10,0.90143,2.528,129.807
-026,V,Net-(J201-PHASE),six,8,0.71854,2.797,103.47
-026,V,Net-(J201-PHASE),both,10,0.64084,2.912,92.281
-026,W,/Current sensing/SW_W,base,10,0.95348,2.406,137.302
-026,W,/Current sensing/SW_W,vias,12,0.83195,1.834,119.801
-026,W,/Current sensing/SW_W,L3,10,0.84025,2.332,120.995
-026,W,/Current sensing/SW_W,L3_vias,12,0.73852,1.941,106.347
-026,W,/Current sensing/SW_W,six,10,0.72594,2.779,104.535
-026,W,/Current sensing/SW_W,both,12,0.63978,2.72,92.128
-026,W,/Current sensing/PH_W,base,5,0.42991,1.222,61.907
-026,W,/Current sensing/PH_W,vias,5,0.42991,1.222,61.907
-026,W,/Current sensing/PH_W,L3,5,0.39058,1.323,56.243
-026,W,/Current sensing/PH_W,L3_vias,5,0.39058,1.323,56.243
-026,W,/Current sensing/PH_W,six,5,0.32418,1.641,46.682
-026,W,/Current sensing/PH_W,both,5,0.32418,1.641,46.682
-044,U,/Current sensing/SW_U,base,8,1.02242,2.213,147.229
-044,U,/Current sensing/SW_U,vias,10,0.91241,1.884,131.387
-044,U,/Current sensing/SW_U,L3,8,0.92787,2.492,133.613
-044,U,/Current sensing/SW_U,L3_vias,10,0.82794,2.033,119.223
-044,U,/Current sensing/SW_U,six,8,0.80294,2.93,115.624
-044,U,/Current sensing/SW_U,both,10,0.71228,2.46,102.568
-044,U,/Current sensing/PH_U,base,5,0.42479,1.232,61.169
-044,U,/Current sensing/PH_U,vias,5,0.42479,1.232,61.169
-044,U,/Current sensing/PH_U,L3,5,0.38623,1.332,55.617
-044,U,/Current sensing/PH_U,L3_vias,5,0.38623,1.332,55.617
-044,U,/Current sensing/PH_U,six,5,0.32112,1.664,46.241
-044,U,/Current sensing/PH_U,both,5,0.32112,1.664,46.241
-044,V,Net-(J201-PHASE),base,6,1.41575,2.496,203.868
-044,V,Net-(J201-PHASE),vias,8,1.27411,2.199,183.472
-044,V,Net-(J201-PHASE),L3,6,1.10292,2.617,158.821
-044,V,Net-(J201-PHASE),L3_vias,8,0.99553,2.251,143.357
-044,V,Net-(J201-PHASE),six,6,0.80336,2.899,115.684
-044,V,Net-(J201-PHASE),both,8,0.72574,2.331,104.507
-044,W,/Current sensing/SW_W,base,10,0.89103,2.694,128.308
-044,W,/Current sensing/SW_W,vias,12,0.79525,2.245,114.516
-044,W,/Current sensing/SW_W,L3,10,0.76634,3.126,110.353
-044,W,/Current sensing/SW_W,L3_vias,12,0.69411,2.706,99.952
-044,W,/Current sensing/SW_W,six,10,0.63658,4.245,91.667
-044,W,/Current sensing/SW_W,both,12,0.58286,3.887,83.931
-044,W,/Current sensing/PH_W,base,5,0.42991,1.222,61.907
-044,W,/Current sensing/PH_W,vias,5,0.42991,1.222,61.907
-044,W,/Current sensing/PH_W,L3,5,0.39058,1.323,56.243
-044,W,/Current sensing/PH_W,L3_vias,5,0.39058,1.323,56.243
-044,W,/Current sensing/PH_W,six,5,0.32418,1.641,46.682
-044,W,/Current sensing/PH_W,both,5,0.32418,1.641,46.682
+variant,phase,net,option,vias,mohm,max_via_15A,loss_mW_15A
+026,U,/Current sensing/SW_U,L1_L3_L4_L6,11,0.79171,2.815,178.135
+026,U,/Current sensing/PH_U,L1_L3_L4_L6,8,0.33373,2.196,75.088
+026,V,Net-(J201-PHASE),L1_L3_L4_L6,10,0.88386,3.185,198.869
+026,W,/Current sensing/SW_W,L1_L3_L4_L6,11,0.63253,2.592,142.319
+026,W,/Current sensing/PH_W,L1_L3_L4_L6,8,0.3348,2.204,75.33
+044,U,/Current sensing/SW_U,L1_L3_L4_L6,10,0.92528,2.661,208.189
+044,U,/Current sensing/PH_U,L1_L3_L4_L6,8,0.33373,2.196,75.088
+044,V,Net-(J201-PHASE),L1_L3_L4_L6,8,0.9777,2.838,219.982
+044,W,/Current sensing/SW_W,L1_L3_L4_L6,11,0.60446,3.377,136.004
+044,W,/Current sensing/PH_W,L1_L3_L4_L6,8,0.3348,2.204,75.33

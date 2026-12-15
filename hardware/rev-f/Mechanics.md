@@ -1,3 +1,5 @@
+> **Earlier routing study at e3a2345.** See the [current review](Review.md) for updated placement, sensing, protection, ground layers, copper, thermal assumptions and open issues. Linked plots and data files now show the new routing.
+
 # Ø60 mm rear cap and motor
 
 [Viewer](Viewer.html) · [Exploded](renders/split.png) · [Open](renders/open.png) · [STEP assembly](enclosure/Rear-module.step) · [Carrier](enclosure/Carrier.step) · [Lid](enclosure/Lid.step) · [Mount ring](enclosure/Mount-ring.step) · [CadQuery source](enclosure/housing.py)

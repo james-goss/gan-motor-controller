@@ -9,7 +9,7 @@ from scipy.sparse.linalg import spsolve
 
 # All geometry in mm. Conductance in S, resistance in ohm.
 RHO = 1.7241e-5 * (1 + .00393 * (100 - 20))
-Z = (0, 1.05, 1.60)
+Z = (0, .55, 1.05, 1.60)
 PLATING = .020
 
 def union(rings):
@@ -77,7 +77,7 @@ def solve(path, pitch, inner, depths=Z):
 def main():
     data = json.load(sys.stdin)
     writer = csv.writer(sys.stdout, lineterminator='\n')
-    writer.writerow('variant phase pitch_mm L4_um input_mohm output_mohm copper_mohm max_barrel_A_at_12A drop_mV_at_12A W_at_10A W_at_12A W_at_15A W_at_20A A_at_250mW'.split())
+    writer.writerow('variant phase pitch_mm L3_L4_um input_mohm output_mohm copper_mohm max_barrel_A_at_12A drop_mV_at_12A W_at_10A W_at_12A W_at_15A W_at_20A A_at_250mW'.split())
     for v, phases in data.items():
         for ph, paths in phases.items():
             for pitch in [.10, .05, .025]:
