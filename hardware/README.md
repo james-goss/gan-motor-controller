@@ -6,6 +6,7 @@ KiCad 10 project files.
 
 | Folder | Board | Status |
 |---|---|---|
+| [Rev I](rev-i/) | 10S simplified controller, two quad comparators, 207 placements | Routed, brownout and thermal review |
 | [Rev H](rev-h/) | 10S, 36 V nominal, 15 A continuous DC input target | Routed, protection and thermal review |
 | [Rev G](rev-g/) | 55 mm integrated controller, supervised reset and revised ADC routing | Routed, engineering review |
 | [Rev F](rev-f/) | Previous integrated controller | Archived comparison |

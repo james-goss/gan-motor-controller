@@ -1,0 +1,11 @@
+variant,phase,net,option,vias,mohm,max_via_15A,loss_mW_15A
+026,U,/Current sensing/SW_U,L1_L3_L4_L6,11,0.79171,2.815,178.135
+026,U,/Current sensing/PH_U,L1_L3_L4_L6,8,0.33373,2.196,75.088
+026,V,Net-(J201-PHASE),L1_L3_L4_L6,10,0.88386,3.185,198.869
+026,W,/Current sensing/SW_W,L1_L3_L4_L6,11,0.63253,2.592,142.319
+026,W,/Current sensing/PH_W,L1_L3_L4_L6,8,0.3348,2.204,75.33
+044,U,/Current sensing/SW_U,L1_L3_L4_L6,10,0.92528,2.661,208.189
+044,U,/Current sensing/PH_U,L1_L3_L4_L6,8,0.33373,2.196,75.088
+044,V,Net-(J201-PHASE),L1_L3_L4_L6,8,0.9777,2.838,219.982
+044,W,/Current sensing/SW_W,L1_L3_L4_L6,11,0.60446,3.377,136.004
+044,W,/Current sensing/PH_W,L1_L3_L4_L6,8,0.3348,2.204,75.33

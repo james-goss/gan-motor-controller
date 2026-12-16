@@ -1,0 +1,1796 @@
+Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
+026,C1,1,,BUS,passive,BUS
+026,C1,2,,GND,passive,GND
+026,C1001,1,,CORE,passive,CORE
+026,C1001,2,,GND,passive,GND
+026,C1002,1,,CORE,passive,CORE
+026,C1002,2,,GND,passive,GND
+026,C1003,1,,CORE,passive,CORE
+026,C1003,2,,GND,passive,GND
+026,C1004,1,,CORE,passive,CORE
+026,C1004,2,,GND,passive,GND
+026,C1005,1,,CORE,passive,CORE
+026,C1005,2,,GND,passive,GND
+026,C1006,1,,CORE,passive,CORE
+026,C1006,2,,GND,passive,GND
+026,C1007,1,,CORE,passive,CORE
+026,C1007,2,,GND,passive,GND
+026,C1008,1,,CORE,passive,CORE
+026,C1008,2,,GND,passive,GND
+026,C1009,1,,CORE,passive,CORE
+026,C1009,2,,GND,passive,GND
+026,C101,1,,GATE5,passive,GATE5
+026,C101,2,,GND,passive,/Phase U half-bridge/AGND_U
+026,C1010,1,,CORE,passive,CORE
+026,C1010,2,,GND,passive,GND
+026,C1011,1,,AUX18,passive,AUX18
+026,C1011,2,,GND,passive,GND
+026,C1012,1,,AUX18,passive,AUX18
+026,C1012,2,,GND,passive,GND
+026,C1013,1,,AUX18,passive,AUX18
+026,C1013,2,,GND,passive,GND
+026,C1014,1,,V33,passive,V33
+026,C1014,2,,GND,passive,GND
+026,C1015,1,,V33,passive,V33
+026,C1015,2,,GND,passive,GND
+026,C1016,1,,V33,passive,V33
+026,C1016,2,,GND,passive,GND
+026,C1017,1,,V33,passive,V33
+026,C1017,2,,GND,passive,GND
+026,C1018,1,,V33,passive,V33
+026,C1018,2,,GND,passive,GND
+026,C1019,1,,V33,passive,V33
+026,C1019,2,,GND,passive,GND
+026,C102,1,,GATE5,passive,GATE5
+026,C102,2,,GND,passive,/Phase U half-bridge/AGND_U
+026,C1020,1,,V33,passive,V33
+026,C1020,2,,GND,passive,GND
+026,C1021,1,,CORE,passive,CORE
+026,C1021,2,,GND,passive,GND
+026,C1022,1,,V33,passive,V33
+026,C1022,2,,GND,passive,GND
+026,C103,1,,HB_U,passive,Net-(U101-HB)
+026,C103,2,,SW_U,passive,/Phase U half-bridge/HS_U
+026,C104,1,,BUS,passive,BUS
+026,C104,2,,GND,passive,GND
+026,C105,1,,BUS,passive,BUS
+026,C105,2,,GND,passive,GND
+026,C106,1,,BUS,passive,BUS
+026,C106,2,,GND,passive,GND
+026,C108,1,,V33,passive,V33
+026,C108,2,,GND,passive,GND
+026,C109,1,,BUS,passive,BUS
+026,C109,2,,GND,passive,GND
+026,C110,1,,BUS,passive,BUS
+026,C110,2,,GND,passive,GND
+026,C111,1,,V33,passive,V33
+026,C111,2,,GND,passive,GND
+026,C112,1,,ADC_U,passive,/Current sensing/ADC_U
+026,C112,2,,GND,passive,GND
+026,C131,1,,V33,passive,V33
+026,C131,2,,GND,passive,GND
+026,C2,1,,BUS,passive,BUS
+026,C2,2,,GND,passive,GND
+026,C20,1,,SYS5,passive,SYS5
+026,C20,2,,GND,passive,GND
+026,C201,1,,GATE5,passive,GATE5
+026,C201,2,,GND,passive,/Phase V half-bridge/AGND_V
+026,C202,1,,GATE5,passive,GATE5
+026,C202,2,,GND,passive,/Phase V half-bridge/AGND_V
+026,C203,1,,HB_V,passive,Net-(U201-HB)
+026,C203,2,,SW_V,passive,/Phase V half-bridge/HS_V
+026,C204,1,,BUS,passive,BUS
+026,C204,2,,GND,passive,GND
+026,C205,1,,BUS,passive,BUS
+026,C205,2,,GND,passive,GND
+026,C206,1,,BUS,passive,BUS
+026,C206,2,,GND,passive,GND
+026,C208,1,,V33,passive,V33
+026,C208,2,,GND,passive,GND
+026,C209,1,,BUS,passive,BUS
+026,C209,2,,GND,passive,GND
+026,C21,1,,REF3,passive,/Current sensing/REF3
+026,C21,2,,GND,passive,GND
+026,C210,1,,BUS,passive,BUS
+026,C210,2,,GND,passive,GND
+026,C211,1,,V33,passive,V33
+026,C211,2,,GND,passive,GND
+026,C212,1,,ADC_V,passive,/Current sensing/ADC_W
+026,C212,2,,GND,passive,GND
+026,C3,1,,BUS,passive,BUS
+026,C3,2,,GND,passive,GND
+026,C30,1,,V33,passive,V33
+026,C30,2,,GND,passive,GND
+026,C301,1,,GATE5,passive,GATE5
+026,C301,2,,GND,passive,/Phase W half-bridge/AGND_W
+026,C302,1,,GATE5,passive,GATE5
+026,C302,2,,GND,passive,/Phase W half-bridge/AGND_W
+026,C303,1,,HB_W,passive,Net-(U301-HB)
+026,C303,2,,PH_W,passive,/Phase W half-bridge/HS_W
+026,C304,1,,BUS,passive,BUS
+026,C304,2,,GND,passive,GND
+026,C305,1,,BUS,passive,BUS
+026,C305,2,,GND,passive,GND
+026,C306,1,,BUS,passive,BUS
+026,C306,2,,GND,passive,GND
+026,C308,1,,V33,passive,V33
+026,C308,2,,GND,passive,GND
+026,C309,1,,BUS,passive,BUS
+026,C309,2,,GND,passive,GND
+026,C31,1,,V33,passive,V33
+026,C31,2,,GND,passive,GND
+026,C310,1,,BUS,passive,BUS
+026,C310,2,,GND,passive,GND
+026,C4,1,,BUS,passive,BUS
+026,C4,2,,GND,passive,GND
+026,C40,1,,BUS,passive,BUS
+026,C40,2,,GND,passive,GND
+026,C41,1,,GATE5,passive,GATE5
+026,C41,2,,GND,passive,GND
+026,C50,1,,BST5,passive,Net-(U40-CB)
+026,C50,2,,SW5,passive,Net-(D5-K)
+026,C51,1,,GATE5,passive,GATE5
+026,C51,2,,GND,passive,GND
+026,C52,1,,USB5,passive,USB5
+026,C52,2,,GND,passive,GND
+026,C53,1,,SYS5,passive,SYS5
+026,C53,2,,GND,passive,GND
+026,C62,1,,SYS5,passive,SYS5
+026,C62,2,,GND,passive,GND
+026,C63,1,,SYS5,passive,SYS5
+026,C63,2,,GND,passive,GND
+026,C64,1,,BST42,passive,Net-(U42-BST)
+026,C64,2,,SW42,passive,Net-(U42-SW)
+026,C65,1,,BST43,passive,Net-(U43-BST)
+026,C65,2,,SW43,passive,Net-(U43-SW)
+026,C66,1,,V33,passive,V33
+026,C66,2,,GND,passive,GND
+026,C67,1,,CORE,passive,CORE
+026,C67,2,,GND,passive,GND
+026,C68,1,,V33,passive,V33
+026,C68,2,,GND,passive,GND
+026,C69,1,,CORE,passive,CORE
+026,C69,2,,GND,passive,GND
+026,C70,1,,V33,passive,V33
+026,C70,2,,GND,passive,GND
+026,C71,1,,AUX18,passive,AUX18
+026,C71,2,,GND,passive,GND
+026,C72,1,,REFA,passive,/Current sensing/REFA
+026,C72,2,,GND,passive,GND
+026,C73,1,,REFB,passive,/Current sensing/REFB
+026,C73,2,,GND,passive,GND
+026,C74,1,,SYS5,passive,SYS5
+026,C74,2,,GND,passive,GND
+026,C75,1,,V33,passive,V33
+026,C75,2,,GND,passive,GND
+026,C76,1,,SYS5,passive,SYS5
+026,C76,2,,GND,passive,GND
+026,C77,1,,V33,passive,V33
+026,C77,2,,GND,passive,GND
+026,C79,1,,V33,passive,V33
+026,C79,2,,GND,passive,GND
+026,C80,1,,V33,passive,V33
+026,C80,2,,GND,passive,GND
+026,C81,1,,V33,passive,V33
+026,C81,2,,GND,passive,GND
+026,C82,1,,V_MON,passive,/Trip and telemetry/V_MON
+026,C82,2,,GND,passive,GND
+026,C83,1,,NTC,passive,/Trip and telemetry/NTC
+026,C83,2,,GND,passive,GND
+026,C84,1,,SYS5,passive,SYS5
+026,C84,2,,GND,passive,GND
+026,C85,1,,V33,passive,V33
+026,C85,2,,GND,passive,GND
+026,C86,1,,XI,passive,Net-(U46-XI)
+026,C86,2,,GND,passive,GND
+026,C87,1,,XO,passive,Net-(U46-XO)
+026,C87,2,,GND,passive,GND
+026,C88,1,,V33,passive,V33
+026,C88,2,,GND,passive,GND
+026,C89,1,,V33,passive,V33
+026,C89,2,,GND,passive,GND
+026,C90,1,,RESET,passive,/USB and JTAG/RESET
+026,C90,2,,GND,passive,GND
+026,C91,1,,V33,passive,V33
+026,C91,2,,GND,passive,GND
+026,C92,1,,V33,passive,V33
+026,C92,2,,GND,passive,GND
+026,C95,1,,V33,passive,V33
+026,C95,2,,GND,passive,GND
+026,C97,1,,V33,passive,V33
+026,C97,2,,GND,passive,GND
+026,D1,1,K,VIN,passive,/Power input/VIN
+026,D1,2,A,GND,passive,GND
+026,D10,1,K,GND,passive,GND
+026,D10,2,A,LED10,passive,Net-(D10-A)
+026,D11,1,K,GND,passive,GND
+026,D11,2,A,LED11,passive,Net-(D11-A)
+026,D12,1,K,GND,passive,GND
+026,D12,2,A,LED12,passive,Net-(D12-A)
+026,D13,1,K,GND,passive,GND
+026,D13,2,A,LED13,passive,Net-(D13-A)
+026,D14,1,K,GND,passive,GND
+026,D14,2,A,LED14,passive,Net-(D14-A)
+026,D5,1,K,SW5,passive,Net-(D5-K)
+026,D5,2,A,GND,passive,GND
+026,H1,1,CASE,NC,input+no_connect,unconnected-(H1-CASE-Pad1)
+026,H2,1,CASE,NC,input+no_connect,unconnected-(H2-CASE-Pad1)
+026,H3,1,CASE,NC,input+no_connect,unconnected-(H3-CASE-Pad1)
+026,J1,1,POS,VIN,passive,/Power input/VIN
+026,J1,2,NEG,GND,passive,GND
+026,J101,1,PHASE,PH_U,passive,/Current sensing/PH_U
+026,J201,1,PHASE,PH_V,passive,Net-(J201-PHASE)
+026,J3,A1,GND,GND,passive,GND
+026,J3,A12,GND,GND,passive,GND
+026,J3,A4,VBUS,USB5,passive,USB5
+026,J3,A5,CC1,CC1,bidirectional,Net-(J3-CC1)
+026,J3,A6,D+,DP,bidirectional,/USB and JTAG/DP
+026,J3,A7,D-,DM,bidirectional,/USB and JTAG/DM
+026,J3,A8,SBU1,NC,bidirectional+no_connect,unconnected-(J3-SBU1-PadA8)
+026,J3,A9,VBUS,USB5,passive,USB5
+026,J3,B1,GND,GND,passive,GND
+026,J3,B12,GND,GND,passive,GND
+026,J3,B4,VBUS,USB5,passive,USB5
+026,J3,B5,CC2,CC2,bidirectional,Net-(J3-CC2)
+026,J3,B6,D+,DP,bidirectional,/USB and JTAG/DP
+026,J3,B7,D-,DM,bidirectional,/USB and JTAG/DM
+026,J3,B8,SBU2,NC,bidirectional+no_connect,unconnected-(J3-SBU2-PadB8)
+026,J3,B9,VBUS,USB5,passive,USB5
+026,J3,SH,SH,GND,passive,GND
+026,J301,1,PHASE,PH_W,passive,/Current sensing/PH_W
+026,J4,1,H,CAN_H,passive,/CAN and LEDs/CAN_H
+026,J4,2,L,CAN_L,passive,/CAN and LEDs/CAN_L
+026,J4,3,GND,GND,passive,GND
+026,J7,1,VTREF,V33,passive,V33
+026,J7,2,TMS,TMS,passive,/JTAG.TMS
+026,J7,3,GND,GND,passive,GND
+026,J7,4,TCK,TCK,passive,/JTAG.TCK
+026,J7,5,TDO,TDO,passive,/JTAG.TDO
+026,J7,6,TDI,TDI,passive,/JTAG.TDI
+026,JP1,1,,CAN_H,passive,/CAN and LEDs/CAN_H
+026,JP1,2,,CAN_L,passive,/CAN and LEDs/CAN_L
+026,L40,1,1,SW5,passive,Net-(D5-K)
+026,L40,2,2,GATE5,passive,GATE5
+026,L42,1,1,SW42,passive,Net-(U42-SW)
+026,L42,2,2,V33,passive,V33
+026,L43,1,1,SW43,passive,Net-(U43-SW)
+026,L43,2,2,CORE,passive,CORE
+026,R1,1,,VIN,passive,/Power input/VIN
+026,R1,2,,BUS,passive,BUS
+026,R10,1,,BUS,passive,BUS
+026,R10,2,,LED10,passive,Net-(D10-A)
+026,R101,1,,U_H,passive,/PWM.U_H
+026,R101,2,,GND,passive,GND
+026,R102,1,,U_L,passive,/PWM.U_L
+026,R102,2,,GND,passive,GND
+026,R11,1,,GATE5,passive,GATE5
+026,R11,2,,LED11,passive,Net-(D11-A)
+026,R110,1,,SW_U,passive,/Current sensing/SW_U
+026,R110,2,,PH_U,passive,/Current sensing/PH_U
+026,R111,1,,IS_U,passive,/Current sensing/IU
+026,R111,2,,ADC_U,passive,/Current sensing/ADC_U
+026,R12,1,,V33,passive,V33
+026,R12,2,,LED12,passive,Net-(D12-A)
+026,R120,1,,REF3,passive,/Current sensing/REF3
+026,R120,2,,HI,passive,/Current sensing/HI
+026,R121,1,,HI,passive,/Current sensing/HI
+026,R121,2,,VHI,passive,VHI
+026,R122,1,,VHI,passive,VHI
+026,R122,2,,VLO,passive,VLO
+026,R123,1,,VLO,passive,VLO
+026,R123,2,,LO,passive,/Current sensing/LO
+026,R124,1,,LO,passive,/Current sensing/LO
+026,R124,2,,GND,passive,GND
+026,R125,1,,IU,passive,/Current sensing/IU
+026,R125,2,,AVG,passive,AVG
+026,R126,1,,IW,passive,/Current sensing/IW
+026,R126,2,,AVG,passive,AVG
+026,R127,1,,V33,passive,V33
+026,R127,2,,OC_OK,passive,OC_OK
+026,R13,1,,HEART,passive,/CAN and LEDs/HEART
+026,R13,2,,LED13,passive,Net-(D13-A)
+026,R130,1,,GATE5,passive,GATE5
+026,R130,2,,GATE_DIV,passive,/Trip and telemetry/GATE_DIV
+026,R131,1,,GATE_DIV,passive,/Trip and telemetry/GATE_DIV
+026,R131,2,,GND,passive,GND
+026,R132,1,,BUS,passive,BUS
+026,R132,2,,BUS_HALF,passive,/Trip and telemetry/BUS_HALF
+026,R133,1,,BUS_HALF,passive,/Trip and telemetry/BUS_HALF
+026,R133,2,,BUS_DIV,passive,/Trip and telemetry/BUS_DIV
+026,R134,1,,BUS_DIV,passive,/Trip and telemetry/BUS_DIV
+026,R134,2,,GND,passive,GND
+026,R137,1,,REV_LIMIT,passive,/Trip and telemetry/REV_LIMIT
+026,R137,2,,GND,passive,GND
+026,R14,1,,TRIPPED,passive,/CAN and LEDs/TRIPPED
+026,R14,2,,LED14,passive,Net-(D14-A)
+026,R201,1,,V_H,passive,/PWM.V_H
+026,R201,2,,GND,passive,GND
+026,R202,1,,V_L,passive,/PWM.V_L
+026,R202,2,,GND,passive,GND
+026,R210,1,,SW_V,passive,/Current sensing/SW_W
+026,R210,2,,PH_V,passive,/Current sensing/PH_W
+026,R211,1,,IS_V,passive,/Current sensing/IW
+026,R211,2,,ADC_V,passive,/Current sensing/ADC_W
+026,R301,1,,W_H,passive,/PWM.W_H
+026,R301,2,,GND,passive,GND
+026,R302,1,,W_L,passive,/PWM.W_L
+026,R302,2,,GND,passive,GND
+026,R50,1,,GATE5,passive,GATE5
+026,R50,2,,FB5,passive,Net-(U40-FB)
+026,R51,1,,FB5,passive,Net-(U40-FB)
+026,R51,2,,GND,passive,GND
+026,R60,1,,REF3,passive,/Current sensing/REF3
+026,R60,2,,REFA,passive,/Current sensing/REFA
+026,R61,1,,REF3,passive,/Current sensing/REF3
+026,R61,2,,REFB,passive,/Current sensing/REFB
+026,R62,1,,ENC_CS,passive,/ENC.CS
+026,R62,2,,V33,passive,V33
+026,R63,1,,ADC_CS,passive,/ADC.CS
+026,R63,2,,V33,passive,V33
+026,R64,1,,V33,passive,V33
+026,R64,2,,LIMIT,passive,/Trip and telemetry/LIMIT
+026,R65,1,,LIMIT,passive,/Trip and telemetry/LIMIT
+026,R65,2,,REV_LIMIT,passive,/Trip and telemetry/REV_LIMIT
+026,R66,1,,ARM,passive,/FPGA IO/ARM
+026,R66,2,,GND,passive,GND
+026,R67,1,,RUN,passive,/FPGA IO/RUN
+026,R67,2,,GND,passive,GND
+026,R68,1,,ENABLE,passive,/ENABLE
+026,R68,2,,GND,passive,GND
+026,R69,1,,BUS,passive,BUS
+026,R69,2,,V_MON,passive,/Trip and telemetry/V_MON
+026,R70,1,,V_MON,passive,/Trip and telemetry/V_MON
+026,R70,2,,GND,passive,GND
+026,R71,1,,V33,passive,V33
+026,R71,2,,NTC,passive,/Trip and telemetry/NTC
+026,R72,1,,V33,passive,V33
+026,R72,2,,SDA,passive,/FPGA IO/SDA
+026,R73,1,,V33,passive,V33
+026,R73,2,,SCL,passive,/FPGA IO/SCL
+026,R74,1,,STBY,passive,/CAN and LEDs/STBY
+026,R74,2,,V33,passive,V33
+026,R75,1,,CH_TCK,passive,Net-(U46-TCK)
+026,R75,2,,TCK,passive,/JTAG.TCK
+026,R76,1,,CH_TDI,passive,Net-(U46-TDI)
+026,R76,2,,TDI,passive,/JTAG.TDI
+026,R77,1,,CH_TMS,passive,Net-(U46-TMS)
+026,R77,2,,TMS,passive,/JTAG.TMS
+026,R78,1,,CC1,passive,Net-(J3-CC1)
+026,R78,2,,GND,passive,GND
+026,R79,1,,CC2,passive,Net-(J3-CC2)
+026,R79,2,,GND,passive,GND
+026,R80,1,,RESET,passive,/USB and JTAG/RESET
+026,R80,2,,V33,passive,V33
+026,R84,1,,V33,passive,V33
+026,R84,2,,FB42,passive,Net-(U42-FB)
+026,R85,1,,FB42,passive,Net-(U42-FB)
+026,R85,2,,GND,passive,GND
+026,R86,1,,CORE,passive,CORE
+026,R86,2,,FB43,passive,Net-(U43-FB)
+026,R87,1,,FB43,passive,Net-(U43-FB)
+026,R87,2,,GND,passive,GND
+026,R90,1,,V33,passive,V33
+026,R90,2,,PROGRAM,passive,/FPGA config/PROGRAM
+026,R91,1,,V33,passive,V33
+026,R91,2,,INIT,passive,/FPGA config/INIT
+026,R92,1,,V33,passive,V33
+026,R92,2,,DONE,passive,/FPGA config/DONE
+026,R93,1,,V33,passive,V33
+026,R93,2,,FLASH_CS,passive,/FPGA config/FLASH_CS
+026,R94,1,,V33,passive,V33
+026,R94,2,,PUDC,passive,Net-(U10B-IO_L3P_T0_DQS_PUDC_B_14)
+026,RT1,1,,NTC,passive,/Trip and telemetry/NTC
+026,RT1,2,,GND,passive,GND
+026,U10,A1,GND,GND,power_in,GND
+026,U10,A10,IO_L9N_T1_DQS_AD11N_15,NC,passive+no_connect,unconnected-(U10C-IO_L9N_T1_DQS_AD11N_15-PadA10)
+026,U10,A11,IO_L11P_T1_SRCC_AD12P_15,NC,passive+no_connect,unconnected-(U10C-IO_L11P_T1_SRCC_AD12P_15-PadA11)
+026,U10,A12,IO_L11N_T1_SRCC_AD12N_15,NC,passive+no_connect,unconnected-(U10C-IO_L11N_T1_SRCC_AD12N_15-PadA12)
+026,U10,A13,IO_L12P_T1_MRCC_AD5P_15,NC,passive+no_connect,unconnected-(U10C-IO_L12P_T1_MRCC_AD5P_15-PadA13)
+026,U10,A14,IO_L12N_T1_MRCC_AD5N_15,NC,passive+no_connect,unconnected-(U10C-IO_L12N_T1_MRCC_AD5N_15-PadA14)
+026,U10,A15,GND,GND,power_in,GND
+026,U10,A2,IO_L2N_T0_34,NC,passive+no_connect,unconnected-(U10D-IO_L2N_T0_34-PadA2)
+026,U10,A3,IO_L1N_T0_34,NC,passive+no_connect,unconnected-(U10D-IO_L1N_T0_34-PadA3)
+026,U10,A4,IO_L1P_T0_34,NC,passive+no_connect,unconnected-(U10D-IO_L1P_T0_34-PadA4)
+026,U10,A5,IO_L5P_T0_AD2P_15,UART_TX,output,/FPGA IO/UART_TX
+026,U10,A6,IO_L5N_T0_AD2N_15,UART_RX,input,/FPGA IO/UART_RX
+026,U10,A7,IO_L3N_T0_DQS_AD1N_15,ENC_CLK,output,/ENC.CLK
+026,U10,A8,IO_L6P_T0_15,OC_OK,input,OC_OK
+026,U10,A9,IO_L6N_T0_VREF_15,NC,passive+no_connect,unconnected-(U10C-IO_L6N_T0_VREF_15-PadA9)
+026,U10,B1,IO_L4N_T0_34,NC,passive+no_connect,unconnected-(U10D-IO_L4N_T0_34-PadB1)
+026,U10,B10,IO_L8N_T1_AD3N_15,NC,passive+no_connect,unconnected-(U10C-IO_L8N_T1_AD3N_15-PadB10)
+026,U10,B11,IO_L10P_T1_AD4P_15,NC,passive+no_connect,unconnected-(U10C-IO_L10P_T1_AD4P_15-PadB11)
+026,U10,B12,IO_L10N_T1_AD4N_15,NC,passive+no_connect,unconnected-(U10C-IO_L10N_T1_AD4N_15-PadB12)
+026,U10,B13,IO_L13P_T2_MRCC_15,CLK100,input,/FPGA IO/CLK100
+026,U10,B14,IO_L13N_T2_MRCC_15,NC,passive+no_connect,unconnected-(U10C-IO_L13N_T2_MRCC_15-PadB14)
+026,U10,B15,IO_L14N_T2_SRCC_15,NC,passive+no_connect,unconnected-(U10C-IO_L14N_T2_SRCC_15-PadB15)
+026,U10,B2,IO_L2P_T0_34,NC,passive+no_connect,unconnected-(U10D-IO_L2P_T0_34-PadB2)
+026,U10,B3,IO_L3N_T0_DQS_34,NC,passive+no_connect,unconnected-(U10D-IO_L3N_T0_DQS_34-PadB3)
+026,U10,B4,IO_L3P_T0_DQS_34,NC,passive+no_connect,unconnected-(U10D-IO_L3P_T0_DQS_34-PadB4)
+026,U10,B5,IO_L5N_T0_34,NC,passive+no_connect,unconnected-(U10D-IO_L5N_T0_34-PadB5)
+026,U10,B6,IO_L3P_T0_DQS_AD1P_15,ENC_CS,output,/ENC.CS
+026,U10,B7,VCCO_15,V33,power_in,V33
+026,U10,B8,GND,GND,power_in,GND
+026,U10,B9,IO_L9P_T1_DQS_AD11P_15,NC,passive+no_connect,unconnected-(U10C-IO_L9P_T1_DQS_AD11P_15-PadB9)
+026,U10,C1,IO_L4P_T0_34,NC,passive+no_connect,unconnected-(U10D-IO_L4P_T0_34-PadC1)
+026,U10,C10,IO_L8P_T1_AD3P_15,NC,passive+no_connect,unconnected-(U10C-IO_L8P_T1_AD3P_15-PadC10)
+026,U10,C11,VCCO_15,V33,power_in,V33
+026,U10,C12,GND,GND,power_in,GND
+026,U10,C13,IO_L15P_T2_DQS_15,NC,passive+no_connect,unconnected-(U10C-IO_L15P_T2_DQS_15-PadC13)
+026,U10,C14,IO_L15N_T2_DQS_15,NC,passive+no_connect,unconnected-(U10C-IO_L15N_T2_DQS_15-PadC14)
+026,U10,C15,IO_L14P_T2_SRCC_15,NC,passive+no_connect,unconnected-(U10C-IO_L14P_T2_SRCC_15-PadC15)
+026,U10,C2,GND,GND,power_in,GND
+026,U10,C3,VCCO_34,V33,power_in,V33
+026,U10,C4,IO_L7N_T1_34,NC,passive+no_connect,unconnected-(U10D-IO_L7N_T1_34-PadC4)
+026,U10,C5,IO_L5P_T0_34,NC,passive+no_connect,unconnected-(U10D-IO_L5P_T0_34-PadC5)
+026,U10,C6,IO_L1P_T0_AD0P_15,unconnected-(U10C-IO_L1P_T0_AD0P_15-PadC6),passive+no_connect,unconnected-(U10C-IO_L1P_T0_AD0P_15-PadC6)
+026,U10,C7,IO_L1N_T0_AD0N_15,unconnected-(U10C-IO_L1N_T0_AD0N_15-PadC7),passive+no_connect,unconnected-(U10C-IO_L1N_T0_AD0N_15-PadC7)
+026,U10,C8,IO_L4P_T0_AD9P_15,ENC_DO,input,/ENC.DO
+026,U10,C9,IO_L4N_T0_AD9N_15,ENC_DI,output,/ENC.DI
+026,U10,D1,IO_L6N_T0_VREF_34,NC,passive+no_connect,unconnected-(U10D-IO_L6N_T0_VREF_34-PadD1)
+026,U10,D10,IO_L7N_T1_AD10N_15,NC,passive+no_connect,unconnected-(U10C-IO_L7N_T1_AD10N_15-PadD10)
+026,U10,D11,IO_0_15,unconnected-(U10C-IO_0_15-PadD11),passive+no_connect,unconnected-(U10C-IO_0_15-PadD11)
+026,U10,D12,IO_L16P_T2_15,NC,passive+no_connect,unconnected-(U10C-IO_L16P_T2_15-PadD12)
+026,U10,D13,IO_L16N_T2_15,NC,passive+no_connect,unconnected-(U10C-IO_L16N_T2_15-PadD13)
+026,U10,D14,GND,GND,power_in,GND
+026,U10,D15,IO_L19N_T3_VREF_15,NC,passive+no_connect,unconnected-(U10C-IO_L19N_T3_VREF_15-PadD15)
+026,U10,D2,IO_L6P_T0_34,NC,passive+no_connect,unconnected-(U10D-IO_L6P_T0_34-PadD2)
+026,U10,D3,IO_L9N_T1_DQS_34,NC,passive+no_connect,unconnected-(U10D-IO_L9N_T1_DQS_34-PadD3)
+026,U10,D4,IO_L7P_T1_34,NC,passive+no_connect,unconnected-(U10D-IO_L7P_T1_34-PadD4)
+026,U10,D5,VCCBATT_0,GND,power_in,GND
+026,U10,D6,GND,GND,power_in,GND
+026,U10,D7,IO_L2P_T0_AD8P_15,unconnected-(U10C-IO_L2P_T0_AD8P_15-PadD7),passive+no_connect,unconnected-(U10C-IO_L2P_T0_AD8P_15-PadD7)
+026,U10,D8,IO_L2N_T0_AD8N_15,unconnected-(U10C-IO_L2N_T0_AD8N_15-PadD8),passive+no_connect,unconnected-(U10C-IO_L2N_T0_AD8N_15-PadD8)
+026,U10,D9,IO_L7P_T1_AD10P_15,NC,passive+no_connect,unconnected-(U10C-IO_L7P_T1_AD10P_15-PadD9)
+026,U10,E1,IO_L8N_T1_34,NC,passive+no_connect,unconnected-(U10D-IO_L8N_T1_34-PadE1)
+026,U10,E10,VCCINT,CORE,power_in,CORE
+026,U10,E11,IO_L17N_T2_15,NC,passive+no_connect,unconnected-(U10C-IO_L17N_T2_15-PadE11)
+026,U10,E12,IO_L18P_T2_15,NC,passive+no_connect,unconnected-(U10C-IO_L18P_T2_15-PadE12)
+026,U10,E13,IO_L18N_T2_15,NC,passive+no_connect,unconnected-(U10C-IO_L18N_T2_15-PadE13)
+026,U10,E14,IO_L19P_T3_15,NC,passive+no_connect,unconnected-(U10C-IO_L19P_T3_15-PadE14)
+026,U10,E15,IO_L21N_T3_DQS_15,NC,passive+no_connect,unconnected-(U10C-IO_L21N_T3_DQS_15-PadE15)
+026,U10,E2,IO_L8P_T1_34,NC,passive+no_connect,unconnected-(U10D-IO_L8P_T1_34-PadE2)
+026,U10,E3,IO_L9P_T1_DQS_34,NC,passive+no_connect,unconnected-(U10D-IO_L9P_T1_DQS_34-PadE3)
+026,U10,E4,GND,GND,power_in,GND
+026,U10,E5,TCK_0,TCK,input,/JTAG.TCK
+026,U10,E6,VCCO_0,V33,power_in,V33
+026,U10,E7,GND,GND,power_in,GND
+026,U10,E8,VCCINT,CORE,power_in,CORE
+026,U10,E9,GND,GND,power_in,GND
+026,U10,F1,IO_L10N_T1_34,NC,passive+no_connect,unconnected-(U10D-IO_L10N_T1_34-PadF1)
+026,U10,F10,GND,GND,power_in,GND
+026,U10,F11,IO_L17P_T2_15,NC,passive+no_connect,unconnected-(U10C-IO_L17P_T2_15-PadF11)
+026,U10,F12,VCCO_15,V33,power_in,V33
+026,U10,F13,GND,GND,power_in,GND
+026,U10,F14,IO_L21P_T3_DQS_15,NC,passive+no_connect,unconnected-(U10C-IO_L21P_T3_DQS_15-PadF14)
+026,U10,F15,IO_L20N_T3_15,NC,passive+no_connect,unconnected-(U10C-IO_L20N_T3_15-PadF15)
+026,U10,F2,IO_L10P_T1_34,NC,passive+no_connect,unconnected-(U10D-IO_L10P_T1_34-PadF2)
+026,U10,F3,IO_L11N_T1_SRCC_34,NC,passive+no_connect,unconnected-(U10D-IO_L11N_T1_SRCC_34-PadF3)
+026,U10,F4,IO_L11P_T1_SRCC_34,NC,passive+no_connect,unconnected-(U10D-IO_L11P_T1_SRCC_34-PadF4)
+026,U10,F5,CCLK_0,CCLK,output,/FPGA config/CCLK
+026,U10,F6,GND,GND,power_in,GND
+026,U10,F7,VCCINT,CORE,power_in,CORE
+026,U10,F8,GNDADC_0,GND,power_in,GND
+026,U10,F9,VCCADC_0,AUX18,power_in,AUX18
+026,U10,G1,IO_L12N_T1_MRCC_34,NC,passive+no_connect,unconnected-(U10D-IO_L12N_T1_MRCC_34-PadG1)
+026,U10,G10,VCCINT,CORE,power_in,CORE
+026,U10,G11,IO_L23P_T3_15,NC,passive+no_connect,unconnected-(U10C-IO_L23P_T3_15-PadG11)
+026,U10,G12,IO_L23N_T3_15,NC,passive+no_connect,unconnected-(U10C-IO_L23N_T3_15-PadG12)
+026,U10,G13,IO_L22P_T3_15,NC,passive+no_connect,unconnected-(U10C-IO_L22P_T3_15-PadG13)
+026,U10,G14,IO_L22N_T3_15,NC,passive+no_connect,unconnected-(U10C-IO_L22N_T3_15-PadG14)
+026,U10,G15,IO_L20P_T3_15,NC,passive+no_connect,unconnected-(U10C-IO_L20P_T3_15-PadG15)
+026,U10,G2,VCCO_34,V33,power_in,V33
+026,U10,G3,GND,GND,power_in,GND
+026,U10,G4,IO_0_34,NC,passive+no_connect,unconnected-(U10D-IO_0_34-PadG4)
+026,U10,G5,DONE_0,DONE,passive,/FPGA config/DONE
+026,U10,G6,VCCBRAM,CORE,power_in,CORE
+026,U10,G7,GND,GND,power_in,GND
+026,U10,G8,VREFN_0,GND,power_in,GND
+026,U10,G9,VP_0,GND,power_in,GND
+026,U10,H1,IO_L12P_T1_MRCC_34,NC,passive+no_connect,unconnected-(U10D-IO_L12P_T1_MRCC_34-PadH1)
+026,U10,H10,GND,GND,power_in,GND
+026,U10,H11,IO_25_15,NC,passive+no_connect,unconnected-(U10C-IO_25_15-PadH11)
+026,U10,H12,IO_L24P_T3_RS1_15,NC,passive+no_connect,unconnected-(U10C-IO_L24P_T3_RS1_15-PadH12)
+026,U10,H13,IO_L24N_T3_RS0_15,NC,passive+no_connect,unconnected-(U10C-IO_L24N_T3_RS0_15-PadH13)
+026,U10,H14,IO_L1P_T0_D00_MOSI_14,FLASH_DI,output,/FPGA config/FLASH_DI
+026,U10,H15,IO_L1N_T0_D01_DIN_14,FLASH_DO,input,/FPGA config/FLASH_DO
+026,U10,H2,IO_L14N_T2_SRCC_34,NC,passive+no_connect,unconnected-(U10D-IO_L14N_T2_SRCC_34-PadH2)
+026,U10,H3,IO_L13N_T2_MRCC_34,NC,passive+no_connect,unconnected-(U10D-IO_L13N_T2_MRCC_34-PadH3)
+026,U10,H4,IO_L13P_T2_MRCC_34,NC,passive+no_connect,unconnected-(U10D-IO_L13P_T2_MRCC_34-PadH4)
+026,U10,H5,CFGBVS_0,V33,passive,V33
+026,U10,H6,GND,GND,power_in,GND
+026,U10,H7,VCCINT,CORE,power_in,CORE
+026,U10,H8,VN_0,GND,power_in,GND
+026,U10,H9,VREFP_0,GND,power_in,GND
+026,U10,J1,IO_L16N_T2_34,NC,passive+no_connect,unconnected-(U10D-IO_L16N_T2_34-PadJ1)
+026,U10,J10,VCCINT,CORE,power_in,CORE
+026,U10,J11,IO_0_14,NC,passive+no_connect,unconnected-(U10B-IO_0_14-PadJ11)
+026,U10,J12,IO_L2P_T0_D02_14,NC,passive+no_connect,unconnected-(U10B-IO_L2P_T0_D02_14-PadJ12)
+026,U10,J13,GND,GND,power_in,GND
+026,U10,J14,VCCO_14,V33,power_in,V33
+026,U10,J15,IO_L5P_T0_D06_14,NC,passive+no_connect,unconnected-(U10B-IO_L5P_T0_D06_14-PadJ15)
+026,U10,J2,IO_L14P_T2_SRCC_34,NC,passive+no_connect,unconnected-(U10D-IO_L14P_T2_SRCC_34-PadJ2)
+026,U10,J3,IO_L15N_T2_DQS_34,NC,passive+no_connect,unconnected-(U10D-IO_L15N_T2_DQS_34-PadJ3)
+026,U10,J4,IO_L15P_T2_DQS_34,NC,passive+no_connect,unconnected-(U10D-IO_L15P_T2_DQS_34-PadJ4)
+026,U10,J5,PROGRAM_B_0,PROGRAM,passive,/FPGA config/PROGRAM
+026,U10,J6,VCCBRAM,CORE,power_in,CORE
+026,U10,J7,GND,GND,power_in,GND
+026,U10,J8,DXN_0,NC,passive+no_connect,unconnected-(U10A-DXN_0-PadJ8)
+026,U10,J9,DXP_0,NC,passive+no_connect,unconnected-(U10A-DXP_0-PadJ9)
+026,U10,K1,IO_L16P_T2_34,NC,passive+no_connect,unconnected-(U10D-IO_L16P_T2_34-PadK1)
+026,U10,K10,GND,GND,power_in,GND
+026,U10,K11,IO_L3P_T0_DQS_PUDC_B_14,PUDC,bidirectional,Net-(U10B-IO_L3P_T0_DQS_PUDC_B_14)
+026,U10,K12,IO_L3N_T0_DQS_EMCCLK_14,NC,passive+no_connect,unconnected-(U10B-IO_L3N_T0_DQS_EMCCLK_14-PadK12)
+026,U10,K13,IO_L2N_T0_D03_14,NC,passive+no_connect,unconnected-(U10B-IO_L2N_T0_D03_14-PadK13)
+026,U10,K14,IO_L4P_T0_D04_14,NC,passive+no_connect,unconnected-(U10B-IO_L4P_T0_D04_14-PadK14)
+026,U10,K15,IO_L5N_T0_D07_14,NC,passive+no_connect,unconnected-(U10B-IO_L5N_T0_D07_14-PadK15)
+026,U10,K2,IO_L17N_T2_34,NC,passive+no_connect,unconnected-(U10D-IO_L17N_T2_34-PadK2)
+026,U10,K3,IO_L17P_T2_34,NC,passive+no_connect,unconnected-(U10D-IO_L17P_T2_34-PadK3)
+026,U10,K4,TDO_0,TDO,output,/JTAG.TDO
+026,U10,K5,TMS_0,TMS,input,/JTAG.TMS
+026,U10,K6,GND,GND,power_in,GND
+026,U10,K7,VCCINT,CORE,power_in,CORE
+026,U10,K8,GND,GND,power_in,GND
+026,U10,K9,VCCINT,CORE,power_in,CORE
+026,U10,L1,IO_L18N_T2_34,U_L,output,/PWM.U_L
+026,U10,L10,IO_25_14,NC,passive+no_connect,unconnected-(U10B-IO_25_14-PadL10)
+026,U10,L11,IO_L6P_T0_FCS_B_14,FLASH_CS,output,/FPGA config/FLASH_CS
+026,U10,L12,IO_L6N_T0_D08_VREF_14,NC,passive+no_connect,unconnected-(U10B-IO_L6N_T0_D08_VREF_14-PadL12)
+026,U10,L13,IO_L7P_T1_D09_14,NC,passive+no_connect,unconnected-(U10B-IO_L7P_T1_D09_14-PadL13)
+026,U10,L14,IO_L7N_T1_D10_14,NC,passive+no_connect,unconnected-(U10B-IO_L7N_T1_D10_14-PadL14)
+026,U10,L15,IO_L4N_T0_D05_14,NC,passive+no_connect,unconnected-(U10B-IO_L4N_T0_D05_14-PadL15)
+026,U10,L2,GND,GND,power_in,GND
+026,U10,L3,VCCO_34,V33,power_in,V33
+026,U10,L4,TDI_0,TDI,input,/JTAG.TDI
+026,U10,L5,INIT_B_0,INIT,passive,/FPGA config/INIT
+026,U10,L6,VCCAUX,AUX18,power_in,AUX18
+026,U10,L7,GND,GND,power_in,GND
+026,U10,L8,VCCAUX,AUX18,power_in,AUX18
+026,U10,L9,GND,GND,power_in,GND
+026,U10,M1,IO_L18P_T2_34,U_H,output,/PWM.U_H
+026,U10,M10,IO_L13N_T2_MRCC_14,NC,passive+no_connect,unconnected-(U10B-IO_L13N_T2_MRCC_14-PadM10)
+026,U10,M11,GND,GND,power_in,GND
+026,U10,M12,VCCO_14,V33,power_in,V33
+026,U10,M13,IO_L8P_T1_D11_14,NC,passive+no_connect,unconnected-(U10B-IO_L8P_T1_D11_14-PadM13)
+026,U10,M14,IO_L9P_T1_DQS_14,NC,passive+no_connect,unconnected-(U10B-IO_L9P_T1_DQS_14-PadM14)
+026,U10,M15,IO_L9N_T1_DQS_D13_14,NC,passive+no_connect,unconnected-(U10B-IO_L9N_T1_DQS_D13_14-PadM15)
+026,U10,M2,IO_L20N_T3_34,W_L,output,/PWM.W_L
+026,U10,M3,IO_L19N_T3_VREF_34,V_L,output,/PWM.V_L
+026,U10,M4,IO_L19P_T3_34,V_H,output,/PWM.V_H
+026,U10,M5,M0_0,V33,passive,V33
+026,U10,M6,M2_0,GND,passive,GND
+026,U10,M7,IO_L19P_T3_D26_14,NC,passive+no_connect,unconnected-(U10B-IO_L19P_T3_D26_14-PadM7)
+026,U10,M8,IO_L19N_T3_D25_VREF_14,NC,passive+no_connect,unconnected-(U10B-IO_L19N_T3_D25_VREF_14-PadM8)
+026,U10,M9,IO_L13P_T2_MRCC_14,NC,passive+no_connect,unconnected-(U10B-IO_L13P_T2_MRCC_14-PadM9)
+026,U10,N1,IO_L22N_T3_34,HEART,output,/CAN and LEDs/HEART
+026,U10,N10,IO_L15P_T2_DQS_RDWR_B_14,NC,passive+no_connect,unconnected-(U10B-IO_L15P_T2_DQS_RDWR_B_14-PadN10)
+026,U10,N11,IO_L15N_T2_DQS_DOUT_CSO_B_14,NC,passive+no_connect,unconnected-(U10B-IO_L15N_T2_DQS_DOUT_CSO_B_14-PadN11)
+026,U10,N12,IO_L14P_T2_SRCC_14,NC,passive+no_connect,unconnected-(U10B-IO_L14P_T2_SRCC_14-PadN12)
+026,U10,N13,IO_L8N_T1_D12_14,NC,passive+no_connect,unconnected-(U10B-IO_L8N_T1_D12_14-PadN13)
+026,U10,N14,IO_L10P_T1_D14_14,NC,passive+no_connect,unconnected-(U10B-IO_L10P_T1_D14_14-PadN14)
+026,U10,N15,IO_L10N_T1_D15_14,NC,passive+no_connect,unconnected-(U10B-IO_L10N_T1_D15_14-PadN15)
+026,U10,N2,IO_L20P_T3_34,W_H,output,/PWM.W_H
+026,U10,N3,IO_L21N_T3_DQS_34,RUN,output,/FPGA IO/RUN
+026,U10,N4,IO_25_34,SDA,bidirectional,/FPGA IO/SDA
+026,U10,N5,M1_0,GND,passive,GND
+026,U10,N6,IO_L20P_T3_D24_14,NC,passive+no_connect,unconnected-(U10B-IO_L20P_T3_D24_14-PadN6)
+026,U10,N7,IO_L20N_T3_D23_14,NC,passive+no_connect,unconnected-(U10B-IO_L20N_T3_D23_14-PadN7)
+026,U10,N8,IO_L21P_T3_DQS_14,NC,passive+no_connect,unconnected-(U10B-IO_L21P_T3_DQS_14-PadN8)
+026,U10,N9,IO_L21N_T3_DQS_D22_14,NC,passive+no_connect,unconnected-(U10B-IO_L21N_T3_DQS_D22_14-PadN9)
+026,U10,P1,IO_L22P_T3_34,TRIPPED,input,/CAN and LEDs/TRIPPED
+026,U10,P10,IO_L16P_T2_CSI_B_14,NC,passive+no_connect,unconnected-(U10B-IO_L16P_T2_CSI_B_14-PadP10)
+026,U10,P11,IO_L16N_T2_D31_14,NC,passive+no_connect,unconnected-(U10B-IO_L16N_T2_D31_14-PadP11)
+026,U10,P12,IO_L14N_T2_SRCC_14,NC,passive+no_connect,unconnected-(U10B-IO_L14N_T2_SRCC_14-PadP12)
+026,U10,P13,GND,GND,power_in,GND
+026,U10,P14,IO_L11P_T1_SRCC_14,NC,passive+no_connect,unconnected-(U10B-IO_L11P_T1_SRCC_14-PadP14)
+026,U10,P15,IO_L11N_T1_SRCC_14,NC,passive+no_connect,unconnected-(U10B-IO_L11N_T1_SRCC_14-PadP15)
+026,U10,P2,IO_L24N_T3_34,SCL,output,/FPGA IO/SCL
+026,U10,P3,IO_L21P_T3_DQS_34,ARM,output,/FPGA IO/ARM
+026,U10,P4,GND,GND,power_in,GND
+026,U10,P5,VCCO_0,V33,power_in,V33
+026,U10,P6,IO_L23P_T3_D19_14,NC,passive+no_connect,unconnected-(U10B-IO_L23P_T3_D19_14-PadP6)
+026,U10,P7,IO_L23N_T3_D18_14,NC,passive+no_connect,unconnected-(U10B-IO_L23N_T3_D18_14-PadP7)
+026,U10,P8,GND,GND,power_in,GND
+026,U10,P9,VCCO_14,V33,power_in,V33
+026,U10,R1,GND,GND,power_in,GND
+026,U10,R10,IO_L17N_T2_D29_14,ADC.DI,output,/ADC.DI
+026,U10,R11,IO_L18P_T2_D28_14,NC,passive+no_connect,unconnected-(U10B-IO_L18P_T2_D28_14-PadR11)
+026,U10,R12,IO_L18N_T2_D27_14,NC,passive+no_connect,unconnected-(U10B-IO_L18N_T2_D27_14-PadR12)
+026,U10,R13,IO_L12P_T1_MRCC_14,NC,passive+no_connect,unconnected-(U10B-IO_L12P_T1_MRCC_14-PadR13)
+026,U10,R14,IO_L12N_T1_MRCC_14,NC,passive+no_connect,unconnected-(U10B-IO_L12N_T1_MRCC_14-PadR14)
+026,U10,R15,GND,GND,power_in,GND
+026,U10,R2,IO_L24P_T3_34,STBY,output,/CAN and LEDs/STBY
+026,U10,R3,IO_L23N_T3_34,CAN_RX,input,/CAN and LEDs/CAN_RX
+026,U10,R4,IO_L23P_T3_34,CAN_TX,output,/CAN and LEDs/CAN_TX
+026,U10,R5,IO_L24P_T3_D17_14,NC,passive+no_connect,unconnected-(U10B-IO_L24P_T3_D17_14-PadR5)
+026,U10,R6,IO_L24N_T3_D16_14,ADC.B,input,/ADC.B
+026,U10,R7,IO_L22P_T3_D21_14,ADC.A,input,/ADC.A
+026,U10,R8,IO_L22N_T3_D20_14,ADC.CLK,output,/ADC.CLK
+026,U10,R9,IO_L17P_T2_D30_14,ADC.CS,output,/ADC.CS
+026,U101,1,NC,NC,no_connect,unconnected-(U101-NC-Pad1)
+026,U101,10,HB,HB_U,passive,Net-(U101-HB)
+026,U101,11,HS,SW_U,passive,/Phase U half-bridge/HS_U
+026,U101,12,HI,U_HI,input,/Phase U half-bridge/U_HI
+026,U101,13,LI,U_LO,input,/Phase U half-bridge/U_LO
+026,U101,14,VCC,GATE5,power_in,GATE5
+026,U101,15,AGND,GND,passive,/Phase U half-bridge/AGND_U
+026,U101,16,NC,NC,no_connect,unconnected-(U101-NC-Pad16)
+026,U101,17,PGND,GND,power_in,GND
+026,U101,18,PGND,GND,power_in,GND
+026,U101,2,NC,NC,no_connect,unconnected-(U101-NC-Pad2)
+026,U101,3,NC,NC,no_connect,unconnected-(U101-NC-Pad3)
+026,U101,4,NC,NC,no_connect,unconnected-(U101-NC-Pad4)
+026,U101,5,SW,SW_U,output,/Current sensing/SW_U
+026,U101,6,PGND,GND,power_in,GND
+026,U101,7,VIN,BUS,power_in,BUS
+026,U101,8,NC,NC,no_connect,unconnected-(U101-NC-Pad8)
+026,U101,9,NC,NC,no_connect,unconnected-(U101-NC-Pad9)
+026,U102,1,1A,U_H,input,/PWM.U_H
+026,U102,2,1B,ENABLE,input,/ENABLE
+026,U102,3,2Y,U_LO,output,/Phase U half-bridge/U_LO
+026,U102,4,GND,GND,power_in,GND
+026,U102,5,2A,U_L,input,/PWM.U_L
+026,U102,6,2B,ENABLE,input,/ENABLE
+026,U102,7,1Y,U_HI,output,/Phase U half-bridge/U_HI
+026,U102,8,VCC,V33,power_in,V33
+026,U103,1,IN-,PH_U,input,/Current sensing/PH_U
+026,U103,2,GND,GND,power_in,GND
+026,U103,3,REF2,GND,passive,GND
+026,U103,4,RES,GND,passive,GND
+026,U103,5,OUT,IS_U,output,/Current sensing/IU
+026,U103,6,VS,V33,power_in,V33
+026,U103,7,REF1,REF3,passive,/Current sensing/REF3
+026,U103,8,IN+,SW_U,input,/Current sensing/SW_U
+026,U20,1,AINP_A,ADC_U,input,/Current sensing/ADC_U
+026,U20,10,SDI,ADC_DI,input,/ADC.DI
+026,U20,11,CS,ADC_CS,input,/ADC.CS
+026,U20,12,SCLK,ADC_CLK,input,/ADC.CLK
+026,U20,13,SDO_A,ADC_A,output,/ADC.A
+026,U20,14,SDO_B,ADC_B,output,/ADC.B
+026,U20,15,GND,GND,power_in,GND
+026,U20,16,AVDD,SYS5,power_in,SYS5
+026,U20,2,AINM_A,GND,passive,GND
+026,U20,3,REF_A,REFA,passive,/Current sensing/REFA
+026,U20,4,RGND_A,GND,passive,GND
+026,U20,5,RGND_B,GND,passive,GND
+026,U20,6,REF_B,REFB,passive,/Current sensing/REFB
+026,U20,7,AINM_B,GND,passive,GND
+026,U20,8,AINP_B,ADC_V,input,/Current sensing/ADC_W
+026,U20,9,DVDD,V33,power_in,V33
+026,U201,1,NC,NC,no_connect,unconnected-(U201-NC-Pad1)
+026,U201,10,HB,HB_V,passive,Net-(U201-HB)
+026,U201,11,HS,SW_V,passive,/Phase V half-bridge/HS_V
+026,U201,12,HI,V_HI,input,/Phase V half-bridge/V_HI
+026,U201,13,LI,V_LO,input,/Phase V half-bridge/V_LO
+026,U201,14,VCC,GATE5,power_in,GATE5
+026,U201,15,AGND,GND,passive,/Phase V half-bridge/AGND_V
+026,U201,16,NC,NC,no_connect,unconnected-(U201-NC-Pad16)
+026,U201,17,PGND,GND,power_in,GND
+026,U201,18,PGND,GND,power_in,GND
+026,U201,2,NC,NC,no_connect,unconnected-(U201-NC-Pad2)
+026,U201,3,NC,NC,no_connect,unconnected-(U201-NC-Pad3)
+026,U201,4,NC,NC,no_connect,unconnected-(U201-NC-Pad4)
+026,U201,5,SW,SW_V,output,Net-(J201-PHASE)
+026,U201,6,PGND,GND,power_in,GND
+026,U201,7,VIN,BUS,power_in,BUS
+026,U201,8,NC,NC,no_connect,unconnected-(U201-NC-Pad8)
+026,U201,9,NC,NC,no_connect,unconnected-(U201-NC-Pad9)
+026,U202,1,1A,V_H,input,/PWM.V_H
+026,U202,2,1B,ENABLE,input,/ENABLE
+026,U202,3,2Y,V_LO,output,/Phase V half-bridge/V_LO
+026,U202,4,GND,GND,power_in,GND
+026,U202,5,2A,V_L,input,/PWM.V_L
+026,U202,6,2B,ENABLE,input,/ENABLE
+026,U202,7,1Y,V_HI,output,/Phase V half-bridge/V_HI
+026,U202,8,VCC,V33,power_in,V33
+026,U203,1,IN-,PH_V,input,/Current sensing/PH_W
+026,U203,2,GND,GND,power_in,GND
+026,U203,3,REF2,GND,passive,GND
+026,U203,4,RES,GND,passive,GND
+026,U203,5,OUT,IS_V,output,/Current sensing/IW
+026,U203,6,VS,V33,power_in,V33
+026,U203,7,REF1,REF3,passive,/Current sensing/REF3
+026,U203,8,IN+,SW_V,input,/Current sensing/SW_W
+026,U21,1,IN,SYS5,power_in,SYS5
+026,U21,2,OUT,REF3,output,/Current sensing/REF3
+026,U21,3,GND,GND,power_in,GND
+026,U30,1,CS,ENC_CS,input,/ENC.CS
+026,U30,10,U,NC,passive+no_connect,unconnected-(U30-U-Pad10)
+026,U30,11,VDD,V33,power_in,V33
+026,U30,12,VDD3V,V33,passive,V33
+026,U30,13,GND,GND,power_in,GND
+026,U30,14,INDEX,NC,passive+no_connect,unconnected-(U30-INDEX-Pad14)
+026,U30,2,CLK,ENC_CLK,input,/ENC.CLK
+026,U30,3,MISO,ENC_DO,output,/ENC.DO
+026,U30,4,MOSI,ENC_DI,input,/ENC.DI
+026,U30,5,TEST,GND,passive,GND
+026,U30,6,B,NC,passive+no_connect,unconnected-(U30-B-Pad6)
+026,U30,7,A,NC,passive+no_connect,unconnected-(U30-A-Pad7)
+026,U30,8,W,NC,passive+no_connect,unconnected-(U30-W-Pad8)
+026,U30,9,V,NC,passive+no_connect,unconnected-(U30-V-Pad9)
+026,U301,1,NC,NC,no_connect,unconnected-(U301-NC-Pad1)
+026,U301,10,HB,HB_W,passive,Net-(U301-HB)
+026,U301,11,HS,PH_W,passive,/Phase W half-bridge/HS_W
+026,U301,12,HI,W_HI,input,/Phase W half-bridge/W_HI
+026,U301,13,LI,W_LO,input,/Phase W half-bridge/W_LO
+026,U301,14,VCC,GATE5,power_in,GATE5
+026,U301,15,AGND,GND,passive,/Phase W half-bridge/AGND_W
+026,U301,16,NC,NC,no_connect,unconnected-(U301-NC-Pad16)
+026,U301,17,PGND,GND,power_in,GND
+026,U301,18,PGND,GND,power_in,GND
+026,U301,2,NC,NC,no_connect,unconnected-(U301-NC-Pad2)
+026,U301,3,NC,NC,no_connect,unconnected-(U301-NC-Pad3)
+026,U301,4,NC,NC,no_connect,unconnected-(U301-NC-Pad4)
+026,U301,5,SW,PH_W,output,/Current sensing/SW_W
+026,U301,6,PGND,GND,power_in,GND
+026,U301,7,VIN,BUS,power_in,BUS
+026,U301,8,NC,NC,no_connect,unconnected-(U301-NC-Pad8)
+026,U301,9,NC,NC,no_connect,unconnected-(U301-NC-Pad9)
+026,U302,1,1A,W_H,input,/PWM.W_H
+026,U302,2,1B,ENABLE,input,/ENABLE
+026,U302,3,2Y,W_LO,output,/Phase W half-bridge/W_LO
+026,U302,4,GND,GND,power_in,GND
+026,U302,5,2A,W_L,input,/PWM.W_L
+026,U302,6,2B,ENABLE,input,/ENABLE
+026,U302,7,1Y,W_HI,output,/Phase W half-bridge/W_HI
+026,U302,8,VCC,V33,power_in,V33
+026,U40,1,CB,BST5,passive,Net-(U40-CB)
+026,U40,2,GND,GND,power_in,GND
+026,U40,3,FB,FB5,input,Net-(U40-FB)
+026,U40,4,SHDN,NC,passive+no_connect,unconnected-(U40-SHDN-Pad4)
+026,U40,5,VIN,BUS,power_in,BUS
+026,U40,6,SW,SW5,output,Net-(D5-K)
+026,U41,1,VDD,GATE5,power_in,GATE5
+026,U41,2,GND,GND,power_in,GND
+026,U41,3,EN,GATE5,input,GATE5
+026,U41,4,NC,NC,no_connect,unconnected-(U41-NC-Pad4)
+026,U41,5,OUT,SYS5,passive,SYS5
+026,U42,1,VIN,SYS5,power_in,SYS5
+026,U42,2,SW,SW42,output,Net-(U42-SW)
+026,U42,3,GND,GND,power_in,GND
+026,U42,4,BST,BST42,passive,Net-(U42-BST)
+026,U42,5,EN,SYS5,input,SYS5
+026,U42,6,FB,FB42,input,Net-(U42-FB)
+026,U43,1,VIN,SYS5,power_in,SYS5
+026,U43,2,SW,SW43,output,Net-(U43-SW)
+026,U43,3,GND,GND,power_in,GND
+026,U43,4,BST,BST43,passive,Net-(U43-BST)
+026,U43,5,EN,SYS5,input,SYS5
+026,U43,6,FB,FB43,input,Net-(U43-FB)
+026,U44,1,IN,V33,power_in,V33
+026,U44,2,GND,GND,power_in,GND
+026,U44,3,EN,V33,input,V33
+026,U44,4,NC,NC,no_connect,unconnected-(U44-NC-Pad4)
+026,U44,5,OUT,AUX18,power_out,AUX18
+026,U45,1,CS,FLASH_CS,input,/FPGA config/FLASH_CS
+026,U45,2,DO,FLASH_DO,output,/FPGA config/FLASH_DO
+026,U45,3,WP,V33,passive,V33
+026,U45,4,GND,GND,power_in,GND
+026,U45,5,DI,FLASH_DI,input,/FPGA config/FLASH_DI
+026,U45,6,CLK,CCLK,input,/FPGA config/CCLK
+026,U45,7,HOLD,V33,passive,V33
+026,U45,8,VCC,V33,power_in,V33
+026,U45,9,EP,GND,passive,GND
+026,U46,1,XI,XI,passive,Net-(U46-XI)
+026,U46,10,DTR,NC,passive+no_connect,unconnected-(U46-DTR-Pad10)
+026,U46,11,SCL,NC,passive+no_connect,unconnected-(U46-SCL-Pad11)
+026,U46,12,SDA,NC,passive+no_connect,unconnected-(U46-SDA-Pad12)
+026,U46,13,CS0,NC,passive+no_connect,unconnected-(U46-CS0-Pad13)
+026,U46,14,SCK,NC,passive+no_connect,unconnected-(U46-SCK-Pad14)
+026,U46,15,MISO,NC,passive+no_connect,unconnected-(U46-MISO-Pad15)
+026,U46,16,MOSI,NC,passive+no_connect,unconnected-(U46-MOSI-Pad16)
+026,U46,17,RTS,NC,passive+no_connect,unconnected-(U46-RTS-Pad17)
+026,U46,18,CTS,NC,passive+no_connect,unconnected-(U46-CTS-Pad18)
+026,U46,19,TX0,UART_RX,output,/FPGA IO/UART_RX
+026,U46,2,XO,XO,output,Net-(U46-XO)
+026,U46,20,GND,GND,power_in,GND
+026,U46,21,VCC,V33,power_in,V33
+026,U46,22,RX0,UART_TX,input,/FPGA IO/UART_TX
+026,U46,23,TCK,CH_TCK,output,Net-(U46-TCK)
+026,U46,24,TDO,TDO,input,/JTAG.TDO
+026,U46,25,TDI,CH_TDI,output,Net-(U46-TDI)
+026,U46,26,TMS,CH_TMS,output,Net-(U46-TMS)
+026,U46,27,DM,DM,passive,/USB and JTAG/DM
+026,U46,28,DP,DP,passive,/USB and JTAG/DP
+026,U46,29,EP,GND,passive,GND
+026,U46,3,RST,RESET,input,/USB and JTAG/RESET
+026,U46,4,TX1,NC,passive+no_connect,unconnected-(U46-TX1-Pad4)
+026,U46,5,RX1,NC,passive+no_connect,unconnected-(U46-RX1-Pad5)
+026,U46,6,VIO,V33,power_in,V33
+026,U46,7,CS1,NC,passive+no_connect,unconnected-(U46-CS1-Pad7)
+026,U46,8,ACT,NC,passive+no_connect,unconnected-(U46-ACT-Pad8)
+026,U46,9,TRST,NC,passive+no_connect,unconnected-(U46-TRST-Pad9)
+026,U47,1,IO1,DP,passive,/USB and JTAG/DP
+026,U47,2,GND,GND,passive,GND
+026,U47,3,IO2,DM,passive,/USB and JTAG/DM
+026,U47,4,IO2,DM,passive,/USB and JTAG/DM
+026,U47,5,VBUS,USB5,passive,USB5
+026,U47,6,IO1,DP,passive,/USB and JTAG/DP
+026,U48,1,TXD,CAN_TX,input,/CAN and LEDs/CAN_TX
+026,U48,2,GND,GND,power_in,GND
+026,U48,3,VCC,SYS5,power_in,SYS5
+026,U48,4,RXD,CAN_RX,output,/CAN and LEDs/CAN_RX
+026,U48,5,VIO,V33,power_in,V33
+026,U48,6,CANL,CAN_L,passive,/CAN and LEDs/CAN_L
+026,U48,7,CANH,CAN_H,passive,/CAN and LEDs/CAN_H
+026,U48,8,STB,STBY,input,/CAN and LEDs/STBY
+026,U48,9,EP,GND,passive,GND
+026,U49,1,ADDR,GND,passive,GND
+026,U49,10,SCL,SCL,input,/FPGA IO/SCL
+026,U49,2,ALERT,NC,passive+no_connect,unconnected-(U49-ALERT-Pad2)
+026,U49,3,GND,GND,power_in,GND
+026,U49,4,AIN0,V_MON,input,/Trip and telemetry/V_MON
+026,U49,5,AIN1,I_BUS,input,/Trip and telemetry/I_BUS
+026,U49,6,AIN2,NTC,input,/Trip and telemetry/NTC
+026,U49,7,AIN3,GND,passive,GND
+026,U49,8,VDD,V33,power_in,V33
+026,U49,9,SDA,SDA,passive,/FPGA IO/SDA
+026,U5,1,IN-,BUS,input,BUS
+026,U5,2,GND,GND,power_in,GND
+026,U5,3,REF2,GND,passive,GND
+026,U5,4,RES,GND,passive,GND
+026,U5,5,OUT,I_BUS,output,/Trip and telemetry/I_BUS
+026,U5,6,VS,V33,power_in,V33
+026,U5,7,REF1,V33,passive,V33
+026,U5,8,IN+,VIN,input,/Power input/VIN
+026,U50,1,VDD,USB5,power_in,USB5
+026,U50,2,GND,GND,power_in,GND
+026,U50,3,EN,USB5,input,USB5
+026,U50,4,NC,NC,no_connect,unconnected-(U50-NC-Pad4)
+026,U50,5,OUT,SYS5,passive,SYS5
+026,U51,1,VS,V33,power_in,V33
+026,U51,10,NC,unconnected-(U51-NC-Pad10),passive+no_connect,unconnected-(U51-NC-Pad10)
+026,U51,11,IN4+,IW,input,/Current sensing/IW
+026,U51,12,GND,GND,power_in,GND
+026,U51,13,OUT4,OC_OK,open_collector,OC_OK
+026,U51,14,OUT3,OC_OK,open_collector,OC_OK
+026,U51,15,OUT2,OC_OK,open_collector,OC_OK
+026,U51,16,OUT1,OC_OK,open_collector,OC_OK
+026,U51,17,EP,GND,passive,GND
+026,U51,2,IN1-,IU,input,/Current sensing/IU
+026,U51,3,NC,unconnected-(U51-NC-Pad3),passive+no_connect,unconnected-(U51-NC-Pad3)
+026,U51,4,IN1+,HI,input,/Current sensing/HI
+026,U51,5,IN2-,LO,input,/Current sensing/LO
+026,U51,6,IN2+,IU,input,/Current sensing/IU
+026,U51,7,IN3-,IW,input,/Current sensing/IW
+026,U51,8,IN3+,HI,input,/Current sensing/HI
+026,U51,9,IN4-,LO,input,/Current sensing/LO
+026,U53,1,VS,V33,power_in,V33
+026,U53,10,NC,unconnected-(U53-NC-Pad10),passive+no_connect,unconnected-(U53-NC-Pad10)
+026,U53,11,IN4+,I_BUS,input,/Trip and telemetry/I_BUS
+026,U53,12,GND,GND,power_in,GND
+026,U53,13,OUT4,OC_OK,open_collector,OC_OK
+026,U53,14,OUT3,OC_OK,open_collector,OC_OK
+026,U53,15,OUT2,OC_OK,open_collector,OC_OK
+026,U53,16,OUT1,OC_OK,open_collector,OC_OK
+026,U53,17,EP,GND,passive,GND
+026,U53,2,IN1-,AVG,input,AVG
+026,U53,3,NC,unconnected-(U53-NC-Pad3),passive+no_connect,unconnected-(U53-NC-Pad3)
+026,U53,4,IN1+,VHI,input,VHI
+026,U53,5,IN2-,VLO,input,VLO
+026,U53,6,IN2+,AVG,input,AVG
+026,U53,7,IN3-,I_BUS,input,/Trip and telemetry/I_BUS
+026,U53,8,IN3+,LIMIT,input,/Trip and telemetry/LIMIT
+026,U53,9,IN4-,REV_LIMIT,input,/Trip and telemetry/REV_LIMIT
+026,U55,1,OUTA,OC_OK,open_collector,OC_OK
+026,U55,2,GND,GND,power_in,GND
+026,U55,3,INA+,GATE_DIV,input,/Trip and telemetry/GATE_DIV
+026,U55,4,INB-,BUS_DIV,input,/Trip and telemetry/BUS_DIV
+026,U55,5,VDD,V33,power_in,V33
+026,U55,6,OUTB,OC_OK,open_collector,OC_OK
+026,U6,1,CLK,ARM,input,/FPGA IO/ARM
+026,U6,2,D,V33,input,V33
+026,U6,3,QN,TRIPPED,output,/CAN and LEDs/TRIPPED
+026,U6,4,GND,GND,power_in,GND
+026,U6,5,Q,ARMED,output,/Trip and telemetry/ARMED
+026,U6,6,CLR_N,OC_OK,input,OC_OK
+026,U6,7,PRE_N,V33,input,V33
+026,U6,8,VCC,V33,power_in,V33
+026,U7,1,A,ARMED,input,/Trip and telemetry/ARMED
+026,U7,2,B,RUN,input,/FPGA IO/RUN
+026,U7,3,GND,GND,power_in,GND
+026,U7,4,Y,ENABLE,output,/ENABLE
+026,U7,5,VCC,V33,power_in,V33
+026,Y1,1,OE,V33,passive,V33
+026,Y1,2,GND,GND,power_in,GND
+026,Y1,3,CLK,CLK100,output,/FPGA IO/CLK100
+026,Y1,4,VDD,V33,power_in,V33
+026,Y2,1,X,XI,passive,Net-(U46-XI)
+026,Y2,2,GND,GND,passive,GND
+026,Y2,3,X,XO,passive,Net-(U46-XO)
+026,Y2,4,GND,GND,passive,GND
+044,C1,1,,BUS,passive,BUS
+044,C1,2,,GND,passive,GND
+044,C1001,1,,CORE,passive,CORE
+044,C1001,2,,GND,passive,GND
+044,C1002,1,,CORE,passive,CORE
+044,C1002,2,,GND,passive,GND
+044,C1003,1,,CORE,passive,CORE
+044,C1003,2,,GND,passive,GND
+044,C1004,1,,CORE,passive,CORE
+044,C1004,2,,GND,passive,GND
+044,C1005,1,,CORE,passive,CORE
+044,C1005,2,,GND,passive,GND
+044,C1006,1,,CORE,passive,CORE
+044,C1006,2,,GND,passive,GND
+044,C1007,1,,CORE,passive,CORE
+044,C1007,2,,GND,passive,GND
+044,C1008,1,,CORE,passive,CORE
+044,C1008,2,,GND,passive,GND
+044,C1009,1,,CORE,passive,CORE
+044,C1009,2,,GND,passive,GND
+044,C101,1,,GATE5,passive,GATE5
+044,C101,2,,GND,passive,/Phase U half-bridge/AGND_U
+044,C1010,1,,CORE,passive,CORE
+044,C1010,2,,GND,passive,GND
+044,C1011,1,,AUX18,passive,AUX18
+044,C1011,2,,GND,passive,GND
+044,C1012,1,,AUX18,passive,AUX18
+044,C1012,2,,GND,passive,GND
+044,C1013,1,,AUX18,passive,AUX18
+044,C1013,2,,GND,passive,GND
+044,C1014,1,,V33,passive,V33
+044,C1014,2,,GND,passive,GND
+044,C1015,1,,V33,passive,V33
+044,C1015,2,,GND,passive,GND
+044,C1016,1,,V33,passive,V33
+044,C1016,2,,GND,passive,GND
+044,C1017,1,,V33,passive,V33
+044,C1017,2,,GND,passive,GND
+044,C1018,1,,V33,passive,V33
+044,C1018,2,,GND,passive,GND
+044,C1019,1,,V33,passive,V33
+044,C1019,2,,GND,passive,GND
+044,C102,1,,GATE5,passive,GATE5
+044,C102,2,,GND,passive,/Phase U half-bridge/AGND_U
+044,C1020,1,,V33,passive,V33
+044,C1020,2,,GND,passive,GND
+044,C1021,1,,CORE,passive,CORE
+044,C1021,2,,GND,passive,GND
+044,C1022,1,,V33,passive,V33
+044,C1022,2,,GND,passive,GND
+044,C103,1,,HB_U,passive,Net-(U101-HB)
+044,C103,2,,SW_U,passive,/Phase U half-bridge/HS_U
+044,C104,1,,BUS,passive,BUS
+044,C104,2,,GND,passive,GND
+044,C105,1,,BUS,passive,BUS
+044,C105,2,,GND,passive,GND
+044,C106,1,,BUS,passive,BUS
+044,C106,2,,GND,passive,GND
+044,C108,1,,V33,passive,V33
+044,C108,2,,GND,passive,GND
+044,C109,1,,BUS,passive,BUS
+044,C109,2,,GND,passive,GND
+044,C110,1,,BUS,passive,BUS
+044,C110,2,,GND,passive,GND
+044,C111,1,,V33,passive,V33
+044,C111,2,,GND,passive,GND
+044,C112,1,,ADC_U,passive,/Current sensing/ADC_U
+044,C112,2,,GND,passive,GND
+044,C131,1,,V33,passive,V33
+044,C131,2,,GND,passive,GND
+044,C2,1,,BUS,passive,BUS
+044,C2,2,,GND,passive,GND
+044,C20,1,,SYS5,passive,SYS5
+044,C20,2,,GND,passive,GND
+044,C201,1,,GATE5,passive,GATE5
+044,C201,2,,GND,passive,/Phase V half-bridge/AGND_V
+044,C202,1,,GATE5,passive,GATE5
+044,C202,2,,GND,passive,/Phase V half-bridge/AGND_V
+044,C203,1,,HB_V,passive,Net-(U201-HB)
+044,C203,2,,SW_V,passive,/Phase V half-bridge/HS_V
+044,C204,1,,BUS,passive,BUS
+044,C204,2,,GND,passive,GND
+044,C205,1,,BUS,passive,BUS
+044,C205,2,,GND,passive,GND
+044,C206,1,,BUS,passive,BUS
+044,C206,2,,GND,passive,GND
+044,C208,1,,V33,passive,V33
+044,C208,2,,GND,passive,GND
+044,C209,1,,BUS,passive,BUS
+044,C209,2,,GND,passive,GND
+044,C21,1,,REF3,passive,/Current sensing/REF3
+044,C21,2,,GND,passive,GND
+044,C210,1,,BUS,passive,BUS
+044,C210,2,,GND,passive,GND
+044,C211,1,,V33,passive,V33
+044,C211,2,,GND,passive,GND
+044,C212,1,,ADC_V,passive,/Current sensing/ADC_W
+044,C212,2,,GND,passive,GND
+044,C3,1,,BUS,passive,BUS
+044,C3,2,,GND,passive,GND
+044,C30,1,,V33,passive,V33
+044,C30,2,,GND,passive,GND
+044,C301,1,,GATE5,passive,GATE5
+044,C301,2,,GND,passive,/Phase W half-bridge/AGND_W
+044,C302,1,,GATE5,passive,GATE5
+044,C302,2,,GND,passive,/Phase W half-bridge/AGND_W
+044,C303,1,,HB_W,passive,Net-(U301-HB)
+044,C303,2,,PH_W,passive,/Phase W half-bridge/HS_W
+044,C304,1,,BUS,passive,BUS
+044,C304,2,,GND,passive,GND
+044,C305,1,,BUS,passive,BUS
+044,C305,2,,GND,passive,GND
+044,C306,1,,BUS,passive,BUS
+044,C306,2,,GND,passive,GND
+044,C308,1,,V33,passive,V33
+044,C308,2,,GND,passive,GND
+044,C309,1,,BUS,passive,BUS
+044,C309,2,,GND,passive,GND
+044,C31,1,,V33,passive,V33
+044,C31,2,,GND,passive,GND
+044,C310,1,,BUS,passive,BUS
+044,C310,2,,GND,passive,GND
+044,C4,1,,BUS,passive,BUS
+044,C4,2,,GND,passive,GND
+044,C40,1,,BUS,passive,BUS
+044,C40,2,,GND,passive,GND
+044,C41,1,,GATE5,passive,GATE5
+044,C41,2,,GND,passive,GND
+044,C50,1,,BST5,passive,Net-(U40-CB)
+044,C50,2,,SW5,passive,Net-(D5-K)
+044,C51,1,,GATE5,passive,GATE5
+044,C51,2,,GND,passive,GND
+044,C52,1,,USB5,passive,USB5
+044,C52,2,,GND,passive,GND
+044,C53,1,,SYS5,passive,SYS5
+044,C53,2,,GND,passive,GND
+044,C62,1,,SYS5,passive,SYS5
+044,C62,2,,GND,passive,GND
+044,C63,1,,SYS5,passive,SYS5
+044,C63,2,,GND,passive,GND
+044,C64,1,,BST42,passive,Net-(U42-BST)
+044,C64,2,,SW42,passive,Net-(U42-SW)
+044,C65,1,,BST43,passive,Net-(U43-BST)
+044,C65,2,,SW43,passive,Net-(U43-SW)
+044,C66,1,,V33,passive,V33
+044,C66,2,,GND,passive,GND
+044,C67,1,,CORE,passive,CORE
+044,C67,2,,GND,passive,GND
+044,C68,1,,V33,passive,V33
+044,C68,2,,GND,passive,GND
+044,C69,1,,CORE,passive,CORE
+044,C69,2,,GND,passive,GND
+044,C70,1,,V33,passive,V33
+044,C70,2,,GND,passive,GND
+044,C71,1,,AUX18,passive,AUX18
+044,C71,2,,GND,passive,GND
+044,C72,1,,REFA,passive,/Current sensing/REFA
+044,C72,2,,GND,passive,GND
+044,C73,1,,REFB,passive,/Current sensing/REFB
+044,C73,2,,GND,passive,GND
+044,C74,1,,SYS5,passive,SYS5
+044,C74,2,,GND,passive,GND
+044,C75,1,,V33,passive,V33
+044,C75,2,,GND,passive,GND
+044,C76,1,,SYS5,passive,SYS5
+044,C76,2,,GND,passive,GND
+044,C77,1,,V33,passive,V33
+044,C77,2,,GND,passive,GND
+044,C79,1,,V33,passive,V33
+044,C79,2,,GND,passive,GND
+044,C80,1,,V33,passive,V33
+044,C80,2,,GND,passive,GND
+044,C81,1,,V33,passive,V33
+044,C81,2,,GND,passive,GND
+044,C82,1,,V_MON,passive,/Trip and telemetry/V_MON
+044,C82,2,,GND,passive,GND
+044,C83,1,,NTC,passive,/Trip and telemetry/NTC
+044,C83,2,,GND,passive,GND
+044,C84,1,,SYS5,passive,SYS5
+044,C84,2,,GND,passive,GND
+044,C85,1,,V33,passive,V33
+044,C85,2,,GND,passive,GND
+044,C86,1,,XI,passive,Net-(U46-XI)
+044,C86,2,,GND,passive,GND
+044,C87,1,,XO,passive,Net-(U46-XO)
+044,C87,2,,GND,passive,GND
+044,C88,1,,V33,passive,V33
+044,C88,2,,GND,passive,GND
+044,C89,1,,V33,passive,V33
+044,C89,2,,GND,passive,GND
+044,C90,1,,RESET,passive,/USB and JTAG/RESET
+044,C90,2,,GND,passive,GND
+044,C91,1,,V33,passive,V33
+044,C91,2,,GND,passive,GND
+044,C92,1,,V33,passive,V33
+044,C92,2,,GND,passive,GND
+044,C95,1,,V33,passive,V33
+044,C95,2,,GND,passive,GND
+044,C97,1,,V33,passive,V33
+044,C97,2,,GND,passive,GND
+044,D1,1,K,VIN,passive,/Power input/VIN
+044,D1,2,A,GND,passive,GND
+044,D10,1,K,GND,passive,GND
+044,D10,2,A,LED10,passive,Net-(D10-A)
+044,D11,1,K,GND,passive,GND
+044,D11,2,A,LED11,passive,Net-(D11-A)
+044,D12,1,K,GND,passive,GND
+044,D12,2,A,LED12,passive,Net-(D12-A)
+044,D13,1,K,GND,passive,GND
+044,D13,2,A,LED13,passive,Net-(D13-A)
+044,D14,1,K,GND,passive,GND
+044,D14,2,A,LED14,passive,Net-(D14-A)
+044,D5,1,K,SW5,passive,Net-(D5-K)
+044,D5,2,A,GND,passive,GND
+044,H1,1,CASE,NC,input+no_connect,unconnected-(H1-CASE-Pad1)
+044,H2,1,CASE,NC,input+no_connect,unconnected-(H2-CASE-Pad1)
+044,H3,1,CASE,NC,input+no_connect,unconnected-(H3-CASE-Pad1)
+044,J1,1,POS,VIN,passive,/Power input/VIN
+044,J1,2,NEG,GND,passive,GND
+044,J101,1,PHASE,PH_U,passive,/Current sensing/PH_U
+044,J201,1,PHASE,PH_V,passive,Net-(J201-PHASE)
+044,J3,A1,GND,GND,passive,GND
+044,J3,A12,GND,GND,passive,GND
+044,J3,A4,VBUS,USB5,passive,USB5
+044,J3,A5,CC1,CC1,bidirectional,Net-(J3-CC1)
+044,J3,A6,D+,DP,bidirectional,/USB and JTAG/DP
+044,J3,A7,D-,DM,bidirectional,/USB and JTAG/DM
+044,J3,A8,SBU1,NC,bidirectional+no_connect,unconnected-(J3-SBU1-PadA8)
+044,J3,A9,VBUS,USB5,passive,USB5
+044,J3,B1,GND,GND,passive,GND
+044,J3,B12,GND,GND,passive,GND
+044,J3,B4,VBUS,USB5,passive,USB5
+044,J3,B5,CC2,CC2,bidirectional,Net-(J3-CC2)
+044,J3,B6,D+,DP,bidirectional,/USB and JTAG/DP
+044,J3,B7,D-,DM,bidirectional,/USB and JTAG/DM
+044,J3,B8,SBU2,NC,bidirectional+no_connect,unconnected-(J3-SBU2-PadB8)
+044,J3,B9,VBUS,USB5,passive,USB5
+044,J3,SH,SH,GND,passive,GND
+044,J301,1,PHASE,PH_W,passive,/Current sensing/PH_W
+044,J4,1,H,CAN_H,passive,/CAN and LEDs/CAN_H
+044,J4,2,L,CAN_L,passive,/CAN and LEDs/CAN_L
+044,J4,3,GND,GND,passive,GND
+044,J7,1,VTREF,V33,passive,V33
+044,J7,2,TMS,TMS,passive,/JTAG.TMS
+044,J7,3,GND,GND,passive,GND
+044,J7,4,TCK,TCK,passive,/JTAG.TCK
+044,J7,5,TDO,TDO,passive,/JTAG.TDO
+044,J7,6,TDI,TDI,passive,/JTAG.TDI
+044,JP1,1,,CAN_H,passive,/CAN and LEDs/CAN_H
+044,JP1,2,,CAN_L,passive,/CAN and LEDs/CAN_L
+044,L40,1,1,SW5,passive,Net-(D5-K)
+044,L40,2,2,GATE5,passive,GATE5
+044,L42,1,1,SW42,passive,Net-(U42-SW)
+044,L42,2,2,V33,passive,V33
+044,L43,1,1,SW43,passive,Net-(U43-SW)
+044,L43,2,2,CORE,passive,CORE
+044,R1,1,,VIN,passive,/Power input/VIN
+044,R1,2,,BUS,passive,BUS
+044,R10,1,,BUS,passive,BUS
+044,R10,2,,LED10,passive,Net-(D10-A)
+044,R101,1,,U_H,passive,/PWM.U_H
+044,R101,2,,GND,passive,GND
+044,R102,1,,U_L,passive,/PWM.U_L
+044,R102,2,,GND,passive,GND
+044,R11,1,,GATE5,passive,GATE5
+044,R11,2,,LED11,passive,Net-(D11-A)
+044,R110,1,,SW_U,passive,/Current sensing/SW_U
+044,R110,2,,PH_U,passive,/Current sensing/PH_U
+044,R111,1,,IS_U,passive,/Current sensing/IU
+044,R111,2,,ADC_U,passive,/Current sensing/ADC_U
+044,R12,1,,V33,passive,V33
+044,R12,2,,LED12,passive,Net-(D12-A)
+044,R120,1,,REF3,passive,/Current sensing/REF3
+044,R120,2,,HI,passive,/Current sensing/HI
+044,R121,1,,HI,passive,/Current sensing/HI
+044,R121,2,,VHI,passive,VHI
+044,R122,1,,VHI,passive,VHI
+044,R122,2,,VLO,passive,VLO
+044,R123,1,,VLO,passive,VLO
+044,R123,2,,LO,passive,/Current sensing/LO
+044,R124,1,,LO,passive,/Current sensing/LO
+044,R124,2,,GND,passive,GND
+044,R125,1,,IU,passive,/Current sensing/IU
+044,R125,2,,AVG,passive,AVG
+044,R126,1,,IW,passive,/Current sensing/IW
+044,R126,2,,AVG,passive,AVG
+044,R127,1,,V33,passive,V33
+044,R127,2,,OC_OK,passive,OC_OK
+044,R13,1,,HEART,passive,/CAN and LEDs/HEART
+044,R13,2,,LED13,passive,Net-(D13-A)
+044,R130,1,,GATE5,passive,GATE5
+044,R130,2,,GATE_DIV,passive,/Trip and telemetry/GATE_DIV
+044,R131,1,,GATE_DIV,passive,/Trip and telemetry/GATE_DIV
+044,R131,2,,GND,passive,GND
+044,R132,1,,BUS,passive,BUS
+044,R132,2,,BUS_HALF,passive,/Trip and telemetry/BUS_HALF
+044,R133,1,,BUS_HALF,passive,/Trip and telemetry/BUS_HALF
+044,R133,2,,BUS_DIV,passive,/Trip and telemetry/BUS_DIV
+044,R134,1,,BUS_DIV,passive,/Trip and telemetry/BUS_DIV
+044,R134,2,,GND,passive,GND
+044,R137,1,,REV_LIMIT,passive,/Trip and telemetry/REV_LIMIT
+044,R137,2,,GND,passive,GND
+044,R14,1,,TRIPPED,passive,/CAN and LEDs/TRIPPED
+044,R14,2,,LED14,passive,Net-(D14-A)
+044,R201,1,,V_H,passive,/PWM.V_H
+044,R201,2,,GND,passive,GND
+044,R202,1,,V_L,passive,/PWM.V_L
+044,R202,2,,GND,passive,GND
+044,R210,1,,SW_V,passive,/Current sensing/SW_W
+044,R210,2,,PH_V,passive,/Current sensing/PH_W
+044,R211,1,,IS_V,passive,/Current sensing/IW
+044,R211,2,,ADC_V,passive,/Current sensing/ADC_W
+044,R301,1,,W_H,passive,/PWM.W_H
+044,R301,2,,GND,passive,GND
+044,R302,1,,W_L,passive,/PWM.W_L
+044,R302,2,,GND,passive,GND
+044,R50,1,,GATE5,passive,GATE5
+044,R50,2,,FB5,passive,Net-(U40-FB)
+044,R51,1,,FB5,passive,Net-(U40-FB)
+044,R51,2,,GND,passive,GND
+044,R60,1,,REF3,passive,/Current sensing/REF3
+044,R60,2,,REFA,passive,/Current sensing/REFA
+044,R61,1,,REF3,passive,/Current sensing/REF3
+044,R61,2,,REFB,passive,/Current sensing/REFB
+044,R62,1,,ENC_CS,passive,/ENC.CS
+044,R62,2,,V33,passive,V33
+044,R63,1,,ADC_CS,passive,/ADC.CS
+044,R63,2,,V33,passive,V33
+044,R64,1,,V33,passive,V33
+044,R64,2,,LIMIT,passive,/Trip and telemetry/LIMIT
+044,R65,1,,LIMIT,passive,/Trip and telemetry/LIMIT
+044,R65,2,,REV_LIMIT,passive,/Trip and telemetry/REV_LIMIT
+044,R66,1,,ARM,passive,/FPGA IO/ARM
+044,R66,2,,GND,passive,GND
+044,R67,1,,RUN,passive,/FPGA IO/RUN
+044,R67,2,,GND,passive,GND
+044,R68,1,,ENABLE,passive,/ENABLE
+044,R68,2,,GND,passive,GND
+044,R69,1,,BUS,passive,BUS
+044,R69,2,,V_MON,passive,/Trip and telemetry/V_MON
+044,R70,1,,V_MON,passive,/Trip and telemetry/V_MON
+044,R70,2,,GND,passive,GND
+044,R71,1,,V33,passive,V33
+044,R71,2,,NTC,passive,/Trip and telemetry/NTC
+044,R72,1,,V33,passive,V33
+044,R72,2,,SDA,passive,/FPGA IO/SDA
+044,R73,1,,V33,passive,V33
+044,R73,2,,SCL,passive,/FPGA IO/SCL
+044,R74,1,,STBY,passive,/CAN and LEDs/STBY
+044,R74,2,,V33,passive,V33
+044,R75,1,,CH_TCK,passive,Net-(U46-TCK)
+044,R75,2,,TCK,passive,/JTAG.TCK
+044,R76,1,,CH_TDI,passive,Net-(U46-TDI)
+044,R76,2,,TDI,passive,/JTAG.TDI
+044,R77,1,,CH_TMS,passive,Net-(U46-TMS)
+044,R77,2,,TMS,passive,/JTAG.TMS
+044,R78,1,,CC1,passive,Net-(J3-CC1)
+044,R78,2,,GND,passive,GND
+044,R79,1,,CC2,passive,Net-(J3-CC2)
+044,R79,2,,GND,passive,GND
+044,R80,1,,RESET,passive,/USB and JTAG/RESET
+044,R80,2,,V33,passive,V33
+044,R84,1,,V33,passive,V33
+044,R84,2,,FB42,passive,Net-(U42-FB)
+044,R85,1,,FB42,passive,Net-(U42-FB)
+044,R85,2,,GND,passive,GND
+044,R86,1,,CORE,passive,CORE
+044,R86,2,,FB43,passive,Net-(U43-FB)
+044,R87,1,,FB43,passive,Net-(U43-FB)
+044,R87,2,,GND,passive,GND
+044,R90,1,,V33,passive,V33
+044,R90,2,,PROGRAM,passive,/FPGA config/PROGRAM
+044,R91,1,,V33,passive,V33
+044,R91,2,,INIT,passive,/FPGA config/INIT
+044,R92,1,,V33,passive,V33
+044,R92,2,,DONE,passive,/FPGA config/DONE
+044,R93,1,,V33,passive,V33
+044,R93,2,,FLASH_CS,passive,/FPGA config/FLASH_CS
+044,R94,1,,V33,passive,V33
+044,R94,2,,PUDC,passive,Net-(U10B-IO_L3P_T0_DQS_PUDC_B_14)
+044,RT1,1,,NTC,passive,/Trip and telemetry/NTC
+044,RT1,2,,GND,passive,GND
+044,U10,A1,GND,GND,power_in,GND
+044,U10,A10,IO_L9N_T1_DQS_AD11N_15,NC,passive+no_connect,unconnected-(U10C-IO_L9N_T1_DQS_AD11N_15-PadA10)
+044,U10,A11,IO_L11P_T1_SRCC_AD12P_15,NC,passive+no_connect,unconnected-(U10C-IO_L11P_T1_SRCC_AD12P_15-PadA11)
+044,U10,A12,IO_L11N_T1_SRCC_AD12N_15,NC,passive+no_connect,unconnected-(U10C-IO_L11N_T1_SRCC_AD12N_15-PadA12)
+044,U10,A13,IO_L12P_T1_MRCC_AD5P_15,NC,passive+no_connect,unconnected-(U10C-IO_L12P_T1_MRCC_AD5P_15-PadA13)
+044,U10,A14,IO_L12N_T1_MRCC_AD5N_15,NC,passive+no_connect,unconnected-(U10C-IO_L12N_T1_MRCC_AD5N_15-PadA14)
+044,U10,A15,GND,GND,power_in,GND
+044,U10,A2,IO_L2N_T0_34,NC,passive+no_connect,unconnected-(U10D-IO_L2N_T0_34-PadA2)
+044,U10,A3,IO_L1N_T0_34,NC,passive+no_connect,unconnected-(U10D-IO_L1N_T0_34-PadA3)
+044,U10,A4,IO_L1P_T0_34,NC,passive+no_connect,unconnected-(U10D-IO_L1P_T0_34-PadA4)
+044,U10,A5,IO_L5P_T0_AD2P_15,UART_TX,output,/FPGA IO/UART_TX
+044,U10,A6,IO_L5N_T0_AD2N_15,UART_RX,input,/FPGA IO/UART_RX
+044,U10,A7,IO_L3N_T0_DQS_AD1N_15,ENC_CLK,output,/ENC.CLK
+044,U10,A8,IO_L6P_T0_15,OC_OK,input,OC_OK
+044,U10,A9,IO_L6N_T0_VREF_15,NC,passive+no_connect,unconnected-(U10C-IO_L6N_T0_VREF_15-PadA9)
+044,U10,B1,IO_L4N_T0_34,NC,passive+no_connect,unconnected-(U10D-IO_L4N_T0_34-PadB1)
+044,U10,B10,IO_L8N_T1_AD3N_15,NC,passive+no_connect,unconnected-(U10C-IO_L8N_T1_AD3N_15-PadB10)
+044,U10,B11,IO_L10P_T1_AD4P_15,NC,passive+no_connect,unconnected-(U10C-IO_L10P_T1_AD4P_15-PadB11)
+044,U10,B12,IO_L10N_T1_AD4N_15,NC,passive+no_connect,unconnected-(U10C-IO_L10N_T1_AD4N_15-PadB12)
+044,U10,B13,IO_L13P_T2_MRCC_15,CLK100,input,/FPGA IO/CLK100
+044,U10,B14,IO_L13N_T2_MRCC_15,NC,passive+no_connect,unconnected-(U10C-IO_L13N_T2_MRCC_15-PadB14)
+044,U10,B15,IO_L14N_T2_SRCC_15,NC,passive+no_connect,unconnected-(U10C-IO_L14N_T2_SRCC_15-PadB15)
+044,U10,B2,IO_L2P_T0_34,NC,passive+no_connect,unconnected-(U10D-IO_L2P_T0_34-PadB2)
+044,U10,B3,IO_L3N_T0_DQS_34,NC,passive+no_connect,unconnected-(U10D-IO_L3N_T0_DQS_34-PadB3)
+044,U10,B4,IO_L3P_T0_DQS_34,NC,passive+no_connect,unconnected-(U10D-IO_L3P_T0_DQS_34-PadB4)
+044,U10,B5,IO_L5N_T0_34,NC,passive+no_connect,unconnected-(U10D-IO_L5N_T0_34-PadB5)
+044,U10,B6,IO_L3P_T0_DQS_AD1P_15,ENC_CS,output,/ENC.CS
+044,U10,B7,VCCO_15,V33,power_in,V33
+044,U10,B8,GND,GND,power_in,GND
+044,U10,B9,IO_L9P_T1_DQS_AD11P_15,NC,passive+no_connect,unconnected-(U10C-IO_L9P_T1_DQS_AD11P_15-PadB9)
+044,U10,C1,IO_L4P_T0_34,NC,passive+no_connect,unconnected-(U10D-IO_L4P_T0_34-PadC1)
+044,U10,C10,IO_L8P_T1_AD3P_15,NC,passive+no_connect,unconnected-(U10C-IO_L8P_T1_AD3P_15-PadC10)
+044,U10,C11,VCCO_15,V33,power_in,V33
+044,U10,C12,GND,GND,power_in,GND
+044,U10,C13,IO_L15P_T2_DQS_15,NC,passive+no_connect,unconnected-(U10C-IO_L15P_T2_DQS_15-PadC13)
+044,U10,C14,IO_L15N_T2_DQS_15,NC,passive+no_connect,unconnected-(U10C-IO_L15N_T2_DQS_15-PadC14)
+044,U10,C15,IO_L14P_T2_SRCC_15,NC,passive+no_connect,unconnected-(U10C-IO_L14P_T2_SRCC_15-PadC15)
+044,U10,C2,GND,GND,power_in,GND
+044,U10,C3,VCCO_34,V33,power_in,V33
+044,U10,C4,IO_L7N_T1_34,NC,passive+no_connect,unconnected-(U10D-IO_L7N_T1_34-PadC4)
+044,U10,C5,IO_L5P_T0_34,NC,passive+no_connect,unconnected-(U10D-IO_L5P_T0_34-PadC5)
+044,U10,C6,IO_L1P_T0_AD0P_15,unconnected-(U10C-IO_L1P_T0_AD0P_15-PadC6),passive+no_connect,unconnected-(U10C-IO_L1P_T0_AD0P_15-PadC6)
+044,U10,C7,IO_L1N_T0_AD0N_15,unconnected-(U10C-IO_L1N_T0_AD0N_15-PadC7),passive+no_connect,unconnected-(U10C-IO_L1N_T0_AD0N_15-PadC7)
+044,U10,C8,IO_L4P_T0_AD9P_15,ENC_DO,input,/ENC.DO
+044,U10,C9,IO_L4N_T0_AD9N_15,ENC_DI,output,/ENC.DI
+044,U10,D1,IO_L6N_T0_VREF_34,NC,passive+no_connect,unconnected-(U10D-IO_L6N_T0_VREF_34-PadD1)
+044,U10,D10,IO_L7N_T1_AD10N_15,NC,passive+no_connect,unconnected-(U10C-IO_L7N_T1_AD10N_15-PadD10)
+044,U10,D11,IO_0_15,unconnected-(U10C-IO_0_15-PadD11),passive+no_connect,unconnected-(U10C-IO_0_15-PadD11)
+044,U10,D12,IO_L16P_T2_15,NC,passive+no_connect,unconnected-(U10C-IO_L16P_T2_15-PadD12)
+044,U10,D13,IO_L16N_T2_15,NC,passive+no_connect,unconnected-(U10C-IO_L16N_T2_15-PadD13)
+044,U10,D14,GND,GND,power_in,GND
+044,U10,D15,IO_L19N_T3_VREF_15,NC,passive+no_connect,unconnected-(U10C-IO_L19N_T3_VREF_15-PadD15)
+044,U10,D2,IO_L6P_T0_34,NC,passive+no_connect,unconnected-(U10D-IO_L6P_T0_34-PadD2)
+044,U10,D3,IO_L9N_T1_DQS_34,NC,passive+no_connect,unconnected-(U10D-IO_L9N_T1_DQS_34-PadD3)
+044,U10,D4,IO_L7P_T1_34,NC,passive+no_connect,unconnected-(U10D-IO_L7P_T1_34-PadD4)
+044,U10,D5,VCCBATT_0,GND,power_in,GND
+044,U10,D6,GND,GND,power_in,GND
+044,U10,D7,IO_L2P_T0_AD8P_15,unconnected-(U10C-IO_L2P_T0_AD8P_15-PadD7),passive+no_connect,unconnected-(U10C-IO_L2P_T0_AD8P_15-PadD7)
+044,U10,D8,IO_L2N_T0_AD8N_15,unconnected-(U10C-IO_L2N_T0_AD8N_15-PadD8),passive+no_connect,unconnected-(U10C-IO_L2N_T0_AD8N_15-PadD8)
+044,U10,D9,IO_L7P_T1_AD10P_15,NC,passive+no_connect,unconnected-(U10C-IO_L7P_T1_AD10P_15-PadD9)
+044,U10,E1,IO_L8N_T1_34,NC,passive+no_connect,unconnected-(U10D-IO_L8N_T1_34-PadE1)
+044,U10,E10,VCCINT,CORE,power_in,CORE
+044,U10,E11,IO_L17N_T2_15,NC,passive+no_connect,unconnected-(U10C-IO_L17N_T2_15-PadE11)
+044,U10,E12,IO_L18P_T2_15,NC,passive+no_connect,unconnected-(U10C-IO_L18P_T2_15-PadE12)
+044,U10,E13,IO_L18N_T2_15,NC,passive+no_connect,unconnected-(U10C-IO_L18N_T2_15-PadE13)
+044,U10,E14,IO_L19P_T3_15,NC,passive+no_connect,unconnected-(U10C-IO_L19P_T3_15-PadE14)
+044,U10,E15,IO_L21N_T3_DQS_15,NC,passive+no_connect,unconnected-(U10C-IO_L21N_T3_DQS_15-PadE15)
+044,U10,E2,IO_L8P_T1_34,NC,passive+no_connect,unconnected-(U10D-IO_L8P_T1_34-PadE2)
+044,U10,E3,IO_L9P_T1_DQS_34,NC,passive+no_connect,unconnected-(U10D-IO_L9P_T1_DQS_34-PadE3)
+044,U10,E4,GND,GND,power_in,GND
+044,U10,E5,TCK_0,TCK,input,/JTAG.TCK
+044,U10,E6,VCCO_0,V33,power_in,V33
+044,U10,E7,GND,GND,power_in,GND
+044,U10,E8,VCCINT,CORE,power_in,CORE
+044,U10,E9,GND,GND,power_in,GND
+044,U10,F1,IO_L10N_T1_34,NC,passive+no_connect,unconnected-(U10D-IO_L10N_T1_34-PadF1)
+044,U10,F10,GND,GND,power_in,GND
+044,U10,F11,IO_L17P_T2_15,NC,passive+no_connect,unconnected-(U10C-IO_L17P_T2_15-PadF11)
+044,U10,F12,VCCO_15,V33,power_in,V33
+044,U10,F13,GND,GND,power_in,GND
+044,U10,F14,IO_L21P_T3_DQS_15,NC,passive+no_connect,unconnected-(U10C-IO_L21P_T3_DQS_15-PadF14)
+044,U10,F15,IO_L20N_T3_15,NC,passive+no_connect,unconnected-(U10C-IO_L20N_T3_15-PadF15)
+044,U10,F2,IO_L10P_T1_34,NC,passive+no_connect,unconnected-(U10D-IO_L10P_T1_34-PadF2)
+044,U10,F3,IO_L11N_T1_SRCC_34,NC,passive+no_connect,unconnected-(U10D-IO_L11N_T1_SRCC_34-PadF3)
+044,U10,F4,IO_L11P_T1_SRCC_34,NC,passive+no_connect,unconnected-(U10D-IO_L11P_T1_SRCC_34-PadF4)
+044,U10,F5,CCLK_0,CCLK,output,/FPGA config/CCLK
+044,U10,F6,GND,GND,power_in,GND
+044,U10,F7,VCCINT,CORE,power_in,CORE
+044,U10,F8,GNDADC_0,GND,power_in,GND
+044,U10,F9,VCCADC_0,AUX18,power_in,AUX18
+044,U10,G1,IO_L12N_T1_MRCC_34,NC,passive+no_connect,unconnected-(U10D-IO_L12N_T1_MRCC_34-PadG1)
+044,U10,G10,VCCINT,CORE,power_in,CORE
+044,U10,G11,IO_L23P_T3_15,NC,passive+no_connect,unconnected-(U10C-IO_L23P_T3_15-PadG11)
+044,U10,G12,IO_L23N_T3_15,NC,passive+no_connect,unconnected-(U10C-IO_L23N_T3_15-PadG12)
+044,U10,G13,IO_L22P_T3_15,NC,passive+no_connect,unconnected-(U10C-IO_L22P_T3_15-PadG13)
+044,U10,G14,IO_L22N_T3_15,NC,passive+no_connect,unconnected-(U10C-IO_L22N_T3_15-PadG14)
+044,U10,G15,IO_L20P_T3_15,NC,passive+no_connect,unconnected-(U10C-IO_L20P_T3_15-PadG15)
+044,U10,G2,VCCO_34,V33,power_in,V33
+044,U10,G3,GND,GND,power_in,GND
+044,U10,G4,IO_0_34,NC,passive+no_connect,unconnected-(U10D-IO_0_34-PadG4)
+044,U10,G5,DONE_0,DONE,passive,/FPGA config/DONE
+044,U10,G6,VCCBRAM,CORE,power_in,CORE
+044,U10,G7,GND,GND,power_in,GND
+044,U10,G8,VREFN_0,GND,power_in,GND
+044,U10,G9,VP_0,GND,power_in,GND
+044,U10,H1,IO_L12P_T1_MRCC_34,NC,passive+no_connect,unconnected-(U10D-IO_L12P_T1_MRCC_34-PadH1)
+044,U10,H10,GND,GND,power_in,GND
+044,U10,H11,IO_25_15,NC,passive+no_connect,unconnected-(U10C-IO_25_15-PadH11)
+044,U10,H12,IO_L24P_T3_RS1_15,NC,passive+no_connect,unconnected-(U10C-IO_L24P_T3_RS1_15-PadH12)
+044,U10,H13,IO_L24N_T3_RS0_15,NC,passive+no_connect,unconnected-(U10C-IO_L24N_T3_RS0_15-PadH13)
+044,U10,H14,IO_L1P_T0_D00_MOSI_14,FLASH_DI,output,/FPGA config/FLASH_DI
+044,U10,H15,IO_L1N_T0_D01_DIN_14,FLASH_DO,input,/FPGA config/FLASH_DO
+044,U10,H2,IO_L14N_T2_SRCC_34,NC,passive+no_connect,unconnected-(U10D-IO_L14N_T2_SRCC_34-PadH2)
+044,U10,H3,IO_L13N_T2_MRCC_34,NC,passive+no_connect,unconnected-(U10D-IO_L13N_T2_MRCC_34-PadH3)
+044,U10,H4,IO_L13P_T2_MRCC_34,NC,passive+no_connect,unconnected-(U10D-IO_L13P_T2_MRCC_34-PadH4)
+044,U10,H5,CFGBVS_0,V33,passive,V33
+044,U10,H6,GND,GND,power_in,GND
+044,U10,H7,VCCINT,CORE,power_in,CORE
+044,U10,H8,VN_0,GND,power_in,GND
+044,U10,H9,VREFP_0,GND,power_in,GND
+044,U10,J1,IO_L16N_T2_34,NC,passive+no_connect,unconnected-(U10D-IO_L16N_T2_34-PadJ1)
+044,U10,J10,VCCINT,CORE,power_in,CORE
+044,U10,J11,IO_0_14,NC,passive+no_connect,unconnected-(U10B-IO_0_14-PadJ11)
+044,U10,J12,IO_L2P_T0_D02_14,NC,passive+no_connect,unconnected-(U10B-IO_L2P_T0_D02_14-PadJ12)
+044,U10,J13,GND,GND,power_in,GND
+044,U10,J14,VCCO_14,V33,power_in,V33
+044,U10,J15,IO_L5P_T0_D06_14,NC,passive+no_connect,unconnected-(U10B-IO_L5P_T0_D06_14-PadJ15)
+044,U10,J2,IO_L14P_T2_SRCC_34,NC,passive+no_connect,unconnected-(U10D-IO_L14P_T2_SRCC_34-PadJ2)
+044,U10,J3,IO_L15N_T2_DQS_34,NC,passive+no_connect,unconnected-(U10D-IO_L15N_T2_DQS_34-PadJ3)
+044,U10,J4,IO_L15P_T2_DQS_34,NC,passive+no_connect,unconnected-(U10D-IO_L15P_T2_DQS_34-PadJ4)
+044,U10,J5,PROGRAM_B_0,PROGRAM,passive,/FPGA config/PROGRAM
+044,U10,J6,VCCBRAM,CORE,power_in,CORE
+044,U10,J7,GND,GND,power_in,GND
+044,U10,J8,DXN_0,NC,passive+no_connect,unconnected-(U10A-DXN_0-PadJ8)
+044,U10,J9,DXP_0,NC,passive+no_connect,unconnected-(U10A-DXP_0-PadJ9)
+044,U10,K1,IO_L16P_T2_34,NC,passive+no_connect,unconnected-(U10D-IO_L16P_T2_34-PadK1)
+044,U10,K10,GND,GND,power_in,GND
+044,U10,K11,IO_L3P_T0_DQS_PUDC_B_14,PUDC,bidirectional,Net-(U10B-IO_L3P_T0_DQS_PUDC_B_14)
+044,U10,K12,IO_L3N_T0_DQS_EMCCLK_14,NC,passive+no_connect,unconnected-(U10B-IO_L3N_T0_DQS_EMCCLK_14-PadK12)
+044,U10,K13,IO_L2N_T0_D03_14,NC,passive+no_connect,unconnected-(U10B-IO_L2N_T0_D03_14-PadK13)
+044,U10,K14,IO_L4P_T0_D04_14,NC,passive+no_connect,unconnected-(U10B-IO_L4P_T0_D04_14-PadK14)
+044,U10,K15,IO_L5N_T0_D07_14,NC,passive+no_connect,unconnected-(U10B-IO_L5N_T0_D07_14-PadK15)
+044,U10,K2,IO_L17N_T2_34,NC,passive+no_connect,unconnected-(U10D-IO_L17N_T2_34-PadK2)
+044,U10,K3,IO_L17P_T2_34,NC,passive+no_connect,unconnected-(U10D-IO_L17P_T2_34-PadK3)
+044,U10,K4,TDO_0,TDO,output,/JTAG.TDO
+044,U10,K5,TMS_0,TMS,input,/JTAG.TMS
+044,U10,K6,GND,GND,power_in,GND
+044,U10,K7,VCCINT,CORE,power_in,CORE
+044,U10,K8,GND,GND,power_in,GND
+044,U10,K9,VCCINT,CORE,power_in,CORE
+044,U10,L1,IO_L18N_T2_34,U_L,output,/PWM.U_L
+044,U10,L10,IO_25_14,NC,passive+no_connect,unconnected-(U10B-IO_25_14-PadL10)
+044,U10,L11,IO_L6P_T0_FCS_B_14,FLASH_CS,output,/FPGA config/FLASH_CS
+044,U10,L12,IO_L6N_T0_D08_VREF_14,NC,passive+no_connect,unconnected-(U10B-IO_L6N_T0_D08_VREF_14-PadL12)
+044,U10,L13,IO_L7P_T1_D09_14,NC,passive+no_connect,unconnected-(U10B-IO_L7P_T1_D09_14-PadL13)
+044,U10,L14,IO_L7N_T1_D10_14,NC,passive+no_connect,unconnected-(U10B-IO_L7N_T1_D10_14-PadL14)
+044,U10,L15,IO_L4N_T0_D05_14,NC,passive+no_connect,unconnected-(U10B-IO_L4N_T0_D05_14-PadL15)
+044,U10,L2,GND,GND,power_in,GND
+044,U10,L3,VCCO_34,V33,power_in,V33
+044,U10,L4,TDI_0,TDI,input,/JTAG.TDI
+044,U10,L5,INIT_B_0,INIT,passive,/FPGA config/INIT
+044,U10,L6,VCCAUX,AUX18,power_in,AUX18
+044,U10,L7,GND,GND,power_in,GND
+044,U10,L8,VCCAUX,AUX18,power_in,AUX18
+044,U10,L9,GND,GND,power_in,GND
+044,U10,M1,IO_L18P_T2_34,U_H,output,/PWM.U_H
+044,U10,M10,IO_L13N_T2_MRCC_14,NC,passive+no_connect,unconnected-(U10B-IO_L13N_T2_MRCC_14-PadM10)
+044,U10,M11,GND,GND,power_in,GND
+044,U10,M12,VCCO_14,V33,power_in,V33
+044,U10,M13,IO_L8P_T1_D11_14,NC,passive+no_connect,unconnected-(U10B-IO_L8P_T1_D11_14-PadM13)
+044,U10,M14,IO_L9P_T1_DQS_14,NC,passive+no_connect,unconnected-(U10B-IO_L9P_T1_DQS_14-PadM14)
+044,U10,M15,IO_L9N_T1_DQS_D13_14,NC,passive+no_connect,unconnected-(U10B-IO_L9N_T1_DQS_D13_14-PadM15)
+044,U10,M2,IO_L20N_T3_34,W_L,output,/PWM.W_L
+044,U10,M3,IO_L19N_T3_VREF_34,V_L,output,/PWM.V_L
+044,U10,M4,IO_L19P_T3_34,V_H,output,/PWM.V_H
+044,U10,M5,M0_0,V33,passive,V33
+044,U10,M6,M2_0,GND,passive,GND
+044,U10,M7,IO_L19P_T3_D26_14,NC,passive+no_connect,unconnected-(U10B-IO_L19P_T3_D26_14-PadM7)
+044,U10,M8,IO_L19N_T3_D25_VREF_14,NC,passive+no_connect,unconnected-(U10B-IO_L19N_T3_D25_VREF_14-PadM8)
+044,U10,M9,IO_L13P_T2_MRCC_14,NC,passive+no_connect,unconnected-(U10B-IO_L13P_T2_MRCC_14-PadM9)
+044,U10,N1,IO_L22N_T3_34,HEART,output,/CAN and LEDs/HEART
+044,U10,N10,IO_L15P_T2_DQS_RDWR_B_14,NC,passive+no_connect,unconnected-(U10B-IO_L15P_T2_DQS_RDWR_B_14-PadN10)
+044,U10,N11,IO_L15N_T2_DQS_DOUT_CSO_B_14,NC,passive+no_connect,unconnected-(U10B-IO_L15N_T2_DQS_DOUT_CSO_B_14-PadN11)
+044,U10,N12,IO_L14P_T2_SRCC_14,NC,passive+no_connect,unconnected-(U10B-IO_L14P_T2_SRCC_14-PadN12)
+044,U10,N13,IO_L8N_T1_D12_14,NC,passive+no_connect,unconnected-(U10B-IO_L8N_T1_D12_14-PadN13)
+044,U10,N14,IO_L10P_T1_D14_14,NC,passive+no_connect,unconnected-(U10B-IO_L10P_T1_D14_14-PadN14)
+044,U10,N15,IO_L10N_T1_D15_14,NC,passive+no_connect,unconnected-(U10B-IO_L10N_T1_D15_14-PadN15)
+044,U10,N2,IO_L20P_T3_34,W_H,output,/PWM.W_H
+044,U10,N3,IO_L21N_T3_DQS_34,RUN,output,/FPGA IO/RUN
+044,U10,N4,IO_25_34,SDA,bidirectional,/FPGA IO/SDA
+044,U10,N5,M1_0,GND,passive,GND
+044,U10,N6,IO_L20P_T3_D24_14,NC,passive+no_connect,unconnected-(U10B-IO_L20P_T3_D24_14-PadN6)
+044,U10,N7,IO_L20N_T3_D23_14,NC,passive+no_connect,unconnected-(U10B-IO_L20N_T3_D23_14-PadN7)
+044,U10,N8,IO_L21P_T3_DQS_14,NC,passive+no_connect,unconnected-(U10B-IO_L21P_T3_DQS_14-PadN8)
+044,U10,N9,IO_L21N_T3_DQS_D22_14,NC,passive+no_connect,unconnected-(U10B-IO_L21N_T3_DQS_D22_14-PadN9)
+044,U10,P1,IO_L22P_T3_34,TRIPPED,input,/CAN and LEDs/TRIPPED
+044,U10,P10,IO_L16P_T2_CSI_B_14,NC,passive+no_connect,unconnected-(U10B-IO_L16P_T2_CSI_B_14-PadP10)
+044,U10,P11,IO_L16N_T2_D31_14,NC,passive+no_connect,unconnected-(U10B-IO_L16N_T2_D31_14-PadP11)
+044,U10,P12,IO_L14N_T2_SRCC_14,NC,passive+no_connect,unconnected-(U10B-IO_L14N_T2_SRCC_14-PadP12)
+044,U10,P13,GND,GND,power_in,GND
+044,U10,P14,IO_L11P_T1_SRCC_14,NC,passive+no_connect,unconnected-(U10B-IO_L11P_T1_SRCC_14-PadP14)
+044,U10,P15,IO_L11N_T1_SRCC_14,NC,passive+no_connect,unconnected-(U10B-IO_L11N_T1_SRCC_14-PadP15)
+044,U10,P2,IO_L24N_T3_34,SCL,output,/FPGA IO/SCL
+044,U10,P3,IO_L21P_T3_DQS_34,ARM,output,/FPGA IO/ARM
+044,U10,P4,GND,GND,power_in,GND
+044,U10,P5,VCCO_0,V33,power_in,V33
+044,U10,P6,IO_L23P_T3_D19_14,NC,passive+no_connect,unconnected-(U10B-IO_L23P_T3_D19_14-PadP6)
+044,U10,P7,IO_L23N_T3_D18_14,NC,passive+no_connect,unconnected-(U10B-IO_L23N_T3_D18_14-PadP7)
+044,U10,P8,GND,GND,power_in,GND
+044,U10,P9,VCCO_14,V33,power_in,V33
+044,U10,R1,GND,GND,power_in,GND
+044,U10,R10,IO_L17N_T2_D29_14,ADC.DI,output,/ADC.DI
+044,U10,R11,IO_L18P_T2_D28_14,NC,passive+no_connect,unconnected-(U10B-IO_L18P_T2_D28_14-PadR11)
+044,U10,R12,IO_L18N_T2_D27_14,NC,passive+no_connect,unconnected-(U10B-IO_L18N_T2_D27_14-PadR12)
+044,U10,R13,IO_L12P_T1_MRCC_14,NC,passive+no_connect,unconnected-(U10B-IO_L12P_T1_MRCC_14-PadR13)
+044,U10,R14,IO_L12N_T1_MRCC_14,NC,passive+no_connect,unconnected-(U10B-IO_L12N_T1_MRCC_14-PadR14)
+044,U10,R15,GND,GND,power_in,GND
+044,U10,R2,IO_L24P_T3_34,STBY,output,/CAN and LEDs/STBY
+044,U10,R3,IO_L23N_T3_34,CAN_RX,input,/CAN and LEDs/CAN_RX
+044,U10,R4,IO_L23P_T3_34,CAN_TX,output,/CAN and LEDs/CAN_TX
+044,U10,R5,IO_L24P_T3_D17_14,NC,passive+no_connect,unconnected-(U10B-IO_L24P_T3_D17_14-PadR5)
+044,U10,R6,IO_L24N_T3_D16_14,ADC.B,input,/ADC.B
+044,U10,R7,IO_L22P_T3_D21_14,ADC.A,input,/ADC.A
+044,U10,R8,IO_L22N_T3_D20_14,ADC.CLK,output,/ADC.CLK
+044,U10,R9,IO_L17P_T2_D30_14,ADC.CS,output,/ADC.CS
+044,U101,1,NC,NC,no_connect,unconnected-(U101-NC-Pad1)
+044,U101,10,HB,HB_U,passive,Net-(U101-HB)
+044,U101,11,HS,SW_U,passive,/Phase U half-bridge/HS_U
+044,U101,12,HI,U_HI,input,/Phase U half-bridge/U_HI
+044,U101,13,LI,U_LO,input,/Phase U half-bridge/U_LO
+044,U101,14,VCC,GATE5,power_in,GATE5
+044,U101,15,AGND,GND,passive,/Phase U half-bridge/AGND_U
+044,U101,16,NC,NC,no_connect,unconnected-(U101-NC-Pad16)
+044,U101,17,PGND,GND,power_in,GND
+044,U101,2,NC,NC,no_connect,unconnected-(U101-NC-Pad2)
+044,U101,3,NC,NC,no_connect,unconnected-(U101-NC-Pad3)
+044,U101,4,NC,NC,no_connect,unconnected-(U101-NC-Pad4)
+044,U101,5,SW,SW_U,output,/Current sensing/SW_U
+044,U101,6,PGND,GND,power_in,GND
+044,U101,7,VIN,BUS,power_in,BUS
+044,U101,8,NC,NC,no_connect,unconnected-(U101-NC-Pad8)
+044,U101,9,NC,NC,no_connect,unconnected-(U101-NC-Pad9)
+044,U102,1,1A,U_H,input,/PWM.U_H
+044,U102,2,1B,ENABLE,input,/ENABLE
+044,U102,3,2Y,U_LO,output,/Phase U half-bridge/U_LO
+044,U102,4,GND,GND,power_in,GND
+044,U102,5,2A,U_L,input,/PWM.U_L
+044,U102,6,2B,ENABLE,input,/ENABLE
+044,U102,7,1Y,U_HI,output,/Phase U half-bridge/U_HI
+044,U102,8,VCC,V33,power_in,V33
+044,U103,1,IN-,PH_U,input,/Current sensing/PH_U
+044,U103,2,GND,GND,power_in,GND
+044,U103,3,REF2,GND,passive,GND
+044,U103,4,RES,GND,passive,GND
+044,U103,5,OUT,IS_U,output,/Current sensing/IU
+044,U103,6,VS,V33,power_in,V33
+044,U103,7,REF1,REF3,passive,/Current sensing/REF3
+044,U103,8,IN+,SW_U,input,/Current sensing/SW_U
+044,U20,1,AINP_A,ADC_U,input,/Current sensing/ADC_U
+044,U20,10,SDI,ADC_DI,input,/ADC.DI
+044,U20,11,CS,ADC_CS,input,/ADC.CS
+044,U20,12,SCLK,ADC_CLK,input,/ADC.CLK
+044,U20,13,SDO_A,ADC_A,output,/ADC.A
+044,U20,14,SDO_B,ADC_B,output,/ADC.B
+044,U20,15,GND,GND,power_in,GND
+044,U20,16,AVDD,SYS5,power_in,SYS5
+044,U20,2,AINM_A,GND,passive,GND
+044,U20,3,REF_A,REFA,passive,/Current sensing/REFA
+044,U20,4,RGND_A,GND,passive,GND
+044,U20,5,RGND_B,GND,passive,GND
+044,U20,6,REF_B,REFB,passive,/Current sensing/REFB
+044,U20,7,AINM_B,GND,passive,GND
+044,U20,8,AINP_B,ADC_V,input,/Current sensing/ADC_W
+044,U20,9,DVDD,V33,power_in,V33
+044,U201,1,NC,NC,no_connect,unconnected-(U201-NC-Pad1)
+044,U201,10,HB,HB_V,passive,Net-(U201-HB)
+044,U201,11,HS,SW_V,passive,/Phase V half-bridge/HS_V
+044,U201,12,HI,V_HI,input,/Phase V half-bridge/V_HI
+044,U201,13,LI,V_LO,input,/Phase V half-bridge/V_LO
+044,U201,14,VCC,GATE5,power_in,GATE5
+044,U201,15,AGND,GND,passive,/Phase V half-bridge/AGND_V
+044,U201,16,NC,NC,no_connect,unconnected-(U201-NC-Pad16)
+044,U201,17,PGND,GND,power_in,GND
+044,U201,2,NC,NC,no_connect,unconnected-(U201-NC-Pad2)
+044,U201,3,NC,NC,no_connect,unconnected-(U201-NC-Pad3)
+044,U201,4,NC,NC,no_connect,unconnected-(U201-NC-Pad4)
+044,U201,5,SW,SW_V,output,Net-(J201-PHASE)
+044,U201,6,PGND,GND,power_in,GND
+044,U201,7,VIN,BUS,power_in,BUS
+044,U201,8,NC,NC,no_connect,unconnected-(U201-NC-Pad8)
+044,U201,9,NC,NC,no_connect,unconnected-(U201-NC-Pad9)
+044,U202,1,1A,V_H,input,/PWM.V_H
+044,U202,2,1B,ENABLE,input,/ENABLE
+044,U202,3,2Y,V_LO,output,/Phase V half-bridge/V_LO
+044,U202,4,GND,GND,power_in,GND
+044,U202,5,2A,V_L,input,/PWM.V_L
+044,U202,6,2B,ENABLE,input,/ENABLE
+044,U202,7,1Y,V_HI,output,/Phase V half-bridge/V_HI
+044,U202,8,VCC,V33,power_in,V33
+044,U203,1,IN-,PH_V,input,/Current sensing/PH_W
+044,U203,2,GND,GND,power_in,GND
+044,U203,3,REF2,GND,passive,GND
+044,U203,4,RES,GND,passive,GND
+044,U203,5,OUT,IS_V,output,/Current sensing/IW
+044,U203,6,VS,V33,power_in,V33
+044,U203,7,REF1,REF3,passive,/Current sensing/REF3
+044,U203,8,IN+,SW_V,input,/Current sensing/SW_W
+044,U21,1,IN,SYS5,power_in,SYS5
+044,U21,2,OUT,REF3,output,/Current sensing/REF3
+044,U21,3,GND,GND,power_in,GND
+044,U30,1,CS,ENC_CS,input,/ENC.CS
+044,U30,10,U,NC,passive+no_connect,unconnected-(U30-U-Pad10)
+044,U30,11,VDD,V33,power_in,V33
+044,U30,12,VDD3V,V33,passive,V33
+044,U30,13,GND,GND,power_in,GND
+044,U30,14,INDEX,NC,passive+no_connect,unconnected-(U30-INDEX-Pad14)
+044,U30,2,CLK,ENC_CLK,input,/ENC.CLK
+044,U30,3,MISO,ENC_DO,output,/ENC.DO
+044,U30,4,MOSI,ENC_DI,input,/ENC.DI
+044,U30,5,TEST,GND,passive,GND
+044,U30,6,B,NC,passive+no_connect,unconnected-(U30-B-Pad6)
+044,U30,7,A,NC,passive+no_connect,unconnected-(U30-A-Pad7)
+044,U30,8,W,NC,passive+no_connect,unconnected-(U30-W-Pad8)
+044,U30,9,V,NC,passive+no_connect,unconnected-(U30-V-Pad9)
+044,U301,1,NC,NC,no_connect,unconnected-(U301-NC-Pad1)
+044,U301,10,HB,HB_W,passive,Net-(U301-HB)
+044,U301,11,HS,PH_W,passive,/Phase W half-bridge/HS_W
+044,U301,12,HI,W_HI,input,/Phase W half-bridge/W_HI
+044,U301,13,LI,W_LO,input,/Phase W half-bridge/W_LO
+044,U301,14,VCC,GATE5,power_in,GATE5
+044,U301,15,AGND,GND,passive,/Phase W half-bridge/AGND_W
+044,U301,16,NC,NC,no_connect,unconnected-(U301-NC-Pad16)
+044,U301,17,PGND,GND,power_in,GND
+044,U301,2,NC,NC,no_connect,unconnected-(U301-NC-Pad2)
+044,U301,3,NC,NC,no_connect,unconnected-(U301-NC-Pad3)
+044,U301,4,NC,NC,no_connect,unconnected-(U301-NC-Pad4)
+044,U301,5,SW,PH_W,output,/Current sensing/SW_W
+044,U301,6,PGND,GND,power_in,GND
+044,U301,7,VIN,BUS,power_in,BUS
+044,U301,8,NC,NC,no_connect,unconnected-(U301-NC-Pad8)
+044,U301,9,NC,NC,no_connect,unconnected-(U301-NC-Pad9)
+044,U302,1,1A,W_H,input,/PWM.W_H
+044,U302,2,1B,ENABLE,input,/ENABLE
+044,U302,3,2Y,W_LO,output,/Phase W half-bridge/W_LO
+044,U302,4,GND,GND,power_in,GND
+044,U302,5,2A,W_L,input,/PWM.W_L
+044,U302,6,2B,ENABLE,input,/ENABLE
+044,U302,7,1Y,W_HI,output,/Phase W half-bridge/W_HI
+044,U302,8,VCC,V33,power_in,V33
+044,U40,1,CB,BST5,passive,Net-(U40-CB)
+044,U40,2,GND,GND,power_in,GND
+044,U40,3,FB,FB5,input,Net-(U40-FB)
+044,U40,4,SHDN,NC,passive+no_connect,unconnected-(U40-SHDN-Pad4)
+044,U40,5,VIN,BUS,power_in,BUS
+044,U40,6,SW,SW5,output,Net-(D5-K)
+044,U41,1,VDD,GATE5,power_in,GATE5
+044,U41,2,GND,GND,power_in,GND
+044,U41,3,EN,GATE5,input,GATE5
+044,U41,4,NC,NC,no_connect,unconnected-(U41-NC-Pad4)
+044,U41,5,OUT,SYS5,passive,SYS5
+044,U42,1,VIN,SYS5,power_in,SYS5
+044,U42,2,SW,SW42,output,Net-(U42-SW)
+044,U42,3,GND,GND,power_in,GND
+044,U42,4,BST,BST42,passive,Net-(U42-BST)
+044,U42,5,EN,SYS5,input,SYS5
+044,U42,6,FB,FB42,input,Net-(U42-FB)
+044,U43,1,VIN,SYS5,power_in,SYS5
+044,U43,2,SW,SW43,output,Net-(U43-SW)
+044,U43,3,GND,GND,power_in,GND
+044,U43,4,BST,BST43,passive,Net-(U43-BST)
+044,U43,5,EN,SYS5,input,SYS5
+044,U43,6,FB,FB43,input,Net-(U43-FB)
+044,U44,1,IN,V33,power_in,V33
+044,U44,2,GND,GND,power_in,GND
+044,U44,3,EN,V33,input,V33
+044,U44,4,NC,NC,no_connect,unconnected-(U44-NC-Pad4)
+044,U44,5,OUT,AUX18,power_out,AUX18
+044,U45,1,CS,FLASH_CS,input,/FPGA config/FLASH_CS
+044,U45,2,DO,FLASH_DO,output,/FPGA config/FLASH_DO
+044,U45,3,WP,V33,passive,V33
+044,U45,4,GND,GND,power_in,GND
+044,U45,5,DI,FLASH_DI,input,/FPGA config/FLASH_DI
+044,U45,6,CLK,CCLK,input,/FPGA config/CCLK
+044,U45,7,HOLD,V33,passive,V33
+044,U45,8,VCC,V33,power_in,V33
+044,U45,9,EP,GND,passive,GND
+044,U46,1,XI,XI,passive,Net-(U46-XI)
+044,U46,10,DTR,NC,passive+no_connect,unconnected-(U46-DTR-Pad10)
+044,U46,11,SCL,NC,passive+no_connect,unconnected-(U46-SCL-Pad11)
+044,U46,12,SDA,NC,passive+no_connect,unconnected-(U46-SDA-Pad12)
+044,U46,13,CS0,NC,passive+no_connect,unconnected-(U46-CS0-Pad13)
+044,U46,14,SCK,NC,passive+no_connect,unconnected-(U46-SCK-Pad14)
+044,U46,15,MISO,NC,passive+no_connect,unconnected-(U46-MISO-Pad15)
+044,U46,16,MOSI,NC,passive+no_connect,unconnected-(U46-MOSI-Pad16)
+044,U46,17,RTS,NC,passive+no_connect,unconnected-(U46-RTS-Pad17)
+044,U46,18,CTS,NC,passive+no_connect,unconnected-(U46-CTS-Pad18)
+044,U46,19,TX0,UART_RX,output,/FPGA IO/UART_RX
+044,U46,2,XO,XO,output,Net-(U46-XO)
+044,U46,20,GND,GND,power_in,GND
+044,U46,21,VCC,V33,power_in,V33
+044,U46,22,RX0,UART_TX,input,/FPGA IO/UART_TX
+044,U46,23,TCK,CH_TCK,output,Net-(U46-TCK)
+044,U46,24,TDO,TDO,input,/JTAG.TDO
+044,U46,25,TDI,CH_TDI,output,Net-(U46-TDI)
+044,U46,26,TMS,CH_TMS,output,Net-(U46-TMS)
+044,U46,27,DM,DM,passive,/USB and JTAG/DM
+044,U46,28,DP,DP,passive,/USB and JTAG/DP
+044,U46,29,EP,GND,passive,GND
+044,U46,3,RST,RESET,input,/USB and JTAG/RESET
+044,U46,4,TX1,NC,passive+no_connect,unconnected-(U46-TX1-Pad4)
+044,U46,5,RX1,NC,passive+no_connect,unconnected-(U46-RX1-Pad5)
+044,U46,6,VIO,V33,power_in,V33
+044,U46,7,CS1,NC,passive+no_connect,unconnected-(U46-CS1-Pad7)
+044,U46,8,ACT,NC,passive+no_connect,unconnected-(U46-ACT-Pad8)
+044,U46,9,TRST,NC,passive+no_connect,unconnected-(U46-TRST-Pad9)
+044,U47,1,IO1,DP,passive,/USB and JTAG/DP
+044,U47,2,GND,GND,passive,GND
+044,U47,3,IO2,DM,passive,/USB and JTAG/DM
+044,U47,4,IO2,DM,passive,/USB and JTAG/DM
+044,U47,5,VBUS,USB5,passive,USB5
+044,U47,6,IO1,DP,passive,/USB and JTAG/DP
+044,U48,1,TXD,CAN_TX,input,/CAN and LEDs/CAN_TX
+044,U48,2,GND,GND,power_in,GND
+044,U48,3,VCC,SYS5,power_in,SYS5
+044,U48,4,RXD,CAN_RX,output,/CAN and LEDs/CAN_RX
+044,U48,5,VIO,V33,power_in,V33
+044,U48,6,CANL,CAN_L,passive,/CAN and LEDs/CAN_L
+044,U48,7,CANH,CAN_H,passive,/CAN and LEDs/CAN_H
+044,U48,8,STB,STBY,input,/CAN and LEDs/STBY
+044,U48,9,EP,GND,passive,GND
+044,U49,1,ADDR,GND,passive,GND
+044,U49,10,SCL,SCL,input,/FPGA IO/SCL
+044,U49,2,ALERT,NC,passive+no_connect,unconnected-(U49-ALERT-Pad2)
+044,U49,3,GND,GND,power_in,GND
+044,U49,4,AIN0,V_MON,input,/Trip and telemetry/V_MON
+044,U49,5,AIN1,I_BUS,input,/Trip and telemetry/I_BUS
+044,U49,6,AIN2,NTC,input,/Trip and telemetry/NTC
+044,U49,7,AIN3,GND,passive,GND
+044,U49,8,VDD,V33,power_in,V33
+044,U49,9,SDA,SDA,passive,/FPGA IO/SDA
+044,U5,1,IN-,BUS,input,BUS
+044,U5,2,GND,GND,power_in,GND
+044,U5,3,REF2,GND,passive,GND
+044,U5,4,RES,GND,passive,GND
+044,U5,5,OUT,I_BUS,output,/Trip and telemetry/I_BUS
+044,U5,6,VS,V33,power_in,V33
+044,U5,7,REF1,V33,passive,V33
+044,U5,8,IN+,VIN,input,/Power input/VIN
+044,U50,1,VDD,USB5,power_in,USB5
+044,U50,2,GND,GND,power_in,GND
+044,U50,3,EN,USB5,input,USB5
+044,U50,4,NC,NC,no_connect,unconnected-(U50-NC-Pad4)
+044,U50,5,OUT,SYS5,passive,SYS5
+044,U51,1,VS,V33,power_in,V33
+044,U51,10,NC,unconnected-(U51-NC-Pad10),passive+no_connect,unconnected-(U51-NC-Pad10)
+044,U51,11,IN4+,IW,input,/Current sensing/IW
+044,U51,12,GND,GND,power_in,GND
+044,U51,13,OUT4,OC_OK,open_collector,OC_OK
+044,U51,14,OUT3,OC_OK,open_collector,OC_OK
+044,U51,15,OUT2,OC_OK,open_collector,OC_OK
+044,U51,16,OUT1,OC_OK,open_collector,OC_OK
+044,U51,17,EP,GND,passive,GND
+044,U51,2,IN1-,IU,input,/Current sensing/IU
+044,U51,3,NC,unconnected-(U51-NC-Pad3),passive+no_connect,unconnected-(U51-NC-Pad3)
+044,U51,4,IN1+,HI,input,/Current sensing/HI
+044,U51,5,IN2-,LO,input,/Current sensing/LO
+044,U51,6,IN2+,IU,input,/Current sensing/IU
+044,U51,7,IN3-,IW,input,/Current sensing/IW
+044,U51,8,IN3+,HI,input,/Current sensing/HI
+044,U51,9,IN4-,LO,input,/Current sensing/LO
+044,U53,1,VS,V33,power_in,V33
+044,U53,10,NC,unconnected-(U53-NC-Pad10),passive+no_connect,unconnected-(U53-NC-Pad10)
+044,U53,11,IN4+,I_BUS,input,/Trip and telemetry/I_BUS
+044,U53,12,GND,GND,power_in,GND
+044,U53,13,OUT4,OC_OK,open_collector,OC_OK
+044,U53,14,OUT3,OC_OK,open_collector,OC_OK
+044,U53,15,OUT2,OC_OK,open_collector,OC_OK
+044,U53,16,OUT1,OC_OK,open_collector,OC_OK
+044,U53,17,EP,GND,passive,GND
+044,U53,2,IN1-,AVG,input,AVG
+044,U53,3,NC,unconnected-(U53-NC-Pad3),passive+no_connect,unconnected-(U53-NC-Pad3)
+044,U53,4,IN1+,VHI,input,VHI
+044,U53,5,IN2-,VLO,input,VLO
+044,U53,6,IN2+,AVG,input,AVG
+044,U53,7,IN3-,I_BUS,input,/Trip and telemetry/I_BUS
+044,U53,8,IN3+,LIMIT,input,/Trip and telemetry/LIMIT
+044,U53,9,IN4-,REV_LIMIT,input,/Trip and telemetry/REV_LIMIT
+044,U55,1,OUTA,OC_OK,open_collector,OC_OK
+044,U55,2,GND,GND,power_in,GND
+044,U55,3,INA+,GATE_DIV,input,/Trip and telemetry/GATE_DIV
+044,U55,4,INB-,BUS_DIV,input,/Trip and telemetry/BUS_DIV
+044,U55,5,VDD,V33,power_in,V33
+044,U55,6,OUTB,OC_OK,open_collector,OC_OK
+044,U6,1,CLK,ARM,input,/FPGA IO/ARM
+044,U6,2,D,V33,input,V33
+044,U6,3,QN,TRIPPED,output,/CAN and LEDs/TRIPPED
+044,U6,4,GND,GND,power_in,GND
+044,U6,5,Q,ARMED,output,/Trip and telemetry/ARMED
+044,U6,6,CLR_N,OC_OK,input,OC_OK
+044,U6,7,PRE_N,V33,input,V33
+044,U6,8,VCC,V33,power_in,V33
+044,U7,1,A,ARMED,input,/Trip and telemetry/ARMED
+044,U7,2,B,RUN,input,/FPGA IO/RUN
+044,U7,3,GND,GND,power_in,GND
+044,U7,4,Y,ENABLE,output,/ENABLE
+044,U7,5,VCC,V33,power_in,V33
+044,Y1,1,OE,V33,passive,V33
+044,Y1,2,GND,GND,power_in,GND
+044,Y1,3,CLK,CLK100,output,/FPGA IO/CLK100
+044,Y1,4,VDD,V33,power_in,V33
+044,Y2,1,X,XI,passive,Net-(U46-XI)
+044,Y2,2,GND,GND,passive,GND
+044,Y2,3,X,XO,passive,Net-(U46-XO)
+044,Y2,4,GND,GND,passive,GND

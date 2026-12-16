@@ -1,0 +1,101 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-16T14:31:05",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f",
+            "violations": []
+        },
+        {
+            "path": "/Power input/",
+            "uuid_path": "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/ff270a83-c99c-56c9-8cb4-19aa01a666eb",
+            "violations": []
+        },
+        {
+            "path": "/Logic rails/",
+            "uuid_path": "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/a08bd4f8-75b6-593a-8c10-317581dadb3c",
+            "violations": []
+        },
+        {
+            "path": "/Trip and telemetry/",
+            "uuid_path": "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/69b237ce-c16e-5f2b-b904-5bf98b7f2d6a",
+            "violations": []
+        },
+        {
+            "path": "/CAN and LEDs/",
+            "uuid_path": "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/88675f72-fe79-5ecd-901b-27c0af16dd63",
+            "violations": []
+        },
+        {
+            "path": "/USB and JTAG/",
+            "uuid_path": "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/67fec9e3-e42e-57e0-ac7d-d72ee59c10c6",
+            "violations": []
+        },
+        {
+            "path": "/FPGA IO/",
+            "uuid_path": "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/6ee9463c-2315-50d7-aea6-17c3cb4964a2",
+            "violations": []
+        },
+        {
+            "path": "/FPGA config/",
+            "uuid_path": "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/72c23a4f-147e-5207-9a63-edb5e0d629d9",
+            "violations": []
+        },
+        {
+            "path": "/FPGA power/",
+            "uuid_path": "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/a240169d-3143-577b-b8e7-cb5ab409b861",
+            "violations": []
+        },
+        {
+            "path": "/Phase U half-bridge/",
+            "uuid_path": "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/79da554f-80ee-51b7-aeb8-a17168977db6",
+            "violations": []
+        },
+        {
+            "path": "/Phase V half-bridge/",
+            "uuid_path": "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/bc07f6f0-4a83-5a29-9f0d-4a7194359266",
+            "violations": []
+        },
+        {
+            "path": "/Phase W half-bridge/",
+            "uuid_path": "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/d512faed-1dd0-54d0-8c35-959fbd104de6",
+            "violations": []
+        },
+        {
+            "path": "/Encoder/",
+            "uuid_path": "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/902f4f71-6ce6-5e82-a5ce-8bef9aab5699",
+            "violations": []
+        },
+        {
+            "path": "/Current sensing/",
+            "uuid_path": "/f9147a0e-bcbe-51c4-9745-f84f42acdd1f/977e0047-1c9e-5fa6-bdeb-80661e93ea7f",
+            "violations": []
+        }
+    ],
+    "source": "Rev-I-044.kicad_sch"
+}
