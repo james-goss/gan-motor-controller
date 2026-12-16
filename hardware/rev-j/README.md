@@ -1,5 +1,7 @@
 # Rev J · Rear-mounted GaN drive
 
+[Prototype quote package](rfq/README.md) · [R026 review ZIP](rfq/R026-QUOTE-ONLY.zip) · [Candidate sources](rfq/candidates.csv)
+
 **Design review only.** Both KiCad projects have connected schematics and placement on a 55 mm, six-layer PCB. Both have a dedicated ground and four-layer phase routing revision. **[10S · 36 V nominal · 42 V full · 15 A continuous DC input target](Power.md)** requires external surge and regenerative protection, independent current limiting and thermal qualification. See the [copper views and signal measurements](Routing.pdf) and [routing review](Routing.md). Do not fabricate, order a production BOM or energise these files.
 
 **[Full design review, return paths and current targets](Review.md)** · [Ground map](renders/returns.png)

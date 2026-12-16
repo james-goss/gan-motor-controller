@@ -1,0 +1,112 @@
+"""Create review-only R026 fabrication and placement files using KiCad CLI."""
+import csv, hashlib, json, os, subprocess, tempfile, zipfile
+from pathlib import Path
+from collections import defaultdict
+
+here = Path(__file__).resolve().parent
+root = here.parent
+board = root/'026'/'Rev-J-026.kicad_pcb'
+cli = os.getenv('KICAD_CLI', 'kicad-cli')
+layers = 'F.Cu,In1.Cu,In2.Cu,In3.Cu,In4.Cu,B.Cu,F.Mask,B.Mask,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts'
+
+def rows(path):
+    with path.open() as f:
+        return list(csv.DictReader(f))
+
+def write(name, headers, data):
+    with (here/name).open('w', newline='') as f:
+        writer = csv.writer(f, lineterminator='\n')
+        writer.writerow(headers)
+        writer.writerows(data)
+
+def run(*args):
+    subprocess.run([cli, *args], check=True)
+
+def export(tmp):
+    sch = board.with_suffix('.kicad_sch')
+    run('sch','erc','--format','json','-o',tmp/'erc.json',sch)
+    run('pcb','drc','--schematic-parity','--refill-zones','--format','json','-o',tmp/'drc.json',board)
+    drc = json.loads((tmp/'drc.json').read_text())
+    erc = json.loads((tmp/'erc.json').read_text())
+    assert not any(sheet['violations'] for sheet in erc['sheets'])
+    assert not (drc['violations'] or drc['unconnected_items'] or drc['schematic_parity'])
+    out = tmp/'plots'
+    out.mkdir()
+    run('pcb','export','gerbers','--check-zones','--layers',layers,'--no-protel-ext','-o',str(out)+'/',board)
+    run('pcb','export','drill','--excellon-separate-th','--excellon-oval-format','route','-o',str(out)+'/',board)
+    run('pcb','export','pos','--units','mm','--format','csv','--exclude-dnp','-o',tmp/'pos.csv',board)
+    assert len(list(out.glob('*.gbr'))) == 13 and len(list(out.glob('*.drl'))) == 2
+    for plot in out.glob('*.gbr'):
+        assert plot.read_text().strip().endswith('M02*'), plot
+    return out
+
+def spec(ref, value):
+    if ref in ('R1','R110','R210'):
+        return '1 mOhm 1% low TCR. Verify pulse rating, hot derating and termination'
+    if ref=='RT1':
+        return 'Specify beta, tolerance and operating range'
+    if ref.startswith('R'):
+        precision = ref in 'R50 R51 R64 R65 R69 R70 R84 R85 R86 R87 R120 R121 R122 R123 R124 R125 R126 R130 R131 R132 R133 R134 R137'.split()
+        if value=='0R':
+            return 'Jumper. Check current'
+        if ref=='R10':
+            return '1% check voltage and hot power at max bus'
+        return '0.1% low TCR. Check ratio and drift' if precision else '1%'
+    if ref.startswith('C'):
+        if '100V' in value:
+            return '100 V ceramic. Require bias curve, ripple and height'
+        if value in ('22p','1n C0G'):
+            return 'C0G. Verify capacitance tolerance and loading'
+        return 'X5R or X7R. Verify voltage margin and effective capacitance'
+    if ref.startswith('L'):
+        return 'Verify Isat, Irms, DCR and height'
+    if ref.startswith('Y'):
+        return 'Confirm pinout, frequency tolerance, voltage or load and ESR'
+    if ref.startswith('D'):
+        return 'Check polarity, ratings and exact package'
+    if ref=='U45':
+        return 'HOLD for flash density and land pattern approval'
+    return 'Verify full suffix, pin 1, lands and stock'
+
+def build(tmp):
+    plots = export(tmp)
+    parts = {r['Reference']:r for r in rows(root/'Parts.csv') if r['Variant']=='026'}
+    place = {r['Reference']:r for r in rows(root/'026'/'Placement.csv')}
+    pos = rows(tmp/'pos.csv')
+    fitted = {k for k,p in parts.items() if p['Assembly']=='Proposed'}
+    assert len(pos)==len(fitted)==207 and {p['Ref'] for p in pos}==fitted
+    assert set(place)-set(parts)=={'TP'+str(i) for i in range(1,15)}
+    assert {r for r,p in parts.items() if p['Assembly']=='DNP'}=={'JP1'}
+    sources = {}
+    for row in rows(here/'candidates.csv'):
+        for r in row['References'].split():
+            assert r in fitted and r not in sources, r
+            sources[r] = (row['MPN'],row['Catalog'])
+    groups = defaultdict(list)
+    cpl = []
+    for p in pos:
+        r = p['Ref']
+        part, xy = parts[r], place[r]
+        assert p['Val']==part['Value'] and p['Package']==part['Footprint'].split(':')[1], r
+        assert p['Side']=={'B':'bottom','F':'top'}[xy['Face']]
+        assert abs(float(p['PosX'])-100-float(xy['X mm']))<.00001, r
+        assert abs(float(p['PosY'])+100+float(xy['Y mm']))<.00001, r
+        assert abs((float(p['Rot'])-float(xy['Rotation deg (top view)'])+180)%360-180)<.0001,r
+        mpn,code = sources.get(r,('',''))
+        groups[p['Val'],p['Package'],mpn,code,spec(r,p['Val'])].append(r)
+        cpl.append([r,p['PosX']+'mm',p['PosY']+'mm',p['Side'].title(),round(float(p['Rot'])%360,6)])
+    bom = [[m or v,','.join(sorted(rs)),foot,c,len(rs),v,s] for (v,foot,m,c,s),rs in sorted(groups.items())]
+    write('Quote-BOM.csv',['Comment','Designator','Footprint','LCSC Part #','Quantity','CAD value','Review'],bom)
+    write('Quote-CPL.csv',['Designator','Mid X','Mid Y','Layer','Rotation'],sorted(cpl))
+    write('Excluded.csv',['Ref','Reason'],[[r,parts[r]['Assembly'] if r in parts else 'Probe pad'] for r in sorted(place.keys()-fitted)])
+    print('BOM lines, placements, top, coded lines, coded placements:',len(bom),len(cpl),sum(r[3]=='Top' for r in cpl),sum(bool(r[3]) for r in bom),sum(r[4] for r in bom if r[3]))
+    with zipfile.ZipFile(here/'R026-QUOTE-ONLY.zip','w',zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(plots.iterdir()):
+            z.write(f,'Gerbers/'+f.name)
+        for name in ['README.md','Quote-BOM.csv','Quote-CPL.csv','Excluded.csv','candidates.csv']:
+            z.write(here/name,name)
+        z.writestr('PCB-SHA256.txt',hashlib.sha256(board.read_bytes()).hexdigest()+'  '+board.name+'\n')
+
+if __name__=='__main__':
+    with tempfile.TemporaryDirectory() as folder:
+        build(Path(folder))
