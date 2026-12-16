@@ -1,14 +1,14 @@
 # GaN Motor Controller
 
-Rev I is a 55 mm six-layer BLDC/PMSM controller for a 60 mm rear motor module. It combines a Spartan-7 FPGA, three integrated GaN half-bridges, U/W current sensing and a magnetic encoder. Field-oriented control is planned.
+Rev J is a 55 mm six-layer BLDC/PMSM controller for a 60 mm rear motor module. It combines a Spartan-7 FPGA, three integrated GaN half-bridges, U/W current sensing and a magnetic encoder. Field-oriented control is planned.
 
-## Rev I engineering review
+## Rev J engineering review
 
-[KiCad projects and 3D viewer](hardware/rev-i/) · [Review and limits](hardware/rev-i/Review.md) · [Layer plots](hardware/rev-i/Routing.pdf) · [Previous Rev H](hardware/rev-h/)
+[KiCad projects and 3D viewer](hardware/rev-j/) · [Review and limits](hardware/rev-j/Review.md) · [Layer plots](hardware/rev-j/Routing.pdf) · [Previous Rev I](hardware/rev-i/)
 
-![Rev I assembly](hardware/rev-i/renders/split.png)
+![Rev J assembly](hardware/rev-j/renders/split.png)
 
-Both layouts are routed. The [simplified trip circuit](hardware/rev-i/Features.md) removes ten placements. Brownout and restart qualification are outstanding. The [10S design](hardware/rev-i/Power.md) targets 36 V nominal, 42 V full and 15 A continuous DC input. External surge and braking protection and thermal qualification are required. Fabrication is on hold.
+Both layouts have [shorter mirrored shunt paths and a board-wide routing audit](hardware/rev-j/Routing.md). The [simplified trip circuit](hardware/rev-j/Features.md) removes ten placements. Brownout and restart qualification are outstanding. The [10S design](hardware/rev-j/Power.md) targets 36 V nominal, 42 V full and 15 A continuous DC input. External surge and braking protection and thermal qualification are required. Fabrication is on hold.
 
 ## What's here
 

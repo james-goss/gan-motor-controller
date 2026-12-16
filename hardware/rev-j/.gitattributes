@@ -1,0 +1,3 @@
+*.step -diff
+*.glb binary
+*.html -diff
