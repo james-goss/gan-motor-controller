@@ -1,14 +1,14 @@
 # GaN Motor Controller
 
-Rev G is a 55 mm six-layer BLDC/PMSM controller for a 60 mm rear motor module. It combines a Spartan-7 FPGA, three integrated GaN half-bridges, U/W current sensing and a magnetic encoder. Field-oriented control is planned.
+Rev H is a 55 mm six-layer BLDC/PMSM controller for a 60 mm rear motor module. It combines a Spartan-7 FPGA, three integrated GaN half-bridges, U/W current sensing and a magnetic encoder. Field-oriented control is planned.
 
-## Rev G engineering review
+## Rev H engineering review
 
-[KiCad projects and 3D viewer](hardware/rev-g/) · [Review and limits](hardware/rev-g/Review.md) · [Layer plots](hardware/rev-g/Routing.pdf) · [Previous Rev F](hardware/rev-f/)
+[KiCad projects and 3D viewer](hardware/rev-h/) · [Review and limits](hardware/rev-h/Review.md) · [Layer plots](hardware/rev-h/Routing.pdf) · [Previous Rev G](hardware/rev-g/)
 
-![Rev G assembly](hardware/rev-g/renders/split.png)
+![Rev H assembly](hardware/rev-h/renders/split.png)
 
-Both layouts are routed. The ADC pin map changed. The 15 A RMS phase target requires prototype testing and input-current derating. Fabrication is on hold.
+Both layouts are routed. The [10S design](hardware/rev-h/Power.md) targets 36 V nominal, 42 V full and 15 A continuous DC input. External surge and braking protection and thermal qualification are required. Fabrication is on hold.
 
 ## What's here
 
