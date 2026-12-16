@@ -4,9 +4,11 @@ This phase stress case is separate from the [15 A DC input target](Power.md).
 
 [Design review](Review.md) · [Results and mesh convergence](Phase-loss.csv) · [Filled copper plots](Routing.pdf)
 
-Balanced sinusoidal currents, 100 °C copper and 0.025 mm mesh. [Rev I](../rev-i/Phase-loss.csv) dissipated 0.657 and 0.702 W in phase copper. Rev J gives **0.533 and 0.572 W**. Two nominal 1 mΩ shunts add another 0.450 W. V stays direct. The [DC input path](Power.md) is separate and worsens by about 9 mW on each board at 15 A DC.
+Balanced sinusoidal currents, 100 °C copper and 0.025 mm mesh. [Rev I](../rev-i/Phase-loss.csv) dissipated 0.657 and 0.702 W in phase copper. Rev J gives **0.533 and 0.563 W**. Two nominal 1 mΩ shunts add another 0.450 W. V stays direct. The [DC input path](Power.md) is separate and worsens by about 10 mW on each board at 15 A DC.
 
-[Rear copper comparison](renders/shunt-comparison.png). Each output section falls from about 0.328 to 0.078 mΩ. On W the incoming section rises from 0.617 to 0.701 mΩ on R026 and from 0.589 to 0.733 mΩ on R044. The output improvement outweighs this on both boards. The most heavily loaded barrel on R044 W rises from 3.40 to 3.77 A RMS, requiring local thermal review.
+[Rear copper comparison](renders/shunt-comparison.png). Each output section falls from about 0.328 to 0.078 mΩ. On W the incoming section rises from 0.617 to 0.701 mΩ on R026 and from 0.589 to 0.694 mΩ on R044. The output improvement outweighs this on both boards. The most heavily loaded barrel on R044 W falls from 3.40 to 2.77 A RMS. The first Rev J pass reached 3.77 A RMS. Redistributing three vias and adding one adjacent to U301 reduced current concentration. Confirm locally with the thermal interface installed.
+
+![Current sharing near U301 before and after the second routing pass](renders/w-vias.png)
 
 | Board | Path | mΩ | mV RMS | mW | Highest barrel segment A RMS |
 |---|---|---:|---:|---:|---:|
@@ -15,9 +17,9 @@ Balanced sinusoidal currents, 100 °C copper and 0.025 mm mesh. [Rev I](../rev-i
 | R026 | W | 0.779 | 11.69 | 175 | 2.39 |
 | R044 | U | 0.770 | 11.56 | 173 | 2.67 |
 | R044 | V | 0.961 | 14.42 | 216 | 2.79 |
-| R044 | W | 0.811 | 12.17 | 183 | 3.77 |
+| R044 | W | 0.772 | 11.58 | 174 | 2.77 |
 
-The outer-only case suppresses conduction in both inner films. The 250 mW column is an illustrative per-path budget. Barrel current scales with phase current and is uneven. The most loaded barrel section reaches roughly 5.3 A at the sinusoidal crest on R044 W. No via ampacity is implied.
+The outer-only case suppresses conduction in both inner films. The 250 mW column is an illustrative per-path budget. Barrel current scales with phase current and is uneven. The most loaded barrel section reaches roughly 4.5 A at the sinusoidal crest on R026 V. No via ampacity is implied.
 
 ## Method and limits
 

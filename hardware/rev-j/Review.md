@@ -22,8 +22,8 @@ The [10S study](Power.md) separates connector current from motor phase current. 
 
 | 125 kHz, 12 A RMS phase, hot sensitivity | R026 | R044 |
 |---|---:|---:|
-| Phase copper | 0.341 W | 0.366 W |
-| Bridges, phase copper and two phase shunts at 36 V | 3.43 W | 4.92 W |
+| Phase copper | 0.341 W | 0.361 W |
+| Bridges, phase copper and two phase shunts at 36 V | 3.43 W | 4.91 W |
 | Same subtotal at 42 V | 3.67 W | 5.09 W |
 | Separate input copper and DC shunt at 15 A | 1.07 W | 1.09 W |
 
@@ -31,7 +31,7 @@ The [10S study](Power.md) separates connector current from motor phase current. 
 
 ## Remaining release work
 
-[Extra 0.20 mm spacing screen](Routing.md#10s-voltage-clearance-review) flags 27 pairs on R026 and 20 on R044. The tightest gap is 0.15 mm. Review suitability for the actual operating environment.
+[Extra 0.20 mm spacing screen](Routing.md#10s-voltage-clearance-review) flags 26 pairs on R026 and 16 on R044. The tightest gap is 0.15 mm. Review suitability for the actual operating environment.
 
 1. **Independent circuit review.** Verify symbol pinouts, matched divider tolerances, actual regulator suffixes, reset release, all supply sequences and FPGA configuration. Review fault timing with sensor recovery and OC_OK loading. Test USB-only power, gate supply removal, retained RUN, forced brownouts, loss of configuration and recovery without unintended re-arm. A rail supervisor cannot establish PWM mutual exclusion. Define and verify dead time and command timeout.
 2. **Regeneration and input protection.** Complete the [external protection design](Power.md) and verify U40 remains below the 54 V design ceiling. Test full charge, BMS opening and regenerative overshoot. Qualify the XT30 contacts and independently limit mean and RMS input current.

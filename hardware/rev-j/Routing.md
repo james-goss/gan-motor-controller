@@ -6,9 +6,26 @@
 
 ![R026 rear copper](renders/shunt-comparison.png)
 
-R110 and R210 moved from a 22.85 mm radius to (±14.70, 15.35) mm about the shaft, with R110 on the left. Their rear pad axes now point toward the terminals. The output fills and eight 0.30 mm power holes per output are mirrored. The two bridge pin 5 exits have different orientations relative to their terminals. Forcing identical input copper would add a bend. The incoming U and W pours use 10 and 12 vias respectively. V stays direct.
+R110 and R210 moved from a 22.85 mm radius to (±14.70, 15.35) mm about the shaft, with R110 on the left. Their rear pad axes now point toward the terminals. The output fills and eight 0.30 mm power holes per output are mirrored. The two bridge pin 5 exits have different orientations relative to their terminals. Forcing identical input copper would add a bend. The incoming U and W pours use 10 and 12 vias respectively on R026 and 10 and 13 on R044. V stays direct.
 
 The [four-layer solve](Phase-loss.md) captures the shorter output run. The W bridge-to-shunt section alone got worse on both versions. Check the concentrated R044 W barrel current and validate the shunt taps with a differential probe. The sense branches share copper with the land. Their effective Kelvin points depend on current distribution. R026 now crosses layers twice on each PH sense branch, adding two small W vias. R044 needs no PH crossovers. Inspect the roughly 0.060 mm courtyard margins by the lugs with actual solder fillets and cable tooling.
+
+## Second routing pass
+
+Compared with [the first Rev J layout](https://github.com/james-goss/gan-motor-controller/commit/0f3fcc34ae8262506ae0f5f9fd7ebcbba573d03a), the connectors, shunts, ICs and netlist stay fixed. Lengths below sum all planar branches.
+
+| Net | Before → after, mm | Vias |
+|---|---:|---:|
+| R026 ENABLE | 78.46 → 62.05 | 8 |
+| R026 PWM.U_H | 19.21 → 18.22 | 4 → 3 |
+| R026 PWM.U_L | 20.81 → 19.14 | 3 |
+| R026 PWM.V_L | 21.04 → 19.95 | 3 |
+| R044 PWM.V_L | 35.12 → 31.51 | 3 |
+| R044 BUS_DIV | 19.65 → 17.27 | 2 |
+| R044 ARM | 31.35 → 30.98 | 3 → 2 |
+| R044 JTAG.TMS | 38.63 → 34.97 | 3 |
+
+On R026 the outer ENABLE copper projected outside ground increases slightly from 1.018 to 1.041 mm². PWM.U_H drops from 0.453 to 0.297 mm². On R044 BUS_DIV drops from 0.298 to 0.149 mm². None of the changed signals crosses a phase window on an outer layer. Kept the earlier R026 encoder clock and R044 IU because shorter trials increased off-plane area. Confirm transitions and shutdown timing on hardware.
 
 ## Whole-board comparison with Rev I
 
@@ -17,13 +34,13 @@ The [audit](Routing-audit.csv) covers 120 R026 and 117 R044 net entries. Run [au
 | Screen | R026 | R044 |
 |---|---:|---:|
 | Filled nets | 11 | 11 |
-| Detour | 18 | 21 |
-| Four or more vias on unfilled nets | 19 | 14 |
+| Detour | 17 | 19 |
+| Four or more vias on unfilled nets | 18 | 14 |
 | Both flags | 7 | 4 |
 
 Swapping C86 and C87 shortened XI from 4.56 to 3.04 mm and XO from 14.28 to 10.55 mm on both. XO still has a detour and each leg retains one via. Verify load capacitance and startup. R026 shortens CAN_TX, TDI, ARMED and BUS_DIV. R044 shortens REF3, ENC.CS, SCL and PROGRAM. ENC.CS drops from four vias to two and REF3 from five to four.
 
-1. Prioritise switching and shutdown paths. R026 ENABLE spans 78.46 mm across branches with eight vias. PWM.V_H spans 37.80 mm with five. R044 PWM.W_L spans 33.58 mm with four and OC_OK spans 74.82 mm with five. Check edge timing, common-mode pickup and nearby ground transitions. Short outer escapes can overlap antipads even with continuous planes.
+1. Prioritise switching and shutdown paths. R026 ENABLE spans 62.05 mm across branches with eight vias. PWM.V_H spans 37.80 mm with five. R044 PWM.W_L spans 33.58 mm with four and OC_OK spans 74.82 mm with five. Check edge timing, common-mode pickup and nearby ground transitions. Short outer escapes can overlap antipads even with continuous planes.
 2. Review analogue thresholds and references, especially LO on R026 and AVG on R044. Check U43 feedback against the switching loop. Place or reassign pins before forcing shorter paths through noisy regions.
 3. Next consider R026 encoder clock and data, R044 FLASH_CS and both JTAG trees. R026 TDI still totals 61.96 mm. Check actual clock rates and edge speeds. Length alone cannot establish signal integrity.
 
@@ -48,7 +65,7 @@ USB D+ and D− have 16.04 and 19.36 mm of total track including the reversible 
 
 ## Drill review
 
-A [drill-to-land geometry screen](Drill-screen.csv) on the filled boards found approximately 0.25 mm minimum from the nearest nominal drill edge to the shunt pads after moving the output vias. It also found pre-existing drill overlaps at C2 pad 1 on both variants and U301 pad 5 on R044. Resolve those with the assembler and check mask and cap requirements across all via-in-pad features.
+A [drill-to-land geometry screen](Drill-screen.csv) on the filled boards found approximately 0.25 mm minimum from the nearest nominal drill edge to the shunt pads after moving the output vias. Moving the BUS via at C2 and redistributing the R044 W cluster cleared all three previous overlaps. Nominal drill edges now clear C2 pad 1 by 0.260 mm on both boards and U301 pad 5 by 0.218 mm on R044. This checks via drills against SMD lands only. Confirm drill registration, annular rings, paste, mask and package holes with the assembler.
 
 ## Test points
 
@@ -56,6 +73,6 @@ A [drill-to-land geometry screen](Drill-screen.csv) on the filled boards found a
 
 ## 10S voltage clearance review
 
-The project passes the KiCad rules described in [README](README.md). A separate [comparison screen](clearance_screen.py) tests 0.20 mm between selected bus, phase, bootstrap and switching nets and other nets on existing copper in a temporary copy. It reports [27 pairs on R026 and 20 on R044](Clearance.csv) below 0.20 mm, down to 0.150 mm. These include fixed package lands at the current amplifiers and routing near U40. Run `python3 clearance_screen.py` with KiCad 10 CLI on PATH. Coordinates are absolute KiCad millimetres at the first item.
+The project passes the KiCad rules described in [README](README.md). A separate [comparison screen](clearance_screen.py) tests 0.20 mm between selected bus, phase, bootstrap and switching nets and other nets on existing copper in a temporary copy. It reports [26 pairs on R026 and 16 on R044](Clearance.csv) below 0.20 mm, down to 0.150 mm. These include fixed package lands at the current amplifiers and routing near U40. Run `python3 clearance_screen.py` with KiCad 10 CLI on PATH. Coordinates are absolute KiCad millimetres at the first item.
 
 The 0.20 mm comparison is a design preference. Qualify actual spacing against the peak voltages, environment, contamination, altitude, applicable product requirements and fabrication tolerances before release. Prioritise moving feedback and telemetry away from fast edges. Changing footprints requires a fresh land-pattern and assembly review.

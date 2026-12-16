@@ -21,7 +21,10 @@ with (root/'Drill-screen.csv').open('w', newline='') as stream:
                 pad.TransformShapeToPolygon(land,fp.GetLayer(),0,1000,pcb.ERROR_OUTSIDE)
                 gap,i = min((land.Distance(pos)-dia/2,i)
                             for i,(pos,dia) in enumerate(vias))
-                if ref in ('R110','R210'):
+                monitored = (ref in ('R110', 'R210')
+                             or (ref == 'C2' and pad.GetNumber() == '1')
+                             or (v == '044' and ref == 'U301' and pad.GetNumber() == '5'))
+                if monitored:
                     assert gap >= 200000, (v,ref,gap)
                 elif gap > 0:
                     continue

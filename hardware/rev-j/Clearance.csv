@@ -6,17 +6,16 @@ Variant,Gap mm,Item A,Item B,X mm,Y mm
 026,0.1500,Pad 7 [/Current sensing/REF3] of U203 on B.Cu,Pad 8 [/Current sensing/SW_W] of U203 on B.Cu,107.365087,116.041301
 026,0.1500,Pad 7 [V33] of U5 on B.Cu,Pad 8 [/Power input/VIN] of U5 on B.Cu,107.025,102.1125
 026,0.1547,Pad 2 [GND] of U203 on B.Cu,"Track [/Current sensing/PH_W] on B.Cu, length 0.5657 mm",105.646626,112.181573
+026,0.1684,"Track [/Current sensing/REF3] on B.Cu, length 4.6669 mm",Pad 8 [/Current sensing/SW_W] of U203 on B.Cu,104.05,112.55
 026,0.1777,Pad 8 [unconnected-(U301-NC-Pad8)] of U301 on F.Cu,"Track [Net-(U301-HB)] on F.Cu, length 1.4001 mm",110.861709,106.954085
 026,0.1781,Pad 6 [Net-(D5-K)] of U40 on B.Cu,"Track [Net-(U40-FB)] on B.Cu, length 0.7071 mm",117.2325,93.25
 026,0.1788,Pad 11 [/Phase U half-bridge/HS_U] of U101 on F.Cu,"Track [/Phase U half-bridge/U_HI] on F.Cu, length 1.0960 mm",93.098588,108.737107
 026,0.1822,Pad 2 [GND] of U203 on B.Cu,"Track [/Current sensing/PH_W] on B.Cu, length 0.2000 mm",105.646626,112.181573
 026,0.1822,Pad 2 [GND] of U203 on B.Cu,"Track [/Current sensing/PH_W] on B.Cu, length 0.2828 mm",105.646626,112.181573
-026,0.1842,"Track [/Current sensing/REF3] on B.Cu, length 4.2426 mm",Pad 1 [/Current sensing/PH_W] of U203 on B.Cu,104.1,112.55
 026,0.1863,Pad 5 [/Current sensing/IW] of U203 on B.Cu,"Track [/Current sensing/PH_W] on B.Cu, length 2.8284 mm",108.552697,115.512544
 026,0.1895,Pad 2 [GND] of U203 on B.Cu,"Track [/Current sensing/PH_W] on B.Cu, length 1.6500 mm",105.646626,112.181573
 026,0.1925,Pad 1 [/Current sensing/PH_U] of U103 on B.Cu,"Track [/Trip and telemetry/NTC] on B.Cu, length 1.1314 mm",93.165766,111.652814
 026,0.1950,Pad 6 [Net-(D5-K)] of U40 on B.Cu,"Track [Net-(U40-FB)] on B.Cu, length 2.5000 mm",117.2325,93.25
-026,0.1950,"Track [/CAN and LEDs/TRIPPED] on In3.Cu, length 2.8284 mm",Via [BUS] on F.Cu - B.Cu,83.1,93.25
 026,0.1950,"Track [BUS] on F.Cu, length 0.4243 mm",Via [GND] on F.Cu - B.Cu,79.8,91.35
 026,0.1950,"Track [BUS] on F.Cu, length 0.5657 mm",Via [/Trip and telemetry/BUS_HALF] on F.Cu - B.Cu,79.6,94.75
 026,0.1950,"Track [BUS] on F.Cu, length 0.5657 mm",Via [/Trip and telemetry/BUS_HALF] on F.Cu - B.Cu,80.4,94.35
@@ -33,9 +32,6 @@ Variant,Gap mm,Item A,Item B,X mm,Y mm
 044,0.1500,Pad 7 [/Current sensing/REF3] of U203 on B.Cu,Pad 8 [/Current sensing/SW_W] of U203 on B.Cu,107.365087,116.041301
 044,0.1500,Pad 8 [/Power input/VIN] of U5 on B.Cu,Pad 7 [V33] of U5 on B.Cu,106.375,102.1125
 044,0.1657,"Track [/Current sensing/PH_U] on B.Cu, length 1.4000 mm",Pad 2 [GND] of U103 on B.Cu,93.0,113.25
-044,0.1662,"Track [AVG] on In3.Cu, length 0.4000 mm","Track [BUS] on In3.Cu, length 0.8485 mm",79.5,99.95
-044,0.1662,"Track [AVG] on In3.Cu, length 1.5556 mm","Track [BUS] on In3.Cu, length 0.8485 mm",80.6,98.85
-044,0.1662,"Track [BUS] on In3.Cu, length 4.5000 mm","Track [AVG] on In3.Cu, length 1.5556 mm",79.2,95.35
 044,0.1775,"Track [/Current sensing/PH_U] on B.Cu, length 2.4000 mm",Pad 5 [/Current sensing/IU] of U103 on B.Cu,94.0,116.65
 044,0.1781,"Track [Net-(U40-FB)] on B.Cu, length 0.7071 mm",Pad 6 [Net-(D5-K)] of U40 on B.Cu,116.3,92.95
 044,0.1788,Pad 8 [unconnected-(U301-NC-Pad8)] of U301 on F.Cu,"Track [Net-(U301-HB)] on F.Cu, length 1.4001 mm",111.567668,107.589733
@@ -45,4 +41,3 @@ Variant,Gap mm,Item A,Item B,X mm,Y mm
 044,0.1950,"Track [Net-(U40-FB)] on B.Cu, length 2.5000 mm",Pad 5 [BUS] of U40 on B.Cu,116.3,95.45
 044,0.1950,"Track [SYS5] on B.Cu, length 0.2828 mm",Via [Net-(D5-K)] on F.Cu - B.Cu,113.2,92.95
 044,0.1950,Via [/Current sensing/IU] on F.Cu - B.Cu,"Track [/Current sensing/PH_U] on B.Cu, length 1.4142 mm",93.5,114.45
-044,0.1950,Via [BUS] on F.Cu - B.Cu,"Track [/CAN and LEDs/TRIPPED] on B.Cu, length 2.5456 mm",79.0,95.15

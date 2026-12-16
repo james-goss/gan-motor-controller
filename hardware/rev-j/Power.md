@@ -27,11 +27,11 @@ Confirm what the motor vendor means by 36 V. A winding requiring 36 V line-to-li
 | 15 A DC model, 100 °C copper | R026 | R044 |
 |---|---:|---:|
 | Positive feed before shunt | 1.040 mΩ | 1.040 mΩ |
-| BUS to grouped bridge inputs | 2.023 mΩ | 2.212 mΩ |
-| Grouped power grounds to J1 | 0.707 mΩ | 0.602 mΩ |
+| BUS to grouped bridge inputs | 2.025 mΩ | 2.217 mΩ |
+| Grouped power grounds to J1 | 0.708 mΩ | 0.601 mΩ |
 | R1 nominal | 1 mΩ | 1 mΩ |
-| Total drop | 71.6 mV | 72.8 mV |
-| Total dissipation | 1.073 W | 1.092 W |
+| Total drop | 71.6 mV | 72.9 mV |
+| Total dissipation | 1.074 W | 1.093 W |
 
 [Export](export_dc.py) and [solver](dc_loss.py) use filled zones, tracks, lands, 35/17.5 µm outer/inner copper and 20 µm barrel plating. The 0.075 mm mesh ties like bridge contacts together ideally and assumes equipotential J1 pads. This optimistic spreading estimate omits mating contacts, solder, capacitor currents, unequal PWM loads and current crowding within lands. Repeat with actual stack and measure each branch. Specify R1 with margin above its 225 mW DC loss, Kelvin pickup, pulse rating and temperature coefficient.
 
