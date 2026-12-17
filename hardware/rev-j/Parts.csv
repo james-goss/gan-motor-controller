@@ -142,9 +142,9 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 026,R13,CAN and LEDs,1k,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R130,Trip and telemetry,105k,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R131,Trip and telemetry,10k,Resistor_SMD:R_0402_1005Metric,Proposed
-026,R132,Trip and telemetry,549k,Resistor_SMD:R_0402_1005Metric,Proposed
-026,R133,Trip and telemetry,549k,Resistor_SMD:R_0402_1005Metric,Proposed
-026,R134,Trip and telemetry,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R132,Trip and telemetry,54k9,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R133,Trip and telemetry,54k9,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R134,Trip and telemetry,1k,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R137,Trip and telemetry,2k49,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R14,CAN and LEDs,2k2,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R201,Phase V half-bridge,10k,Resistor_SMD:R_0402_1005Metric,Proposed

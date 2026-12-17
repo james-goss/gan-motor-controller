@@ -104,7 +104,7 @@ for v in ('026','044'):
     def r(i):
         return float(parts['R'+str(i)].replace('k','.'))
     assert parts['U51']==parts['U53']=='TLV9024' and parts['U55']=='TPS3700'
-    assert (r(10),r(69),r(70),r(132),r(133),r(134))==(82,240,10,549,549,10)
+    assert (r(10),r(69),r(70),r(132),r(133),r(134))==((82,240,10,54.9,54.9,1) if v=="026" else (82,240,10,549,549,10))
     assert r(125)==r(126)
     print(v,'net delta, ADC, rails, fault chain, routing and KiCad reports passed')
     print('Nominal GATE5 (before ripple offset), V33, CORE (V)',*(round(ref*(1+r(i)/r(i+1)),4)

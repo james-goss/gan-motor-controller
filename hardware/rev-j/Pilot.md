@@ -4,7 +4,7 @@
 
 ## Before committing the order
 
-1. Match every uncoded line and return exceptions. Confirm the exact GaN and FPGA packages, USON flash, WSON buck, VSSOP amplifiers, shunts and WE-MAPI. Confirm voltage, bias, height and polarity. Do not silently substitute. Review total cost including two-sided assembly, X-ray, tooling and hand insertion.
+1. Review Supply-review.csv and confirm every quoted code, quantity and package. Resolve the GaN and U5 stock holds first. Confirm the exact GaN and FPGA packages, USON flash, WSON buck, VSSOP amplifiers, shunts and WE-MAPI. Confirm voltage, bias, height and polarity. Do not silently substitute. Review total cost including two-sided assembly, X-ray, tooling and hand insertion.
 2. Confirm six layers, 1.6 mm, ENIG, actual copper and plating, controlled 90 Ω USB geometry and continuous L2/L5 ground. Resolve job metadata against quoted stack. Review 0.125 mm BGA clearances and six 0.15 mm package gaps, plated drills, via treatment, mask, stencil and panel rails.
 3. Review both faces against KiCad. Confirm connector anchors, accessible holes, J1 polarity, J4 order, U10 A1, U40 pin 1, all three half bridges and D1 cathode. Keep JP1 open. Check J4/C42, shunts and motor lead solder access. Require BGA and exposed-pad X-rays. Stop if any pad or orientation is uncertain.
 

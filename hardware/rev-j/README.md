@@ -1,6 +1,6 @@
 # Rev J · Rear-mounted GaN drive
 
-**[R026 prototype handoff](Pilot.md)** · [Quote package](rfq/R026-QUOTE-ONLY.zip) · [Parts needing supplier matches](rfq/Match.csv)
+**[R026 prototype handoff](Pilot.md)** · [Quote package](rfq/R026-QUOTE-ONLY.zip) · [Supplier availability](rfq/Availability.csv) · [Supply exceptions](rfq/Supply-review.csv)
 
 **[Current PWM assignments, USB study, surge limits and thermal qualification](Qualification.md)**
 

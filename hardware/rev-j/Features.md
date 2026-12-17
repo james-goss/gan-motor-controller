@@ -26,7 +26,7 @@ The two open drains on [TPS3700](https://www.ti.com/lit/ds/symlink/tps3700.pdf) 
 | V33 brownout or ramp | Latch state and logic outputs unqualified | No dedicated supervisor |
 | USB-only, GATE5 absent | Hold reset | U55 A → OC_OK |
 | GATE5 rises past 4.60 V | Release gate undervoltage condition | R130/R131, 105 kΩ over 10 kΩ |
-| BUS rises past 44.32 V | Clear latch | R132/R133/R134, two 549 kΩ over 10 kΩ |
+| BUS rises past 44.32 V | Clear latch | R132/R133/R134, R026 two 54.9 kΩ over 1 kΩ, R044 two 549 kΩ over 10 kΩ |
 | Signed input above +19.83 A or below −19.83 A | Clear latch | U53 channels 3 and 4 |
 | Phase estimate outside ±45 A instantaneous | Clear latch | U51 for U and W, U53 channels 1 and 2 for V |
 | All faults gone | Q stays low until another rising ARM edge | U6 |

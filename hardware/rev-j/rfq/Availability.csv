@@ -1,0 +1,78 @@
+References,MPN,Catalog,Per board,5 boards,10 boards,JLC index qty,LCSC page qty,Action,Link,Prior MPN,Prior code
+U55,TPS3700DDCR,C33002,1,5,10,13527,10046,Confirm JLC allocation,https://www.lcsc.com/product-detail/C33002.html,TPS3700DDCR,C33002
+U48,TCAN1044AVDRBRQ1,C3234119,1,5,10,21248,43675,Confirm JLC allocation,https://www.lcsc.com/product-detail/C3234119.html,TCAN1044AVDRBRQ1,C3234119
+U30,AS5047P-ATSM,C962063,1,5,10,5081,5606,Confirm JLC allocation,https://www.lcsc.com/product-detail/C962063.html,AS5047P-ATSM,C22459881
+U46,CH347F,C18221627,1,5,10,5695,7884,Confirm JLC allocation,https://www.lcsc.com/product-detail/C18221627.html,CH347F,C18221627
+U49,ADS1115IDGSR,C37593,1,5,10,23467,51877,Confirm JLC allocation,https://www.lcsc.com/product-detail/C37593.html,ADS1115IDGSR,C37593
+U41 U50,MAX40200AUK+T,C2649430,2,10,20,15646,2940,Confirm JLC allocation,https://www.lcsc.com/product-detail/C2649430.html,MAX40200AUK+T,C2649430
+U6,SN74LVC1G74DCTR,C840104,1,5,10,1148,0,Confirm JLC allocation,https://www.lcsc.com/product-detail/C840104.html,SN74LVC1G74DCTR,C840104
+U21,REF3030AIDBZR,C38423,1,5,10,27010,120692,Confirm JLC allocation,https://www.lcsc.com/product-detail/C38423.html,REF3030AIDBZR,C38423
+U44,TPS7A2018PDBVR,C963430,1,5,10,13077,32885,Confirm JLC allocation,https://www.lcsc.com/product-detail/C963430.html,TPS7A2018PDBVR,C963430
+J4,S3B-PH-K-S(LF)(SN),C157929,1,5,10,118314,85000,Confirm JLC allocation,https://www.lcsc.com/product-detail/C157929.html,S3B-PH-K-S,C20494281
+J3,USB4105-GF-A,C3020560,1,5,10,12768,0,Confirm JLC allocation,https://www.lcsc.com/product-detail/C3020560.html,USB4105-GF-A,C3020560
+U47,USBLC6-2SC6,C7519,1,5,10,32269,18375,Confirm JLC allocation,https://www.lcsc.com/product-detail/C7519.html,USBLC6-2SC6,C7519
+U7,SN74LVC1G08DBVR,C7666,1,5,10,72536,210410,Confirm JLC allocation,https://www.lcsc.com/product-detail/C7666.html,SN74LVC1G08DBVR,C7666
+U10,XC7S25-1CSGA225I,C1521710,1,5,10,119,207,Confirm JLC allocation,https://www.lcsc.com/product-detail/C1521710.html,XC7S25-1CSGA225I,C1521710
+U101 U201 U301,LMG2100R026VBNR,C44231310,3,15,30,,0,External sourcing required,https://www.lcsc.com/product-detail/C44231310.html,LMG2100R026VBNR,C44231310
+U40,LM5017SD/NOPB,C364890,1,5,10,128,72,Confirm JLC allocation,https://www.lcsc.com/product-detail/C364890.html,LM5017SD/NOPB,
+U5,INA241A3IDGKR,C22433314,1,5,10,,0,External sourcing required,https://www.lcsc.com/product-detail/C22433314.html,INA241A3IDGKR,C22433314
+U20,ADS7853IPWR,C2861290,1,5,10,355,347,Confirm JLC allocation,https://www.lcsc.com/product-detail/C2861290.html,ADS7853IPW,C2877001
+U102 U202 U302,SN74LVC2G08DCTR,C352973,3,15,30,33524,7690,Confirm JLC allocation,https://www.lcsc.com/product-detail/C352973.html,SN74LVC2G08DCTR,C352973
+U103 U203,INA241A2IDGKR,C36752877,2,10,20,2,180,Request LCSC transfer or consignment quote,https://www.lcsc.com/product-detail/C36752877.html,INA241A2IDGKR,
+U42 U43,TPS562242DRLR,C19272253,2,10,20,36897,24825,Confirm JLC allocation,https://www.lcsc.com/product-detail/C19272253.html,TPS562242DRLR,C9900059934
+U51 U53,TLV9024RTER,C3658714,2,10,20,817,636,Confirm JLC allocation,https://www.lcsc.com/product-detail/C3658714.html,TLV9024RTER,
+J1,XT30PW-M30.G.Y,C431092,1,5,10,62641,75731,Confirm JLC allocation,https://www.lcsc.com/product-detail/C431092.html,XT30PW-M,C53373776
+R60 R61,0402WGF0000TCE,C17168,2,10,20,9136350,6210800,Confirm JLC allocation,https://www.lcsc.com/product-detail/C17168.html,0402WGF0000TCE,C17168
+C1001 C1002 C1003 C1004 C1005 C1006 C1007 C1008 C1009 C101 C1010 C1011 C1012 C1013 C1014 C1015 C1016 C1017 C1018 C1019 C1020 C108 C111 C131 C201 C208 C211 C30 C301 C308 C45 C64 C65 C74 C75 C77 C79 C80 C81 C84 C85 C88 C89 C90 C91 C92 C95 C97,CL05B104KO5NNNC,C1525,48,240,480,22560770,301200,Confirm JLC allocation,https://www.lcsc.com/product-detail/C1525.html,CL05B104KO5NNNC,C1525
+C103 C203 C303,CL05B104KO5NNNC,C1525,3,15,30,22560770,301200,Confirm JLC allocation,https://www.lcsc.com/product-detail/C1525.html,CL05B104KO5NNNC,C1525
+R101 R102 R201 R202 R301 R302 R62 R63 R66 R67 R68 R71 R74 R80,0402WGF1002TCE,C25744,14,70,140,21489602,9267200,Confirm JLC allocation,https://www.lcsc.com/product-detail/C25744.html,0402WGF1002TCE,C25744
+C50 C82 C83,CL05B103KB5NNNC,C15195,3,15,30,6322666,252200,Confirm JLC allocation,https://www.lcsc.com/product-detail/C15195.html,CL05B103KB5NNNC,C15195
+C21,CL10A106KP8NNNC,C19702,1,5,10,10061272,251960,Confirm JLC allocation,https://www.lcsc.com/product-detail/C19702.html,CL10A106KP8NNNC,C19702
+C62 C63 C72 C73,CL21A106KPFNNNE,C17024,4,20,40,256392,101680,Confirm JLC allocation,https://www.lcsc.com/product-detail/C17024.html,CL21A106KPFNNNE,C17024
+C1 C109 C110 C2 C209 C210 C3 C309 C310 C4,CL32Y106KCVZNWE,C3840810,10,50,100,1136,896,Confirm JLC allocation,https://www.lcsc.com/product-detail/C3840810.html,CL32Y106KCVZNWE,C3840810
+R13,0402WGF1001TCE,C11702,1,5,10,14385321,9950600,Confirm JLC allocation,https://www.lcsc.com/product-detail/C11702.html,0402WGF1001TCE,C11702
+C43 C102 C20 C202 C302 C31 C51 C52 C53 C70 C71 C76,CL05A105KA5NQNC,C52923,12,60,120,7514754,2291100,Confirm JLC allocation,https://www.lcsc.com/product-detail/C52923.html,CL05A105KA5NQNC,C52923
+R111 R211,0402WGF220JTCE,C25092,2,10,20,4043005,3107100,Confirm JLC allocation,https://www.lcsc.com/product-detail/C25092.html,0402WGF220JTCE,C25092
+C41 C66 C67 C68 C69,CL21A226MAQNNNE,C45783,5,25,50,3360923,783980,Confirm JLC allocation,https://www.lcsc.com/product-detail/C45783.html,CL21A226MAQNNNE,C45783
+R12 R127 R14,0402WGF2201TCE,C25879,3,15,30,2038473,2574900,Confirm JLC allocation,https://www.lcsc.com/product-detail/C25879.html,0402WGF2201TCE,C25879
+R92,0402WGF3300TCE,C25104,1,5,10,1355581,1426500,Confirm JLC allocation,https://www.lcsc.com/product-detail/C25104.html,0402WGF3300TCE,C25104
+R75 R76 R77,0402WGF330JTCE,C25105,3,15,30,1399949,1287600,Confirm JLC allocation,https://www.lcsc.com/product-detail/C25105.html,0402WGF330JTCE,C25105
+R72 R73 R90 R91 R93 R94,0402WGF4701TCE,C25900,6,30,60,16063321,7832900,Confirm JLC allocation,https://www.lcsc.com/product-detail/C25900.html,0402WGF4701TCE,C25900
+C1021 C1022,CL10A475KO8NNNC,C19666,2,10,20,2948420,463920,Confirm JLC allocation,https://www.lcsc.com/product-detail/C19666.html,CL10A475KO8NNNC,C19666
+R78 R79,0402WGF5101TCE,C25905,2,10,20,5311748,6191600,Confirm JLC allocation,https://www.lcsc.com/product-detail/C25905.html,0402WGF5101TCE,C25905
+R11,0402WGF5601TCE,C25908,1,5,10,344133,219700,Confirm JLC allocation,https://www.lcsc.com/product-detail/C25908.html,0402WGF5601TCE,C25908
+C42 C104 C105 C204 C205 C304 C305,GRM155R62A104KE14D,C162178,7,35,70,325334,125000,Confirm JLC allocation,https://www.lcsc.com/product-detail/C162178.html,GRM155R62A104KE14D,
+U45,W25Q16JVUXIQ,C2843335,1,5,10,,3438,Request LCSC transfer or consignment quote,https://www.lcsc.com/product-detail/C2843335.html,W25Q16JVUXIQ,C2843335
+R1 R110 R210,WSL25121L000FEA18,C149567,3,15,30,2520,10730,Confirm JLC allocation,https://www.lcsc.com/product-detail/C149567.html,WSL25121L000FEK18,
+R52,RC0603FR-0775KL,C114636,1,5,10,570002,399300,Confirm JLC allocation,https://www.lcsc.com/product-detail/C114636.html,RC0603FR-0775KL,
+R53,RT0603BRB07180KL,C860161,1,5,10,8981,8100,Confirm JLC allocation,https://www.lcsc.com/product-detail/C860161.html,RT0603BRD07180KL,C326731
+R55,RC0603FR-0743KL,C137719,1,5,10,78349,416500,Confirm JLC allocation,https://www.lcsc.com/product-detail/C137719.html,RC0603FR-0743KL,
+R10,RC0402FR-0782KL,C137932,1,5,10,1803,658000,Confirm JLC allocation,https://www.lcsc.com/product-detail/C137932.html,RC0402FR-0782KL,
+RT1,NCP15XH103F03RC,C77131,1,5,10,303083,299600,Confirm JLC allocation,https://www.lcsc.com/product-detail/C77131.html,NCP15XH103F03RC,
+D1,SMBJ43A,C315993,1,5,10,5722,8610,Confirm JLC allocation,https://www.lcsc.com/product-detail/C315993.html,SMBJ43A,
+D10,XL-1005UOC,C965791,1,5,10,98677,127600,Confirm JLC allocation,https://www.lcsc.com/product-detail/C965791.html,150040AS73240,
+D11 D12,XL-1005UGC,C965793,2,10,20,759482,2273700,Confirm JLC allocation,https://www.lcsc.com/product-detail/C965793.html,150040GS73240,
+D13,VLMB1500-GS08,C511042,1,5,10,11301,8745,Confirm JLC allocation,https://www.lcsc.com/product-detail/C511042.html,150040BS73240,
+D14,NCD0402R1,C130719,1,5,10,572324,167120,Confirm JLC allocation,https://www.lcsc.com/product-detail/C130719.html,150040SS73220,
+Y1,O32100000153350,C437136,1,5,10,3005,2967,Confirm JLC allocation,https://www.lcsc.com/product-detail/C437136.html,ASE-100.000MHZ-ET,
+Y2,X32258MOB4SI,C2682775,1,5,10,183561,341705,Confirm JLC allocation,https://www.lcsc.com/product-detail/C2682775.html,ABM8-8.000MHz-12-D2Y-T,
+C112 C212,GRM1555C1H102JA01D,C76947,2,10,20,968789,1065000,Confirm JLC allocation,https://www.lcsc.com/product-detail/C76947.html,GRM1555C1H102JA01D,
+C86 C87,GRM1555C1H220JA01D,C76960,2,10,20,218107,234200,Confirm JLC allocation,https://www.lcsc.com/product-detail/C76960.html,GRM1555C1H220JA01D,
+C106 C206 C306,MCASH168SC7224KTCA01,C7300906,3,15,30,5543,9995,Confirm JLC allocation,https://www.lcsc.com/product-detail/C7300906.html,MCASH168SC7224KTCA1J,
+C40,GRM21BD72A225ME01L,C3876882,1,5,10,1743,1742,Confirm JLC allocation,https://www.lcsc.com/product-detail/C3876882.html,GRM21BD72A225ME01L,
+C44,CGA2B2X7R1H332KT0Y0F,C338095,1,5,10,15938,15600,Confirm JLC allocation,https://www.lcsc.com/product-detail/C338095.html,CGA2B2X7R1H332K050BA,C962473
+L40,74438356220,C2047066,1,5,10,2041,,Confirm JLC allocation,https://jlcpcb.com/partdetail/C2047066,74438356220,
+L42,SPH202012H2R2MT,C98376,1,5,10,3767,,Confirm JLC allocation,https://jlcpcb.com/partdetail/C98376,MDKK2020T2R2MM,
+L43,SPH202012H1R0MT,C98374,1,5,10,1694,,Confirm JLC allocation,https://jlcpcb.com/partdetail/C98374,MDKK2020T1R0MM,
+R130,ARG02BTC1053,C2984407,1,5,10,12013,9400,Confirm JLC allocation,https://www.lcsc.com/product-detail/C2984407.html,RT0402BRD07105KL,
+R125 R126 R131 R51 R54 R70 R85 R87,RT0402BRD0710KL,C190095,8,40,80,649236,1859900,Confirm JLC allocation,https://www.lcsc.com/product-detail/C190095.html,RT0402BRD0710KL,C190095
+R121 R123,RT0402BRD071K5L,C281775,2,10,20,50279,143820,Confirm JLC allocation,https://www.lcsc.com/product-detail/C281775.html,RT0402BRD071K5L,
+R69,RT0402BRD07240KL,C852659,1,5,10,3397,3240,Confirm JLC allocation,https://www.lcsc.com/product-detail/C852659.html,RT0402BRD07240KL,C852659
+R120 R124,RT0402BRD072KL,C852711,2,10,20,294031,104500,Confirm JLC allocation,https://www.lcsc.com/product-detail/C852711.html,RT0402BRD072KL,
+R137 R64 R86,RT0402BRD072K49L,C852700,3,15,30,31733,0,Confirm JLC allocation,https://www.lcsc.com/product-detail/C852700.html,RT0402BRD072K49L,
+R50,RT0402BRD0730K1L,C852714,1,5,10,11345,0,Confirm JLC allocation,https://www.lcsc.com/product-detail/C852714.html,RT0402BRD0730K1L,
+R84,TNPW040231K2BEED,C2088574,1,5,10,788,7615,Confirm JLC allocation,https://www.lcsc.com/product-detail/C2088574.html,RT0402BRD0731K2L,
+R122,RT0402BRD073KL,C281777,1,5,10,66396,11100,Confirm JLC allocation,https://www.lcsc.com/product-detail/C281777.html,RT0402BRD073KL,
+R132 R133,RT0402BRD0754K9L,C852841,2,10,20,45811,26760,Confirm JLC allocation,https://www.lcsc.com/product-detail/C852841.html,RT0402BRD07549KL,
+R65,ARG02BTC7501,C2984427,1,5,10,19198,16550,Confirm JLC allocation,https://www.lcsc.com/product-detail/C2984427.html,RT0402BRD077K5L,
+R134,RT0402BRD071KL,C852624,1,5,10,602234,501100,Confirm JLC allocation,https://www.lcsc.com/product-detail/C852624.html,RT0402BRD0710KL,C190095

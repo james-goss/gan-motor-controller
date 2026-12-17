@@ -42,7 +42,7 @@ def export(tmp):
 
 def spec(ref, value):
     if ref in ('R1','R110','R210'):
-        return '1 mOhm 1% low TCR. Verify pulse rating, hot derating and termination'
+        return '1 mOhm 1% 2 W. Verify hot derating, gain drift, Kelvin pickup and termination'
     if ref=='L40':
         return 'WE-MAPI 4020 only. Check hot inductance and peak current including delay'
     if ref=='C44':
@@ -88,7 +88,17 @@ def build(tmp):
         for r in row['References'].split():
             assert r in fitted and r not in sources, r
             sources[r] = (row['MPN'],row['Catalog'])
-    assert sources.keys()==fitted and all(m for m,c in sources.values())
+    assert sources.keys()==fitted and all(m and c.startswith('C') and c[1:].isdigit() for m,c in sources.values())
+    inventory={}
+    for row in rows(here/'Availability.csv'):
+        refs=row['References'].split()
+        assert [int(row[k]) for k in ('Per board','5 boards','10 boards')]==[len(refs)*n for n in (1,5,10)]
+        for ref in refs:
+            assert ref not in inventory
+            inventory[ref]=(row['MPN'],row['Catalog'])
+    assert inventory==sources
+    for ref,value,code in [('R132','54k9','C852841'),('R133','54k9','C852841'),('R134','1k','C852624')]:
+        assert (parts[ref]['Value'],sources[ref][1])==(value,code)
     assert sources['L40'][0]=='74438356220'
     assert [parts[k]['Value'] for k in ('L40','R52','R55')]==['22uH','75k','43k']
     groups = defaultdict(list)
@@ -109,7 +119,12 @@ def build(tmp):
     write('Quote-CPL.csv',['Designator','Mid X','Mid Y','Layer','Rotation'],sorted(cpl))
     assert {r for row in bom for r in row[1].split(',')} == fitted
     assert sum(row[4] for row in bom)==len(fitted)==len(cpl)
-    write('JLC-BOM.csv',['Comment','Designator','Footprint','LCSC Part #'],[r[:4] for r in bom])
+    imports=defaultdict(list)
+    for mpn,refs,foot,code,*_ in bom:
+        imports[mpn,foot,code].extend(refs.split(','))
+    assert len({code for _,_,code in imports})==len(imports)
+    write('JLC-BOM.csv',['Comment','Designator','Footprint','LCSC Part #'],
+          [[mpn,','.join(sorted(refs)),foot,code] for (mpn,foot,code),refs in sorted(imports.items())])
     write('Match.csv',['MPN','Designator','Footprint','Quantity','CAD value','Review'],
           [r[:3]+r[4:] for r in bom if not r[3]])
     with zipfile.ZipFile(here/'Gerbers-only.zip','w',zipfile.ZIP_DEFLATED) as artwork:
@@ -120,7 +135,7 @@ def build(tmp):
     with zipfile.ZipFile(here/'R026-QUOTE-ONLY.zip','w',zipfile.ZIP_DEFLATED) as z:
         for f in sorted(plots.iterdir()):
             z.write(f,'Gerbers/'+f.name)
-        for name in ['README.md','Gerbers-only.zip','JLC-BOM.csv','Match.csv','Quote-BOM.csv','Quote-CPL.csv','Excluded.csv','candidates.csv']:
+        for name in ['README.md','Availability.csv','Supply-review.csv','Sourcing.md','Gerbers-only.zip','JLC-BOM.csv','Match.csv','Quote-BOM.csv','Quote-CPL.csv','Excluded.csv','candidates.csv']:
             z.write(here/name,name)
         for file in ['Pilot.md','Rail-budget.csv','Test-points.csv','Buck.md','Buck-screen.csv']:
             z.write(root/file,file)
