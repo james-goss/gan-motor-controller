@@ -407,16 +407,16 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 044,RT1,Trip and telemetry,10k NTC,Resistor_SMD:R_0402_1005Metric,Proposed
 044,U10,FPGA IO,XC7S25-1CSGA225I,Package_BGA:Xilinx_CSGA225,Proposed
 044,U101,Phase U half-bridge,LMG2100R044,gan_power:TI_VQFN-17_RAR0017B,Proposed
-044,U102,Phase U half-bridge,SN74LVC2G08,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Proposed
+044,U102,Phase U half-bridge,74LVC2G08,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Proposed
 044,U103,Current sensing,INA241A2,Package_SO:VSSOP-8_3x3mm_P0.65mm,Proposed
 044,U20,Current sensing,ADS7853,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,Proposed
 044,U201,Phase V half-bridge,LMG2100R044,gan_power:TI_VQFN-17_RAR0017B,Proposed
-044,U202,Phase V half-bridge,SN74LVC2G08,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Proposed
+044,U202,Phase V half-bridge,74LVC2G08,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Proposed
 044,U203,Current sensing,INA241A2,Package_SO:VSSOP-8_3x3mm_P0.65mm,Proposed
 044,U21,Current sensing,REF3030,Package_TO_SOT_SMD:SOT-23,Proposed
 044,U30,Encoder,AS5047P,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,Proposed
 044,U301,Phase W half-bridge,LMG2100R044,gan_power:TI_VQFN-17_RAR0017B,Proposed
-044,U302,Phase W half-bridge,SN74LVC2G08,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Proposed
+044,U302,Phase W half-bridge,74LVC2G08,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Proposed
 044,U40,Power input,LMR16006X,Package_TO_SOT_SMD:SOT-23-6,Proposed
 044,U41,Power input,MAX40200,Package_TO_SOT_SMD:SOT-23-5,Proposed
 044,U42,Logic rails,TPS562242,Package_TO_SOT_SMD:SOT-563,Proposed

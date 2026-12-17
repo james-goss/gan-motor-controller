@@ -1,5 +1,7 @@
 # Rev J placement and routing
 
+**R044 update.** Use the [new export and build notes](rfq044/README.md). Earlier layer plots and comparisons below predate the larger holes, ENABLE detour and parallel input copper. Route-lengths.csv uses the updated artwork.
+
 **[Current PWM assignments, USB study, surge limits and thermal qualification](Qualification.md)**
 
 [Layer plots](Routing.pdf) · [Lengths and via counts](Route-lengths.csv) · [Return projections](Return-screen.csv) · [Mechanical checks](geometry.txt)

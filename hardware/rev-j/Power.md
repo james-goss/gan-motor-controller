@@ -29,14 +29,14 @@ Confirm what the motor vendor means by 36 V. A winding requiring 36 V line-to-li
 
 | 15 A DC model, 100 °C copper | R026 | R044 |
 |---|---:|---:|
-| Positive feed before shunt | 1.040 mΩ | 1.040 mΩ |
-| BUS to grouped bridge inputs | 2.293 mΩ | 2.221 mΩ |
-| Grouped power grounds to J1 | 0.708 mΩ | 0.600 mΩ |
+| Positive feed before shunt | 1.040 mΩ | 0.800 mΩ |
+| BUS to grouped bridge inputs | 2.293 mΩ | 1.329 mΩ |
+| Grouped power grounds to J1 | 0.708 mΩ | 0.305 mΩ |
 | R1 nominal | 1 mΩ | 1 mΩ |
-| Total drop | 75.6 mV | 72.9 mV |
-| Total dissipation | 1.134 W | 1.094 W |
+| Total drop | 75.6 mV | 51.5 mV |
+| Total dissipation | 1.134 W | 0.773 W |
 
-[Export](export_dc.py) and [solver](dc_loss.py) use filled zones, tracks, lands, 35/17.5 µm outer/inner copper and 20 µm barrel plating. The 0.075 mm mesh ties like bridge contacts together ideally and assumes equipotential J1 pads. This optimistic spreading estimate omits mating contacts, solder, capacitor currents, unequal PWM loads and current crowding within lands. Repeat with actual stack and measure each branch. Specify R1 with margin above its 225 mW DC loss, Kelvin pickup, pulse rating and temperature coefficient.
+[Export](export_dc.py) and [solver](dc_loss.py) use filled zones, tracks, lands, 35/17.5 µm outer/inner copper on R026 and 35/35 µm on R044 and 20 µm barrel plating. The 0.075 mm mesh ties like bridge contacts together ideally and assumes equipotential J1 pads. This optimistic spreading estimate omits mating contacts, solder, capacitor currents, unequal PWM loads and current crowding within lands. Repeat with actual stack and measure each branch. Specify R1 with margin above its 225 mW DC loss, Kelvin pickup, pulse rating and temperature coefficient.
 
 At V33 = 3.3 V, U5 gives 1.65 V at zero. Each variant gives 1.95 V at +15 A and 1.35 V at −15 A with nominal hardware trips at ±19.83 A. A slow telemetry loop cannot establish RMS limits. Use synchronous phase samples and PWM duties to estimate inverter input, reconcile with measured DC current and implement separate battery, phase, temperature and stall limits before commissioning. No control firmware is included.
 

@@ -81,7 +81,7 @@ def main():
     for v, phases in data.items():
         for ph, paths in phases.items():
             for pitch in [.10, .05, .025]:
-                for inner in [0, .0175]:
+                for inner in ([0, .0175, .035] if v=='044' else [0, .0175]):
                     parts = [solve(path, pitch, inner) for path in paths]
                     r = sum(x[0] for x in parts)
                     values = [parts[0][0], parts[1][0] if len(parts)>1 else 0, r,

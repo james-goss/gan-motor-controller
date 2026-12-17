@@ -12,17 +12,16 @@ C70285,SN74LVC1G74DCUR,U6,1,5,0.6034,3.017,JLC listing estimate,22003,expand,htt
 C33002,TPS3700DDCR,U55,1,2,1.5076,3.0152,quote retained,10534,expand,https://jlcpcb.com/partdetail/C33002
 C2843335,W25Q16JVUXIQ,U45,1,2,1.4653,2.9306,quote retained,3339,expand,https://jlcpcb.com/partdetail/C2843335
 C3025063,USB4105-GF-A-060,J3,1,2,1.4556,2.9112,JLC listing estimate,2483,expand,https://jlcpcb.com/partdetail/C3025063
-C91875,SN74LVC2G08DCUR,U102 U202 U302,3,6,0.4696,2.8176,JLC listing estimate,3163,expand,https://jlcpcb.com/partdetail/C91875
-C3876882,GRM21BD72A225ME01L,C40,1,5,0.5318,2.659,quote retained,1742,expand,https://jlcpcb.com/partdetail/C3876882
 C38423,REF3030AIDBZR,U21,1,5,0.4814,2.407,quote retained,120672,expand,https://jlcpcb.com/partdetail/C38423
 C37593,ADS1115IDGSR,U49,1,2,1.1759,2.3518,quote retained,52956,expand,https://jlcpcb.com/partdetail/C37593
 C149567,WSL25121L000FEA18,R1 R110 R210,3,10,0.1858,1.858,quote retained,10730,expand,https://jlcpcb.com/partdetail/C149567
 C437136,O32100000153350,Y1,1,2,0.9026,1.8052,quote retained,2967,expand,https://jlcpcb.com/partdetail/C437136
 C2042973,SRN4018TA-220M,L40,1,5,0.3399,1.6995,JLC listing estimate,37,expand,https://jlcpcb.com/partdetail/C2042973
-C3234119,TCAN1044AVDRBRQ1,U48,1,2,0.6506,1.3012,quote retained,43675,expand,https://jlcpcb.com/partdetail/C3234119
+C2981733,GRM21BD72A225KE01L,C40,1,5,0.3113,1.5565,JLC listing estimate,107560,expand,https://jlcpcb.com/partdetail/C2981733
+C3234119,TCAN1044AVDRBRQ1,U48,1,2,0.6489,1.2978,JLC listing estimate,43675,expand,https://jlcpcb.com/partdetail/C3234119
 C963430,TPS7A2018PDBVR,U44,1,5,0.2463,1.2315,quote retained,33240,expand,https://jlcpcb.com/partdetail/C963430
 C87080,LMR16006XDDCR,U40,1,2,0.5286,1.0572,JLC listing estimate,47243,expand,https://jlcpcb.com/partdetail/C87080
-C511042,VLMB1500-GS08,D13,1,5,0.1996,0.998,quote retained,8745,expand,https://jlcpcb.com/partdetail/C511042
+C548572,74LVC2G08DC-Q100H,U102 U202 U302,3,6,0.1669,1.0014,JLC listing estimate,2709,expand,https://jlcpcb.com/partdetail/C548572
 C2682775,X32258MOB4SI,Y2,1,5,0.195,0.975,quote retained,340542,expand,https://jlcpcb.com/partdetail/C2682775
 C45783,CL21A226MAQNNNE,C41 C66 C67 C68 C69,5,14,0.062,0.868,quote retained,4488663,base,https://jlcpcb.com/partdetail/C45783
 C7300906,MCASH168SC7224KTCA01,C106 C206 C306,3,10,0.0851,0.851,quote retained,10225,expand,https://jlcpcb.com/partdetail/C7300906
@@ -30,7 +29,7 @@ C190095,RT0402BRD0710KL,R125 R126 R131 R51 R70 R85 R87,7,40,0.021,0.84,quote ret
 C315993,SMBJ43A,D1,1,5,0.1659,0.8295,quote retained,8611,expand,https://jlcpcb.com/partdetail/C315993
 C7519,USBLC6-2SC6,U47,1,5,0.1611,0.8055,quote retained,18025,expand,https://jlcpcb.com/partdetail/C7519
 C431092,XT30PW-M30.G.Y,J1,1,2,0.3822,0.7644,quote retained,97405,expand,https://jlcpcb.com/partdetail/C431092
-C19272253,TPS562242DRLR,U42 U43,2,5,0.1349,0.6745,quote retained,24936,expand,https://jlcpcb.com/partdetail/C19272253
+C19272253,TPS562242DRLR,U42 U43,2,5,0.1347,0.6735,JLC listing estimate,24936,expand,https://jlcpcb.com/partdetail/C19272253
 C17024,CL21A106KPFNNNE,C62 C63 C72 C73,4,40,0.0165,0.66,quote retained,160609,expand,https://jlcpcb.com/partdetail/C17024
 C852659,RT0402BRD07240KL,R69,1,20,0.0287,0.574,quote retained,3257,expand,https://jlcpcb.com/partdetail/C852659
 C2088574,TNPW040231K2BEED,R84,1,5,0.1088,0.544,quote retained,7618,expand,https://jlcpcb.com/partdetail/C2088574
@@ -41,7 +40,7 @@ C852841,RT0402BRD0754K9L,R132 R133 R50,3,20,0.0253,0.506,quote retained,28223,ex
 C852624,RT0402BRD071KL,R134,1,20,0.0253,0.506,quote retained,770309,expand,https://jlcpcb.com/partdetail/C852624
 C98374,SPH202012H1R0MT,L43,1,6,0.0827,0.4962,quote retained,1401,expand,https://jlcpcb.com/partdetail/C98374
 C98376,SPH202012H2R2MT,L42,1,6,0.0801,0.4806,quote retained,573,expand,https://jlcpcb.com/partdetail/C98376
-C130719,NCD0402R1,D14,1,12,0.0397,0.4764,quote retained,268093,expand,https://jlcpcb.com/partdetail/C130719
+C375439,E6X0402QBAC1UDA,D13,1,20,0.0231,0.462,JLC listing estimate,2852,expand,https://jlcpcb.com/partdetail/C375439
 C852711,RT0402BRD072KL,R120 R124,2,20,0.0202,0.404,quote retained,166274,expand,https://jlcpcb.com/partdetail/C852711
 C2984407,ARG02BTC1053,R130,1,20,0.0201,0.402,quote retained,9448,expand,https://jlcpcb.com/partdetail/C2984407
 C77131,NCP15XH103F03RC,RT1,1,20,0.0165,0.33,quote retained,298890,expand,https://jlcpcb.com/partdetail/C77131
@@ -50,6 +49,7 @@ C123900,DS110W,D5,1,15,0.0215,0.3225,JLC listing estimate,55820,expand,https://j
 C281776,RT0402BRD072K37L,R137 R64,2,12,0.0249,0.2988,quote retained,10302,expand,https://jlcpcb.com/partdetail/C281776
 C7666,SN74LVC1G08DBVR,U7,1,6,0.0485,0.291,quote retained,211834,expand,https://jlcpcb.com/partdetail/C7666
 C965791,XL-1005UOC,D10,1,20,0.0142,0.284,quote retained,137557,expand,https://jlcpcb.com/partdetail/C965791
+C21260817,YLED0402R,D14,1,20,0.0142,0.284,JLC listing estimate,6259,expand,https://jlcpcb.com/partdetail/C21260817
 C1525,CL05B104KO5NNNC,C1001 C1002 C1003 C1004 C1005 C1006 C1007 C1008 C1009 C101 C1010 C1011 C1012 C1013 C1014 C1015 C1016 C1017 C1018 C1019 C1020 C103 C108 C111 C131 C201 C203 C208 C211 C30 C301 C303 C308 C50 C64 C65 C74 C75 C77 C79 C80 C81 C84 C85 C88 C89 C90 C91 C92 C95 C97,51,132,0.0021,0.2772,quote retained,31282457,base,https://jlcpcb.com/partdetail/C1525
 C19666,CL10A475KO8NNNC,C1021 C1022,2,20,0.0135,0.27,quote retained,3376134,base,https://jlcpcb.com/partdetail/C19666
 C52923,CL05A105KA5NQNC,C102 C20 C202 C302 C31 C51 C52 C53 C70 C71 C76,11,48,0.0046,0.2208,quote retained,11320217,base,https://jlcpcb.com/partdetail/C52923

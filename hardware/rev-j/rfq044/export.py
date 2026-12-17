@@ -1,7 +1,7 @@
 """Create review-only R044 fabrication and placement files using KiCad CLI."""
-import math, csv, hashlib, json, os, subprocess, tempfile, zipfile
+import math, csv, re, json, os, subprocess, tempfile, zipfile
 from pathlib import Path
-from collections import defaultdict
+import runpy
 
 here = Path(__file__).resolve().parent
 root = here.parent
@@ -43,10 +43,14 @@ def export(tmp):
 import cmath
 def build(tmp):
     plots=export(tmp)
+    drill=next(plots.glob('*-PTH.drl')).read_text()
+    assert min(map(float,re.findall(r'T\d+C([\d.]+)',drill)))==.30
+    assert board.read_text().count('(thickness 0.035)')>=6
     parts={r['Reference']:r for r in rows(root/'Parts.csv') if r['Variant']=='044' and r['Assembly']=='Proposed'}
     sources={ref:r['LCSC Part #'] for r in rows(here/'JLC-BOM.csv') for ref in r['Designator'].split(',')}
     assert len(parts)==207 and parts.keys()==sources.keys()
     assert all(sources['U'+n+'01']=='C22453052' for n in '123')
+    assert all(sources['U'+n+'02']=='C548572' for n in '123')
     offsets={r['Code']:int(r['CCW']) for r in rows(here/'Offsets.csv')}
     cpl=[]
     review=[]
@@ -72,3 +76,4 @@ def build(tmp):
 if __name__=='__main__':
     with tempfile.TemporaryDirectory() as folder:
         build(Path(folder))
+        runpy.run_path(str(here/'options.py'))
