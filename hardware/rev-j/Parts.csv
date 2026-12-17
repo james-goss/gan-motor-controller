@@ -200,7 +200,7 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 026,U42,Logic rails,TPS562242,Package_TO_SOT_SMD:SOT-563,Proposed
 026,U43,Logic rails,TPS562242,Package_TO_SOT_SMD:SOT-563,Proposed
 026,U44,Logic rails,TPS7A2018,Package_TO_SOT_SMD:SOT-23-5,Proposed
-026,U45,FPGA config,W25Q64JV,Package_SON:Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm,Proposed
+026,U45,FPGA config,W25Q16JVUXIQ,Package_SON:Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm,Proposed
 026,U46,USB and JTAG,CH347F,Package_DFN_QFN:QFN-28-1EP_4x4mm_P0.4mm_EP2.4x2.4mm,Proposed
 026,U47,USB and JTAG,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,Proposed
 026,U48,CAN and LEDs,TCAN1044AVDRBRQ1,Package_SON:VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm,Proposed
@@ -415,7 +415,7 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 044,U42,Logic rails,TPS562242,Package_TO_SOT_SMD:SOT-563,Proposed
 044,U43,Logic rails,TPS562242,Package_TO_SOT_SMD:SOT-563,Proposed
 044,U44,Logic rails,TPS7A2018,Package_TO_SOT_SMD:SOT-23-5,Proposed
-044,U45,FPGA config,W25Q64JV,Package_SON:Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm,Proposed
+044,U45,FPGA config,W25Q16JVUXIQ,Package_SON:Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm,Proposed
 044,U46,USB and JTAG,CH347F,Package_DFN_QFN:QFN-28-1EP_4x4mm_P0.4mm_EP2.4x2.4mm,Proposed
 044,U47,USB and JTAG,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,Proposed
 044,U48,CAN and LEDs,TCAN1044AVDRBRQ1,Package_SON:VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm,Proposed

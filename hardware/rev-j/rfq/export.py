@@ -65,7 +65,7 @@ def spec(ref, value):
     if ref.startswith('D'):
         return 'Check polarity, ratings and exact package'
     if ref=='U45':
-        return 'HOLD for flash density and land pattern approval'
+        return '16 Mbit single image. Verify EP, rotation and programmer'
     return 'Verify full suffix, pin 1, lands and stock'
 
 def build(tmp):

@@ -19,6 +19,25 @@ mapping = [('B','D8','R6',14), ('A','D7','R7',13), ('CLK','C6','R8',12),
            ('CS','D11','R9',11), ('DI','C7','R10',10)]
 for v in ('026','044'):
     a,b = pins(old,v),pins(root,v)
+    changes = [('V_H','M4','R12')] if v=='026' else [('V_L','M3','R11'),('W_L','M2','R13')]
+    assert {k for k in a.keys() | b.keys() if a.get(k)!=b.get(k)} == {
+        ('U10',ball) for _,src,dst in changes for ball in (src,dst)}
+    for signal,src,dst in changes:
+        assert a['U10',src]==b['U10',dst]=='/PWM.'+signal
+        assert b['U10',src].startswith('unconnected-') and a['U10',dst].startswith('unconnected-')
+    constraints=(root/v/'pwm.xdc').read_text().splitlines()
+    assert len(constraints)==7
+    for phase,gate in zip('UVW',('U102','U202','U302')):
+        for side,pin in [('H','1'),('L','5')]:
+            signal=phase+'_'+side
+            ball,=[k for (ref,k),net in b.items() if ref=='U10' and net=='/PWM.'+signal]
+            assert b[gate,pin]=='/PWM.'+signal
+            assert any('PACKAGE_PIN '+ball+' ' in line and 'pwm_'+signal.lower()+']' in line for line in constraints)
+    assert [b['U10',k] for k in ('M6','N5','M5')]==['GND','GND','V33']
+    for pin,ball in [('1','L11'),('2','H15'),('5','H14'),('6','F5')]:
+        assert b['U45',pin]==b['U10',ball]
+    assert all(b['U45',pin]=='V33' for pin in ('3','7','8'))
+    assert b['U45','4']==b['U45','9']=='GND'
     def population(folder):
         groups=rows(folder/v/'Assembly-groups.csv')
         refs=set()
@@ -60,6 +79,7 @@ for v in ('026','044'):
     assert len(bank)==10
     assert all(row['Assembly']=='Proposed' for row in rows(root/'Parts.csv')
                if row['Variant']==v and row['Reference'] in bank)
+    assert parts['U45']=='W25Q16JVUXIQ'
     assert parts['U40']=='LMR16006X' and parts['D1']=='SMBJ43A'
     assert all('100V' in parts[k] for (k,i),net in b.items()
                if k.startswith('C') and net=='BUS')
@@ -79,3 +99,18 @@ for v in ('026','044'):
     ladder=[r(i) for i in range(120,125)]
     print('Phase comparator references (V)',*(round(3*sum(ladder[i:])/sum(ladder),3)
           for i in range(1,5)))
+
+# Keep the separate 0.20 mm screen strict, including the identities of residual gaps.
+import re
+for v in ('026','044'):
+    gaps=[r for r in rows(root/'Clearance.csv') if r['Variant']==v]
+    expected={(ref,pair) for ref in ('U5','U103','U203') for pair in ((1,2),(7,8))}
+    for gap in gaps:
+        pads=[re.fullmatch(r'Pad (\d+) \[.*\] of (U\d+) on B.Cu',gap[k]) for k in ('Item A','Item B')]
+        assert all(pads) and pads[0][2]==pads[1][2] and float(gap['Gap mm'])>=.15, gap
+        expected.remove((pads[0][2],tuple(sorted(int(p[1]) for p in pads))))
+    assert not expected,expected
+    returns=rows(root/'Return-screen.csv')
+    usb=[r for r in returns if r['variant']==v and r['net'] in ['/USB and JTAG/DM','/USB and JTAG/DP']]
+    assert len(usb)==2 and all(float(r['off_plane_mm2'])==0 for r in usb)
+    print(v,'USB outer returns and six known package gaps checked')

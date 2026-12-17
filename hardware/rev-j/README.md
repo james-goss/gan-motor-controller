@@ -1,5 +1,7 @@
 # Rev J · Rear-mounted GaN drive
 
+**[Current PWM assignments, USB study, surge limits and thermal qualification](Qualification.md)**
+
 [Prototype quote package](rfq/README.md) · [R026 review ZIP](rfq/R026-QUOTE-ONLY.zip) · [Candidate sources](rfq/candidates.csv)
 
 **Design review only.** Both KiCad projects have connected schematics and placement on a 55 mm, six-layer PCB. Both have a dedicated ground and four-layer phase routing revision. **[10S · 36 V nominal · 42 V full · 15 A continuous DC input target](Power.md)** requires external surge and regenerative protection, independent current limiting and thermal qualification. See the [copper views and signal measurements](Routing.pdf) and [routing review](Routing.md). Do not fabricate, order a production BOM or energise these files.
@@ -23,7 +25,7 @@ Open the project from its complete folder. The root sheet links to 13 circuits. 
 
 ## Changes from Rev I
 
-[Rev I](../rev-i/) and Rev J have identical pin assignments and assembly populations. The shunts now sit in line with the motor pads. [Compare copper losses](Phase-loss.md) and [review every routed net](Routing-audit.csv). The crystal capacitors and several signal routes also changed. Use the new placement files.
+[Rev I](../rev-i/) and Rev J have the same fitted references. U45 now uses 16 Mbit flash. The PWM pin assignments changed. Use the correct variant constraints. The shunts now sit in line with the motor pads. [Compare copper losses](Phase-loss.md) and [review every routed net](Routing-audit.csv). The crystal capacitors and several signal routes also changed. Use the new placement files.
 
 ![Rear copper before and after](renders/shunt-comparison.png)
 
@@ -65,6 +67,7 @@ python3 check_fpga_power.py
 python3 route_metrics.py
 python3 audit_routes.py
 python3 drill_screen.py
+python3 clearance_screen.py
 python3 check_revision.py
 python3 export_courtyards.py
 python3 verify.py

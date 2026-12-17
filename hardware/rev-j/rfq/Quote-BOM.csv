@@ -72,5 +72,5 @@ TPS562242DRLR,"U42,U43",SOT-563,,2,TPS562242,"Verify full suffix, pin 1, lands a
 TPS7A2018PDBVR,U44,SOT-23-5,C963430,1,TPS7A2018,"Verify full suffix, pin 1, lands and stock"
 USB4105-GF-A,J3,USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,C3020560,1,USB-C,"Verify full suffix, pin 1, lands and stock"
 USBLC6-2SC6,U47,SOT-23-6,C7519,1,USBLC6-2SC6,"Verify full suffix, pin 1, lands and stock"
-W25Q64JV,U45,Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm,,1,W25Q64JV,HOLD for flash density and land pattern approval
+W25Q16JVUXIQ,U45,Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm,C2843335,1,W25Q16JVUXIQ,"16 Mbit single image. Verify EP, rotation and programmer"
 XC7S25-1CSGA225I,U10,Xilinx_CSGA225,C1521710,1,XC7S25-1CSGA225I,"Verify full suffix, pin 1, lands and stock"
