@@ -1,4 +1,6 @@
-# R026 auxiliary rail
+# LM5017 auxiliary rail for R026 and R044
+
+The allocation below is for R026. Recheck the R044 gate load at the selected switching frequency and the FPGA load with the implemented design. R044 uses 1% UVLO resistors. At fixed 1.225 V the resistor-only rising range is 22.84–23.72 V before bias, reference and temperature effects.
 
 U40 is the [TI LM5017SD/NOPB](https://www.ti.com/lit/ds/symlink/lm5017.pdf) synchronous 100 V converter. C42 bypasses VIN on top, C40 supplies local bulk on the reverse, C43 bypasses VCC and C50 bootstraps the high side. R53/R54 set an approximate 23.28 V rising threshold before bias effects. The board still requires external energy management and battery protection.
 

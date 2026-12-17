@@ -124,17 +124,21 @@
 <rect x="-0.575" y="-1.35" width="1.15" height="2.7" transform="translate(-22.705 1.86) rotate(0.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
 <rect x="-0.575" y="-1.35" width="1.15" height="2.7" transform="translate(-25.655 1.86) rotate(0.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
 </g>
-<g><title>C40 / CPL 90.0°</title>
-<rect x="-0.5" y="-0.725" width="1.0" height="1.45" transform="translate(-21.64 -4.85) rotate(90.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
-<rect x="-0.5" y="-0.725" width="1.0" height="1.45" transform="translate(-21.64 -6.75) rotate(90.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
+<g><title>C40 / CPL 270.0°</title>
+<rect x="-0.5" y="-0.725" width="1.0" height="1.45" transform="translate(-19.85 -6.89) rotate(270.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
+<rect x="-0.5" y="-0.725" width="1.0" height="1.45" transform="translate(-19.85 -4.99) rotate(270.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
 </g>
 <g><title>C41 / CPL 90.0°</title>
 <rect x="-0.5" y="-0.725" width="1.0" height="1.45" transform="translate(-6.22 -5.9) rotate(90.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
 <rect x="-0.5" y="-0.725" width="1.0" height="1.45" transform="translate(-6.22 -7.8) rotate(90.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
 </g>
-<g><title>C50 / CPL 0.0°</title>
-<rect x="-0.28" y="-0.31" width="0.56" height="0.62" transform="translate(-18.38 -8.1) rotate(180.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
-<rect x="-0.28" y="-0.31" width="0.56" height="0.62" transform="translate(-17.42 -8.1) rotate(180.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
+<g><title>C44 / CPL 180.0°</title>
+<rect x="-0.28" y="-0.31" width="0.56" height="0.62" transform="translate(-12.92 -4.67) rotate(0.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
+<rect x="-0.28" y="-0.31" width="0.56" height="0.62" transform="translate(-13.88 -4.67) rotate(0.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
+</g>
+<g><title>C45 / CPL 180.0°</title>
+<rect x="-0.28" y="-0.31" width="0.56" height="0.62" transform="translate(-13.04 -7.32) rotate(0.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
+<rect x="-0.28" y="-0.31" width="0.56" height="0.62" transform="translate(-14.0 -7.32) rotate(0.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
 </g>
 <g><title>C51 / CPL 180.0°</title>
 <rect x="-0.28" y="-0.31" width="0.56" height="0.62" transform="translate(15.98 -2.8) rotate(0.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
@@ -221,8 +225,8 @@
 <rect x="-1.25" y="-1.15" width="2.5" height="2.3" transform="translate(-19.58 2.15) rotate(270.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
 </g>
 <g><title>L40 / CPL 0.0°</title>
-<rect x="-0.75" y="-1.8" width="1.5" height="3.6" transform="translate(-11.455 -6.85) rotate(180.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
-<rect x="-0.75" y="-1.8" width="1.5" height="3.6" transform="translate(-8.405 -6.85) rotate(180.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
+<rect x="-0.49" y="-1.85" width="0.98" height="3.7" transform="translate(-11.115 -6.78) rotate(180.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
+<rect x="-0.49" y="-1.85" width="0.98" height="3.7" transform="translate(-8.745 -6.78) rotate(180.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
 </g>
 <g><title>L42 / CPL 0.0°</title>
 <rect x="-0.325" y="-1.0" width="0.65" height="2.0" transform="translate(10.775 -12.45) rotate(180.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
@@ -268,13 +272,29 @@
 <rect x="-0.27" y="-0.32" width="0.54" height="0.64" transform="translate(-6.28343 4.91757) rotate(48.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
 <rect x="-0.27" y="-0.32" width="0.54" height="0.64" transform="translate(-6.96594 4.15957) rotate(48.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
 </g>
-<g><title>R50 / CPL 90.0°</title>
-<rect x="-0.27" y="-0.32" width="0.54" height="0.64" transform="translate(-16.2 -7.89) rotate(90.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
-<rect x="-0.27" y="-0.32" width="0.54" height="0.64" transform="translate(-16.2 -8.91) rotate(90.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
+<g><title>R50 / CPL 180.0°</title>
+<rect x="-0.27" y="-0.32" width="0.54" height="0.64" transform="translate(-13.0 -8.28) rotate(0.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
+<rect x="-0.27" y="-0.32" width="0.54" height="0.64" transform="translate(-14.02 -8.28) rotate(0.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
 </g>
 <g><title>R51 / CPL 90.0°</title>
-<rect x="-0.27" y="-0.32" width="0.54" height="0.64" transform="translate(-14.6 -7.89) rotate(90.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
-<rect x="-0.27" y="-0.32" width="0.54" height="0.64" transform="translate(-14.6 -8.91) rotate(90.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
+<rect x="-0.27" y="-0.32" width="0.54" height="0.64" transform="translate(-14.99 -7.71) rotate(90.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
+<rect x="-0.27" y="-0.32" width="0.54" height="0.64" transform="translate(-14.99 -8.73) rotate(90.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
+</g>
+<g><title>R52 / CPL 180.0°</title>
+<rect x="-0.4" y="-0.475" width="0.8" height="0.95" transform="translate(-16.335 -8.56) rotate(0.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
+<rect x="-0.4" y="-0.475" width="0.8" height="0.95" transform="translate(-17.985 -8.56) rotate(0.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
+</g>
+<g><title>R53 / CPL 0.0°</title>
+<rect x="-0.4" y="-0.475" width="0.8" height="0.95" transform="translate(-17.985 -6.92) rotate(180.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
+<rect x="-0.4" y="-0.475" width="0.8" height="0.95" transform="translate(-16.335 -6.92) rotate(180.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
+</g>
+<g><title>R54 / CPL 180.0°</title>
+<rect x="-0.27" y="-0.32" width="0.54" height="0.64" transform="translate(-16.32 -5.38) rotate(0.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
+<rect x="-0.27" y="-0.32" width="0.54" height="0.64" transform="translate(-17.34 -5.38) rotate(0.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
+</g>
+<g><title>R55 / CPL 180.0°</title>
+<rect x="-0.4" y="-0.475" width="0.8" height="0.95" transform="translate(-13.125 -5.93) rotate(0.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
+<rect x="-0.4" y="-0.475" width="0.8" height="0.95" transform="translate(-14.775 -5.93) rotate(0.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
 </g>
 <g><title>R62 / CPL 90.0°</title>
 <rect x="-0.27" y="-0.32" width="0.54" height="0.64" transform="translate(6.1 0.51) rotate(90.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
@@ -406,14 +426,6 @@
 <rect x="-0.625" y="-0.175" width="1.25" height="0.35" transform="translate(-8.47966 5.75125) rotate(48.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
 <rect x="-0.625" y="-0.175" width="1.25" height="0.35" transform="translate(-8.85123 6.08582) rotate(48.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
 </g>
-<g><title>U40 / CPL 180.0°</title>
-<rect x="-0.6625" y="-0.3" width="1.325" height="0.6" transform="translate(-19.5075 -6.75) rotate(180.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
-<rect x="-0.6625" y="-0.3" width="1.325" height="0.6" transform="translate(-19.5075 -5.8) rotate(180.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
-<rect x="-0.6625" y="-0.3" width="1.325" height="0.6" transform="translate(-19.5075 -4.85) rotate(180.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
-<rect x="-0.6625" y="-0.3" width="1.325" height="0.6" transform="translate(-17.2325 -4.85) rotate(180.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
-<rect x="-0.6625" y="-0.3" width="1.325" height="0.6" transform="translate(-17.2325 -5.8) rotate(180.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
-<rect x="-0.6625" y="-0.3" width="1.325" height="0.6" transform="translate(-17.2325 -6.75) rotate(180.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
-</g>
 <g><title>U42 / CPL 90.0°</title>
 <rect x="-0.3375" y="-0.175" width="0.675" height="0.35" transform="translate(8.8125 -11.95) rotate(0.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
 <rect x="-0.3375" y="-0.175" width="0.675" height="0.35" transform="translate(8.8125 -12.45) rotate(0.0)" fill="#5c8191" stroke="#97aeba" stroke-width=".025"/>
@@ -534,9 +546,10 @@
 <text transform="translate(-9.347487999999998 7.3131699999999995) rotate(48.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#6cf9ed">C308</text>
 <text transform="translate(-1.2000000000000028 3.5) rotate(0.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">C31</text>
 <text transform="translate(-24.180000000000007 1.8599999999999994) rotate(0.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">C4</text>
-<text transform="translate(-21.639999000000003 -5.799999999999997) rotate(-90.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">C40</text>
+<text transform="translate(-19.849999999999994 -5.939999999999998) rotate(-90.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">C40</text>
 <text transform="translate(-6.219999999999999 -6.849999999999994) rotate(-90.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">C41</text>
-<text transform="translate(-17.900000000000006 -8.099999999999994) rotate(0.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">C50</text>
+<text transform="translate(-13.400000000000006 -4.670000000000002) rotate(0.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">C44</text>
+<text transform="translate(-13.519999999999996 -7.319999999999993) rotate(0.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">C45</text>
 <text transform="translate(15.5 -2.799999999999997) rotate(0.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">C51</text>
 <text transform="translate(-12.487033999999994 -16.722167) rotate(-36.75)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#6cf9ed">C52</text>
 <text transform="translate(8.099999999999994 -9.099999999999994) rotate(0.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">C62</text>
@@ -559,7 +572,7 @@
 <text transform="translate(7.099999999999994 -1.5999999999999943) rotate(-90.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">C95</text>
 <circle cx="-19.58" cy="-2.15" r=".17" fill="#ffa338"/>
 <text transform="translate(-19.58 0.0) rotate(-90.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">D1</text>
-<text transform="translate(-9.930000000000007 -6.849999999999994) rotate(0.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">L40</text>
+<text transform="translate(-9.930000000000007 -6.780000000000001) rotate(0.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">L40</text>
 <text transform="translate(11.450000000000003 -12.450000000000003) rotate(0.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">L42</text>
 <text transform="translate(11.450000000000003 -16.200000000000003) rotate(0.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">L43</text>
 <text transform="translate(6.624688000000006 4.538570000000007) rotate(-48.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#6cf9ed">R101</text>
@@ -571,8 +584,12 @@
 <text transform="translate(-14.700000000000003 15.349999999999994) rotate(60.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#6cf9ed">R210</text>
 <text transform="translate(-5.206187999999997 6.113969999999995) rotate(48.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#6cf9ed">R301</text>
 <text transform="translate(-6.624688000000006 4.538570000000007) rotate(48.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#6cf9ed">R302</text>
-<text transform="translate(-16.200000000000003 -8.400000000000006) rotate(-90.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">R50</text>
-<text transform="translate(-14.599999999999994 -8.400000000000006) rotate(-90.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">R51</text>
+<text transform="translate(-13.510000000000005 -8.280000000000001) rotate(0.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">R50</text>
+<text transform="translate(-14.989999999999995 -8.219999999999999) rotate(-90.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">R51</text>
+<text transform="translate(-17.159999999999997 -8.560000000000002) rotate(0.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">R52</text>
+<text transform="translate(-17.159999999999997 -6.920000000000002) rotate(0.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">R53</text>
+<text transform="translate(-16.83 -5.3799999999999955) rotate(0.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">R54</text>
+<text transform="translate(-13.950000000000003 -5.930000000000007) rotate(0.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">R55</text>
 <text transform="translate(6.099999999999994 0.0) rotate(-90.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">R62</text>
 <text transform="translate(24.200000000000003 3.200000000000003) rotate(-90.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">R67</text>
 <text transform="translate(21.799999999999997 5.799999999999997) rotate(0.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">R68</text>
@@ -601,8 +618,6 @@
 <text transform="translate(-0.0 0.0) rotate(-90.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">U30</text>
 <circle cx="-6.97766" cy="8.16662" r=".17" fill="#ffa338"/>
 <text transform="translate(-7.3570880000000045 6.624369999999999) rotate(-42.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#6cf9ed">U302</text>
-<circle cx="-19.5075" cy="-6.75" r=".17" fill="#ffa338"/>
-<text transform="translate(-18.370000000000005 -5.799999999999997) rotate(0.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">U40</text>
 <circle cx="8.8125" cy="-11.95" r=".17" fill="#ffa338"/>
 <text transform="translate(8.099999999999994 -12.450000000000003) rotate(-90.0)" y=".115" font-size=".37" stroke="#0d1826" stroke-width=".09" paint-order="stroke" fill="#fff">U42</text>
 <circle cx="8.8125" cy="-15.7" r=".17" fill="#ffa338"/>

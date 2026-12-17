@@ -285,7 +285,11 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 044,C4,Power input,10u 100V,Capacitor_SMD:C_1210_3225Metric,Proposed
 044,C40,Power input,2.2u 100V,Capacitor_SMD:C_0805_2012Metric,Proposed
 044,C41,Power input,22u,Capacitor_SMD:C_0805_2012Metric,Proposed
-044,C50,Power input,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C42,Power input,100n 100V,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C43,Power input,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C44,Power input,3n3,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C45,Power input,100n,Capacitor_SMD:C_0402_1005Metric,Proposed
+044,C50,Power input,10n,Capacitor_SMD:C_0402_1005Metric,Proposed
 044,C51,Power input,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
 044,C52,Power input,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
 044,C53,Power input,1u,Capacitor_SMD:C_0402_1005Metric,Proposed
@@ -327,7 +331,6 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 044,D12,CAN and LEDs,LED 3V3 green,LED_SMD:LED_0402_1005Metric,Proposed
 044,D13,CAN and LEDs,LED heartbeat blue,LED_SMD:LED_0402_1005Metric,Proposed
 044,D14,CAN and LEDs,LED fault red,LED_SMD:LED_0402_1005Metric,Proposed
-044,D5,Power input,100V Schottky 1A,Diode_SMD:D_SOD-123F,Proposed
 044,H1,Power input,M2,MountingHole:MountingHole_2.2mm_M2_Pad,Board feature
 044,H2,Power input,M2,MountingHole:MountingHole_2.2mm_M2_Pad,Board feature
 044,H3,Power input,M2,MountingHole:MountingHole_2.2mm_M2_Pad,Board feature
@@ -339,14 +342,14 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 044,J4,CAN and LEDs,S3B-PH-K,Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal,Proposed
 044,J7,USB and JTAG,JTAG pogo (TC2030),Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical,Board feature
 044,JP1,CAN and LEDs,120R DNP,Resistor_SMD:R_0402_1005Metric,DNP
-044,L40,Power input,22uH,Inductor_SMD:L_Bourns-SRN4018,Proposed
+044,L40,Power input,22uH,Inductor_SMD:L_Wuerth_MAPI-4020,Proposed
 044,L42,Logic rails,2u2,Inductor_SMD:L_Taiyo-Yuden_MD-2020,Proposed
 044,L43,Logic rails,1u,Inductor_SMD:L_Taiyo-Yuden_MD-2020,Proposed
 044,R1,Power input,1m 2512 DC link,Resistor_SMD:R_2512_6332Metric,Proposed
 044,R10,CAN and LEDs,82k,Resistor_SMD:R_0402_1005Metric,Proposed
 044,R101,Phase U half-bridge,10k,Resistor_SMD:R_0402_1005Metric,Proposed
 044,R102,Phase U half-bridge,10k,Resistor_SMD:R_0402_1005Metric,Proposed
-044,R11,CAN and LEDs,5k6,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R11,CAN and LEDs,4k7,Resistor_SMD:R_0402_1005Metric,Proposed
 044,R110,Phase U half-bridge,1m 2512,Resistor_SMD:R_2512_6332Metric,Proposed
 044,R111,Current sensing,22R,Resistor_SMD:R_0402_1005Metric,Proposed
 044,R12,CAN and LEDs,2k2,Resistor_SMD:R_0402_1005Metric,Proposed
@@ -372,8 +375,12 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 044,R211,Current sensing,22R,Resistor_SMD:R_0402_1005Metric,Proposed
 044,R301,Phase W half-bridge,10k,Resistor_SMD:R_0402_1005Metric,Proposed
 044,R302,Phase W half-bridge,10k,Resistor_SMD:R_0402_1005Metric,Proposed
-044,R50,Power input,54k9,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R50,Power input,30k1,Resistor_SMD:R_0402_1005Metric,Proposed
 044,R51,Power input,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R52,Power input,75k,Resistor_SMD:R_0603_1608Metric,Proposed
+044,R53,Power input,180k,Resistor_SMD:R_0603_1608Metric,Proposed
+044,R54,Power input,10k,Resistor_SMD:R_0402_1005Metric,Proposed
+044,R55,Power input,43k,Resistor_SMD:R_0603_1608Metric,Proposed
 044,R60,Current sensing,0R,Resistor_SMD:R_0402_1005Metric,Proposed
 044,R61,Current sensing,0R,Resistor_SMD:R_0402_1005Metric,Proposed
 044,R62,Encoder,10k,Resistor_SMD:R_0402_1005Metric,Proposed
@@ -417,7 +424,7 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 044,U30,Encoder,AS5047P,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,Proposed
 044,U301,Phase W half-bridge,LMG2100R044,gan_power:TI_VQFN-17_RAR0017B,Proposed
 044,U302,Phase W half-bridge,74LVC2G08,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Proposed
-044,U40,Power input,LMR16006X,Package_TO_SOT_SMD:SOT-23-6,Proposed
+044,U40,Power input,LM5017SD/NOPB,Package_SON:WSON-8-1EP_4x4mm_P0.8mm_EP1.98x3mm,Proposed
 044,U41,Power input,MAX40200,Package_TO_SOT_SMD:SOT-23-5,Proposed
 044,U42,Logic rails,TPS562242,Package_TO_SOT_SMD:SOT-563,Proposed
 044,U43,Logic rails,TPS562242,Package_TO_SOT_SMD:SOT-563,Proposed

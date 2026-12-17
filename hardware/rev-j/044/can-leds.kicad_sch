@@ -1454,7 +1454,7 @@
 )))
 (symbol (lib_id "RevF:R") (at 58.42 118.11 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "acb839a8-fe1c-5015-9b8d-ab876f70ceab")
 (property "Reference" "R11" (at 60.96 116.84 0) (effects (font (size 1.27 1.27)) (justify left)))
-(property "Value" "5k6" (at 60.96 119.38 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "4k7" (at 60.96 119.38 0) (effects (font (size 1.27 1.27)) (justify left)))
 (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 58.42 118.11 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 58.42 118.11 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Description" "Resistor" (at 58.42 118.11 0) (effects (font (size 1.27 1.27)) (hide yes)))

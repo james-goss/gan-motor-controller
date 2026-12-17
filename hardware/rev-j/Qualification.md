@@ -11,10 +11,10 @@ Use exactly one PWM constraints file with [the ADC constraints](adc-interface.xd
 | Variant | Output | U10 ball | Planar branches, mm | Vias |
 |---|---|---|---|---|
 | [R026](026/pwm.xdc) | V high | M4 → R12 | 37.80 → 25.38 | 5 → 4 |
-| [R044](044/pwm.xdc) | V low | M3 → R11 | 35.12 → 30.34 | 3 → 3 |
-| R044 | W low | M2 → R13 | 33.58 → 13.84 | 4 → 1 |
+| [R044](044/pwm.xdc) | V low | M3 → R11 | 35.12 → 22.07 | 3 → 2 |
+| R044 | W low | M2 → R13 | 33.58 → 16.37 | 4 → 2 |
 
-These bank 14 outputs share the 3.3 V bank with the ADC. The R044 V-low path remains a detour at 1.96 times the pad tree. Check simultaneous switching and relative gate delays. [The revision check](check_revision.py) permits only the listed U10 connectivity changes from Rev I and compares the six constraints to the three AND gates. Confirm pin legality, configuration states, pull resistors and timing in Vivado. Verify outputs remain inhibited through power sequencing, programming, brownout and loss of clock. Check commanded and observed dead time at every leg with the power stage inhibited first.
+These bank 14 outputs share the 3.3 V bank with the ADC. The R044 V-low path remains a detour at 1.42 times the pad tree. Check simultaneous switching and relative gate delays. [The revision check](check_revision.py) permits only the listed U10 connectivity changes from Rev I and compares the six constraints to the three AND gates. Confirm pin legality, configuration states, pull resistors and timing in Vivado. Verify outputs remain inhibited through power sequencing, programming, brownout and loss of clock. Check commanded and observed dead time at every leg with the power stage inhibited first.
 
 U45 now targets [W25Q16JVUXIQ](https://jlcpcb.com/partdetail/WinbondElec-W25Q16JVUXIQ/C2843335) in the existing USON footprint. Mode 001 and CCLK, chip select, DI and DO connections were checked against the netlist. The [AMD UG470 table 1-1](https://docs.amd.com/api/khub/documents/FOs3lXmlcWxBhTIFxVKyGA/content#page=10) 9,934,432-bit configuration fits in 16,777,216 bits. Reserve this part for one x1 master SPI image, with JTAG recovery. Two complete images will not fit. Before procurement check the EP, footprint, flash algorithm and actual image length. Validate repeated cold starts and interrupted programming on hardware.
 
@@ -26,7 +26,7 @@ U45 now targets [W25Q16JVUXIQ](https://jlcpcb.com/partdetail/WinbondElec-W25Q16J
 
 ## Surge protection remains a release blocker
 
-R026 uses the [100 V LM5017](Buck.md). The WE-MAPI selection and [5 V allocations](Rail-budget.csv) need confirmation on the first article. Use the [pilot limits](Pilot.md) for initial testing. For the legacy R044 converter only, [TI specifies 60 V operating and 65 V absolute maximum](https://www.ti.com/lit/ds/symlink/lmr16006.pdf#page=4). The [existing D1 clamp](Power.md) can exceed both. Retain a **54 V ceiling at U40 VIN relative to its local ground**, including ringing. A firmware stop cannot absorb stored mechanical energy. A higher-voltage buck alone would still leave the rest of the bus exposed.
+Both use the [100 V LM5017](Buck.md). Measure load and rail transients with USB disconnected. Retain the provisional 54 V system ceiling including ringing. The buck cannot absorb braking energy. Verify external energy management and BMS disconnect protection.
 
 For the instrumented prototype evaluate an external [ODrive Regen Clamp](https://docs.odriverobotics.com/v/latest/hardware/regen-clamp-datasheet.html) adjacent to the drive, downstream of a fused, precharged source. This is a bench candidate. It is physically larger than the controller. Verify battery isolation and BMS opening behaviour independently. Its maximum activation differential of 2.50 V gives 44.50 V with a stiff 42 V source. The existing 43.79–44.85 V trip range overlaps that point. Expect possible latched shutdown on braking. Keep the existing threshold and require deliberate re-arm. Thermal shutdown of the clamp removes the energy sink.
 
@@ -41,7 +41,7 @@ At 42 V, 125 kHz, **15 A DC input and a separate simultaneous 15 A RMS per phase
 | Variant | Drive and shunts | Input path including R1 | Subtotal | With 2 W additional heat | Maximum effective K/W for 30 K rise with allowance |
 |---|---:|---:|---:|---:|---:|
 | R026 | 5.19 W | 1.13 W | 6.33 W | 8.33 W | 3.60 |
-| R044 | 7.48 W | 0.77 W | 8.25 W | 10.25 W | 2.93 |
+| R044 | 7.48 W | 0.81 W | 8.28 W | 10.28 W | 2.92 |
 
 The 2 W allowance is illustrative. Measure regulators, logic, MLCCs, wiring and contacts. The temperatures of the hottest junction and the motor-side boundary need separate treatment. The 30 K rise is a planning budget. Define component and interface limits from the actual ordered parts, maximum stator and ambient conditions, sensor uncertainty and design margin before testing. No phase current limit can be inferred from battery current alone.
 

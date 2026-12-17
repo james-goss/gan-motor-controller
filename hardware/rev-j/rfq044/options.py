@@ -22,7 +22,7 @@ head,*poses=read('JLC-CPL.csv')
 assert omit <= {p[0] for p in poses}
 cpl=[head]+[p for p in poses if p[0] not in omit]
 assert sorted(r for x in reduced[1:] for r in x[1].split(','))==sorted(x[0] for x in cpl[1:])
-assert len(cpl)==191
+assert len(cpl)==198
 save('J7-BOM.csv',reduced)
 save('J7-CPL.csv',cpl)
 prices={x[0]:x for x in read('Batch-prices.csv')[1:]}

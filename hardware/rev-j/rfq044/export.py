@@ -48,7 +48,7 @@ def build(tmp):
     assert board.read_text().count('(thickness 0.035)')>=6
     parts={r['Reference']:r for r in rows(root/'Parts.csv') if r['Variant']=='044' and r['Assembly']=='Proposed'}
     sources={ref:r['LCSC Part #'] for r in rows(here/'JLC-BOM.csv') for ref in r['Designator'].split(',')}
-    assert len(parts)==207 and parts.keys()==sources.keys()
+    assert len(parts)==214 and parts.keys()==sources.keys()
     assert all(sources['U'+n+'01']=='C22453052' for n in '123')
     assert all(sources['U'+n+'02']=='C548572' for n in '123')
     offsets={r['Code']:int(r['CCW']) for r in rows(here/'Offsets.csv')}
@@ -67,7 +67,7 @@ def build(tmp):
         xy+=dict(J4=2-2.45j,J1=4).get(ref,0)*cmath.exp(1j*math.radians(a))
         cpl.append([ref,f'{xy.real:.6f}mm',f'{xy.imag:.6f}mm',p['Side'].title(),rot])
         review.append([ref,code,p['Side'],a,local,rot,'check pin 1' if ref[0] in 'UDYJ' else 'check axis'])
-    assert len(cpl)==207 and {r[0] for r in cpl}==set(parts)
+    assert len(cpl)==214 and {r[0] for r in cpl}==set(parts)
     write('JLC-CPL.csv',['Designator','Mid X','Mid Y','Layer','Rotation'],sorted(cpl))
     write('Angles.csv',['Ref','Code','Side','CAD','Offset','CPL','Review'],sorted(review))
     with zipfile.ZipFile(here/'Gerbers-only.zip','w',zipfile.ZIP_DEFLATED) as z:

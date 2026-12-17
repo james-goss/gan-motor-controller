@@ -20,7 +20,12 @@ mapping = [('B','D8','R6',14), ('A','D7','R7',13), ('CLK','C6','R8',12),
 for v in ('026','044'):
     a,b = pins(old,v),pins(root,v)
     changes = [('V_H','M4','R12')] if v=='026' else [('V_L','M3','R11'),('W_L','M2','R13')]
-    expected_delta={(ref,str(pin)) for ref,n in dict(C42=2,C43=2,C44=2,C45=2,R52=2,R53=2,R54=2,R55=2,U40=9,C50=2,L40=1,D5=2).items() for pin in range(1,n+1)} if v=='026' else set()
+    expected_delta={(ref,str(pin)) for ref,n in dict(C42=2,C43=2,C44=2,C45=2,R52=2,R53=2,R54=2,R55=2,U40=9,C50=2,L40=1,D5=2).items() for pin in range(1,n+1)}
+    if v=='044':
+        expected_delta.update([('U10','B13'),('U10','H1')])
+        assert b['U10','H1']==b['Y1','3']=='/FPGA IO/CLK100'
+        assert b['U10','B13'].startswith('unconnected-')
+        assert 'PACKAGE_PIN H1 ' in (root/v/'clock.xdc').read_text()
     assert {k for k in a.keys() | b.keys() if a.get(k)!=b.get(k)} == expected_delta | {
         ('U10',ball) for _,src,dst in changes for ball in (src,dst)}
     for signal,src,dst in changes:
@@ -48,24 +53,21 @@ for v in ('026','044'):
             assert refs.isdisjoint(keys)
             refs.update(keys)
         return refs
-    if v=='026':
-        assert population(root)==(population(old)-{'D5'}) | set('C42 C43 C44 C45 R52 R53 R54 R55'.split())
-        for net,terminals in {
-            'BUS':'C40.1 C42.1 R52.1 R53.1 U40.2',
-            'GATE5':'C41.1 C44.1 L40.2 R50.1',
-            'GND':'C40.2 C41.2 C42.2 C43.2 R51.2 R54.2 U40.1 U40.9',
-            'Net-(C44-Pad2)':'C44.2 C45.1 R55.2',
-            'Net-(U40-BST)':'C50.1 U40.7',
-            'Net-(U40-FB)':'C45.2 R50.2 R51.1 U40.5',
-            'Net-(U40-RON)':'R52.2 U40.4',
-            'Net-(U40-SW)':'C50.2 L40.1 R55.1 U40.8',
-            'Net-(U40-UVLO)':'R53.2 R54.1 U40.3',
-            'Net-(U40-VCC)':'C43.1 U40.6'
-        }.items():
-            assert all(b[tuple(t.split('.'))]==net for t in terminals.split()),net
-    else:
-        assert population(root)==population(old)
-    assert len(population(root))==(214 if v=="026" else 207)
+    assert population(root)==(population(old)-{'D5'}) | set('C42 C43 C44 C45 R52 R53 R54 R55'.split())
+    for net,terminals in {
+        'BUS':'C40.1 C42.1 R52.1 R53.1 U40.2',
+        'GATE5':'C41.1 C44.1 L40.2 R50.1',
+        'GND':'C40.2 C41.2 C42.2 C43.2 R51.2 R54.2 U40.1 U40.9',
+        'Net-(C44-Pad2)':'C44.2 C45.1 R55.2',
+        'Net-(U40-BST)':'C50.1 U40.7',
+        'Net-(U40-FB)':'C45.2 R50.2 R51.1 U40.5',
+        'Net-(U40-RON)':'R52.2 U40.4',
+        'Net-(U40-SW)':'C50.2 L40.1 R55.1 U40.8',
+        'Net-(U40-UVLO)':'R53.2 R54.1 U40.3',
+        'Net-(U40-VCC)':'C43.1 U40.6'
+    }.items():
+        assert all(b[tuple(t.split('.'))]==net for t in terminals.split()),net
+    assert len(population(root))==214
     for signal, released, ball, pin in mapping:
         name='/ADC.'+signal
         assert b['U10',released].startswith('unconnected-')
@@ -97,19 +99,19 @@ for v in ('026','044'):
     assert all(row['Assembly']=='Proposed' for row in rows(root/'Parts.csv')
                if row['Variant']==v and row['Reference'] in bank)
     assert parts['U45']=='W25Q16JVUXIQ'
-    assert parts['U40']==('LM5017SD/NOPB' if v=='026' else 'LMR16006X') and parts['D1']=='SMBJ43A'
+    assert parts['U40']=='LM5017SD/NOPB' and parts['D1']=='SMBJ43A'
     assert all('100V' in parts[k] for (k,i),net in b.items()
                if k.startswith('C') and net=='BUS')
-    assert ('D5' not in parts) if v=='026' else parts['D5']=='100V Schottky 1A'
+    assert 'D5' not in parts
     def r(i):
         return float(parts['R'+str(i)].replace('k','.'))
     assert parts['U51']==parts['U53']=='TLV9024' and parts['U55']=='TPS3700'
     assert (r(10),r(69),r(70),r(132),r(133),r(134))==(82,240,10,54.9,54.9,1)
-    if v=='044': assert (r(50),r(51))==(54.9,10)
+    assert (r(50),r(51))==(30.1,10)
     assert r(125)==r(126)
     print(v,'net delta, ADC, rails, fault chain, routing and KiCad reports passed')
     print('Nominal GATE5 (before ripple offset), V33, CORE (V)',*(round(ref*(1+r(i)/r(i+1)),4)
-          for i,ref in [(50,1.225 if v=="026" else .765),(84,.8),(86,.8)]))
+          for i,ref in [(50,1.225),(84,.8),(86,.8)]))
     print('Gate rising / bus upper (V)',round(.4*(1+r(130)/r(131)),3),
           round(.4*(1+(r(132)+r(133))/r(134)),3))
     assert r(64)==r(137)==2.37 and r(65)==1.5

@@ -500,7 +500,7 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 026,U10,G7,GND,GND,power_in,GND
 026,U10,G8,VREFN_0,GND,power_in,GND
 026,U10,G9,VP_0,GND,power_in,GND
-026,U10,H1,IO_L12P_T1_MRCC_34,NC,passive+no_connect,unconnected-(U10D-IO_L12P_T1_MRCC_34-PadH1)
+026,U10,H1,IO_L12P_T1_MRCC_34,unconnected-(U10D-IO_L12P_T1_MRCC_34-PadH1),passive+no_connect,unconnected-(U10D-IO_L12P_T1_MRCC_34-PadH1)
 026,U10,H10,GND,GND,power_in,GND
 026,U10,H11,IO_25_15,NC,passive+no_connect,unconnected-(U10C-IO_25_15-PadH11)
 026,U10,H12,IO_L24P_T3_RS1_15,NC,passive+no_connect,unconnected-(U10C-IO_L24P_T3_RS1_15-PadH12)
@@ -1043,8 +1043,16 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,C40,2,,GND,passive,GND
 044,C41,1,,GATE5,passive,GATE5
 044,C41,2,,GND,passive,GND
-044,C50,1,,BST5,passive,Net-(U40-CB)
-044,C50,2,,SW5,passive,Net-(D5-K)
+044,C42,1,,BUS,passive,BUS
+044,C42,2,,GND,passive,GND
+044,C43,1,,Net-(U40-VCC),passive,Net-(U40-VCC)
+044,C43,2,,GND,passive,GND
+044,C44,1,,GATE5,passive,GATE5
+044,C44,2,,Net-(C44-Pad2),passive,Net-(C44-Pad2)
+044,C45,1,,Net-(C44-Pad2),passive,Net-(C44-Pad2)
+044,C45,2,,Net-(U40-FB),passive,Net-(U40-FB)
+044,C50,1,,Net-(U40-BST),passive,Net-(U40-BST)
+044,C50,2,,Net-(U40-SW),passive,Net-(U40-SW)
 044,C51,1,,GATE5,passive,GATE5
 044,C51,2,,GND,passive,GND
 044,C52,1,,USB5,passive,USB5
@@ -1127,8 +1135,6 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,D13,2,A,LED13,passive,Net-(D13-A)
 044,D14,1,K,GND,passive,GND
 044,D14,2,A,LED14,passive,Net-(D14-A)
-044,D5,1,K,SW5,passive,Net-(D5-K)
-044,D5,2,A,GND,passive,GND
 044,H1,1,CASE,NC,input+no_connect,unconnected-(H1-CASE-Pad1)
 044,H2,1,CASE,NC,input+no_connect,unconnected-(H2-CASE-Pad1)
 044,H3,1,CASE,NC,input+no_connect,unconnected-(H3-CASE-Pad1)
@@ -1165,7 +1171,7 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,J7,6,TDI,TDI,passive,/JTAG.TDI
 044,JP1,1,,CAN_H,passive,/CAN and LEDs/CAN_H
 044,JP1,2,,CAN_L,passive,/CAN and LEDs/CAN_L
-044,L40,1,1,SW5,passive,Net-(D5-K)
+044,L40,1,1,Net-(U40-SW),passive,Net-(U40-SW)
 044,L40,2,2,GATE5,passive,GATE5
 044,L42,1,1,SW42,passive,Net-(U42-SW)
 044,L42,2,2,V33,passive,V33
@@ -1232,9 +1238,17 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,R302,1,,W_L,passive,/PWM.W_L
 044,R302,2,,GND,passive,GND
 044,R50,1,,GATE5,passive,GATE5
-044,R50,2,,FB5,passive,Net-(U40-FB)
-044,R51,1,,FB5,passive,Net-(U40-FB)
+044,R50,2,,Net-(U40-FB),passive,Net-(U40-FB)
+044,R51,1,,Net-(U40-FB),passive,Net-(U40-FB)
 044,R51,2,,GND,passive,GND
+044,R52,1,,BUS,passive,BUS
+044,R52,2,,Net-(U40-RON),passive,Net-(U40-RON)
+044,R53,1,,BUS,passive,BUS
+044,R53,2,,Net-(U40-UVLO),passive,Net-(U40-UVLO)
+044,R54,1,,Net-(U40-UVLO),passive,Net-(U40-UVLO)
+044,R54,2,,GND,passive,GND
+044,R55,1,,Net-(U40-SW),passive,Net-(U40-SW)
+044,R55,2,,Net-(C44-Pad2),passive,Net-(C44-Pad2)
 044,R60,1,,REF3,passive,/Current sensing/REF3
 044,R60,2,,REFA,passive,/Current sensing/REFA
 044,R61,1,,REF3,passive,/Current sensing/REF3
@@ -1316,7 +1330,7 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,U10,B10,IO_L8N_T1_AD3N_15,NC,passive+no_connect,unconnected-(U10C-IO_L8N_T1_AD3N_15-PadB10)
 044,U10,B11,IO_L10P_T1_AD4P_15,NC,passive+no_connect,unconnected-(U10C-IO_L10P_T1_AD4P_15-PadB11)
 044,U10,B12,IO_L10N_T1_AD4N_15,NC,passive+no_connect,unconnected-(U10C-IO_L10N_T1_AD4N_15-PadB12)
-044,U10,B13,IO_L13P_T2_MRCC_15,CLK100,input,/FPGA IO/CLK100
+044,U10,B13,IO_L13P_T2_MRCC_15,unconnected-(U10C-IO_L13P_T2_MRCC_15-PadB13),passive+no_connect,unconnected-(U10C-IO_L13P_T2_MRCC_15-PadB13)
 044,U10,B14,IO_L13N_T2_MRCC_15,NC,passive+no_connect,unconnected-(U10C-IO_L13N_T2_MRCC_15-PadB14)
 044,U10,B15,IO_L14N_T2_SRCC_15,NC,passive+no_connect,unconnected-(U10C-IO_L14N_T2_SRCC_15-PadB15)
 044,U10,B2,IO_L2P_T0_34,NC,passive+no_connect,unconnected-(U10D-IO_L2P_T0_34-PadB2)
@@ -1402,7 +1416,7 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,U10,G7,GND,GND,power_in,GND
 044,U10,G8,VREFN_0,GND,power_in,GND
 044,U10,G9,VP_0,GND,power_in,GND
-044,U10,H1,IO_L12P_T1_MRCC_34,NC,passive+no_connect,unconnected-(U10D-IO_L12P_T1_MRCC_34-PadH1)
+044,U10,H1,IO_L12P_T1_MRCC_34,CLK100,input,/FPGA IO/CLK100
 044,U10,H10,GND,GND,power_in,GND
 044,U10,H11,IO_25_15,NC,passive+no_connect,unconnected-(U10C-IO_25_15-PadH11)
 044,U10,H12,IO_L24P_T3_RS1_15,NC,passive+no_connect,unconnected-(U10C-IO_L24P_T3_RS1_15-PadH12)
@@ -1646,12 +1660,15 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,U302,6,2B,ENABLE,input,/ENABLE
 044,U302,7,1Y,W_HI,output,/Phase W half-bridge/W_HI
 044,U302,8,VCC,V33,power_in,V33
-044,U40,1,CB,BST5,passive,Net-(U40-CB)
-044,U40,2,GND,GND,power_in,GND
-044,U40,3,FB,FB5,input,Net-(U40-FB)
-044,U40,4,SHDN,NC,passive+no_connect,unconnected-(U40-SHDN-Pad4)
-044,U40,5,VIN,BUS,power_in,BUS
-044,U40,6,SW,SW5,output,Net-(D5-K)
+044,U40,1,RTN,GND,power_in,GND
+044,U40,2,VIN,BUS,power_in,BUS
+044,U40,3,UVLO,Net-(U40-UVLO),passive,Net-(U40-UVLO)
+044,U40,4,RON,Net-(U40-RON),passive,Net-(U40-RON)
+044,U40,5,FB,Net-(U40-FB),passive,Net-(U40-FB)
+044,U40,6,VCC,Net-(U40-VCC),output,Net-(U40-VCC)
+044,U40,7,BST,Net-(U40-BST),passive,Net-(U40-BST)
+044,U40,8,SW,Net-(U40-SW),output,Net-(U40-SW)
+044,U40,9,EP,GND,power_in,GND
 044,U41,1,VDD,GATE5,power_in,GATE5
 044,U41,2,GND,GND,power_in,GND
 044,U41,3,EN,GATE5,input,GATE5

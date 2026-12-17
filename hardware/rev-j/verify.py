@@ -9,7 +9,7 @@ for var in ('026','044'):
     folder=root/var
     rows={r['Reference']:r for r in csv.DictReader((folder/'Placement.csv').open())}
     d=json.loads((folder/'courtyards.json').read_text())
-    assert len(d)==(236 if var=='026' else 229) and all('TP'+str(i) in d for i in range(1,15)) and set(rows)==set(d) and not {'R310','U303','C311','R311','C312'}&set(d)
+    assert len(d)==236 and all('TP'+str(i) in d for i in range(1,15)) and set(rows)==set(d) and not {'R310','U303','C311','R311','C312'}&set(d)
     assert {'R1','R110','R210','U103','U203','RT1','D10','D11','D12','D13','D14'}<=set(d)
     layers={k:r['Face'] for k,r in rows.items()}
     shapes={}

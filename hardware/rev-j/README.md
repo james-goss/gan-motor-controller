@@ -1,6 +1,6 @@
 # Rev J · Rear-mounted GaN drive
 
-**[R044 current sourcing and JLC upload files](rfq044/README.md)** · Use only the matching R044 artwork, BOM, CPL and PWM constraints. The R026 files below are a separate variant.
+**[R044 current sourcing and JLC upload files](rfq044/README.md)** · Use only the matching R044 artwork, BOM, CPL and both [clock](044/clock.xdc) and PWM constraints. The R026 files below are a separate variant.
 
 **[R026 prototype handoff](Pilot.md)** · [Quote package](rfq/R026-QUOTE-ONLY.zip) · [Supplier availability](rfq/Availability.csv) · [Supply exceptions](rfq/Supply-review.csv)
 
@@ -23,7 +23,7 @@
 | [R026 · 2.6 mΩ](026/Rev-J-026.kicad_pro) | [Root](026/Rev-J-026.kicad_sch) · [14-page PDF](026/Schematic.pdf) | [Board](026/Rev-J-026.kicad_pcb) · [CSV](026/Placement.csv) | [ERC](026/ERC.json) · [DRC](026/DRC.json) |
 | [R044 · 4.4 mΩ](044/Rev-J-044.kicad_pro) | [Root](044/Rev-J-044.kicad_sch) · [14-page PDF](044/Schematic.pdf) | [Board](044/Rev-J-044.kicad_pcb) · [CSV](044/Placement.csv) | [ERC](044/ERC.json) · [DRC](044/DRC.json) |
 
-Open the project from its complete folder. The root sheet links to 13 circuits. Global labels carry connections between sheets. R026 has 236 placed references including test and mechanical features. R044 has 229. The PWM assignments differ. They require separate PCBs. The [pin list](Pins.csv) records the KiCad netlist for each including unused balls. [Parts](Parts.csv) records values, population and footprint choices. These are design values with provisional packages.
+Open the project from its complete folder. The root sheet links to 13 circuits. Global labels carry connections between sheets. R026 has 236 placed references including test and mechanical features. R044 also has 236. The PWM assignments differ. They require separate PCBs. The [pin list](Pins.csv) records the KiCad netlist for each including unused balls. [Parts](Parts.csv) records values, population and footprint choices. These are design values with provisional packages.
 
 [Electrical review](Features.md) · [Enclosure dimensions and cooling](Mechanics.md) · [PWM and bus study](Power.md) · [Calculator](Study.html) · [STEP assembly](enclosure/Rear-module.step)
 
@@ -35,7 +35,7 @@ Open the project from its complete folder. The root sheet links to 13 circuits. 
 
 ## Changes inherited from Rev I relative to Rev H
 
-R026 uses 214 assembly placements with the [100 V regulator study](Buck.md). R044 uses 207. Two TLV9024 quad comparators replace five packages, one ladder sets the two DC limits and the separate V33 supervisor is gone. The [electrical review](Features.md) explains why the arm latch and dual gate/bus monitor remain and lists the new brownout risks. Preserve [Rev H](../rev-h/) as the supervised baseline.
+Both variants use 214 assembly placements with the [100 V regulator study](Buck.md). The viewer and earlier layer plots predate the R044 regulator and clock changes. Use KiCad for placement. Two TLV9024 quad comparators replace five packages, one ladder sets the two DC limits and the separate V33 supervisor is gone. The [electrical review](Features.md) explains why the arm latch and dual gate/bus monitor remain and lists the new brownout risks. Preserve [Rev H](../rev-h/) as the supervised baseline.
 
 ## Inherited 10S changes from Rev G
 

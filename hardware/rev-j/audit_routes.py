@@ -58,12 +58,9 @@ if __name__ == '__main__':
         for v in ('026','044'):
             old=audit(root.parent/'rev-i',v)
             new=audit(root,v)
-            if v=='026':
-                assert old.keys()-new.keys()=={'Net-(D5-K)','Net-(U40-CB)'}
-                assert new.keys()-old.keys()=={'Net-(C44-Pad2)'} | {
-                    'Net-(U40-'+pin+')' for pin in ('SW','BST','VCC','UVLO','RON')}
-            else:
-                assert old.keys()==new.keys()
+            assert old.keys()-new.keys()=={'Net-(D5-K)','Net-(U40-CB)'}
+            assert new.keys()-old.keys()=={'Net-(C44-Pad2)'} | {
+                'Net-(U40-'+pin+')' for pin in ('SW','BST','VCC','UVLO','RON')}
             for n,r in new.items():
                 previous=old[n][2:4] if n in old else ['','']
                 out.writerow([v,n,*r,*previous])
