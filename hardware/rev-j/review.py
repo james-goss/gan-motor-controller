@@ -34,7 +34,7 @@ def analyse(v,paths,items):
         for j,path in enumerate(ps):
             for x,y,drill,land in path['vias']:
                 sites.writerow([v,ph,x,y,int(reserve.distance(s.Point(x,y))<land/2)])
-            r,i=solve(path,.05,.0175)
+            r,i=solve(path,.05,.035 if v=='044' else .0175)
             study.writerow([v,ph,path['net'],'L1_L3_L4_L6',len(path['vias']),round(r,5),round(i*15,3),round(r*225,3)])
 with open('Via-options.csv','w') as candidates,open('Return-screen.csv','w') as f,open('Phase-options.csv','w') as h:
     sites=csv.writer(candidates,lineterminator='\n')

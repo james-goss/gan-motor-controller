@@ -14,7 +14,7 @@ R026 has 236 and R044 has 229 placed references including mechanical and test fe
 
 The ADC clock now runs 3.324 mm from R8 without a via. All five digital ADC signals and both USB data lines remain on top. L2 and L5 each form a single ground region with no routed signals. [Geometry checks](geometry.txt) cover nominal clearances and selected vertices. KiCad reported wire self-intersection warnings during GLB rendering, so small visual details may be absent. Use KiCad and the [mechanical model](enclosure/Rear-module.step) for dimensions.
 
-The [four-layer phase copper](Phase-loss.md) has shorter U/W output runs. The cooling geometry is unchanged. The [via list](Via-options.csv) still identifies lands at the thermal interfaces. The model assumes 17.5 µm inner copper, while the KiCad project represents 35 µm. Reconcile that before impedance or thermal signoff.
+The [four-layer phase copper](Phase-loss.md) has shorter U/W output runs. The cooling geometry is unchanged. The [via list](Via-options.csv) still identifies lands at the thermal interfaces. R044 now models 35 µm on all six layers. R026 still models 17.5 µm inner copper. Confirm actual finished copper with the assembler.
 
 ![Ground map](renders/returns.png)
 
@@ -24,12 +24,12 @@ The [10S study](Power.md) separates connector current from motor phase current. 
 
 | 125 kHz, 12 A RMS phase, hot sensitivity | R026 | R044 |
 |---|---:|---:|
-| Phase copper | 0.341 W | 0.361 W |
-| Bridges, phase copper and two phase shunts at 36 V | 3.43 W | 4.91 W |
-| Same subtotal at 42 V | 3.67 W | 5.09 W |
-| Separate input copper and DC shunt at 15 A | 1.13 W | 1.09 W |
+| Phase copper | 0.341 W | 0.308 W |
+| Bridges, phase copper and two phase shunts at 36 V | 3.43 W | 4.86 W |
+| Same subtotal at 42 V | 3.67 W | 5.03 W |
+| Separate input copper and DC shunt at 15 A | 1.13 W | 0.77 W |
 
-[Thermal scenarios](Thermal.csv) apply an assumed single time constant to the bridge and phase subtotal. At 42 V, including the separate 15 A DC path estimate gives 4.74 W or 6.18 W before connector, regulator, logic, capacitor and other losses. Measure with the motor hot. No thermal constant or continuous rating has been verified.
+[Thermal scenarios](Thermal.csv) apply an assumed single time constant to the bridge and phase subtotal. At 42 V, including the separate 15 A DC path estimate gives 4.74 W or 5.81 W before connector, regulator, logic, capacitor and other losses. Measure with the motor hot. No thermal constant or continuous rating has been verified.
 
 ## Remaining release work
 

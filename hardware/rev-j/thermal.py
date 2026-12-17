@@ -6,7 +6,7 @@ import math
 root = Path(__file__).resolve().parent
 with (root/'Phase-loss.csv').open() as fp:
     paths = [r for r in csv.DictReader(fp) if float(r['pitch_mm']) == .025
-             and float(r['L3_L4_um']) == 17.5]
+             and float(r['L3_L4_um']) == (35 if r['variant']=='044' else 17.5)]
 from sweep import loss
 
 # Upper room-temperature Rds values with typical hot multipliers.

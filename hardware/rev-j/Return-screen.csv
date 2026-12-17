@@ -245,7 +245,7 @@ variant,outer_layer,net,track_mm2,off_plane_mm2,over_window_mm2,over_inner_trace
 044,1,/Phase W half-bridge/W_HI,0.3721,0.07811,0.0,0.0
 044,1,/Phase W half-bridge/W_LO,0.20431,0.08231,0.0,0.0
 044,1,/Phase W half-bridge/AGND_W,0.62518,0.0,0.0,0.0
-044,1,USB5,0.61163,0.21806,0.0,0.0
+044,1,USB5,0.61163,0.21804,0.0,0.0
 044,1,/Trip and telemetry/I_BUS,1.75363,0.37207,0.0,0.0
 044,1,/Trip and telemetry/REV_LIMIT,0.58569,0.00073,0.0,0.0
 044,1,Net-(D13-A),0.29233,0.0,0.0,0.0
@@ -285,7 +285,7 @@ variant,outer_layer,net,track_mm2,off_plane_mm2,over_window_mm2,over_inner_trace
 044,1,/PWM.V_L,0.22266,0.07268,0.0,0.0
 044,1,/PWM.W_L,0.54733,0.07762,0.0,0.0
 044,1,Net-(U42-BST),0.34524,0.15007,0.0,0.0
-044,6,V33,17.55469,3.98747,0.25928,0.0
+044,6,V33,17.55469,3.98714,0.25928,0.0
 044,6,SYS5,6.65362,0.58385,0.0,0.0
 044,6,BUS,2.38927,0.99585,0.0,0.0
 044,6,Net-(U46-XI),0.39063,0.07326,0.0,0.0
@@ -357,7 +357,7 @@ variant,outer_layer,net,track_mm2,off_plane_mm2,over_window_mm2,over_inner_trace
 044,6,Net-(U40-FB),1.61398,0.0,0.0,0.0
 044,6,Net-(U43-SW),1.20284,0.00231,0.0,0.0
 044,6,Net-(U42-FB),0.5057,0.00073,0.0,0.0
-044,6,/ENABLE,8.28981,0.46055,0.3081,0.0
+044,6,/ENABLE,9.5087,0.4485,0.29605,0.0
 044,6,Net-(U43-BST),0.22672,0.14536,0.0,0.0
 044,6,/Trip and telemetry/ARMED,1.93335,0.00147,0.0,0.0
 044,6,Net-(U42-SW),0.98698,0.0,0.0,0.0

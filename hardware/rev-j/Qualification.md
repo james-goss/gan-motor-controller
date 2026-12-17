@@ -41,7 +41,7 @@ At 42 V, 125 kHz, **15 A DC input and a separate simultaneous 15 A RMS per phase
 | Variant | Drive and shunts | Input path including R1 | Subtotal | With 2 W additional heat | Maximum effective K/W for 30 K rise with allowance |
 |---|---:|---:|---:|---:|---:|
 | R026 | 5.19 W | 1.13 W | 6.33 W | 8.33 W | 3.60 |
-| R044 | 7.56 W | 1.09 W | 8.65 W | 10.65 W | 2.82 |
+| R044 | 7.48 W | 0.77 W | 8.25 W | 10.25 W | 2.93 |
 
 The 2 W allowance is illustrative. Measure regulators, logic, MLCCs, wiring and contacts. The temperatures of the hottest junction and the motor-side boundary need separate treatment. The 30 K rise is a planning budget. Define component and interface limits from the actual ordered parts, maximum stator and ambient conditions, sensor uncertainty and design margin before testing. No phase current limit can be inferred from battery current alone.
 
