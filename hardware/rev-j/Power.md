@@ -38,7 +38,7 @@ Confirm what the motor vendor means by 36 V. A winding requiring 36 V line-to-li
 
 [Export](export_dc.py) and [solver](dc_loss.py) use filled zones, tracks, lands, 35/17.5 µm outer/inner copper and 20 µm barrel plating. The 0.075 mm mesh ties like bridge contacts together ideally and assumes equipotential J1 pads. This optimistic spreading estimate omits mating contacts, solder, capacitor currents, unequal PWM loads and current crowding within lands. Repeat with actual stack and measure each branch. Specify R1 with margin above its 225 mW DC loss, Kelvin pickup, pulse rating and temperature coefficient.
 
-U5 gives 1.65 V at zero and 2.40 V at +15 A for V33 = 3.3 V. Keep the independent nominal ±19.83 A fast trips. A slow telemetry loop cannot establish RMS limits. Use synchronous phase samples and PWM duties to estimate inverter input, reconcile with measured DC current and implement separate battery, phase, temperature and stall limits before commissioning. No control firmware is included.
+At V33 = 3.3 V, U5 gives 1.65 V at zero. R026 now gives 1.95 V at +15 A and 1.35 V at −15 A with nominal hardware trips at ±19.83 A. R044 retains 2.40 V at +15 A and ±19.83 A trips. A slow telemetry loop cannot establish RMS limits. Use synchronous phase samples and PWM duties to estimate inverter input, reconcile with measured DC current and implement separate battery, phase, temperature and stall limits before commissioning. No control firmware is included.
 
 ## PWM and thermal trade-off
 

@@ -1,17 +1,13 @@
 # R026 sourcing review – 17 December 2026
 
-**Catalog matching complete. Purchasing on hold.** Use JLC-BOM.csv and Quote-CPL.csv as a pair. The 214 placements consolidate to 76 unique catalog codes. All 52 previously uncoded placements are assigned. No reservation, supplier approval or purchase has been made.
+All 74 non-GaN codes covering 211 placements per board passed the ten-board stock check. Use JLC-BOM.csv and Quote-CPL.csv together. They include the three GaN placements for a total of 214 placements and 75 codes. [Supply-review.csv](Supply-review.csv) lists the sole exclusion, U101/U201/U301. Arrange 15 or 30 LMG2100R026VBNR for five or ten boards plus assembler losses. Confirm the [consignment terms](https://jlcpcb.com/help/article/consignment-part-terms-conditions) if supplying these separately.
 
-[Availability.csv](Availability.csv) records proposed parts, prior assignments and bare quantities before handling losses. The [JLC parts index](https://yaqwsx.github.io/jlcparts/data/manifest.json) is a third-party snapshot dated 2026-12-17 at 01:54 UTC. LCSC quantities come from separate product page snapshots. A blank means no matching observation. Zero means the source reported zero. Never add the two quantities. JLC-listed quantities can include global sourcing. Recheck stock, packaging, attrition, minimums, delivery and service eligibility in an actual quote. Confirm [consignment restrictions](https://jlcpcb.com/help/article/consignment-part-terms-conditions) before selecting a procurement route.
+[Availability.csv](Availability.csv) links each JLCPCB product listing and records retrieval time in UTC. Checked exact model and code, InStock status, purchase flag and absence of a purchase block. The quantity is the public listing's overseasStockCount. For each code take the larger of ten boards' demand and the assembly minimum, add the fixed loss, the fractional loss rounded up and one spare. This planning allowance may differ from the [assembly quote](https://jlcpcb.com/help/article/pcb-assembly-faqs-part-2). U40 has the smallest surplus at 72 listed against 12 screened. Recheck allocation, lead times, minimums and service eligibility at upload. Nothing is reserved or ordered.
 
-## Four supply exceptions
+## Changes for unavailable parts
 
-[Supply-review.csv](Supply-review.csv) contains the lines without evidence of enough JLC index quantity for ten boards. The other 207 placements meet this numerical screen only.
-
-- U101, U201, U301 need 15 or 30 [TI LMG2100R026VBNR](https://www.ti.com/product/LMG2100R026/part-details/LMG2100R026VBNR) for five or ten boards. LCSC showed zero. Obtain written allocation and a ship date from TI or an authorized distributor before committing the build. Do not fit R044 or substitute a different land pattern.
-- U5 needs five or ten [INA241A3IDGKR](https://www.mouser.com/en/ProductDetail/Texas-Instruments/INA241A3IDGKR?qs=Imq1NPwxi74xNNf76i3QPg%3D%3D). LCSC showed zero. Request an authorized distributor quote for the exact DGK gain variant.
-- U103/U203 require ten or twenty [INA241A2IDGKR](https://www.lcsc.com/product-detail/C36752877.html). The JLC index showed two and LCSC showed 180. Confirm sourcing through the assembler. Reject A3 and DDF substitutions.
-- U45 requires five or ten [W25Q16JVUXIQ](https://www.lcsc.com/product-detail/C2843335.html). LCSC listed 3,438. Confirm the USON 3 × 2 mm suffix and exposed pad before release.
+- Replace U5 [INA241A3IDGKR](https://jlcpcb.com/partdetail/C22433314) with the same [INA241A2IDGKR](https://jlcpcb.com/partdetail/C36752877) used at U103/U203. Same DGK pinout, [gain](https://www.ti.com/lit/ds/symlink/ina241a.pdf) drops from 50 to 20 V/V. Install R64/R65/R137 as 2.37/1.50/2.37 kΩ, 0.1%, together with A2. Mixing the old ladder with A2 would move the nominal trip to about ±49.6 A. With the new ladder and A2 the nominal trip remains ±19.83 A at 3.3 V. Update firmware to 20 mV/A about V33/2. Verify offset, noise and both trip directions because the same comparator voltage error now represents 2.5 times the current error.
+- Replace J3 [USB4105-GF-A](https://jlcpcb.com/partdetail/C3020560) with [USB4105-GF-A-060](https://jlcpcb.com/partdetail/C3025063). The [GCT drawing](https://gct.co/files/drawings/usb4105.pdf) retains the board pattern and changes shield stake length S from 0.95 to 0.60 mm. Check solder wetting and pull retention on a first article. Use the drawing for stake depth as the generic CAD model is unchanged.
 
 ## Match decisions for first article review
 

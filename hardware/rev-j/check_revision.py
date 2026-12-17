@@ -111,8 +111,14 @@ for v in ('026','044'):
           for i,ref in [(50,1.225 if v=="026" else .765),(84,.8),(86,.8)]))
     print('Gate rising / bus upper (V)',round(.4*(1+r(130)/r(131)),3),
           round(.4*(1+(r(132)+r(133))/r(134)),3))
-    assert r(64)==r(137)==2.49 and r(65)==7.5
-    print('Nominal bus limits (A) ±',round(3.3*r(65)/(r(64)+r(65)+r(137))/.1,3))
+    assert r(64)==r(137)==(2.37 if v=="026" else 2.49) and r(65)==(1.5 if v=='026' else 7.5)
+    assert parts['U5']==('INA241A2' if v=='026' else 'INA241A3')
+    assert parts['R1']=='1m 2512 DC link'
+    sensitivity=.020 if v=='026' else .050
+    limit=3.3*r(65)/(r(64)+r(65)+r(137))/(2*sensitivity)
+    assert round(limit,2)==19.83
+    assert abs(1.65+15*sensitivity-(1.95 if v=='026' else 2.40)) < .0001
+    print('Nominal bus limits (A) ±',round(limit,3))
     ladder=[r(i) for i in range(120,125)]
     print('Phase comparator references (V)',*(round(3*sum(ladder[i:])/sum(ladder),3)
           for i in range(1,5)))

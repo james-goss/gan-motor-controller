@@ -1,5 +1,2 @@
-References,MPN,Catalog,Per board,5 boards,10 boards,JLC index qty,LCSC page qty,Action,Link
-U101 U201 U301,LMG2100R026VBNR,C44231310,3,15,30,,0,External sourcing required,https://www.lcsc.com/product-detail/C44231310.html
-U5,INA241A3IDGKR,C22433314,1,5,10,,0,External sourcing required,https://www.lcsc.com/product-detail/C22433314.html
-U103 U203,INA241A2IDGKR,C36752877,2,10,20,2,180,Request LCSC transfer or consignment quote,https://www.lcsc.com/product-detail/C36752877.html
-U45,W25Q16JVUXIQ,C2843335,1,5,10,,3438,Request LCSC transfer or consignment quote,https://www.lcsc.com/product-detail/C2843335.html
+References,MPN,Catalog,Per board,5 boards,10 boards,Assembly minimum,Fixed loss,Loss fraction,Screen quantity,JLC reported stock,Surplus,Library,Status,Retrieved UTC,JLC link
+U101 U201 U301,LMG2100R026VBNR,C44231310,3,15,30,,,,,,,,GaN excluded,,https://jlcpcb.com/partdetail/C44231310

@@ -1,78 +1,76 @@
 References,MPN,Catalog,Source
-U55,TPS3700DDCR,C33002,https://www.lcsc.com/product-detail/C33002.html
-U48,TCAN1044AVDRBRQ1,C3234119,https://www.lcsc.com/product-detail/C3234119.html
-U30,AS5047P-ATSM,C962063,https://www.lcsc.com/product-detail/C962063.html
-U46,CH347F,C18221627,https://www.lcsc.com/product-detail/C18221627.html
-U49,ADS1115IDGSR,C37593,https://www.lcsc.com/product-detail/C37593.html
-U41 U50,MAX40200AUK+T,C2649430,https://www.lcsc.com/product-detail/C2649430.html
-U6,SN74LVC1G74DCTR,C840104,https://www.lcsc.com/product-detail/C840104.html
-U21,REF3030AIDBZR,C38423,https://www.lcsc.com/product-detail/C38423.html
-U44,TPS7A2018PDBVR,C963430,https://www.lcsc.com/product-detail/C963430.html
-J4,S3B-PH-K-S(LF)(SN),C157929,https://www.lcsc.com/product-detail/C157929.html
-J3,USB4105-GF-A,C3020560,https://www.lcsc.com/product-detail/C3020560.html
-U47,USBLC6-2SC6,C7519,https://www.lcsc.com/product-detail/C7519.html
-U7,SN74LVC1G08DBVR,C7666,https://www.lcsc.com/product-detail/C7666.html
-U10,XC7S25-1CSGA225I,C1521710,https://www.lcsc.com/product-detail/C1521710.html
-U101 U201 U301,LMG2100R026VBNR,C44231310,https://www.lcsc.com/product-detail/C44231310.html
-U40,LM5017SD/NOPB,C364890,https://www.lcsc.com/product-detail/C364890.html
-U5,INA241A3IDGKR,C22433314,https://www.lcsc.com/product-detail/C22433314.html
-U20,ADS7853IPWR,C2861290,https://www.lcsc.com/product-detail/C2861290.html
-U102 U202 U302,SN74LVC2G08DCTR,C352973,https://www.lcsc.com/product-detail/C352973.html
-U103 U203,INA241A2IDGKR,C36752877,https://www.lcsc.com/product-detail/C36752877.html
-U42 U43,TPS562242DRLR,C19272253,https://www.lcsc.com/product-detail/C19272253.html
-U51 U53,TLV9024RTER,C3658714,https://www.lcsc.com/product-detail/C3658714.html
-J1,XT30PW-M30.G.Y,C431092,https://www.lcsc.com/product-detail/C431092.html
-R60 R61,0402WGF0000TCE,C17168,https://www.lcsc.com/product-detail/C17168.html
-C1001 C1002 C1003 C1004 C1005 C1006 C1007 C1008 C1009 C101 C1010 C1011 C1012 C1013 C1014 C1015 C1016 C1017 C1018 C1019 C1020 C108 C111 C131 C201 C208 C211 C30 C301 C308 C45 C64 C65 C74 C75 C77 C79 C80 C81 C84 C85 C88 C89 C90 C91 C92 C95 C97,CL05B104KO5NNNC,C1525,https://www.lcsc.com/product-detail/C1525.html
-C103 C203 C303,CL05B104KO5NNNC,C1525,https://www.lcsc.com/product-detail/C1525.html
-R101 R102 R201 R202 R301 R302 R62 R63 R66 R67 R68 R71 R74 R80,0402WGF1002TCE,C25744,https://www.lcsc.com/product-detail/C25744.html
-C50 C82 C83,CL05B103KB5NNNC,C15195,https://www.lcsc.com/product-detail/C15195.html
-C21,CL10A106KP8NNNC,C19702,https://www.lcsc.com/product-detail/C19702.html
-C62 C63 C72 C73,CL21A106KPFNNNE,C17024,https://www.lcsc.com/product-detail/C17024.html
-C1 C109 C110 C2 C209 C210 C3 C309 C310 C4,CL32Y106KCVZNWE,C3840810,https://www.lcsc.com/product-detail/C3840810.html
-R13,0402WGF1001TCE,C11702,https://www.lcsc.com/product-detail/C11702.html
-C43 C102 C20 C202 C302 C31 C51 C52 C53 C70 C71 C76,CL05A105KA5NQNC,C52923,https://www.lcsc.com/product-detail/C52923.html
-R111 R211,0402WGF220JTCE,C25092,https://www.lcsc.com/product-detail/C25092.html
-C41 C66 C67 C68 C69,CL21A226MAQNNNE,C45783,https://www.lcsc.com/product-detail/C45783.html
-R12 R127 R14,0402WGF2201TCE,C25879,https://www.lcsc.com/product-detail/C25879.html
-R92,0402WGF3300TCE,C25104,https://www.lcsc.com/product-detail/C25104.html
-R75 R76 R77,0402WGF330JTCE,C25105,https://www.lcsc.com/product-detail/C25105.html
-R72 R73 R90 R91 R93 R94,0402WGF4701TCE,C25900,https://www.lcsc.com/product-detail/C25900.html
-C1021 C1022,CL10A475KO8NNNC,C19666,https://www.lcsc.com/product-detail/C19666.html
-R78 R79,0402WGF5101TCE,C25905,https://www.lcsc.com/product-detail/C25905.html
-R11,0402WGF5601TCE,C25908,https://www.lcsc.com/product-detail/C25908.html
-C42 C104 C105 C204 C205 C304 C305,GRM155R62A104KE14D,C162178,https://www.lcsc.com/product-detail/C162178.html
-U45,W25Q16JVUXIQ,C2843335,https://www.lcsc.com/product-detail/C2843335.html
-R1 R110 R210,WSL25121L000FEA18,C149567,https://www.lcsc.com/product-detail/C149567.html
-R52,RC0603FR-0775KL,C114636,https://www.lcsc.com/product-detail/C114636.html
-R53,RT0603BRB07180KL,C860161,https://www.lcsc.com/product-detail/C860161.html
-R55,RC0603FR-0743KL,C137719,https://www.lcsc.com/product-detail/C137719.html
-R10,RC0402FR-0782KL,C137932,https://www.lcsc.com/product-detail/C137932.html
-RT1,NCP15XH103F03RC,C77131,https://www.lcsc.com/product-detail/C77131.html
-D1,SMBJ43A,C315993,https://www.lcsc.com/product-detail/C315993.html
-D10,XL-1005UOC,C965791,https://www.lcsc.com/product-detail/C965791.html
-D11 D12,XL-1005UGC,C965793,https://www.lcsc.com/product-detail/C965793.html
-D13,VLMB1500-GS08,C511042,https://www.lcsc.com/product-detail/C511042.html
-D14,NCD0402R1,C130719,https://www.lcsc.com/product-detail/C130719.html
-Y1,O32100000153350,C437136,https://www.lcsc.com/product-detail/C437136.html
-Y2,X32258MOB4SI,C2682775,https://www.lcsc.com/product-detail/C2682775.html
-C112 C212,GRM1555C1H102JA01D,C76947,https://www.lcsc.com/product-detail/C76947.html
-C86 C87,GRM1555C1H220JA01D,C76960,https://www.lcsc.com/product-detail/C76960.html
-C106 C206 C306,MCASH168SC7224KTCA01,C7300906,https://www.lcsc.com/product-detail/C7300906.html
-C40,GRM21BD72A225ME01L,C3876882,https://www.lcsc.com/product-detail/C3876882.html
-C44,CGA2B2X7R1H332KT0Y0F,C338095,https://www.lcsc.com/product-detail/C338095.html
+R52,RC0603FR-0775KL,C114636,https://jlcpcb.com/partdetail/C114636
+R13,0402WGF1001TCE,C11702,https://jlcpcb.com/partdetail/C11702
+D14,NCD0402R1,C130719,https://jlcpcb.com/partdetail/C130719
+R55,RC0603FR-0743KL,C137719,https://jlcpcb.com/partdetail/C137719
+R10,RC0402FR-0782KL,C137932,https://jlcpcb.com/partdetail/C137932
+R1 R110 R210,WSL25121L000FEA18,C149567,https://jlcpcb.com/partdetail/C149567
+C50 C82 C83,CL05B103KB5NNNC,C15195,https://jlcpcb.com/partdetail/C15195
+U10,XC7S25-1CSGA225I,C1521710,https://jlcpcb.com/partdetail/C1521710
+C1001 C1002 C1003 C1004 C1005 C1006 C1007 C1008 C1009 C101 C1010 C1011 C1012 C1013 C1014 C1015 C1016 C1017 C1018 C1019 C1020 C103 C108 C111 C131 C201 C203 C208 C211 C30 C301 C303 C308 C45 C64 C65 C74 C75 C77 C79 C80 C81 C84 C85 C88 C89 C90 C91 C92 C95 C97,CL05B104KO5NNNC,C1525,https://jlcpcb.com/partdetail/C1525
+J4,S3B-PH-K-S(LF)(SN),C157929,https://jlcpcb.com/partdetail/C157929
+C104 C105 C204 C205 C304 C305 C42,GRM155R62A104KE14D,C162178,https://jlcpcb.com/partdetail/C162178
+C62 C63 C72 C73,CL21A106KPFNNNE,C17024,https://jlcpcb.com/partdetail/C17024
+R60 R61,0402WGF0000TCE,C17168,https://jlcpcb.com/partdetail/C17168
+U46,CH347F,C18221627,https://jlcpcb.com/partdetail/C18221627
+R125 R126 R131 R51 R54 R70 R85 R87,RT0402BRD0710KL,C190095,https://jlcpcb.com/partdetail/C190095
+U42 U43,TPS562242DRLR,C19272253,https://jlcpcb.com/partdetail/C19272253
+C1021 C1022,CL10A475KO8NNNC,C19666,https://jlcpcb.com/partdetail/C19666
+C21,CL10A106KP8NNNC,C19702,https://jlcpcb.com/partdetail/C19702
 L40,74438356220,C2047066,https://jlcpcb.com/partdetail/C2047066
-L42,SPH202012H2R2MT,C98376,https://jlcpcb.com/partdetail/C98376
+R84,TNPW040231K2BEED,C2088574,https://jlcpcb.com/partdetail/C2088574
+R111 R211,0402WGF220JTCE,C25092,https://jlcpcb.com/partdetail/C25092
+R92,0402WGF3300TCE,C25104,https://jlcpcb.com/partdetail/C25104
+R75 R76 R77,0402WGF330JTCE,C25105,https://jlcpcb.com/partdetail/C25105
+R101 R102 R201 R202 R301 R302 R62 R63 R66 R67 R68 R71 R74 R80,0402WGF1002TCE,C25744,https://jlcpcb.com/partdetail/C25744
+R12 R127 R14,0402WGF2201TCE,C25879,https://jlcpcb.com/partdetail/C25879
+R72 R73 R90 R91 R93 R94,0402WGF4701TCE,C25900,https://jlcpcb.com/partdetail/C25900
+R78 R79,0402WGF5101TCE,C25905,https://jlcpcb.com/partdetail/C25905
+R11,0402WGF5601TCE,C25908,https://jlcpcb.com/partdetail/C25908
+U41 U50,MAX40200AUK+T,C2649430,https://jlcpcb.com/partdetail/C2649430
+Y2,X32258MOB4SI,C2682775,https://jlcpcb.com/partdetail/C2682775
+R121 R123 R65,RT0402BRD071K5L,C281775,https://jlcpcb.com/partdetail/C281775
+R137 R64,RT0402BRD072K37L,C281776,https://jlcpcb.com/partdetail/C281776
+R122,RT0402BRD073KL,C281777,https://jlcpcb.com/partdetail/C281777
+U45,W25Q16JVUXIQ,C2843335,https://jlcpcb.com/partdetail/C2843335
+U20,ADS7853IPWR,C2861290,https://jlcpcb.com/partdetail/C2861290
+R130,ARG02BTC1053,C2984407,https://jlcpcb.com/partdetail/C2984407
+J3,USB4105-GF-A-060,C3025063,https://jlcpcb.com/partdetail/C3025063
+D1,SMBJ43A,C315993,https://jlcpcb.com/partdetail/C315993
+U48,TCAN1044AVDRBRQ1,C3234119,https://jlcpcb.com/partdetail/C3234119
+U55,TPS3700DDCR,C33002,https://jlcpcb.com/partdetail/C33002
+C44,CGA2B2X7R1H332KT0Y0F,C338095,https://jlcpcb.com/partdetail/C338095
+U102 U202 U302,SN74LVC2G08DCTR,C352973,https://jlcpcb.com/partdetail/C352973
+U40,LM5017SD/NOPB,C364890,https://jlcpcb.com/partdetail/C364890
+U51 U53,TLV9024RTER,C3658714,https://jlcpcb.com/partdetail/C3658714
+U103 U203 U5,INA241A2IDGKR,C36752877,https://jlcpcb.com/partdetail/C36752877
+U49,ADS1115IDGSR,C37593,https://jlcpcb.com/partdetail/C37593
+C1 C109 C110 C2 C209 C210 C3 C309 C310 C4,CL32Y106KCVZNWE,C3840810,https://jlcpcb.com/partdetail/C3840810
+U21,REF3030AIDBZR,C38423,https://jlcpcb.com/partdetail/C38423
+C40,GRM21BD72A225ME01L,C3876882,https://jlcpcb.com/partdetail/C3876882
+J1,XT30PW-M30.G.Y,C431092,https://jlcpcb.com/partdetail/C431092
+Y1,O32100000153350,C437136,https://jlcpcb.com/partdetail/C437136
+U101 U201 U301,LMG2100R026VBNR,C44231310,https://jlcpcb.com/partdetail/C44231310
+C41 C66 C67 C68 C69,CL21A226MAQNNNE,C45783,https://jlcpcb.com/partdetail/C45783
+D13,VLMB1500-GS08,C511042,https://jlcpcb.com/partdetail/C511042
+C102 C20 C202 C302 C31 C43 C51 C52 C53 C70 C71 C76,CL05A105KA5NQNC,C52923,https://jlcpcb.com/partdetail/C52923
+C106 C206 C306,MCASH168SC7224KTCA01,C7300906,https://jlcpcb.com/partdetail/C7300906
+U47,USBLC6-2SC6,C7519,https://jlcpcb.com/partdetail/C7519
+U7,SN74LVC1G08DBVR,C7666,https://jlcpcb.com/partdetail/C7666
+C112 C212,GRM1555C1H102JA01D,C76947,https://jlcpcb.com/partdetail/C76947
+C86 C87,GRM1555C1H220JA01D,C76960,https://jlcpcb.com/partdetail/C76960
+RT1,NCP15XH103F03RC,C77131,https://jlcpcb.com/partdetail/C77131
+U6,SN74LVC1G74DCTR,C840104,https://jlcpcb.com/partdetail/C840104
+R134,RT0402BRD071KL,C852624,https://jlcpcb.com/partdetail/C852624
+R69,RT0402BRD07240KL,C852659,https://jlcpcb.com/partdetail/C852659
+R86,RT0402BRD072K49L,C852700,https://jlcpcb.com/partdetail/C852700
+R120 R124,RT0402BRD072KL,C852711,https://jlcpcb.com/partdetail/C852711
+R50,RT0402BRD0730K1L,C852714,https://jlcpcb.com/partdetail/C852714
+R132 R133,RT0402BRD0754K9L,C852841,https://jlcpcb.com/partdetail/C852841
+R53,RT0603BRB07180KL,C860161,https://jlcpcb.com/partdetail/C860161
+U30,AS5047P-ATSM,C962063,https://jlcpcb.com/partdetail/C962063
+U44,TPS7A2018PDBVR,C963430,https://jlcpcb.com/partdetail/C963430
+D10,XL-1005UOC,C965791,https://jlcpcb.com/partdetail/C965791
+D11 D12,XL-1005UGC,C965793,https://jlcpcb.com/partdetail/C965793
 L43,SPH202012H1R0MT,C98374,https://jlcpcb.com/partdetail/C98374
-R130,ARG02BTC1053,C2984407,https://www.lcsc.com/product-detail/C2984407.html
-R125 R126 R131 R51 R54 R70 R85 R87,RT0402BRD0710KL,C190095,https://www.lcsc.com/product-detail/C190095.html
-R121 R123,RT0402BRD071K5L,C281775,https://www.lcsc.com/product-detail/C281775.html
-R69,RT0402BRD07240KL,C852659,https://www.lcsc.com/product-detail/C852659.html
-R120 R124,RT0402BRD072KL,C852711,https://www.lcsc.com/product-detail/C852711.html
-R137 R64 R86,RT0402BRD072K49L,C852700,https://www.lcsc.com/product-detail/C852700.html
-R50,RT0402BRD0730K1L,C852714,https://www.lcsc.com/product-detail/C852714.html
-R84,TNPW040231K2BEED,C2088574,https://www.lcsc.com/product-detail/C2088574.html
-R122,RT0402BRD073KL,C281777,https://www.lcsc.com/product-detail/C281777.html
-R132 R133,RT0402BRD0754K9L,C852841,https://www.lcsc.com/product-detail/C852841.html
-R65,ARG02BTC7501,C2984427,https://www.lcsc.com/product-detail/C2984427.html
-R134,RT0402BRD071KL,C852624,https://www.lcsc.com/product-detail/C852624.html
+L42,SPH202012H2R2MT,C98376,https://jlcpcb.com/partdetail/C98376

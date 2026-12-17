@@ -15,7 +15,7 @@ CL32Y106KCVZNWE,"C1,C109,C110,C2,C209,C210,C3,C309,C310,C4",C_1210_3225Metric,C3
 RT0603BRB07180KL,R53,R_0603_1608Metric,C860161,1,180k,"0.1% verify working voltage >=75 V, pulse and hot derating"
 0402WGF1001TCE,R13,R_0402_1005Metric,C11702,1,1k,1%
 RT0402BRD071KL,R134,R_0402_1005Metric,C852624,1,1k,0.1% low TCR. Check ratio and drift
-RT0402BRD071K5L,"R121,R123",R_0402_1005Metric,C281775,2,1k5,0.1% low TCR. Check ratio and drift
+RT0402BRD071K5L,"R121,R123,R65",R_0402_1005Metric,C281775,3,1k5,0.1% low TCR. Check ratio and drift
 WSL25121L000FEA18,"R110,R210",R_2512_6332Metric,C149567,2,1m 2512,"1 mOhm 1% 2 W. Verify hot derating, gain drift, Kelvin pickup and termination"
 WSL25121L000FEA18,R1,R_2512_6332Metric,C149567,1,1m 2512 DC link,"1 mOhm 1% 2 W. Verify hot derating, gain drift, Kelvin pickup and termination"
 GRM1555C1H102JA01D,"C112,C212",C_0402_1005Metric,C76947,2,1n C0G,C0G. Verify capacitance tolerance and loading
@@ -30,7 +30,8 @@ CL21A226MAQNNNE,"C41,C66,C67,C68,C69",C_0805_2012Metric,C45783,5,22u,X5R or X7R.
 RT0402BRD07240KL,R69,R_0402_1005Metric,C852659,1,240k,0.1% low TCR. Check ratio and drift
 RT0402BRD072KL,"R120,R124",R_0402_1005Metric,C852711,2,2k,0.1% low TCR. Check ratio and drift
 0402WGF2201TCE,"R12,R127,R14",R_0402_1005Metric,C25879,3,2k2,1%
-RT0402BRD072K49L,"R137,R64,R86",R_0402_1005Metric,C852700,3,2k49,0.1% low TCR. Check ratio and drift
+RT0402BRD072K37L,"R137,R64",R_0402_1005Metric,C281776,2,2k37,0.1% low TCR. Check ratio and drift
+RT0402BRD072K49L,R86,R_0402_1005Metric,C852700,1,2k49,0.1% low TCR. Check ratio and drift
 SPH202012H2R2MT,L42,L_Taiyo-Yuden_MD-2020,C98376,1,2u2,"Verify Isat, Irms, DCR and height"
 RT0402BRD0730K1L,R50,R_0402_1005Metric,C852714,1,30k1,0.1% low TCR. Check ratio and drift
 TNPW040231K2BEED,R84,R_0402_1005Metric,C2088574,1,31k2,0.1% low TCR. Check ratio and drift
@@ -45,7 +46,6 @@ RT0402BRD0754K9L,"R132,R133",R_0402_1005Metric,C852841,2,54k9,0.1% low TCR. Chec
 0402WGF5101TCE,"R78,R79",R_0402_1005Metric,C25905,2,5k1,1%
 0402WGF5601TCE,R11,R_0402_1005Metric,C25908,1,5k6,1%
 RC0603FR-0775KL,R52,R_0603_1608Metric,C114636,1,75k,"1% verify working voltage >=75 V, pulse and hot derating"
-ARG02BTC7501,R65,R_0402_1005Metric,C2984427,1,7k5,0.1% low TCR. Check ratio and drift
 X32258MOB4SI,Y2,Crystal_SMD_3225-4Pin_3.2x2.5mm,C2682775,1,8 MHz,"Confirm pinout, frequency tolerance, voltage or load and ESR"
 RC0402FR-0782KL,R10,R_0402_1005Metric,C137932,1,82k,1% check voltage and hot power at max bus
 ADS1115IDGSR,U49,MSOP-10_3x3mm_P0.5mm,C37593,1,ADS1115,"Verify full suffix, pin 1, lands and stock"
@@ -53,8 +53,7 @@ ADS7853IPWR,U20,TSSOP-16_4.4x5mm_P0.65mm,C2861290,1,ADS7853,"Verify full suffix,
 XT30PW-M30.G.Y,J1,XT30PW_M_inset,C431092,1,AMASS XT30PW-M,"Verify full suffix, pin 1, lands and stock"
 AS5047P-ATSM,U30,TSSOP-14_4.4x5mm_P0.65mm,C962063,1,AS5047P,"Verify full suffix, pin 1, lands and stock"
 CH347F,U46,QFN-28-1EP_4x4mm_P0.4mm_EP2.4x2.4mm,C18221627,1,CH347F,"Verify full suffix, pin 1, lands and stock"
-INA241A2IDGKR,"U103,U203",VSSOP-8_3x3mm_P0.65mm,C36752877,2,INA241A2,"Verify full suffix, pin 1, lands and stock"
-INA241A3IDGKR,U5,VSSOP-8_3x3mm_P0.65mm,C22433314,1,INA241A3,"Verify full suffix, pin 1, lands and stock"
+INA241A2IDGKR,"U103,U203,U5",VSSOP-8_3x3mm_P0.65mm,C36752877,3,INA241A2,DGK 20 V/V only. U5 requires new R64/R65/R137 ladder
 XL-1005UOC,D10,LED_0402_1005Metric,C965791,1,LED 36V amber,"Check polarity, ratings and exact package"
 XL-1005UGC,D12,LED_0402_1005Metric,C965793,1,LED 3V3 green,"Check polarity, ratings and exact package"
 XL-1005UGC,D11,LED_0402_1005Metric,C965793,1,LED 5V green,"Check polarity, ratings and exact package"
@@ -74,7 +73,7 @@ TLV9024RTER,"U51,U53",TI_RTE0016C_TLV9024,C3658714,2,TLV9024,"Verify full suffix
 TPS3700DDCR,U55,SOT-23-6,C33002,1,TPS3700,"Verify full suffix, pin 1, lands and stock"
 TPS562242DRLR,"U42,U43",SOT-563,C19272253,2,TPS562242,"Verify full suffix, pin 1, lands and stock"
 TPS7A2018PDBVR,U44,SOT-23-5,C963430,1,TPS7A2018,"Verify full suffix, pin 1, lands and stock"
-USB4105-GF-A,J3,USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,C3020560,1,USB-C,"Verify full suffix, pin 1, lands and stock"
+USB4105-GF-A-060,J3,USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,C3025063,1,USB-C,0.60 mm shield stakes. Check wetting and retention
 USBLC6-2SC6,U47,SOT-23-6,C7519,1,USBLC6-2SC6,"Verify full suffix, pin 1, lands and stock"
 W25Q16JVUXIQ,U45,Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm,C2843335,1,W25Q16JVUXIQ,"16 Mbit single image. Verify EP, rotation and programmer"
 XC7S25-1CSGA225I,U10,Xilinx_CSGA225,C1521710,1,XC7S25-1CSGA225I,"Verify full suffix, pin 1, lands and stock"

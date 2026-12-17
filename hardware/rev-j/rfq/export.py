@@ -1,5 +1,5 @@
 """Create review-only R026 fabrication and placement files using KiCad CLI."""
-import csv, hashlib, json, os, subprocess, tempfile, zipfile
+import math, csv, hashlib, json, os, subprocess, tempfile, zipfile
 from pathlib import Path
 from collections import defaultdict
 
@@ -70,6 +70,10 @@ def spec(ref, value):
         return 'Confirm pinout, frequency tolerance, voltage or load and ESR'
     if ref.startswith('D'):
         return 'Check polarity, ratings and exact package'
+    if ref=='J3':
+        return '0.60 mm shield stakes. Check wetting and retention'
+    if ref in ('U5','U103','U203'):
+        return 'DGK 20 V/V only. U5 requires new R64/R65/R137 ladder'
     if ref=='U45':
         return '16 Mbit single image. Verify EP, rotation and programmer'
     return 'Verify full suffix, pin 1, lands and stock'
@@ -90,13 +94,27 @@ def build(tmp):
             sources[r] = (row['MPN'],row['Catalog'])
     assert sources.keys()==fitted and all(m and c.startswith('C') and c[1:].isdigit() for m,c in sources.values())
     inventory={}
+    excluded=[]
     for row in rows(here/'Availability.csv'):
         refs=row['References'].split()
         assert [int(row[k]) for k in ('Per board','5 boards','10 boards')]==[len(refs)*n for n in (1,5,10)]
+        if row['Catalog']=='C44231310':
+            assert set(refs)=={'U101','U201','U301'} and row['Status']=='GaN excluded'
+            excluded.append(row)
+        else:
+            base=max(10*len(refs),int(row['Assembly minimum']))
+            need=base+int(row['Fixed loss'])+math.ceil(base*float(row['Loss fraction']))+1
+            stock=int(row['JLC reported stock'])
+            assert row['Status']=='InStock' and row['Retrieved UTC'] and stock>=need, refs
+            assert int(row['Screen quantity'])==need and int(row['Surplus'])==stock-need
         for ref in refs:
             assert ref not in inventory
             inventory[ref]=(row['MPN'],row['Catalog'])
-    assert inventory==sources
+    assert inventory==sources and len(excluded)==1 and excluded==list(rows(here/'Supply-review.csv'))
+    assert sources['J3']==('USB4105-GF-A-060','C3025063')
+    assert sources['U5']==sources['U103']==sources['U203']==('INA241A2IDGKR','C36752877')
+    for ref,value,code in [('R64','2k37','C281776'),('R137','2k37','C281776'),('R65','1k5','C281775')]:
+        assert (parts[ref]['Value'],sources[ref][1])==(value,code)
     for ref,value,code in [('R132','54k9','C852841'),('R133','54k9','C852841'),('R134','1k','C852624')]:
         assert (parts[ref]['Value'],sources[ref][1])==(value,code)
     assert sources['L40'][0]=='74438356220'

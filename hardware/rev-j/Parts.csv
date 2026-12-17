@@ -145,7 +145,7 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 026,R132,Trip and telemetry,54k9,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R133,Trip and telemetry,54k9,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R134,Trip and telemetry,1k,Resistor_SMD:R_0402_1005Metric,Proposed
-026,R137,Trip and telemetry,2k49,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R137,Trip and telemetry,2k37,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R14,CAN and LEDs,2k2,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R201,Phase V half-bridge,10k,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R202,Phase V half-bridge,10k,Resistor_SMD:R_0402_1005Metric,Proposed
@@ -163,8 +163,8 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 026,R61,Current sensing,0R,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R62,Encoder,10k,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R63,Current sensing,10k,Resistor_SMD:R_0402_1005Metric,Proposed
-026,R64,Trip and telemetry,2k49,Resistor_SMD:R_0402_1005Metric,Proposed
-026,R65,Trip and telemetry,7k5,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R64,Trip and telemetry,2k37,Resistor_SMD:R_0402_1005Metric,Proposed
+026,R65,Trip and telemetry,1k5,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R66,Trip and telemetry,10k,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R67,Trip and telemetry,10k,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R68,Trip and telemetry,10k,Resistor_SMD:R_0402_1005Metric,Proposed
@@ -212,7 +212,7 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 026,U47,USB and JTAG,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,Proposed
 026,U48,CAN and LEDs,TCAN1044AVDRBRQ1,Package_SON:VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm,Proposed
 026,U49,Trip and telemetry,ADS1115,Package_SO:MSOP-10_3x3mm_P0.5mm,Proposed
-026,U5,Power input,INA241A3,Package_SO:VSSOP-8_3x3mm_P0.65mm,Proposed
+026,U5,Power input,INA241A2,Package_SO:VSSOP-8_3x3mm_P0.65mm,Proposed
 026,U50,Power input,MAX40200,Package_TO_SOT_SMD:SOT-23-5,Proposed
 026,U51,Current sensing,TLV9024,Package_DFN_QFN:TI_RTE0016C_TLV9024,Proposed
 026,U53,Trip and telemetry,TLV9024,Package_DFN_QFN:TI_RTE0016C_TLV9024,Proposed
