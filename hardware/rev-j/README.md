@@ -1,5 +1,7 @@
 # Rev J · Rear-mounted GaN drive
 
+**[R044 current sourcing and JLC upload files](rfq044/README.md)** · Use only the matching R044 artwork, BOM, CPL and PWM constraints. The R026 files below are a separate variant.
+
 **[R026 prototype handoff](Pilot.md)** · [Quote package](rfq/R026-QUOTE-ONLY.zip) · [Supplier availability](rfq/Availability.csv) · [Supply exceptions](rfq/Supply-review.csv)
 
 **[Current PWM assignments, USB study, surge limits and thermal qualification](Qualification.md)**

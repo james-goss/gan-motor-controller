@@ -52,7 +52,7 @@ for variant in ("026", "044"):
         verify(f"R{120+i}",2,[(f"R{121+i}",1)]+inputs)
     verify("U53",8,[("R64",2),("R65",1)])
     verify("U6", 5, [("U7",1)])
-    assert parts["U5"].GetValue() == ("INA241A2" if variant=="026" else "INA241A3")
+    assert parts["U5"].GetValue() == "INA241A2"
     for pin, transceiver in [(1, 7), (2, 6)]:
         verify("J4", pin, [("JP1", pin), ("U48", transceiver)])
     verify("J1", 2, [("J4", 3), ("U48", 2), ("U48", 9)])

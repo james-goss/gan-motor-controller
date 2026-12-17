@@ -13,7 +13,7 @@
 | Gate and bus faults | U55 through U54 | U55 wired directly to OC_OK |
 | 3.3 V reset and nominal 20 ms delay | U54, C130 and R135 | Removed |
 | Independent trip memory and RUN inhibit | U6 and U7 | Retained |
-| Fitted placements / assembly groups | 217 / 75 | 214 / 76 (R026), 207 / 74 (R044) |
+| Fitted placements / assembly groups | 217 / 75 | 214 / 76 (R026), 207 / 72 (R044) |
 
 Removed U4, U52, U54, U56, C78, C96, C130, C132, R135 and R136. The loss of one 3.3 V monitor is the only intentional reduction in monitored conditions. Each quad now shares a supply, die and bypass across four channels. Check common faults and loading on OC_OK. There is no measured assembly saving yet. Confirm JLCPCB stock, stencil, inspection and pricing for the [TLV9024 RTE](https://www.ti.com/lit/ds/symlink/tlv9021.pdf#page=5). The local footprint uses the RTE0016C example 0.24 × 0.60 mm outer pads at 0.5 mm pitch, 2.8 mm opposing centre distance and 1.68 mm exposed ground pad. The paste aperture and approximate 3D body need assembly review.
 
@@ -26,7 +26,7 @@ The two open drains on [TPS3700](https://www.ti.com/lit/ds/symlink/tps3700.pdf) 
 | V33 brownout or ramp | Latch state and logic outputs unqualified | No dedicated supervisor |
 | USB-only, GATE5 absent | Hold reset | U55 A → OC_OK |
 | GATE5 rises past 4.60 V | Release gate undervoltage condition | R130/R131, 105 kΩ over 10 kΩ |
-| BUS rises past 44.32 V | Clear latch | R132/R133/R134, R026 two 54.9 kΩ over 1 kΩ, R044 two 549 kΩ over 10 kΩ |
+| BUS rises past 44.32 V | Clear latch | R132/R133/R134, two 54.9 kΩ over 1 kΩ |
 | Signed input outside ±19.83 A | Clear latch | U53 channels 3 and 4 |
 | Phase estimate outside ±45 A instantaneous | Clear latch | U51 for U and W, U53 channels 1 and 2 for V |
 | All faults gone | Q stays low until another rising ARM edge | U6 |
@@ -46,11 +46,11 @@ With power-stage operation physically inhibited, monitor V33, GATE5, OC_OK, ARM,
 
 Read the [10S input requirements](Power.md) before review. R026 uses the [LM5017](Buck.md). R044 retains the 700 kHz X variant. AIN0 now uses a 25:1 divider. The 15 A continuous DC target needs active limiting in addition to the hardware trips.
 
-U5 [INA241 family](https://www.ti.com/lit/ds/symlink/ina241a.pdf) drives TP10 and ADS1115 AIN1. R026 uses INA241A2 at 20 mV/A around V33/2. At 3.3 V the 2.37 kΩ / 1.50 kΩ / 2.37 kΩ ladder gives 2.0466 V and 1.2534 V. The ±4.096 V ADC range gives 6.25 mA per count. A 1 mV comparator error represents 50 mA. R044 retains INA241A3 at 50 mV/A with 2.49 kΩ / 7.50 kΩ / 2.49 kΩ. Never mix the amplifier and resistor variants. Both thresholds move with V33. Select the ADS1115 ±4.096 V range, stay within input pin limits and calibrate zero. The slow ADC cannot limit connector RMS current or catch all transients. The trip combines sources on a single line and does not encode the fault cause.
+U5 [INA241 family](https://www.ti.com/lit/ds/symlink/ina241a.pdf) drives TP10 and ADS1115 AIN1. Each uses INA241A2 at 20 mV/A around V33/2. At 3.3 V the 2.37 kΩ / 1.50 kΩ / 2.37 kΩ ladder gives 2.0466 V and 1.2534 V. The ±4.096 V ADC range gives 6.25 mA per count. A 1 mV comparator error represents 50 mA. Never mix the amplifier and resistor variants. Both thresholds move with V33. Select the ADS1115 ±4.096 V range, stay within input pin limits and calibrate zero. The slow ADC cannot limit connector RMS current or catch all transients. The trip combines sources on a single line and does not encode the fault cause.
 
 U103 and U203 measure U and W using 1 mΩ shunts and 20 mV/A around 1.5 V. Configure the [ADS7853](https://www.ti.com/lit/ds/symlink/ads7853.pdf) for external 3 V, 1× range. Ideal ±75 A span, 9.16 mA per count. Measure offset, polarity, gain and settling. Compute V = −U − W. U51 uses 0.60 and 2.40 V thresholds and U53 uses 1.05 and 1.95 V on the average. V shares the other two sensors. [TLV902x](https://www.ti.com/lit/ds/symlink/tlv9024.pdf) open drains can assert the common clear without FPGA execution.
 
-R026 targets about 5 V after ripple injection. R044 [LMR16006](https://www.ti.com/product/LMR16006) feedback predicts 5.018 V. [TPS562242](https://www.ti.com/product/TPS562242) dividers predict 3.296 V and 0.999 V. Verify regulator variants, actual current at configuration and PWM load, AUX18 dropout, USB isolation and [Spartan-7 sequencing](https://docs.amd.com/r/en-US/ds189-spartan-7-data-sheet/Power-On/Off-Power-Supply-Sequencing). The nominal 600 mA gate supply also feeds downstream logic. No power budget is signed off.
+R026 targets about 5 V after ripple injection. R044 [LMR16006](https://www.ti.com/product/LMR16006) feedback predicts 4.965 V. [TPS562242](https://www.ti.com/product/TPS562242) dividers predict 3.296 V and 0.999 V. Verify regulator variants, actual current at configuration and PWM load, AUX18 dropout, USB isolation and [Spartan-7 sequencing](https://docs.amd.com/r/en-US/ds189-spartan-7-data-sheet/Power-On/Off-Power-Supply-Sequencing). The nominal 600 mA gate supply also feeds downstream logic. No power budget is signed off.
 
 ## FPGA change
 

@@ -941,7 +941,7 @@
 				)
 			)
 		)
-		(property "Value" "2k49"
+		(property "Value" "2k37"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14053,7 +14053,7 @@
 				)
 			)
 		)
-		(property "Value" "549k"
+		(property "Value" "54k9"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16281,7 +16281,7 @@
 				)
 			)
 		)
-		(property "Value" "7k5"
+		(property "Value" "1k5"
 			(at 0 1.17 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -17976,7 +17976,7 @@
 				)
 			)
 		)
-		(property "Value" "549k"
+		(property "Value" "54k9"
 			(at 0 1.17 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -22769,7 +22769,7 @@
 				)
 			)
 		)
-		(property "Value" "2k49"
+		(property "Value" "2k37"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -23468,7 +23468,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "1k"
 			(at 0 1.17 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -35797,7 +35797,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "55k6"
+		(property "Value" "54k9"
 			(at 0 -1.17 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -41787,7 +41787,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "INA241A3"
+		(property "Value" "INA241A2"
 			(at 0 -2.45 90)
 			(layer "B.Fab")
 			(hide yes)

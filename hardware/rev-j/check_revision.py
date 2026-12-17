@@ -104,20 +104,21 @@ for v in ('026','044'):
     def r(i):
         return float(parts['R'+str(i)].replace('k','.'))
     assert parts['U51']==parts['U53']=='TLV9024' and parts['U55']=='TPS3700'
-    assert (r(10),r(69),r(70),r(132),r(133),r(134))==((82,240,10,54.9,54.9,1) if v=="026" else (82,240,10,549,549,10))
+    assert (r(10),r(69),r(70),r(132),r(133),r(134))==(82,240,10,54.9,54.9,1)
+    if v=='044': assert (r(50),r(51))==(54.9,10)
     assert r(125)==r(126)
     print(v,'net delta, ADC, rails, fault chain, routing and KiCad reports passed')
     print('Nominal GATE5 (before ripple offset), V33, CORE (V)',*(round(ref*(1+r(i)/r(i+1)),4)
           for i,ref in [(50,1.225 if v=="026" else .765),(84,.8),(86,.8)]))
     print('Gate rising / bus upper (V)',round(.4*(1+r(130)/r(131)),3),
           round(.4*(1+(r(132)+r(133))/r(134)),3))
-    assert r(64)==r(137)==(2.37 if v=="026" else 2.49) and r(65)==(1.5 if v=='026' else 7.5)
-    assert parts['U5']==('INA241A2' if v=='026' else 'INA241A3')
+    assert r(64)==r(137)==2.37 and r(65)==1.5
+    assert parts['U5']=='INA241A2'
     assert parts['R1']=='1m 2512 DC link'
-    sensitivity=.020 if v=='026' else .050
+    sensitivity=.020
     limit=3.3*r(65)/(r(64)+r(65)+r(137))/(2*sensitivity)
     assert round(limit,2)==19.83
-    assert abs(1.65+15*sensitivity-(1.95 if v=='026' else 2.40)) < .0001
+    assert abs(1.65+15*sensitivity-1.95) < .0001
     print('Nominal bus limits (A) ±',round(limit,3))
     ladder=[r(i) for i in range(120,125)]
     print('Phase comparator references (V)',*(round(3*sum(ladder[i:])/sum(ladder),3)

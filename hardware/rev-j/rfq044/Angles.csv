@@ -1,0 +1,208 @@
+Ref,Code,Side,CAD,Offset,CPL,Review
+C1,C576517,top,0.0,0,0.0,check axis
+C1001,C1525,bottom,0.0,0,180.0,check axis
+C1002,C1525,bottom,0.0,0,180.0,check axis
+C1003,C1525,bottom,0.0,0,180.0,check axis
+C1004,C1525,bottom,180.0,0,0.0,check axis
+C1005,C1525,bottom,0.0,0,180.0,check axis
+C1006,C1525,bottom,0.0,0,180.0,check axis
+C1007,C1525,bottom,0.0,0,180.0,check axis
+C1008,C1525,bottom,0.0,0,180.0,check axis
+C1009,C1525,bottom,0.0,0,180.0,check axis
+C101,C1525,top,132.0,0,132.0,check axis
+C1010,C1525,bottom,0.0,0,180.0,check axis
+C1011,C1525,bottom,0.0,0,180.0,check axis
+C1012,C1525,bottom,0.0,0,180.0,check axis
+C1013,C1525,bottom,0.0,0,180.0,check axis
+C1014,C1525,bottom,0.0,0,180.0,check axis
+C1015,C1525,bottom,0.0,0,180.0,check axis
+C1016,C1525,bottom,0.0,0,180.0,check axis
+C1017,C1525,bottom,0.0,0,180.0,check axis
+C1018,C1525,bottom,0.0,0,180.0,check axis
+C1019,C1525,bottom,0.0,0,180.0,check axis
+C102,C52923,top,132.0,0,132.0,check axis
+C1020,C1525,bottom,0.0,0,180.0,check axis
+C1021,C19666,bottom,0.0,0,180.0,check axis
+C1022,C19666,bottom,0.0,0,180.0,check axis
+C103,C1525,top,42.0,0,42.0,check axis
+C104,C162178,top,222.0,0,222.0,check axis
+C105,C162178,top,222.0,0,222.0,check axis
+C106,C7300906,top,132.0,0,132.0,check axis
+C108,C1525,bottom,132.0,0,48.0,check axis
+C109,C576517,top,249.85,0,249.85,check axis
+C110,C576517,top,228.0,0,228.0,check axis
+C111,C1525,bottom,336.0,0,204.0,check axis
+C112,C76947,top,90.0,0,90.0,check axis
+C131,C1525,top,0.0,0,0.0,check axis
+C2,C576517,top,90.0,0,90.0,check axis
+C20,C52923,top,0.0,0,0.0,check axis
+C201,C1525,top,180.0,0,180.0,check axis
+C202,C52923,top,180.0,0,180.0,check axis
+C203,C1525,top,90.0,0,90.0,check axis
+C204,C162178,top,270.0,0,270.0,check axis
+C205,C162178,top,270.0,0,270.0,check axis
+C206,C7300906,top,180.0,0,180.0,check axis
+C208,C1525,bottom,180.0,0,0.0,check axis
+C209,C576517,top,260.1,0,260.1,check axis
+C21,C19702,top,0.0,0,0.0,check axis
+C210,C576517,top,279.9,0,279.9,check axis
+C211,C1525,bottom,204.0,0,336.0,check axis
+C212,C76947,top,90.0,0,90.0,check axis
+C3,C576517,bottom,0.0,0,180.0,check axis
+C30,C1525,bottom,0.0,0,180.0,check axis
+C301,C1525,top,228.0,0,228.0,check axis
+C302,C52923,top,228.0,0,228.0,check axis
+C303,C1525,top,138.0,0,138.0,check axis
+C304,C162178,top,318.0,0,318.0,check axis
+C305,C162178,top,318.0,0,318.0,check axis
+C306,C7300906,top,228.0,0,228.0,check axis
+C308,C1525,bottom,228.0,0,312.0,check axis
+C309,C576517,top,290.15,0,290.15,check axis
+C31,C52923,bottom,0.0,0,180.0,check axis
+C310,C576517,top,312.0,0,312.0,check axis
+C4,C576517,bottom,0.0,0,180.0,check axis
+C40,C3876882,bottom,90.0,0,90.0,check axis
+C41,C45783,bottom,90.0,0,90.0,check axis
+C50,C1525,bottom,180.0,0,0.0,check axis
+C51,C52923,bottom,0.0,0,180.0,check axis
+C52,C52923,bottom,143.25,0,36.75,check axis
+C53,C52923,top,90.0,0,90.0,check axis
+C62,C17024,bottom,0.0,0,180.0,check axis
+C63,C17024,bottom,0.0,0,180.0,check axis
+C64,C1525,bottom,180.0,0,0.0,check axis
+C65,C1525,bottom,180.0,0,0.0,check axis
+C66,C45783,bottom,0.0,0,180.0,check axis
+C67,C45783,bottom,90.0,0,90.0,check axis
+C68,C45783,bottom,90.0,0,90.0,check axis
+C69,C45783,bottom,0.0,0,180.0,check axis
+C70,C52923,top,0.0,0,0.0,check axis
+C71,C52923,bottom,90.0,0,90.0,check axis
+C72,C17024,top,180.0,0,180.0,check axis
+C73,C17024,top,0.0,0,0.0,check axis
+C74,C1525,top,270.0,0,270.0,check axis
+C75,C1525,top,90.0,0,90.0,check axis
+C76,C52923,top,90.0,0,90.0,check axis
+C77,C1525,bottom,0.0,0,180.0,check axis
+C79,C1525,bottom,0.0,0,180.0,check axis
+C80,C1525,bottom,270.0,0,270.0,check axis
+C81,C1525,top,0.0,0,0.0,check axis
+C82,C15195,top,0.0,0,0.0,check axis
+C83,C15195,bottom,0.0,0,180.0,check axis
+C84,C1525,bottom,90.0,0,90.0,check axis
+C85,C1525,bottom,90.0,0,90.0,check axis
+C86,C76960,bottom,0.0,0,180.0,check axis
+C87,C76960,bottom,0.0,0,180.0,check axis
+C88,C1525,top,90.0,0,90.0,check axis
+C89,C1525,top,90.0,0,90.0,check axis
+C90,C1525,top,90.0,0,90.0,check axis
+C91,C1525,top,270.0,0,270.0,check axis
+C92,C1525,top,90.0,0,90.0,check axis
+C95,C1525,bottom,90.0,0,90.0,check axis
+C97,C1525,top,90.0,0,90.0,check axis
+D1,C315993,bottom,270.0,0,270.0,check pin 1
+D10,C965791,top,0.0,0,0.0,check pin 1
+D11,C965793,top,0.0,0,0.0,check pin 1
+D12,C965793,top,0.0,0,0.0,check pin 1
+D13,C511042,top,0.0,0,0.0,check pin 1
+D14,C130719,top,0.0,0,0.0,check pin 1
+D5,C123900,top,0.0,0,0.0,check pin 1
+J1,C431092,top,0.0,90,90.0,check pin 1
+J3,C3025063,top,143.25,0,143.25,check pin 1
+J4,C157929,top,117.25,0,117.25,check pin 1
+L40,C2042973,bottom,180.0,0,0.0,check axis
+L42,C98376,bottom,180.0,0,0.0,check axis
+L43,C98374,bottom,180.0,0,0.0,check axis
+R1,C149567,top,90.0,0,90.0,check axis
+R10,C137932,top,180.0,0,180.0,check axis
+R101,C25744,bottom,312.0,0,228.0,check axis
+R102,C25744,bottom,312.0,0,228.0,check axis
+R11,C25908,top,180.0,0,180.0,check axis
+R110,C149567,bottom,300.0,0,240.0,check axis
+R111,C25092,top,90.0,0,90.0,check axis
+R12,C25879,top,180.0,0,180.0,check axis
+R120,C852711,top,90.0,0,90.0,check axis
+R121,C281775,top,90.0,0,90.0,check axis
+R122,C281777,top,90.0,0,90.0,check axis
+R123,C281775,top,90.0,0,90.0,check axis
+R124,C852711,top,90.0,0,90.0,check axis
+R125,C190095,top,90.0,0,90.0,check axis
+R126,C190095,top,90.0,0,90.0,check axis
+R127,C25879,bottom,0.0,0,180.0,check axis
+R13,C11702,top,180.0,0,180.0,check axis
+R130,C2984407,top,90.0,0,90.0,check axis
+R131,C190095,top,0.0,0,0.0,check axis
+R132,C852841,top,0.0,0,0.0,check axis
+R133,C852841,top,90.0,0,90.0,check axis
+R134,C852624,top,90.0,0,90.0,check axis
+R137,C281776,top,0.0,0,0.0,check axis
+R14,C25879,top,180.0,0,180.0,check axis
+R201,C25744,bottom,0.0,0,180.0,check axis
+R202,C25744,bottom,0.0,0,180.0,check axis
+R210,C149567,bottom,240.0,0,300.0,check axis
+R211,C25092,top,90.0,0,90.0,check axis
+R301,C25744,bottom,48.0,0,132.0,check axis
+R302,C25744,bottom,48.0,0,132.0,check axis
+R50,C852841,bottom,90.0,0,90.0,check axis
+R51,C190095,bottom,90.0,0,90.0,check axis
+R60,C17168,top,180.0,0,180.0,check axis
+R61,C17168,top,0.0,0,0.0,check axis
+R62,C25744,bottom,90.0,0,90.0,check axis
+R63,C25744,top,90.0,0,90.0,check axis
+R64,C281776,top,0.0,0,0.0,check axis
+R65,C281775,top,0.0,0,0.0,check axis
+R66,C25744,top,0.0,0,0.0,check axis
+R67,C25744,bottom,90.0,0,90.0,check axis
+R68,C25744,bottom,0.0,0,180.0,check axis
+R69,C852659,top,0.0,0,0.0,check axis
+R70,C190095,top,0.0,0,0.0,check axis
+R71,C25744,top,0.0,0,0.0,check axis
+R72,C25900,top,0.0,0,0.0,check axis
+R73,C25900,bottom,90.0,0,90.0,check axis
+R74,C25744,bottom,90.0,0,90.0,check axis
+R75,C25105,top,0.0,0,0.0,check axis
+R76,C25105,top,0.0,0,0.0,check axis
+R77,C25105,top,0.0,0,0.0,check axis
+R78,C25905,bottom,53.25,0,126.75,check axis
+R79,C25905,bottom,53.25,0,126.75,check axis
+R80,C25744,top,90.0,0,90.0,check axis
+R84,C2088574,bottom,90.0,0,90.0,check axis
+R85,C190095,bottom,0.0,0,180.0,check axis
+R86,C852700,bottom,90.0,0,90.0,check axis
+R87,C190095,bottom,90.0,0,90.0,check axis
+R90,C25900,bottom,0.0,0,180.0,check axis
+R91,C25900,bottom,0.0,0,180.0,check axis
+R92,C25104,bottom,0.0,0,180.0,check axis
+R93,C25900,top,0.0,0,0.0,check axis
+R94,C25900,bottom,0.0,0,180.0,check axis
+RT1,C77131,bottom,0.0,0,180.0,check axis
+U10,C1521710,top,0.0,0,0.0,check pin 1
+U101,C22453052,top,312.0,0,312.0,check pin 1
+U102,C91875,bottom,312.0,180,48.0,check pin 1
+U103,C36752877,bottom,246.0,270,204.0,check pin 1
+U20,C2861290,top,90.0,270,0.0,check pin 1
+U201,C22453052,top,0.0,0,0.0,check pin 1
+U202,C91875,bottom,0.0,180,0.0,check pin 1
+U203,C36752877,bottom,294.0,270,156.0,check pin 1
+U21,C38423,top,0.0,180,180.0,check pin 1
+U30,C962063,bottom,0.0,270,90.0,check pin 1
+U301,C22453052,top,48.0,0,48.0,check pin 1
+U302,C91875,bottom,48.0,180,312.0,check pin 1
+U40,C87080,bottom,180.0,180,180.0,check pin 1
+U41,C2649430,top,0.0,270,270.0,check pin 1
+U42,C19272253,bottom,0.0,270,90.0,check pin 1
+U43,C19272253,bottom,0.0,270,90.0,check pin 1
+U44,C963430,top,0.0,270,270.0,check pin 1
+U45,C2843335,top,0.0,270,270.0,check pin 1
+U46,C18221627,top,180.0,270,90.0,check pin 1
+U47,C7519,top,53.25,270,323.25,check pin 1
+U48,C3234119,bottom,0.0,270,90.0,check pin 1
+U49,C37593,top,0.0,270,270.0,check pin 1
+U5,C36752877,bottom,270.0,270,180.0,check pin 1
+U50,C2649430,bottom,143.25,270,306.75,check pin 1
+U51,C3658714,bottom,180.0,0,0.0,check pin 1
+U53,C3658714,top,180.0,0,180.0,check pin 1
+U55,C33002,top,90.0,270,0.0,check pin 1
+U6,C70285,bottom,0.0,180,0.0,check pin 1
+U7,C7666,bottom,90.0,180,270.0,check pin 1
+Y1,C437136,top,0.0,0,0.0,check pin 1
+Y2,C2682775,bottom,180.0,0,0.0,check pin 1
