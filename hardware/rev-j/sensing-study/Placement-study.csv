@@ -1,0 +1,7 @@
+Item,Face,X mm,Y mm,Top view degrees,Nearest,Courtyard gap mm
+U103,B,-6.452759,13.379247,246.0,C111,0.1355
+U203,B,6.452759,13.379247,294.0,C211,0.1355
+U5,B,7.35,-0.45,270.0,R302,0.14
+ADC_U,F,0,-1.7,0,ADC_W,0.2
+ADC_W,F,0,1.9,180,ADC_U,0.2
+Extra 1uF,F,3.58,1.0,0,R63,0.12
