@@ -44,11 +44,11 @@ def spec(ref, value):
     if ref in ('R1','R110','R210'):
         return '1 mOhm 1% low TCR. Verify pulse rating, hot derating and termination'
     if ref=='L40':
-        return 'HOLD. Land study only. Reject SRN4018-330M. Verify hot inductance and saturation above 1.3 A plus overshoot'
+        return 'WE-MAPI 4020 only. Check hot inductance and peak current including delay'
     if ref=='C44':
-        return 'C0G 5% verify ripple injection'
+        return '50 V X7R 10% check effective C and ripple injection'
     if ref in ('R52','R53','R55'):
-        return ('0.1%' if ref=='R53' else '1%')+' verify working voltage >=100 V, pulse and hot derating'
+        return ('0.1%' if ref=='R53' else '1%')+' verify working voltage >=75 V, pulse and hot derating'
     if ref=='RT1':
         return 'Specify beta, tolerance and operating range'
     if ref.startswith('R'):
@@ -88,6 +88,9 @@ def build(tmp):
         for r in row['References'].split():
             assert r in fitted and r not in sources, r
             sources[r] = (row['MPN'],row['Catalog'])
+    assert sources.keys()==fitted and all(m for m,c in sources.values())
+    assert sources['L40'][0]=='74438356220'
+    assert [parts[k]['Value'] for k in ('L40','R52','R55')]==['22uH','75k','43k']
     groups = defaultdict(list)
     cpl = []
     for p in pos:
@@ -104,13 +107,23 @@ def build(tmp):
     bom = [[m or v,','.join(sorted(rs)),foot,c,len(rs),v,s] for (v,foot,m,c,s),rs in sorted(groups.items())]
     write('Quote-BOM.csv',['Comment','Designator','Footprint','LCSC Part #','Quantity','CAD value','Review'],bom)
     write('Quote-CPL.csv',['Designator','Mid X','Mid Y','Layer','Rotation'],sorted(cpl))
+    assert {r for row in bom for r in row[1].split(',')} == fitted
+    assert sum(row[4] for row in bom)==len(fitted)==len(cpl)
+    write('JLC-BOM.csv',['Comment','Designator','Footprint','LCSC Part #'],[r[:4] for r in bom])
+    write('Match.csv',['MPN','Designator','Footprint','Quantity','CAD value','Review'],
+          [r[:3]+r[4:] for r in bom if not r[3]])
+    with zipfile.ZipFile(here/'Gerbers-only.zip','w',zipfile.ZIP_DEFLATED) as artwork:
+        for f in sorted(plots.iterdir()):
+            artwork.write(f,f.name)
     write('Excluded.csv',['Ref','Reason'],[[r,parts[r]['Assembly'] if r in parts else 'Probe pad'] for r in sorted(place.keys()-fitted)])
     print('BOM lines, placements, top, coded lines, coded placements:',len(bom),len(cpl),sum(r[3]=='Top' for r in cpl),sum(bool(r[3]) for r in bom),sum(r[4] for r in bom if r[3]))
     with zipfile.ZipFile(here/'R026-QUOTE-ONLY.zip','w',zipfile.ZIP_DEFLATED) as z:
         for f in sorted(plots.iterdir()):
             z.write(f,'Gerbers/'+f.name)
-        for name in ['README.md','Quote-BOM.csv','Quote-CPL.csv','Excluded.csv','candidates.csv']:
+        for name in ['README.md','Gerbers-only.zip','JLC-BOM.csv','Match.csv','Quote-BOM.csv','Quote-CPL.csv','Excluded.csv','candidates.csv']:
             z.write(here/name,name)
+        for file in ['Pilot.md','Rail-budget.csv','Test-points.csv','Buck.md','Buck-screen.csv']:
+            z.write(root/file,file)
         z.writestr('PCB-SHA256.txt',hashlib.sha256(board.read_bytes()).hexdigest()+'  '+board.name+'\n')
 
 if __name__=='__main__':

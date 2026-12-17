@@ -28600,7 +28600,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "115k"
+		(property "Value" "75k"
 			(at 0 -1.43 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -35957,7 +35957,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "68k"
+		(property "Value" "43k"
 			(at 0 -1.43 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -41148,273 +41148,6 @@
 			)
 		)
 	)
-	(footprint "Inductor_SMD:L_Bourns-SRN4018"
-		(layer "B.Cu")
-		(uuid "c072403a-43a4-46e9-a5c3-94443650529b")
-		(at 109.93 93.15 180)
-		(descr "Bourns SRN4018 series SMD inductor, https://www.bourns.com/docs/Product-Datasheets/SRN4018.pdf")
-		(tags "Bourns SRN4018 SMD inductor")
-		(property "Reference" "L40"
-			(at 0 0 0)
-			(layer "B.Fab")
-			(uuid "fb345136-9cf6-4ee0-9dea-792a3ac1abd5")
-			(effects
-				(font
-					(size 0.42 0.42)
-					(thickness 0.07)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "33uH"
-			(at 0 3.1 0)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "d1d08abd-44d1-4683-833a-b283bb40ec8b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "e9fc9060-9e6f-466d-96cf-d38098b9ec6c")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" "Inductor"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "0259e4c3-61b4-4f6d-b34e-66b6671cd608")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(path "/94d58baa-30db-5282-b451-19344a9e9911/c336bd4c-0ecc-5297-9dac-fda767d681b7")
-		(sheetname "Power input")
-		(sheetfile "power-input.kicad_sch")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 2.385 2.11)
-			(end 2.385 1.085)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "66e653e5-6d9e-47bb-be5a-b3239a33c467")
-		)
-		(fp_line
-			(start 2.385 2.11)
-			(end 1.36 2.11)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "f568a852-fb8d-4de4-9dec-66ad6c29f620")
-		)
-		(fp_line
-			(start 2.385 -2.11)
-			(end 2.385 -1.085)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "d7485660-0f52-4840-bb31-089415900a48")
-		)
-		(fp_line
-			(start 2.385 -2.11)
-			(end 1.36 -2.11)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "e356b145-30b1-4eba-9091-5f6939a6d659")
-		)
-		(fp_line
-			(start -2.385 2.11)
-			(end -1.36 2.11)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "f2455dc0-b1c7-47f2-a27f-789d0084b6f5")
-		)
-		(fp_line
-			(start -2.385 2.11)
-			(end -2.385 1.085)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "5cf0b5d8-27fd-4701-bbad-e5364f524daa")
-		)
-		(fp_line
-			(start -2.385 -2.11)
-			(end -1.36 -2.11)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "7a51ff50-b077-491a-a7de-cd51cb07c19f")
-		)
-		(fp_line
-			(start -2.385 -2.11)
-			(end -2.385 -1.085)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "12bcb8b6-a7d4-42fe-83c4-96fc20ecf213")
-		)
-		(fp_line
-			(start 2.53 2.25)
-			(end 2.53 -2.25)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "066f891a-d5c3-4e04-8022-85c39663fe35")
-		)
-		(fp_line
-			(start -2.53 2.25)
-			(end 2.53 2.25)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "7f0539ba-c525-4a52-8265-45c5e32adf64")
-		)
-		(fp_line
-			(start -2.53 2.25)
-			(end -2.53 -2.25)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "1b31cfd9-74f8-41e2-856e-f11b11a8e2fe")
-		)
-		(fp_line
-			(start -2.53 -2.25)
-			(end 2.53 -2.25)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "c1cf4bce-a744-4bce-88f0-d6157ce261a8")
-		)
-		(fp_line
-			(start 2 2)
-			(end 2 -2)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "e8be3b28-333f-4fb6-9c6d-b428f5274a14")
-		)
-		(fp_line
-			(start 2 -2)
-			(end -2 -2)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "77a4ff2a-8b41-4781-825c-fc4d1854c461")
-		)
-		(fp_line
-			(start -2 2)
-			(end 2 2)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "7dd5fb32-1635-4821-8488-3277d24375af")
-		)
-		(fp_line
-			(start -2 2)
-			(end -2 -2)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "75db4e79-867d-443c-82dd-852b4b3d6177")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
-			(layer "B.Fab")
-			(uuid "9b1f41d2-190a-4136-85f6-36255eb6056d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd rect
-			(at -1.525 0 180)
-			(size 1.5 3.6)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "Net-(U40-SW)")
-			(pinfunction "1_1")
-			(pintype "passive")
-			(uuid "154aa899-90a1-4e1c-b91d-dcdb10dbf19f")
-		)
-		(pad "2" smd rect
-			(at 1.525 0 180)
-			(size 1.5 3.6)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "GATE5")
-			(pinfunction "2_2")
-			(pintype "passive")
-			(uuid "474010a1-4418-49fd-a1a2-db45862b55bb")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Bourns-SRN4018.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "c07af929-b5f9-4b16-9c94-998006ad6cb5")
@@ -45097,6 +44830,185 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-563.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Inductor_SMD:L_Wuerth_MAPI-4020"
+		(layer "B.Cu")
+		(uuid "f4d12df5-6b43-4736-973f-d55ecccacb2c")
+		(at 109.93 93.22 180)
+		(descr "Inductor, Wuerth, MAPI-4020, 4.1x4.1x2.1mm, (https://www.we-online.com/en/components/products/WE-MAPI?kicad)")
+		(tags "Würth SMT")
+		(property "Reference" "L40"
+			(at 0 3 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "9c16cdb9-550c-4d8d-8536-8bd50e3a1a4a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "22uH"
+			(at 0 -3 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d6899466-70e3-4042-ad16-59607e64206b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "19e3dfd2-4c89-497b-82da-23b1325e96b2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Inductor"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a3e769d2-fbb0-4b58-9a33-a3fac0b97f02")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "KiLib_Generator" "inductor/SMD"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "a51c9a91-e9fb-4504-b8f5-a617429dd7e9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/94d58baa-30db-5282-b451-19344a9e9911/c336bd4c-0ecc-5297-9dac-fda767d681b7")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start 2.16 2.16)
+			(end 2.16 -2.16)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "8aee271f-3af0-4b7a-b8d1-3c0f186d81d8")
+		)
+		(fp_line
+			(start 2.16 -2.16)
+			(end -2.16 -2.16)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "4c8ea8c0-6af7-458f-9cef-b9b0eac52ea8")
+		)
+		(fp_line
+			(start -2.16 2.16)
+			(end 2.16 2.16)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "71611e7d-d0d0-4c7a-9e96-2f1de3e02cb6")
+		)
+		(fp_line
+			(start -2.16 -2.16)
+			(end -2.16 2.16)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "de8bbbf7-ae85-463f-be96-2767f14f0d15")
+		)
+		(fp_rect
+			(start -2.3 2.3)
+			(end 2.3 -2.3)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "68587ac4-ff3a-4e0f-af44-c5671ff2f0cb")
+		)
+		(fp_rect
+			(start -2.05 2.05)
+			(end 2.05 -2.05)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "796c092d-c90e-48bb-ba04-13460c181aa9")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(uuid "dec09ec0-8136-44e7-af12-0406cbf5e1eb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -1.185 0 180)
+			(size 0.98 3.7)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "Net-(U40-SW)")
+			(pinfunction "1_1")
+			(pintype "passive")
+			(uuid "b07df08f-269a-49b3-853b-4c8a0efabe17")
+		)
+		(pad "2" smd roundrect
+			(at 1.185 0 180)
+			(size 0.98 3.7)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "GATE5")
+			(pinfunction "2_2")
+			(pintype "passive")
+			(uuid "d6df011b-88ec-4505-a6bc-539ef039b73b")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Wuerth_MAPI-4020.step"
 			(offset
 				(xyz 0 0 0)
 			)

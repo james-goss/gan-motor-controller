@@ -1,4 +1,4 @@
-026 minimum edge gap between checked outlines including hole reserves (0.01999999999999957, 'R55', 'L40')
+026 minimum edge gap between checked outlines including hole reserves (0.024048182420727746, 'J4', 'C42')
 U101 back reserve 28.36 mm2, boss border 0.25 mm
 U201 back reserve 34.71 mm2, boss border 0.25 mm
 U301 back reserve 28.36 mm2, boss border 0.25 mm

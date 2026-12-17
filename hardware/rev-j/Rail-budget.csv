@@ -1,0 +1,4 @@
+case,direct_5V_mA,V33_incl_AUX18_mA,CORE_mA,efficiency,assumed_feed_V,GATE5_total_mA,margin_to_300mA
+bringup,60,100,100,0.8,4.8,172.0,128.0
+pilot,100,160,220,0.8,4.8,294.8,5.2
+stress,135,240,450,0.8,4.8,458.4,-158.4

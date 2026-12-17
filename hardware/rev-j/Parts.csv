@@ -120,7 +120,7 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 026,J4,CAN and LEDs,S3B-PH-K,Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal,Proposed
 026,J7,USB and JTAG,JTAG pogo (TC2030),Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical,Board feature
 026,JP1,CAN and LEDs,120R DNP,Resistor_SMD:R_0402_1005Metric,DNP
-026,L40,Power input,33uH,Inductor_SMD:L_Bourns-SRN4018,Proposed
+026,L40,Power input,22uH,Inductor_SMD:L_Wuerth_MAPI-4020,Proposed
 026,L42,Logic rails,2u2,Inductor_SMD:L_Taiyo-Yuden_MD-2020,Proposed
 026,L43,Logic rails,1u,Inductor_SMD:L_Taiyo-Yuden_MD-2020,Proposed
 026,R1,Power input,1m 2512 DC link,Resistor_SMD:R_2512_6332Metric,Proposed
@@ -155,10 +155,10 @@ Variant,Reference,Circuit,Value,Footprint,Assembly
 026,R302,Phase W half-bridge,10k,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R50,Power input,30k1,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R51,Power input,10k,Resistor_SMD:R_0402_1005Metric,Proposed
-026,R52,Power input,115k,Resistor_SMD:R_0603_1608Metric,Proposed
+026,R52,Power input,75k,Resistor_SMD:R_0603_1608Metric,Proposed
 026,R53,Power input,180k,Resistor_SMD:R_0603_1608Metric,Proposed
 026,R54,Power input,10k,Resistor_SMD:R_0402_1005Metric,Proposed
-026,R55,Power input,68k,Resistor_SMD:R_0603_1608Metric,Proposed
+026,R55,Power input,43k,Resistor_SMD:R_0603_1608Metric,Proposed
 026,R60,Current sensing,0R,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R61,Current sensing,0R,Resistor_SMD:R_0402_1005Metric,Proposed
 026,R62,Encoder,10k,Resistor_SMD:R_0402_1005Metric,Proposed
