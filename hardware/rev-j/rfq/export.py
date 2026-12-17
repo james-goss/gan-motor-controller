@@ -43,10 +43,16 @@ def export(tmp):
 def spec(ref, value):
     if ref in ('R1','R110','R210'):
         return '1 mOhm 1% low TCR. Verify pulse rating, hot derating and termination'
+    if ref=='L40':
+        return 'HOLD. Land study only. Reject SRN4018-330M. Verify hot inductance and saturation above 1.3 A plus overshoot'
+    if ref=='C44':
+        return 'C0G 5% verify ripple injection'
+    if ref in ('R52','R53','R55'):
+        return ('0.1%' if ref=='R53' else '1%')+' verify working voltage >=100 V, pulse and hot derating'
     if ref=='RT1':
         return 'Specify beta, tolerance and operating range'
     if ref.startswith('R'):
-        precision = ref in 'R50 R51 R64 R65 R69 R70 R84 R85 R86 R87 R120 R121 R122 R123 R124 R125 R126 R130 R131 R132 R133 R134 R137'.split()
+        precision = ref in 'R50 R51 R54 R64 R65 R69 R70 R84 R85 R86 R87 R120 R121 R122 R123 R124 R125 R126 R130 R131 R132 R133 R134 R137'.split()
         if value=='0R':
             return 'Jumper. Check current'
         if ref=='R10':
@@ -74,7 +80,7 @@ def build(tmp):
     place = {r['Reference']:r for r in rows(root/'026'/'Placement.csv')}
     pos = rows(tmp/'pos.csv')
     fitted = {k for k,p in parts.items() if p['Assembly']=='Proposed'}
-    assert len(pos)==len(fitted)==207 and {p['Ref'] for p in pos}==fitted
+    assert len(pos)==len(fitted)==214 and {p['Ref'] for p in pos}==fitted
     assert set(place)-set(parts)=={'TP'+str(i) for i in range(1,15)}
     assert {r for r,p in parts.items() if p['Assembly']=='DNP'}=={'JP1'}
     sources = {}

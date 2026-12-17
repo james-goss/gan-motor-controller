@@ -11,7 +11,7 @@
 
 ## Placement review
 
-207 proposed placements per board, 106 top and 101 bottom. Quote-BOM.csv has 75 lines because the 10 kΩ group is split by accuracy. Keep the 0.1% resistors distinct. Excluded.csv lists 22 nonplacements, including JP1 CAN termination DNP, the three motor wire lands, three mounting holes, J7 and 14 probe pads. Confirm paste handling for JP1.
+214 proposed placements per board, 109 top and 105 bottom. Quote-BOM.csv has 78 lines because the 10 kΩ group is split by accuracy. Keep the 0.1% resistors distinct. Excluded.csv lists 22 nonplacements, including JP1 CAN termination DNP, the three motor wire lands, three mounting holes, J7 and 14 probe pads. Confirm paste handling for JP1.
 
 Quote-CPL.csv contains KiCad footprint anchors in mm, with the shaft at (100, −100), positive Y upwards and positive rotation counterclockwise in the top view. Do not mirror back-side X a second time. **These are review coordinates.** Reconcile pickup centres, pin 1 and library rotation on both faces. In particular J4 is anchored at pad 1 and J1 uses a custom origin. Inspect J3, all three rotated GaN devices, U10, U45, U46, diodes and bottom ICs individually. J1 pin 1 is intended positive and pin 2 negative. J4 pins 1–3 are CAN H, CAN L and GND.
 
@@ -21,9 +21,9 @@ Quote-CPL.csv contains KiCad footprint anchors in mm, with the shaft at (100, �
 
 1. Confirm supply of U10 XC7S25-1CSGA225I, U101/U201/U301 LMG2100R026VBNR and U20 ADS7853IPW first. For U5 and U103/U203 use the DGK package and specified gain. Reject DDF substitutions.
 2. U45 uses [16 Mbit W25Q16JVUXIQ](https://jlcpcb.com/partdetail/WinbondElec-W25Q16JVUXIQ/C2843335) in the 3 × 2 mm USON footprint for one image. Reject 4 × 4 mm XGIQ substitutions. [AMD UG470 table 1-1](https://docs.amd.com/api/khub/documents/FOs3lXmlcWxBhTIFxVKyGA/content#page=10) gives 9,934,432 bits for one 7S25 image. Two full images exceed 16 Mbit. Confirm programmer support, boot mode, exposed pad and final image map.
-3. Return manufacturer bias and temperature curves for all ten 10 µF 100 V capacitors, plus ripple rating and height. Verify 0402 and 0603 high-voltage values. Check inductors for saturation, heating and height, shunts for pulse and hot continuous dissipation, LEDs for orientation and oscillators for load and pinout.
+3. Return manufacturer bias and temperature curves for all ten 10 µF 100 V capacitors, plus ripple rating and height. Verify 0402 and 0603 high-voltage values. L40 is a land study only. Do not source SRN4018-330M. Flag the 0.020 mm R55/L40 courtyard margin and quote any required land change separately. Check inductors for saturation, heating and height, shunts for pulse and hot continuous dissipation, LEDs for orientation and oscillators for load and pinout.
 4. Inspect the custom [TI VBN package](https://www.ti.com/lit/ds/symlink/lmg2100r026.pdf), especially stencil segmentation, solder mask and voiding. Request X-ray coverage of U10 and all GaN joints. Confirm capability at 0.125 mm FPGA clearance, roughly 0.194 mm USB peg-to-pad clearance, 0.060 mm nominal shunt-to-terminal courtyard margin and the smallest annular rings. Check the actual cable and soldering tool clearance.
-5. Electrical release remains with the designer. U40 surge margin, braking energy, supply sequencing, shutdown timing, USB impedance and current limiting remain open. No powered test is requested. The 15 A continuous DC target is unqualified.
+5. Electrical release remains with the designer. LM5017 load and transient margin, braking energy, supply sequencing, shutdown timing, USB impedance and current limiting remain open. No powered test is requested. The 15 A continuous DC target is unqualified.
 
 ## Regeneration in the repository
 

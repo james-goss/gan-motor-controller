@@ -17,8 +17,9 @@ Confirm what the motor vendor means by 36 V. A winding requiring 36 V line-to-li
 
 ## What changed electrically
 
-- U40 uses [LMR16006X](https://www.ti.com/lit/ds/symlink/lmr16006.pdf), 700 kHz. At 42 V and 5.018 V out, ideal on-time rises from 57 ns on Y to 171 ns on X. The 2.1 MHz option lists 80 ns typical minimum. With 22 µH the ideal ripple is 0.29 A p-p at nominal frequency. Verify inductor saturation, current limit, loop response, start-up and total 600 mA load budget over temperature. D5 requires a 100 V 1 A Schottky with verified land pattern, leakage and dissipation. C40 is 2.2 µF 100 V, 0805. Screen GRM21BD72A225ME01L and confirm effective input capacitance and layout with the regulator supplier.
-- D1 is [SMBJ43A](https://origin-savvis.littelfuse.com/~/media/electronics/datasheets/tvs_diodes/littelfuse_tvs_diode_smbj_datasheet.pdf.pdf#page=2). Its 43 V standoff accommodates the full pack. **Its 69.4 V maximum clamp at 8.7 A exceeds U40's 60 V input range.** D1 alone cannot protect the controller. Specify a local external brake clamp and surge protection that hold U40 VIN below the 54 V design ceiling including lead overshoot. Verify with worst-case BMS disconnect, hot plug, back-drive and loss of power. If that ceiling cannot be guaranteed, redesign U40 for higher voltage before release.
+- R026 uses the [100 V LM5017 study](Buck.md). L40 remains unapproved.
+- R044 only. U40 uses [LMR16006X](https://www.ti.com/lit/ds/symlink/lmr16006.pdf), 700 kHz. At 42 V and 5.018 V out, ideal on-time rises from 57 ns on Y to 171 ns on X. The 2.1 MHz option lists 80 ns typical minimum. With 22 µH the ideal ripple is 0.29 A p-p at nominal frequency. Verify inductor saturation, current limit, loop response, start-up and total 600 mA load budget over temperature. D5 requires a 100 V 1 A Schottky with verified land pattern, leakage and dissipation. C40 is 2.2 µF 100 V, 0805. Screen GRM21BD72A225ME01L and confirm effective input capacitance and layout with the regulator supplier.
+- D1 is [SMBJ43A](https://origin-savvis.littelfuse.com/~/media/electronics/datasheets/tvs_diodes/littelfuse_tvs_diode_smbj_datasheet.pdf.pdf#page=2). Its 43 V standoff accommodates the full pack. Its 69.4 V maximum clamp at 8.7 A exceeds the R044 regulator rating. R026 has more regulator headroom. Keep the provisional 54 V system ceiling and validate external surge and brake protection under BMS disconnect, hot plug and back-drive.
 - R132/R133 are 549 kΩ each over 10 kΩ R134. [TPS3700](https://www.ti.com/lit/ds/symlink/tps3700.pdf) nominal rising trip is 44.32 V. With 396–404 mV and ±0.1% resistors, the first-order range is 43.79–44.85 V before leakage, temperature drift and propagation delay. Cleanliness matters at about 40 µA. Inhibiting PWM cannot stop diode rectification. At 40 µF the bus only accepts 4.0 mJ between 42 and 44.32 V. Size the external sink from inertia, speed, repeat duty and pack acceptance. Default regenerative charging to disabled until the pack permits it. Provide independent pack undervoltage protection, fuse, polarity protection and precharge.
 - R69/R70 = 240 kΩ / 10 kΩ. At ±4.096 V ADC range use 3.125 mV **bus** per signed count before calibration. Verify settling and loading against the [ADS1115](https://www.ti.com/lit/ds/symlink/ads1115.pdf), especially during power sequencing. R10 is 82 kΩ for the amber 36 V indicator, about 0.49 mA at 42 V. Require high-voltage 0402 resistors for R10 and R69 with ≥100 V working rating, adequate derated power and verified pulse curves. R10 dissipates up to 36 mW at 54 V ignoring LED drop. Resolve exact parts before ordering.
 
@@ -29,11 +30,11 @@ Confirm what the motor vendor means by 36 V. A winding requiring 36 V line-to-li
 | 15 A DC model, 100 °C copper | R026 | R044 |
 |---|---:|---:|
 | Positive feed before shunt | 1.040 mΩ | 1.040 mΩ |
-| BUS to grouped bridge inputs | 2.026 mΩ | 2.221 mΩ |
+| BUS to grouped bridge inputs | 2.293 mΩ | 2.221 mΩ |
 | Grouped power grounds to J1 | 0.708 mΩ | 0.600 mΩ |
 | R1 nominal | 1 mΩ | 1 mΩ |
-| Total drop | 71.6 mV | 72.9 mV |
-| Total dissipation | 1.074 W | 1.094 W |
+| Total drop | 75.6 mV | 72.9 mV |
+| Total dissipation | 1.134 W | 1.094 W |
 
 [Export](export_dc.py) and [solver](dc_loss.py) use filled zones, tracks, lands, 35/17.5 µm outer/inner copper and 20 µm barrel plating. The 0.075 mm mesh ties like bridge contacts together ideally and assumes equipotential J1 pads. This optimistic spreading estimate omits mating contacts, solder, capacitor currents, unequal PWM loads and current crowding within lands. Repeat with actual stack and measure each branch. Specify R1 with margin above its 225 mW DC loss, Kelvin pickup, pulse rating and temperature coefficient.
 

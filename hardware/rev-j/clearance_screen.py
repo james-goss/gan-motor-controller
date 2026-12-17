@@ -9,7 +9,7 @@ import tempfile
 
 root = Path(__file__).resolve().parent
 nets = ['BUS','/Power input/VIN','/Current sensing/PH_*','/Current sensing/SW_*',
-        'Net-(J201-PHASE)','Net-(D5-K)','Net-(U40-CB)','Net-(U*01-HB)',
+        'Net-(J201-PHASE)','Net-(U40-SW)','Net-(U40-BST)','Net-(D5-K)','Net-(U40-CB)','Net-(U*01-HB)',
         '/Phase * half-bridge/HS_*']
 condition = ' || '.join(f"A.NetName == '{name}'" for name in nets)
 rule = f'''

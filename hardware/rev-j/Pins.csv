@@ -127,8 +127,16 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 026,C40,2,,GND,passive,GND
 026,C41,1,,GATE5,passive,GATE5
 026,C41,2,,GND,passive,GND
-026,C50,1,,BST5,passive,Net-(U40-CB)
-026,C50,2,,SW5,passive,Net-(D5-K)
+026,C42,1,,BUS,passive,BUS
+026,C42,2,,GND,passive,GND
+026,C43,1,,Net-(U40-VCC),passive,Net-(U40-VCC)
+026,C43,2,,GND,passive,GND
+026,C44,1,,GATE5,passive,GATE5
+026,C44,2,,Net-(C44-Pad2),passive,Net-(C44-Pad2)
+026,C45,1,,Net-(C44-Pad2),passive,Net-(C44-Pad2)
+026,C45,2,,Net-(U40-FB),passive,Net-(U40-FB)
+026,C50,1,,Net-(U40-BST),passive,Net-(U40-BST)
+026,C50,2,,Net-(U40-SW),passive,Net-(U40-SW)
 026,C51,1,,GATE5,passive,GATE5
 026,C51,2,,GND,passive,GND
 026,C52,1,,USB5,passive,USB5
@@ -211,8 +219,6 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 026,D13,2,A,LED13,passive,Net-(D13-A)
 026,D14,1,K,GND,passive,GND
 026,D14,2,A,LED14,passive,Net-(D14-A)
-026,D5,1,K,SW5,passive,Net-(D5-K)
-026,D5,2,A,GND,passive,GND
 026,H1,1,CASE,NC,input+no_connect,unconnected-(H1-CASE-Pad1)
 026,H2,1,CASE,NC,input+no_connect,unconnected-(H2-CASE-Pad1)
 026,H3,1,CASE,NC,input+no_connect,unconnected-(H3-CASE-Pad1)
@@ -249,7 +255,7 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 026,J7,6,TDI,TDI,passive,/JTAG.TDI
 026,JP1,1,,CAN_H,passive,/CAN and LEDs/CAN_H
 026,JP1,2,,CAN_L,passive,/CAN and LEDs/CAN_L
-026,L40,1,1,SW5,passive,Net-(D5-K)
+026,L40,1,1,Net-(U40-SW),passive,Net-(U40-SW)
 026,L40,2,2,GATE5,passive,GATE5
 026,L42,1,1,SW42,passive,Net-(U42-SW)
 026,L42,2,2,V33,passive,V33
@@ -316,9 +322,17 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 026,R302,1,,W_L,passive,/PWM.W_L
 026,R302,2,,GND,passive,GND
 026,R50,1,,GATE5,passive,GATE5
-026,R50,2,,FB5,passive,Net-(U40-FB)
-026,R51,1,,FB5,passive,Net-(U40-FB)
+026,R50,2,,Net-(U40-FB),passive,Net-(U40-FB)
+026,R51,1,,Net-(U40-FB),passive,Net-(U40-FB)
 026,R51,2,,GND,passive,GND
+026,R52,1,,BUS,passive,BUS
+026,R52,2,,Net-(U40-RON),passive,Net-(U40-RON)
+026,R53,1,,BUS,passive,BUS
+026,R53,2,,Net-(U40-UVLO),passive,Net-(U40-UVLO)
+026,R54,1,,Net-(U40-UVLO),passive,Net-(U40-UVLO)
+026,R54,2,,GND,passive,GND
+026,R55,1,,Net-(U40-SW),passive,Net-(U40-SW)
+026,R55,2,,Net-(C44-Pad2),passive,Net-(C44-Pad2)
 026,R60,1,,REF3,passive,/Current sensing/REF3
 026,R60,2,,REFA,passive,/Current sensing/REFA
 026,R61,1,,REF3,passive,/Current sensing/REF3
@@ -553,9 +567,9 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 026,U10,M13,IO_L8P_T1_D11_14,NC,passive+no_connect,unconnected-(U10B-IO_L8P_T1_D11_14-PadM13)
 026,U10,M14,IO_L9P_T1_DQS_14,NC,passive+no_connect,unconnected-(U10B-IO_L9P_T1_DQS_14-PadM14)
 026,U10,M15,IO_L9N_T1_DQS_D13_14,NC,passive+no_connect,unconnected-(U10B-IO_L9N_T1_DQS_D13_14-PadM15)
-026,U10,M2,IO_L20N_T3_34,W_L,output,/PWM.W_L
-026,U10,M3,IO_L19N_T3_VREF_34,V_L,output,/PWM.V_L
-026,U10,M4,IO_L19P_T3_34,NC,passive+no_connect,unconnected-(U10B-IO_L19P_T3_34-PadM4)
+026,U10,M2,IO_L20N_T3_34,PWM.W_L,output,/PWM.W_L
+026,U10,M3,IO_L19N_T3_VREF_34,PWM.V_L,output,/PWM.V_L
+026,U10,M4,IO_L19P_T3_34,unconnected-(U10B-IO_L19P_T3_34-PadM4),passive+no_connect,unconnected-(U10B-IO_L19P_T3_34-PadM4)
 026,U10,M5,M0_0,V33,passive,V33
 026,U10,M6,M2_0,GND,passive,GND
 026,U10,M7,IO_L19P_T3_D26_14,NC,passive+no_connect,unconnected-(U10B-IO_L19P_T3_D26_14-PadM7)
@@ -593,9 +607,9 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 026,U10,P9,VCCO_14,V33,power_in,V33
 026,U10,R1,GND,GND,power_in,GND
 026,U10,R10,IO_L17N_T2_D29_14,ADC.DI,output,/ADC.DI
-026,U10,R11,IO_L18P_T2_D28_14,NC,passive+no_connect,unconnected-(U10B-IO_L18P_T2_D28_14-PadR11)
-026,U10,R12,IO_L18N_T2_D27_14,V_H,output,/PWM.V_H
-026,U10,R13,IO_L12P_T1_MRCC_14,NC,passive+no_connect,unconnected-(U10B-IO_L12P_T1_MRCC_14-PadR13)
+026,U10,R11,IO_L18P_T2_D28_14,unconnected-(U10B-IO_L18P_T2_D28_14-PadR11),passive+no_connect,unconnected-(U10B-IO_L18P_T2_D28_14-PadR11)
+026,U10,R12,IO_L18N_T2_D27_14,PWM.V_H,output,/PWM.V_H
+026,U10,R13,IO_L12P_T1_MRCC_14,unconnected-(U10B-IO_L12P_T1_MRCC_14-PadR13),passive+no_connect,unconnected-(U10B-IO_L12P_T1_MRCC_14-PadR13)
 026,U10,R14,IO_L12N_T1_MRCC_14,NC,passive+no_connect,unconnected-(U10B-IO_L12N_T1_MRCC_14-PadR14)
 026,U10,R15,GND,GND,power_in,GND
 026,U10,R2,IO_L24P_T3_34,STBY,output,/CAN and LEDs/STBY
@@ -733,12 +747,15 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 026,U302,6,2B,ENABLE,input,/ENABLE
 026,U302,7,1Y,W_HI,output,/Phase W half-bridge/W_HI
 026,U302,8,VCC,V33,power_in,V33
-026,U40,1,CB,BST5,passive,Net-(U40-CB)
-026,U40,2,GND,GND,power_in,GND
-026,U40,3,FB,FB5,input,Net-(U40-FB)
-026,U40,4,SHDN,NC,passive+no_connect,unconnected-(U40-SHDN-Pad4)
-026,U40,5,VIN,BUS,power_in,BUS
-026,U40,6,SW,SW5,output,Net-(D5-K)
+026,U40,1,RTN,GND,power_in,GND
+026,U40,2,VIN,BUS,power_in,BUS
+026,U40,3,UVLO,Net-(U40-UVLO),passive,Net-(U40-UVLO)
+026,U40,4,RON,Net-(U40-RON),passive,Net-(U40-RON)
+026,U40,5,FB,Net-(U40-FB),passive,Net-(U40-FB)
+026,U40,6,VCC,Net-(U40-VCC),output,Net-(U40-VCC)
+026,U40,7,BST,Net-(U40-BST),passive,Net-(U40-BST)
+026,U40,8,SW,Net-(U40-SW),output,Net-(U40-SW)
+026,U40,9,EP,GND,power_in,GND
 026,U41,1,VDD,GATE5,power_in,GATE5
 026,U41,2,GND,GND,power_in,GND
 026,U41,3,EN,GATE5,input,GATE5
@@ -1452,9 +1469,9 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,U10,M13,IO_L8P_T1_D11_14,NC,passive+no_connect,unconnected-(U10B-IO_L8P_T1_D11_14-PadM13)
 044,U10,M14,IO_L9P_T1_DQS_14,NC,passive+no_connect,unconnected-(U10B-IO_L9P_T1_DQS_14-PadM14)
 044,U10,M15,IO_L9N_T1_DQS_D13_14,NC,passive+no_connect,unconnected-(U10B-IO_L9N_T1_DQS_D13_14-PadM15)
-044,U10,M2,IO_L20N_T3_34,NC,passive+no_connect,unconnected-(U10B-IO_L20N_T3_34-PadM2)
-044,U10,M3,IO_L19N_T3_VREF_34,NC,passive+no_connect,unconnected-(U10B-IO_L19N_T3_VREF_34-PadM3)
-044,U10,M4,IO_L19P_T3_34,V_H,output,/PWM.V_H
+044,U10,M2,IO_L20N_T3_34,unconnected-(U10B-IO_L20N_T3_34-PadM2),passive+no_connect,unconnected-(U10B-IO_L20N_T3_34-PadM2)
+044,U10,M3,IO_L19N_T3_VREF_34,unconnected-(U10B-IO_L19N_T3_VREF_34-PadM3),passive+no_connect,unconnected-(U10B-IO_L19N_T3_VREF_34-PadM3)
+044,U10,M4,IO_L19P_T3_34,PWM.V_H,output,/PWM.V_H
 044,U10,M5,M0_0,V33,passive,V33
 044,U10,M6,M2_0,GND,passive,GND
 044,U10,M7,IO_L19P_T3_D26_14,NC,passive+no_connect,unconnected-(U10B-IO_L19P_T3_D26_14-PadM7)
@@ -1492,9 +1509,9 @@ Variant,Reference,Pin,Pin name,Original net alias,ERC type,KiCad net
 044,U10,P9,VCCO_14,V33,power_in,V33
 044,U10,R1,GND,GND,power_in,GND
 044,U10,R10,IO_L17N_T2_D29_14,ADC.DI,output,/ADC.DI
-044,U10,R11,IO_L18P_T2_D28_14,V_L,output,/PWM.V_L
-044,U10,R12,IO_L18N_T2_D27_14,NC,passive+no_connect,unconnected-(U10B-IO_L18N_T2_D27_14-PadR12)
-044,U10,R13,IO_L12P_T1_MRCC_14,W_L,output,/PWM.W_L
+044,U10,R11,IO_L18P_T2_D28_14,PWM.V_L,output,/PWM.V_L
+044,U10,R12,IO_L18N_T2_D27_14,unconnected-(U10B-IO_L18N_T2_D27_14-PadR12),passive+no_connect,unconnected-(U10B-IO_L18N_T2_D27_14-PadR12)
+044,U10,R13,IO_L12P_T1_MRCC_14,PWM.W_L,output,/PWM.W_L
 044,U10,R14,IO_L12N_T1_MRCC_14,NC,passive+no_connect,unconnected-(U10B-IO_L12N_T1_MRCC_14-PadR14)
 044,U10,R15,GND,GND,power_in,GND
 044,U10,R2,IO_L24P_T3_34,STBY,output,/CAN and LEDs/STBY

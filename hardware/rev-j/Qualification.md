@@ -26,7 +26,7 @@ U45 now targets [W25Q16JVUXIQ](https://jlcpcb.com/partdetail/WinbondElec-W25Q16J
 
 ## Surge protection remains a release blocker
 
-U40 remains wired to BUS. [TI specifies 60 V operating and 65 V absolute maximum](https://www.ti.com/lit/ds/symlink/lmr16006.pdf#page=4). The [existing D1 clamp](Power.md) can exceed both. Retain a **54 V ceiling at U40 VIN relative to its local ground**, including ringing. A firmware stop cannot absorb stored mechanical energy. A higher-voltage buck alone would still leave the rest of the bus exposed.
+R026 uses the [100 V LM5017](Buck.md). Verify L40 and 5 V headroom before fabrication. For the legacy R044 converter only, [TI specifies 60 V operating and 65 V absolute maximum](https://www.ti.com/lit/ds/symlink/lmr16006.pdf#page=4). The [existing D1 clamp](Power.md) can exceed both. Retain a **54 V ceiling at U40 VIN relative to its local ground**, including ringing. A firmware stop cannot absorb stored mechanical energy. A higher-voltage buck alone would still leave the rest of the bus exposed.
 
 For the instrumented prototype evaluate an external [ODrive Regen Clamp](https://docs.odriverobotics.com/v/latest/hardware/regen-clamp-datasheet.html) adjacent to the drive, downstream of a fused, precharged source. This is a bench candidate. It is physically larger than the controller. Verify battery isolation and BMS opening behaviour independently. Its maximum activation differential of 2.50 V gives 44.50 V with a stiff 42 V source. The existing 43.79–44.85 V trip range overlaps that point. Expect possible latched shutdown on braking. Keep the existing threshold and require deliberate re-arm. Thermal shutdown of the clamp removes the energy sink.
 
@@ -40,7 +40,7 @@ At 42 V, 125 kHz, **15 A DC input and a separate simultaneous 15 A RMS per phase
 
 | Variant | Drive and shunts | Input path including R1 | Subtotal | With 2 W additional heat | Maximum effective K/W for 30 K rise with allowance |
 |---|---:|---:|---:|---:|---:|
-| R026 | 5.19 W | 1.07 W | 6.27 W | 8.27 W | 3.63 |
+| R026 | 5.19 W | 1.13 W | 6.33 W | 8.33 W | 3.60 |
 | R044 | 7.56 W | 1.09 W | 8.65 W | 10.65 W | 2.82 |
 
 The 2 W allowance is illustrative. Measure regulators, logic, MLCCs, wiring and contacts. The temperatures of the hottest junction and the motor-side boundary need separate treatment. The 30 K rise is a planning budget. Define component and interface limits from the actual ordered parts, maximum stator and ambient conditions, sensor uncertainty and design margin before testing. No phase current limit can be inferred from battery current alone.
