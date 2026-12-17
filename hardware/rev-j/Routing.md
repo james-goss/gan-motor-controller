@@ -31,7 +31,7 @@ On R026 the outer ENABLE copper projected outside ground increases slightly from
 
 ## Whole-board comparison with Rev I
 
-The [audit](Routing-audit.csv) covers 120 R026 and 117 R044 net entries. Run [audit_routes.py](audit_routes.py) with KiCad Python alongside Rev I. For each unfilled net, compare summed planar track length with a minimum spanning tree of pad centres. Flag a detour above 1.6× and more than 3 mm excess. Flag four or more vias separately. A branched tree, package escape, clearance or return path can justify extra length. Filled nets require separate copper analysis.
+The [audit](Routing-audit.csv) covers 124 R026 and 117 R044 net entries. Run [audit_routes.py](audit_routes.py) with KiCad Python alongside Rev I. For each unfilled net, compare summed planar track length with a minimum spanning tree of pad centres. Flag a detour above 1.6× and more than 3 mm excess. Flag four or more vias separately. A branched tree, package escape, clearance or return path can justify extra length. Filled nets require separate copper analysis.
 
 | Screen | R026 | R044 |
 |---|---:|---:|
